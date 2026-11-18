@@ -1,0 +1,149 @@
+// Scanned statute: render pages (`pdftoppm -r 300 -gray -png`), OCR them with
+// tools/extract/ocr.swift into a TSV, then
+//   node tools/extract/ocr-layout.ts pages.tsv config.json out.md
+// OCR mistakes are never corrected silently. Every correction is an entry in
+// the config's "fixes" list, made after reading the page image, and must match
+// the output exactly once.
+
+import { readFile, writeFile } from 'node:fs/promises';
+import { buildItems, checkSubsections, dictionaryJoiner, renderCorpus, type LayoutLine } from './lib.ts';
+
+interface Config {
+  meta: Record<string, string>;
+  /** Text of the row after which the body starts, and of the row that ends it. */
+  start: string;
+  end: string;
+  /** Page header and footer bands, as fractions of page height. */
+  yMin: number;
+  yMax: number;
+  /** Fragments starting right of this (fraction of page width, after the page offset) are marginal notes. */
+  marginX: number;
+  /** Labels indented at least this far are roman sub-paragraphs, where OCR reads "i" as "1". */
+  romanX: number;
+  headingInline: boolean;
+  division: string;
+  firstSection: number;
+  lastSection: number;
+  fixes: { find: string; replace: string; why: string }[];
+}
+
+interface Fragment { page: string; x: number; y: number; w: number; text: string }
+
+const [tsvPath, configPath, outPath] = process.argv.slice(2);
+if (!tsvPath || !configPath || !outPath) {
+  console.error('usage: ocr-layout.ts <pages.tsv> <config.json> <out.md>');
+  process.exit(2);
+}
+const config = JSON.parse(await readFile(configPath, 'utf8')) as Config;
+const warnings: string[] = [];
+const warn = (msg: string) => warnings.push(msg);
+
+const byPage = new Map<string, Fragment[]>();
+for (const row of (await readFile(tsvPath, 'utf8')).split('\n')) {
+  const [page, x, y, w, , , text] = row.split('\t');
+  if (!page || text === undefined) continue;
+  const f = { page, x: Number(x), y: Number(y), w: Number(w), text };
+  if (f.y < config.yMin || f.y > config.yMax) continue;
+  byPage.set(page, [...(byPage.get(page) ?? []), f]);
+}
+
+const lines: LayoutLine[] = [];
+for (const page of [...byPage.keys()].sort()) {
+  const fragments = (byPage.get(page) ?? []).sort((a, b) => a.y - b.y);
+  // Odd and even pages sit at different offsets; full-width lines mark the body's left edge.
+  const wide = fragments.filter((f) => f.w > 0.5).map((f) => f.x);
+  const offset = wide.length ? Math.min(...wide) : 0;
+  const rows: Fragment[][] = [];
+  for (const f of fragments) {
+    const row = rows.at(-1);
+    if (row && Math.abs(f.y - (row[0]?.y ?? 0)) < 0.007) row.push(f);
+    else rows.push([f]);
+  }
+  for (const row of rows) {
+    row.sort((a, b) => a.x - b.x);
+    const body = row.filter((f) => f.x - offset < config.marginX);
+    const margin = row.filter((f) => f.x - offset >= config.marginX).map((f) => f.text).join(' ');
+    const first = body[0];
+    if (!first) {
+      lines.push({ indent: 0, text: '', margin });
+      continue;
+    }
+    const x = first.x - offset;
+    let text = body.map((f) => f.text).join(' ');
+    text = normaliseLabel(text, x, `${page}`);
+    // A label and its text are separate OCR fragments; the second one marks the text's left edge.
+    const second = /^[({\[]?[0-9A-Za-z¡!|]{1,4}\)$/.test(first.text) ? body[1] : undefined;
+    const textX = second ? second.x - offset : x;
+    lines.push({ indent: Math.round(x * 150), textIndent: Math.round(textX * 150), text, margin: margin || undefined });
+  }
+}
+
+function normaliseLabel(text: string, x: number, where: string): string {
+  const m = /^[({\[]?([0-9A-Za-z¡!|]{1,4})\)\s*/.exec(text);
+  if (!m) return text;
+  let label = m[1] ?? '';
+  const rest = text.slice(m[0].length);
+  if (x >= config.romanX) {
+    const roman = label.replace(/[1lI¡!|]/g, 'i');
+    if (/^[ivx]+$/.test(roman)) label = roman;
+    else warn(`${where}: unreadable sub-paragraph label "${m[0].trim()}" before "${rest.slice(0, 40)}"`);
+  }
+  if (!text.startsWith('(')) warn(`${where}: restored "(" on label "${label})" before "${rest.slice(0, 40)}"`);
+  return `(${label}) ${rest}`.trim();
+}
+
+const from = lines.findIndex((l) => l.text === config.start);
+const to = lines.findIndex((l, i) => i > from && l.text === config.end);
+if (from < 0 || to < 0) throw new Error('start or end marker not found');
+
+let words = new Set<string>();
+try {
+  words = new Set((await readFile('/usr/share/dict/words', 'utf8')).toLowerCase().split('\n'));
+} catch {
+  warn('no system dictionary: words broken across lines keep their hyphen');
+}
+
+const items = buildItems(
+  lines.slice(from + 1, to),
+  {
+    firstSection: config.firstSection,
+    division: new RegExp(config.division),
+    dedentBelow: 'text',
+    headingInline: config.headingInline,
+    dehyphenate: dictionaryJoiner(words),
+  },
+  warn,
+);
+checkSubsections(items, warn);
+
+// Paragraph labels must run (a), (b), (c) ... within a subsection.
+for (const item of items) {
+  if (item.kind !== 'section') continue;
+  let expected = 'a';
+  for (const line of item.section.lines) {
+    if (/^\(\d+\)/.test(line)) expected = 'a';
+    const m = /^\(([a-z])\)/.exec(line);
+    if (m && !/^\((i|v|x)\)/.test(line)) {
+      if (m[1] !== expected) warn(`s.${item.section.number}: paragraph (${m[1]}) where (${expected}) was expected: "${line.slice(0, 50)}"`);
+      expected = String.fromCharCode((m[1] ?? 'a').charCodeAt(0) + 1);
+    } else if (!m && !/^\(/.test(line) && /[;:-] ?(or|and)?$/.test(item.section.lines[item.section.lines.indexOf(line) - 1] ?? '')) {
+      warn(`s.${item.section.number}: line may have lost its label: "${line.slice(0, 50)}"`);
+    }
+  }
+}
+
+const sections = items.filter((i) => i.kind === 'section');
+const last = sections.at(-1);
+if (last?.kind !== 'section' || last.section.number !== config.lastSection) {
+  throw new Error(`expected to end at section ${config.lastSection}, ended at ${last?.kind === 'section' ? last.section.number : 'none'}`);
+}
+
+let out = renderCorpus(config.meta, items);
+for (const fix of config.fixes) {
+  const count = out.split(fix.find).length - 1;
+  if (count !== 1) throw new Error(`fix must match exactly once, matched ${count}: "${fix.find}"`);
+  out = out.replace(fix.find, fix.replace);
+}
+await writeFile(outPath, out);
+console.log(`${sections.length} sections, ${config.fixes.length} fixes, ${warnings.length} warnings`);
+for (const w of warnings) console.log('  ' + w);

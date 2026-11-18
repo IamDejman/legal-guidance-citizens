@@ -1,0 +1,200 @@
+{
+  "meta": {
+    "slug": "ng-constitution-1999",
+    "title": "Constitution of the Federal Republic of Nigeria, 1999",
+    "ref_prefix": "CFRN 1999",
+    "kind": "constitution",
+    "jurisdiction": "ng",
+    "norm_tier": "1",
+    "citation": "Constitution of the Federal Republic of Nigeria 1999, Cap. C23 LFN 2004",
+    "status": "in_force",
+    "effective_date": "1999-05-29",
+    "law_as_at": "",
+    "text_state": "Laws of the Federation 2004 text, Alteration Acts not applied",
+    "coverage": "Chapter IV, sections 33 to 46",
+    "always_retrievable": "true",
+    "source_url": "https://placng.org/lawsofnigeria/laws/C23.pdf",
+    "source_sha256": "3fc548030d7c3a272654085906251cf0885d44a12c3a1767e008802b9afbce7c",
+    "retrieved": "2026-11-18",
+    "extraction": "ocr of page scans",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "CHAPTER IV",
+  "end": "CHAPTER V",
+  "yMin": 0.085,
+  "yMax": 0.9,
+  "marginX": 2,
+  "romanX": 0.07,
+  "headingInline": true,
+  "division": "^Fundamental [Rr]ights$",
+  "firstSection": 33,
+  "lastSection": 46,
+  "fixes": [
+    {
+      "find": "# Fundamental rights",
+      "replace": "# CHAPTER IV - Fundamental rights",
+      "why": "chapter number is printed on the line above the title (p.29)"
+    },
+    {
+      "find": "reasonably necessary-\n",
+      "replace": "reasonably necessary—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.29)"
+    },
+    {
+      "find": "and accordingly\n(a) no person",
+      "replace": "and accordingly—\n(a) no person",
+      "why": "dash at the line end read as a hyphen or dropped (p.30)"
+    },
+    {
+      "find": "this section, forced or compulsory labour\" does not include-\n",
+      "replace": "this section, \"forced or compulsory labour\" does not include—\n",
+      "why": "opening quote mark dropped, dash read as a hyphen (p.30)"
+    },
+    {
+      "find": "that forms part of\n(i) normal",
+      "replace": "that forms part of—\n(i) normal",
+      "why": "dash at the line end read as a hyphen or dropped (p.30)"
+    },
+    {
+      "find": "a procedure permitted by law\n",
+      "replace": "a procedure permitted by law—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.30)"
+    },
+    {
+      "find": "(a) in the case of a person who has not attained",
+      "replace": "(d) in the case of a person who has not attained",
+      "why": "label (d) read as (a) (p.30)"
+    },
+    {
+      "find": "protection of the community; or for the purpose of preventing",
+      "replace": "protection of the community; or\n(f) for the purpose of preventing",
+      "why": "label (f) dropped (p.31)"
+    },
+    {
+      "find": "within a period of—-\n",
+      "replace": "within a period of—\n",
+      "why": "dash read twice (p.31)"
+    },
+    {
+      "find": "\"a reasonable time\" means-\n",
+      "replace": "\"a reasonable time\" means—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.31)"
+    },
+    {
+      "find": "in this subsection,ithe appropriate authority or person\"",
+      "replace": "in this subsection, \"the appropriate authority or person\"",
+      "why": "opening quote mark read as a letter (p.31)"
+    },
+    {
+      "find": "(7) Nothing in this section shall be construed-\n",
+      "replace": "(7) Nothing in this section shall be construed—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.31)"
+    },
+    {
+      "find": "capital oftence",
+      "replace": "capital offence",
+      "why": "\"of-fence\" broken across lines, misread (p.31)"
+    },
+    {
+      "find": "any person if such law-\n",
+      "replace": "any person if such law—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.32)"
+    },
+    {
+      "find": "tribunal: Provided that-\n",
+      "replace": "tribunal: Provided that—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.32)"
+    },
+    {
+      "find": "the interests of justice; if in any proceedings",
+      "replace": "the interests of justice;\n(b) if in any proceedings",
+      "why": "label (b) dropped (p.32)"
+    },
+    {
+      "find": "offence shall be entitled to-\n",
+      "replace": "offence shall be entitled to—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.33)"
+    },
+    {
+      "find": "(a) examine, in person",
+      "replace": "(d) examine, in person",
+      "why": "label (d) read as (a) (p.33)"
+    },
+    {
+      "find": "called by the prosecu-\n",
+      "replace": "called by the prosecution; and\n",
+      "why": "last line of the paragraph, \"tion; and\", not recognised (p.33)"
+    },
+    {
+      "find": "democratic society-\n(a) for the purpose of preventing the disclosure",
+      "replace": "democratic society—\n(a) for the purpose of preventing the disclosure",
+      "why": "dash at the line end read as a hyphen or dropped (p.34)"
+    },
+    {
+      "find": "assemble frecly",
+      "replace": "assemble freely",
+      "why": "misread letter (p.34)"
+    },
+    {
+      "find": "democratic society-\n(a) imposing restrictions on the residence",
+      "replace": "democratic society—\n(a) imposing restrictions on the residence",
+      "why": "dash at the line end read as a hyphen or dropped (p.35)"
+    },
+    {
+      "find": "to any other country to-\n",
+      "replace": "to any other country to—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.35)"
+    },
+    {
+      "find": "he is such a person-\n",
+      "replace": "he is such a person—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.35)"
+    },
+    {
+      "find": "among other things-\n",
+      "replace": "among other things—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.36)"
+    },
+    {
+      "find": "affecting any general law-\n",
+      "replace": "affecting any general law—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.36)"
+    },
+    {
+      "find": "(Đ providing for the taking",
+      "replace": "(f) providing for the taking",
+      "why": "label (f) misread (p.36)"
+    },
+    {
+      "find": "\n￾ (k) relating to trusts and trustees; relating to limitation of actions; relating to property vested",
+      "replace": "\n(h) relating to trusts and trustees;\n(i) relating to limitation of actions;\n(j) relating to property vested",
+      "why": "labels (h), (i), (j) misread or dropped (p.36)"
+    },
+    {
+      "find": "investigation or enquiry; providing for the carrying out",
+      "replace": "investigation or enquiry;\n(l) providing for the carrying out",
+      "why": "label (l) dropped (p.36)"
+    },
+    {
+      "find": "democratic society-\n(a) in the interest of defence",
+      "replace": "democratic society—\n(a) in the interest of defence",
+      "why": "dash at the line end read as a hyphen or dropped (p.37)"
+    },
+    {
+      "find": "(4) The National Assembly\n",
+      "replace": "(4) The National Assembly—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.37)"
+    },
+    {
+      "find": "(b) shall make provisions-\n",
+      "replace": "(b) shall make provisions—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.38)"
+    },
+    {
+      "find": "prosecute his claim; and (її) for ensuring",
+      "replace": "prosecute his claim; and\n(ii) for ensuring",
+      "why": "label (ii) misread and merged into the line above (p.38)"
+    }
+  ]
+}

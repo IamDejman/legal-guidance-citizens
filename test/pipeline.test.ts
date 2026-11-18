@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict';
+import { after, before, test } from 'node:test';
+import type { AddressInfo } from 'node:net';
+import { migrate, openPglite, type Db } from '../src/db.ts';
+import { parseCorpus, readCorpus } from '../src/corpus.ts';
+import { ingestCorpus, ingestFile } from '../src/ingest.ts';
+import { queryTerms, search } from '../src/search.ts';
+import { cites, readItems, recall, runRetrieval } from '../src/eval.ts';
+import { createApp } from '../src/server.ts';
+import { SAMPLE } from './sample.ts';
+
+let db: Db;
+
+before(async () => {
+  db = await openPglite();
+  await migrate(db);
+});
+after(() => db.close());
+
+const count = async (sql: string): Promise<number> => Number((await db.query<{ n: string }>(sql))[0]?.n);
+
+test('ingest stores the corpus once and leaves unreviewed text unpublished', async () => {
+  const first = await ingestCorpus(db);
+  assert.deepEqual(first.map((r) => [r.slug, r.status, r.published]), [
+    ['ng-acja-2015', 'created', false],
+    ['ng-constitution-1999', 'created', false],
+  ]);
+  const provisions = await count('select count(*) as n from provisions');
+  assert.equal(provisions, first.reduce((n, r) => n + r.provisions, 0));
+
+  const second = await ingestCorpus(db);
+  assert.ok(second.every((r) => r.status === 'unchanged'));
+  assert.equal(await count('select count(*) as n from provisions'), provisions);
+  assert.equal(await count('select count(*) as n from instrument_versions'), 2);
+
+  assert.equal(await count('select count(*) as n from live_chunks'), 0);
+  assert.ok((await count('select count(*) as n from draft_chunks')) > 1000);
+  assert.equal(await count(`select count(*) as n from provisions p where not exists
+    (select 1 from provision_texts t where t.provision_id = p.id and t.status = 'canonical' and t.text = p.text)`), 0);
+});
+
+test('a version is published only with a reviewer who is not its author', async () => {
+  const sample = parseCorpus(SAMPLE, 'sample.md');
+  await assert.rejects(ingestFile(db, { ...sample, meta: { ...sample.meta, reviewed_by: sample.meta.extracted_by ?? '' } }));
+  assert.equal(await count(`select count(*) as n from instruments where slug = 'ng-sample-act'`), 0);
+
+  const draft = await ingestFile(db, sample);
+  assert.equal(draft.published, false);
+  const [row] = await db.query<{ id: string; version_id: string }>(
+    `select i.id, v.id as version_id from instruments i join instrument_versions v on v.instrument_id = i.id where i.slug = 'ng-sample-act'`,
+  );
+  await assert.rejects(db.query('update instruments set current_version_id = $1 where id = $2', [row?.version_id, row?.id]), /reviewed version/);
+  await assert.rejects(db.query(`update instrument_versions set checksum = 'edited' where id = $1`, [row?.version_id]), /immutable/);
+  await assert.rejects(db.query('delete from instrument_versions where id = $1', [row?.version_id]), /never deleted/);
+
+  const reviewed = parseCorpus(SAMPLE.replace('extracted_by: extraction-pipeline', 'extracted_by: extraction-pipeline\nreviewed_by: second-reader'), 'sample.md');
+  const published = await ingestFile(db, reviewed);
+  assert.deepEqual([published.versionNo, published.published], [2, true]);
+  const live = await search(db, 'zebra crossing', { scope: 'live' });
+  assert.deepEqual(live.map((h) => [h.ref, h.reviewed]), [['SA 2020 s.3', true]]);
+});
+
+test('search ranks the provision that states a right first and ignores unusable input', async () => {
+  const hits = await search(db, 'right to remain silent', { limit: 3 });
+  assert.ok(hits.some((h) => h.ref === 'CFRN 1999 s.35(2)'));
+  assert.ok(hits.some((h) => h.ref === 'ACJA 2015 s.6(2)'));
+  assert.equal(hits[0]?.reviewed, false);
+  assert.ok(hits[0]?.sourceUrl?.startsWith('https://'));
+  assert.deepEqual(await search(db, `'); drop table chunks; -- & | !`), await search(db, 'drop table chunks'));
+  assert.deepEqual(await search(db, '?? !! a'), []);
+  assert.deepEqual(queryTerms('Police, POLICE & police!'), ['police']);
+});
+
+test('every evaluation item is well formed and cites provisions that exist', async () => {
+  const items = await readItems();
+  const refs = new Set((await readCorpus()).flatMap((f) => f.provisions.map((p) => p.ref)));
+  assert.ok(items.length >= 30 && items.length <= 50);
+  assert.equal(new Set(items.map((i) => i.id)).size, items.length);
+  for (const language of ['en', 'pcm']) assert.equal(items.filter((i) => i.language === language).length, items.length / 2);
+  for (const item of items) {
+    assert.ok(item.question && item.reference_answer && item.expected_action, item.id);
+    assert.equal(item.approved, false, `${item.id}: approval is the founder's to give`);
+    for (const c of item.required_citations) assert.ok([...refs].some((r) => cites(r, c)), `${item.id}: ${c} is not in the corpus`);
+  }
+  const results = await runRetrieval(db, items);
+  assert.ok(recall(results) > 0 && recall(results) <= 1);
+});
+
+test('the demo serves the page and answers a search without taking the question in the URL', async () => {
+  const server = createApp(db).listen(0);
+  try {
+    const base = `http://localhost:${(server.address() as AddressInfo).port}`;
+    const post = (body: string) => fetch(`${base}/api/search`, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
+
+    const page = await fetch(base);
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /<h1>Nigerian Law on Arrest and Police Custody<\/h1>/);
+
+    const ok = await post(JSON.stringify({ q: 'arrested in place of a suspect' }));
+    assert.equal(ok.status, 200);
+    const { hits } = (await ok.json()) as { hits: { ref: string }[] };
+    assert.ok(hits.some((h) => h.ref === 'ACJA 2015 s.7'));
+
+    assert.equal((await fetch(`${base}/api/search?q=bail`)).status, 405);
+    assert.equal((await post('not json')).status, 400);
+    assert.equal((await post(JSON.stringify({ q: 'x'.repeat(301) }))).status, 400);
+    assert.equal((await post(JSON.stringify({ q: 'x', pad: 'y'.repeat(4000) }))).status, 413);
+    assert.equal((await fetch(`${base}/nope`)).status, 404);
+  } finally {
+    server.close();
+  }
+});

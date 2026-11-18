@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "slug": "ng-acja-2015",
+    "title": "Administration of Criminal Justice Act, 2015",
+    "ref_prefix": "ACJA 2015",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Administration of Criminal Justice Act, 2015",
+    "status": "in_force",
+    "effective_date": "2015-05-26",
+    "law_as_at": "2015-05-26",
+    "text_state": "as enacted, later amendments not applied",
+    "coverage": "sections 1 to 495, schedules omitted",
+    "source_url": "https://www.policinglaw.info/assets/downloads/2015_Administration_of_Criminal_Justice_Act.pdf",
+    "source_sha256": "acd895f94edc66df88563e89c8e1788c00f0dd674a75043e85e8c3fbd2ec4335",
+    "retrieved": "2026-11-18",
+    "extraction": "pdf text layer",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "ENACTED by the National Assembly",
+  "end": "FIRST SCHEDULE",
+  "marginColumn": 94,
+  "firstSection": 1,
+  "lastSection": 495
+}

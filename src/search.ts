@@ -1,0 +1,74 @@
+import type { Db } from './db.ts';
+
+export interface Hit {
+  ref: string;
+  heading: string;
+  content: string;
+  instrument: string;
+  sourceUrl: string | null;
+  /** False until a second person has reviewed the instrument version this text comes from. */
+  reviewed: boolean;
+  rank: number;
+}
+
+export interface SearchOptions {
+  limit?: number;
+  /** `live` reads published versions only. `draft` reads the latest version of every instrument. */
+  scope?: 'live' | 'draft';
+}
+
+const MAX_TERMS = 24;
+
+/** Words a tsquery can take verbatim. Anything else in the question is dropped, never interpolated. */
+export function queryTerms(question: string): string[] {
+  const words = question.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return [...new Set(words.filter((w) => w.length > 1))].slice(0, MAX_TERMS);
+}
+
+/**
+ * Lexical retrieval over statute chunks. Any query word may match. Each matched word counts by
+ * how rare it is in the corpus and is normalised for provision length (BM25 with binary term
+ * frequency, k1 1.2, b 0.75), with a bonus when the word is in the section heading. This is the
+ * baseline the embedding retriever has to beat, and what the demo serves.
+ */
+export async function search(db: Db, question: string, opts: SearchOptions = {}): Promise<Hit[]> {
+  const terms = queryTerms(question);
+  if (!terms.length) return [];
+  const view = opts.scope === 'live' ? 'live_chunks' : 'draft_chunks';
+  const limit = Math.min(Math.max(opts.limit ?? 8, 1), 50);
+  const rows = await db.query<{
+    section_ref: string; heading_path: string; content: string; instrument_title: string;
+    source_url: string | null; reviewed: boolean; rank: number;
+  }>(
+    `with term as materialized (
+       select distinct plainto_tsquery('english', t) as q from unnest($1::text[]) as t
+     ), hit as materialized (
+       select d.id, d.tsv, term.q
+       from term join chunks d on d.tsv @@ term.q
+       where numnode(term.q) > 0 and d.id in (select id from ${view})
+     ), df as (
+       select q, count(*) as n from hit group by q
+     ), scored as (
+       select hit.id,
+              sum(ln(1 + ((select count(*) from ${view}) - df.n + 0.5) / (df.n + 0.5)) * 2.2 / (1 + 1.2 * (0.25 + 0.75 * length(hit.tsv) / (select avg(length(tsv)) from ${view})))
+                  * (1 + ts_rank('{0, 0, 0, 1}', hit.tsv, hit.q, 32))) as rank
+       from hit join df on df.q = hit.q
+       group by hit.id
+       order by rank desc, hit.id
+       limit $2
+     )
+     select c.section_ref, c.heading_path, c.content, c.instrument_title, c.source_url, c.reviewed, scored.rank
+     from scored join ${view} c on c.id = scored.id
+     order by scored.rank desc, c.id`,
+    [terms, limit],
+  );
+  return rows.map((r) => ({
+    ref: r.section_ref,
+    heading: r.heading_path.split(' > ').slice(1).join(' > ').replace(/^s\.\S+\s*/, ''),
+    content: r.content,
+    instrument: r.instrument_title,
+    sourceUrl: r.source_url,
+    reviewed: r.reviewed,
+    rank: Number(r.rank),
+  }));
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141613" media="(prefers-color-scheme: dark)">
+<title>Nigerian Law on Arrest and Police Custody</title>
+<style>
+  :root {
+    --bg: #f6f4ee; --surface: #fffdf8; --ink: #1b1d1a; --muted: #5d625b; --line: #d9d5c8;
+    --accent: #0b5d3b; --accent-ink: #ffffff; --warn-bg: #fbe9c6; --warn-ink: #5a3d00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141613; --surface: #1c1f1b; --ink: #ecebe4; --muted: #a3a79f; --line: #33382f;
+      --accent: #6fcf9b; --accent-ink: #0d1a13; --warn-bg: #3d3110; --warn-ink: #f3d98c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  }
+  main { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+  h1 { font-size: clamp(1.4rem, 5vw, 1.9rem); line-height: 1.2; margin: 0 0 1.25rem; text-wrap: balance; }
+  form { display: flex; gap: .5rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  input, button { font: inherit; border-radius: .5rem; min-height: 3rem; }
+  input {
+    flex: 1; min-width: 0; padding: 0 .9rem; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  button { border: 0; cursor: pointer; touch-action: manipulation; }
+  form button { padding: 0 1.2rem; font-weight: 600; background: var(--accent); color: var(--accent-ink); }
+  form button:hover:not([disabled]) { filter: brightness(1.12); }
+  form button[disabled] { opacity: .6; cursor: default; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .notice {
+    margin: 1rem 0 0; padding: .6rem .8rem; border-radius: .5rem; font-size: .9rem;
+    background: var(--warn-bg); color: var(--warn-ink);
+  }
+  #status { margin: 1.5rem 0 .5rem; color: var(--muted); font-size: .9rem; min-height: 1.4em; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  li { background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; padding: 1rem; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; }
+  h2 { font-size: 1.05rem; margin: 0; }
+  .badge {
+    font-size: .72rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase;
+    padding: .1rem .45rem; border-radius: 1rem; background: var(--warn-bg); color: var(--warn-ink);
+  }
+  .heading { margin: .15rem 0 0; color: var(--muted); font-size: .92rem; }
+  .text {
+    margin: .7rem 0 0; white-space: pre-line; overflow-wrap: anywhere;
+    font: 1rem/1.6 Georgia, "Times New Roman", serif;
+  }
+  .more {
+    margin-top: .5rem; padding: 0 .7rem; min-height: 2.5rem; background: none; color: var(--accent);
+    border: 1px solid var(--line); font-size: .9rem;
+  }
+  .more:hover { border-color: var(--accent); }
+  .source:hover { text-decoration-thickness: 2px; }
+  .source { display: inline-block; margin-top: .6rem; padding: .35rem 0; color: var(--accent); font-size: .9rem; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nigerian Law on Arrest and Police Custody</h1>
+  <form id="form" role="search">
+    <label class="sr" for="q">Question</label>
+    <input id="q" name="q" type="search" maxlength="300" required autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Bail, handcuffs, right to remain silent…">
+    <button id="go" type="submit">Search</button>
+  </form>
+  <p class="notice">Legal information, not legal advice. Text marked Unreviewed has not had its second check against the official source.</p>
+  <p id="status" role="status" aria-live="polite"></p>
+  <ol id="results"></ol>
+</main>
+<script>
+  const form = document.getElementById('form');
+  const input = document.getElementById('q');
+  const go = document.getElementById('go');
+  const status = document.getElementById('status');
+  const results = document.getElementById('results');
+  const CLIP = 1200;
+  let latest = 0;
+
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  function render(hit) {
+    const item = el('li');
+    const head = el('div', 'head');
+    const ref = el('h2', '', hit.ref);
+    ref.translate = false;
+    head.append(ref);
+    if (!hit.reviewed) head.append(el('span', 'badge', 'Unreviewed'));
+    item.append(head, el('p', 'heading', [hit.instrument, hit.heading].filter(Boolean).join(': ')));
+
+    const long = hit.content.length > CLIP * 1.25;
+    const cut = hit.content.lastIndexOf('\n', CLIP);
+    const short = long ? hit.content.slice(0, cut > 200 ? cut : CLIP) + ' …' : hit.content;
+    const text = el('p', 'text', short);
+    item.append(text);
+    if (long) {
+      const more = el('button', 'more', 'Show Full Text');
+      more.type = 'button';
+      more.setAttribute('aria-expanded', 'false');
+      more.addEventListener('click', () => {
+        const open = more.getAttribute('aria-expanded') === 'true';
+        text.textContent = open ? short : hit.content;
+        more.textContent = open ? 'Show Full Text' : 'Show Less';
+        more.setAttribute('aria-expanded', String(!open));
+      });
+      item.append(more);
+    }
+    if (hit.sourceUrl && /^https?:\/\//.test(hit.sourceUrl)) {
+      const link = el('a', 'source', 'Source');
+      link.href = hit.sourceUrl;
+      link.rel = 'noopener noreferrer';
+      item.append(el('div'), link);
+    }
+    return item;
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const q = input.value.trim();
+    if (!q) return;
+    const run = ++latest;
+    go.disabled = true;
+    status.textContent = 'Searching…';
+    try {
+      const res = await fetch('/api/search', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ q }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      const { hits } = await res.json();
+      if (run !== latest) return;
+      results.replaceChildren(...hits.map(render));
+      status.textContent = hits.length
+        ? `${hits.length} ${hits.length === 1 ? 'provision' : 'provisions'}`
+        : 'No matching provision in this corpus.';
+    } catch {
+      if (run !== latest) return;
+      results.replaceChildren();
+      status.textContent = 'Search failed. Check your connection and try again.';
+    } finally {
+      if (run === latest) go.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
