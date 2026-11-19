@@ -8,7 +8,8 @@ import { dbRecorder, isLang, isUuid, type EventRecord, type Outcome, type Props,
 import { RANGES, adminCss, chatPage, dashboard, exportRows } from './admin.ts';
 import { brokenCitations, indexGuides, readGuides, type Guide } from './guides.ts';
 import { ingestCorpus } from './ingest.ts';
-import { allProvisions, byRefs, search, type Hit } from './search.ts';
+import { byRefs, instruments, search } from './search.ts';
+import { lawSearch } from './retrieve.ts';
 import { RefusalError, anthropicLlm, resolveModels, type Llm, type Usage } from './models.ts';
 import { buildSystem, citationFilter, contactRef, parseTurns, scrub } from './chat.ts';
 import { card, readContacts, type Contact } from './contacts.ts';
@@ -74,8 +75,8 @@ export interface AppOptions {
   adminPassword?: string;
 }
 
-/** The system prompt and everything a reply may cite, by citation. */
-interface Prompt { system: string; law: Map<string, Hit>; contacts: Map<string, Contact>; allowed: Set<string> }
+/** The system prompt and the contacts a reply may give, by citation. */
+interface Prompt { system: string; contacts: Map<string, Contact> }
 
 function send(res: ServerResponse, status: number, type: string, body: string, extra: Record<string, string> = {}): void {
   res.writeHead(status, { ...HEADERS, 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store', ...extra });
@@ -165,8 +166,8 @@ function limiter(limit: number, windowMs: number): (key: string, add?: boolean) 
 /**
  * Read-only demo: one page, the list of guides, one question endpoint and a chat endpoint. A question gets the
  * written guide it matches, or the closest guides to choose from, and the closest provisions. The chat endpoint,
- * when a model is given, streams a reply written from the whole corpus, citing provisions and help contacts that the
- * page shows as they arrive. Questions arrive in the request body, never in the URL, and are never logged. With a
+ * when a model is given, streams a reply the model writes after searching the corpus, citing provisions and help
+ * contacts that the page shows as they arrive. Questions arrive in the request body, never in the URL, and are never logged. With a
  * recorder, each reply and what people do on the page are saved for the analytics page; without one, nothing is.
  */
 export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): Server {
@@ -204,11 +205,10 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
   let prompt: Promise<Prompt> | null = null;
   const loadPrompt = (): Promise<Prompt> => {
     if (!prompt) {
-      const made = allProvisions(db).then((provisions): Prompt => {
-        const law = new Map(provisions.map((p) => [p.ref, p]));
-        const byRef = new Map(contacts.map((c) => [contactRef(c.id), c]));
-        return { system: buildSystem({ provisions, guides, contacts }), law, contacts: byRef, allowed: new Set([...law.keys(), ...byRef.keys()]) };
-      });
+      const made = instruments(db).then((held): Prompt => ({
+        system: buildSystem({ instruments: held, guides, contacts }),
+        contacts: new Map(contacts.map((c) => [contactRef(c.id), c])),
+      }));
       made.catch(() => {
         if (prompt === made) prompt = null;
       });
@@ -381,9 +381,11 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
       const scrubbed = turns.map((t) => ({ ...t, content: scrub(t.content) }));
       const stop = new AbortController();
       res.on('close', () => stop.abort());
-      const { system, law, contacts: helpers, allowed } = await loadPrompt();
+      const { system, contacts: helpers } = await loadPrompt();
       if (stop.signal.aborted) return;
-      const filter = citationFilter(allowed);
+      // The model searches the law as it writes, and may cite only what its searches returned in this reply.
+      const law = lawSearch(db);
+      const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) });
       res.writeHead(200, { ...HEADERS, 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
       const emit = (event: object): boolean => res.write(`${JSON.stringify(event)}\n`);
       // Each provision or contact goes out just before the first text that cites it, so the page can show it at once.
@@ -396,7 +398,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
         const cited = filter.cited();
         for (const ref of cited.slice(shown)) {
           const contact = helpers.get(ref);
-          const p = law.get(ref);
+          const p = law.found.get(ref);
           if (contact) emit({ type: 'contact', ref, contact: card(contact) });
           else if (p) emit({ type: 'law', provision: { ref: p.ref, heading: p.heading, content: p.content, instrument: p.instrument, sourceUrl: p.sourceUrl } });
         }
@@ -407,7 +409,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
         emit({ type: 'text', text });
       };
       try {
-        for await (const chunk of llm.stream(system, scrubbed, stop.signal, (u) => (used = u))) write(filter.push(chunk));
+        for await (const chunk of llm.stream(system, scrubbed, stop.signal, { tools: [law.tool], usage: (u) => (used = u) })) write(filter.push(chunk));
         write(filter.flush());
         if (stop.signal.aborted) outcome = 'stopped';
         else {
@@ -437,6 +439,8 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
           outcome,
           removed: filter.removed(),
           cited: filter.cited(),
+          searches: law.queries.map(scrub),
+          found: [...law.found.keys()],
           model: llm.model,
           tokens: used,
           firstTextMs: firstText === null ? null : Math.round(firstText),

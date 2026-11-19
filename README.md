@@ -7,9 +7,9 @@ Open infrastructure for answering everyday legal questions from Nigerian law, in
 Early and unreviewed. Read this before using anything here.
 
 - **Corpus text is unreviewed.** It is machine-extracted and waiting for its second human check. See [corpus/README.md](corpus/README.md).
-- **Evaluation items are candidates.** All 44 carry `approved: false` until the founder has reviewed them. The Pidgin questions need a native-speaker pass.
+- **Evaluation items are candidates.** All 59 carry `approved: false` until the founder has reviewed them. The Pidgin questions need a native-speaker pass, and the Hausa, Yoruba and Igbo ones were written by an AI from the English items.
 - **Written answers are unreviewed drafts.** All 19 guides in `guides/` were drafted by an AI from the corpus text and no lawyer has approved one. The review status is kept in the data and not shown on the page. See [guides/README.md](guides/README.md).
-- **The demo informs, it does not advise.** With an Anthropic API key set, an AI writes each reply from the whole corpus, and code removes any citation that is not in it. Without one it shows the matching guide and provisions. No accounts. When a chats database is set, every chat is saved for a year to improve answers, and the page says so.
+- **The demo informs, it does not advise.** With an Anthropic API key set, an AI searches the corpus and writes each reply from the provisions it finds, and code removes any citation its searches did not return. Without one it shows the matching guide and provisions. No accounts. When a chats database is set, every chat is saved for a year to improve answers, and the page says so.
 - **Page translations are unchecked.** The Hausa, Yoruba and Igbo words on the page were machine-translated and back-translated, and need a native speaker's review.
 - **Not yet in the corpus:** Police Act 2020 and Anti-Torture Act 2017, for the reasons given in the corpus README.
 
@@ -19,7 +19,7 @@ Early and unreviewed. Read this before using anything here.
 | --- | --- | --- |
 | `corpus/` | Constitution 1999 Chapter IV and the Administration of Criminal Justice Act 2015, as diffable text | CC0 1.0 |
 | `guides/` | 19 written answers to common situations, each resting on cited corpus provisions | CC BY 4.0 |
-| `evals/` | 44 questions (22 scenarios, English and Pidgin) with expected action, required citations and a reference answer, 73 questions for guide matching, and the baseline the gate holds | CC BY 4.0 |
+| `evals/` | 59 questions (22 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 73 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
 | `migrations/` | Postgres schema: jurisdictions, norm tiers, versioned instruments, provisions, conflicts, amendments, texts, retrieval chunks. `migrations/chats/` holds the separate schema for saved chats and analytics | Apache-2.0 |
 | `contacts/` | Legal Aid Council head office and state offices, police and human rights complaint lines, emergency number | CC0 1.0 |
 | `config/` | Which model writes replies | Apache-2.0 |
@@ -59,7 +59,13 @@ Other environment variables:
 - `CHATS_DATABASE_URL` saves chats to any Postgres server instead.
 - `ADMIN_PASSWORD` turns on the analytics page at `/admin`. It needs a chats database.
 
-`npm run eval -- --gate` exits with an error when any number below falls under [evals/baseline.json](evals/baseline.json). CI runs it on every pull request.
+`npm run eval -- --gate` exits with an error when any number below falls under [evals/baseline.json](evals/baseline.json). CI runs it on every pull request. It replays the searches the model made in the last live run ([evals/searches.jsonl](evals/searches.jsonl)) against the current corpus, so a change to search is measured without calling the model.
+
+```bash
+npm run eval -- --live
+```
+
+`--live` runs every question through the model with the same prompt, search tool and citation filter as the site, needs `ANTHROPIC_API_KEY`, and costs about 7 cents. It records the searches for the gate and every reply in [evals/live-results.json](evals/live-results.json). `--effort low` tries another effort than `config/models.json` sets.
 
 ## Saved chats and analytics
 
@@ -67,20 +73,21 @@ With a chats database set, the page tells people under the message box that chat
 
 What is saved:
 
-- **Each reply:** the question with numbers and emails removed, the reply as shown, outcome (done, failed, refusal, stopped), citations removed by the filter, provisions and contacts cited, model, tokens and cost, time to first text and total time, language, and the thumbs up or down. A retry replaces the saved reply and clears its rating.
+- **Each reply:** the question with numbers and emails removed, the reply as shown, what the AI searched the law for (numbers and emails removed) and the provisions its searches returned, outcome (done, failed, refusal, stopped), citations removed by the filter, provisions and contacts cited, model, tokens and cost, time to first text and total time, language, and the thumbs up or down. A retry replaces the saved reply and clears its rating.
 - **Page events:** `view` (screen width band, touch, installed app, returning visitor, referring site, `utm_*` tags; operating system, browser family and crawler flag are read from the User-Agent on the server), `language`, `starter`, `cite`, `source`, `contact`, `copy`, `retry`, `stop`, `new_chat`, `error`, `leave` (engaged seconds). The server accepts only these names and properties, each with its type (text, true or false, or a whole number).
 - Visitors and sessions are random ids made by the browser. No IP address, name or account is saved.
 - **Turned away:** a request refused by the rate limits or the daily cap is saved as a `limited` event, at most once a minute for each address, route and reason. The address itself is not saved.
 
-`/admin` signs in with HTTP Basic (any user name, `ADMIN_PASSWORD`). Ten wrong passwords a minute shut an address out for the rest of that minute. It shows usage, engagement, devices, sources, languages, reply quality and speed, cost, what people cite and contact, every chat with its events, and exports chats and events as JSON Lines. It is not indexed and cannot be framed.
+`/admin` signs in with HTTP Basic (any user name, `ADMIN_PASSWORD`). Ten wrong passwords a minute shut an address out for the rest of that minute. It shows usage, engagement, devices, sources, languages, reply quality and speed, cost, what the AI searched the law for, what people cite and contact, every chat with its events, and exports chats and events as JSON Lines. It is not indexed and cannot be framed.
 
 ## How an answer is made
 
 With AI on:
 
-1. The system prompt holds every provision in the corpus, the guides as notes and the help directory. It is the same for every conversation, so it is cached for an hour and each reply pays only for the conversation. Personal numbers and emails are removed from the conversation first.
-2. Claude Haiku 5.5 writes the reply in the language of the latest message, citing each legal statement as `[ACJA 2015 s.6(2)]`. Act names stay in English in every language.
-3. A filter in code drops any citation that is not a provision in the corpus, and any contact marker that is not in the directory. Each cited provision and contact is sent to the page just before the text that cites it, so the citation opens the full provision and the contact shows as a card with its numbers.
+1. The system prompt names the acts held, and holds the guides as notes and the help directory, but not the law itself. It is the same for every conversation, so it is cached for an hour. Personal numbers and emails are removed from the conversation first.
+2. Claude Haiku 5.5 searches the law with a `search_law` tool, in English statute words whatever the language of the question, up to twice per reply ([src/retrieve.ts](src/retrieve.ts)). Each search runs up to four queries. Results are merged by rank across the queries, and each act's best matches are ranked within that act too, so the long ACJA does not bury the Constitution. A section of up to 5,000 characters comes back whole, a longer one only for the provisions that matched.
+3. The model writes the reply in the language of the latest message, citing each legal statement as `[ACJA 2015 s.6(2)]`. Act names stay in English in every language.
+4. A filter in code drops any citation the searches in this reply did not return, and any contact marker that is not in the directory. A paragraph such as `s.35(1)(c)` cites the provision that holds it. Each cited provision and contact is sent to the page just before the text that cites it, so the citation opens the full provision and the contact shows as a card with its numbers.
 
 With AI off:
 
@@ -92,7 +99,19 @@ Not built yet from the plan: question classification, self-grading and answer pr
 
 ## Baseline
 
-Retrieval: the share of each item's required citations found in the top 5 results of lexical search with the lexicon.
+Live, from [evals/live-results.json](evals/live-results.json): Claude Haiku 5.5 at low effort on all 59 questions. "Found" is the share of required citations the model's searches returned, "cited" the share its reply cited.
+
+| Language | Questions | Found | Cited | Cost per reply | First text, median |
+| --- | --- | --- | --- | --- | --- |
+| English | 22 | 0.96 | 0.93 | $0.0010 | 2.2 s |
+| Pidgin | 22 | 0.96 | 0.93 | $0.0009 | 2.4 s |
+| Yoruba | 5 | 1.00 | 0.89 | $0.0020 | 9.2 s |
+| Igbo | 5 | 1.00 | 0.89 | $0.0016 | 8.2 s |
+| Hausa | 5 | 1.00 | 1.00 | $0.0015 | 6.1 s |
+
+Every question searched and none failed. 5 citations of 59 replies were removed. Before search, each reply carried the whole corpus: about 138,000 tokens, $0.14 when the cache was cold and 8.5 seconds to first text. Replies in Yoruba and Igbo are slower because the model writes and thinks more tokens in them. A model's answers vary from run to run, so differences of a few points are noise.
+
+Lexical search: the share of each item's required citations found in the top 5 results of lexical search with the lexicon.
 
 | Language | recall@5 | Items with every citation retrieved |
 | --- | --- | --- |

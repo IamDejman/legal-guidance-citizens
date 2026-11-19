@@ -147,6 +147,7 @@ export async function dashboard(db: Db, days: number, offset = 0): Promise<strin
     limits,
     guides,
     searches,
+    lawSearches,
     models,
     disliked,
     problems,
@@ -158,6 +159,8 @@ export async function dashboard(db: Db, days: number, offset = 0): Promise<strin
          count(*) filter (where outcome = 'refusal')::int as refusal, count(*) filter (where outcome = 'stopped')::int as stopped,
          count(*) filter (where rating = 1)::int as up, count(*) filter (where rating = -1)::int as down,
          coalesce(sum(removed), 0)::int as removed, count(*) filter (where removed > 0)::int as with_removed,
+         coalesce(sum(jsonb_array_length(searches)), 0)::int as searches,
+         count(*) filter (where outcome = 'done' and jsonb_array_length(searches) = 0)::int as unsearched,
          coalesce(sum(cost_usd), 0)::float8 as cost,
          coalesce(sum(input_tokens), 0)::float8 as input, coalesce(sum(output_tokens), 0)::float8 as output,
          coalesce(sum(cache_read_tokens), 0)::float8 as cache_read, coalesce(sum(cache_write_tokens), 0)::float8 as cache_write,
@@ -253,6 +256,11 @@ export async function dashboard(db: Db, days: number, offset = 0): Promise<strin
        where name = 'search' and at >= ${SINCE} group by 1 order by 2 desc, 1 limit 15`,
       range,
     ),
+    db.query(
+      `select lower(q) as label, count(*)::int as n, (sum(count(*)) over ())::int as total from chat_replies, jsonb_array_elements_text(searches) as q
+       where created_at >= ${SINCE} group by 1 order by 2 desc, 1 limit 25`,
+      range,
+    ),
     db.query(`select model as label, count(*)::int as n from chat_replies where created_at >= ${SINCE} group by 1 order by 2 desc`, range),
     db.query(
       `select chat_id::text as chat, seq, left(question, 300) as question, left(reply, 400) as reply, to_char(rated_at, 'YYYY-MM-DD HH24:MI') as at
@@ -309,6 +317,7 @@ ${tile('Refused', count(chats.refusal), share(num(chats.refusal), replies))}
 ${tile('Stopped', count(chats.stopped), share(num(chats.stopped), replies))}
 ${tile('Turned away', count(people.limited))}
 ${tile('Citations removed', count(chats.removed), `in ${count(chats.with_removed)} replies`)}
+${tile('Law searches', count(chats.searches), replies ? `${(num(chats.searches) / replies).toFixed(1)} per reply, ${count(chats.unsearched)} replies with none` : '')}
 ${tile('Page errors', count(people.errors))}
 </dl>
 
@@ -339,6 +348,7 @@ ${ranked('Example used', relabel(starters, (i) => (/^\d+$/.test(i) ? `Example ${
 
 <h2>Law and help</h2>
 <div class="grid">
+${ranked('Law searched for', lawSearches)}
 ${ranked('Provisions cited', law)}
 ${ranked('Provisions opened', opened)}
 ${ranked('Contacts given', given)}
@@ -410,7 +420,8 @@ const parseList = (value: unknown): string[] => {
 export async function chatPage(db: Db, id: string): Promise<string | null> {
   const [replies, events, others] = await Promise.all([
     db.query(
-      `select seq, visitor::text as visitor, lang, question, reply, outcome, removed, cited::text as cited, model,
+      `select seq, visitor::text as visitor, lang, question, reply, outcome, removed, cited::text as cited,
+         searches::text as searches, jsonb_array_length(found)::int as found, model,
          input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost_usd, first_text_ms, total_ms, rating,
          to_char(created_at, 'YYYY-MM-DD HH24:MI:SS') as at
        from chat_replies where chat_id = cast($1 as uuid) order by seq`,
@@ -436,6 +447,7 @@ export async function chatPage(db: Db, id: string): Promise<string | null> {
   const turns = replies
     .map((r) => {
       const cited = parseList(r.cited);
+      const searched = parseList(r.searches);
       const meta = [
         r.outcome === 'done' ? '' : `<span class="tag">${esc(r.outcome)}</span>`,
         r.rating === 1 || r.rating === '1' ? '<span class="tag good">Good reply</span>' : '',
@@ -448,10 +460,12 @@ export async function chatPage(db: Db, id: string): Promise<string | null> {
         `${count(r.input_tokens)} in, ${count(r.cache_read_tokens)} cached, ${count(r.output_tokens)} out`,
         money(r.cost_usd),
         num(r.removed) ? `${count(r.removed)} ${num(r.removed) === 1 ? 'citation' : 'citations'} removed` : '',
+        searched.length ? `${count(r.found)} ${num(r.found) === 1 ? 'provision' : 'provisions'} found` : '',
       ].filter(Boolean);
       return `<li id="r${esc(r.seq)}"><p class="bubble">${esc(r.question)}</p>
 <div class="answer">${esc(r.reply) || '-'}</div>
 <p class="meta">${meta.join('<span aria-hidden="true"> · </span>')}</p>
+${searched.length ? `<p class="meta">Searched ${searched.map((q) => `<q>${esc(q)}</q>`).join(', ')}</p>` : ''}
 ${cited.length ? `<p class="meta">${cited.map((c) => `<code>${esc(c)}</code>`).join(' ')}</p>` : ''}</li>`;
     })
     .join('');
@@ -496,7 +510,8 @@ export async function* exportRows(db: Db, what: 'chats' | 'events', days: number
   for (;;) {
     const rows: Row[] = await db.query(
       `select created_at::text as cursor, to_char(created_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as at,
-         chat_id::text as chat, seq, visitor::text as visitor, lang, question, reply, outcome, removed, cited::text as cited, model,
+         chat_id::text as chat, seq, visitor::text as visitor, lang, question, reply, outcome, removed, cited::text as cited,
+         searches::text as searches, found::text as found, model,
          input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost_usd, first_text_ms, total_ms, rating
        from chat_replies
        where created_at >= ${SINCE}
@@ -504,7 +519,7 @@ export async function* exportRows(db: Db, what: 'chats' | 'events', days: number
        order by created_at, chat_id, seq limit 50`,
       [days, cursor?.[0] ?? null, cursor?.[1] ?? null, cursor?.[2] ?? null],
     );
-    for (const { cursor: _cursor, ...r } of rows) yield `${JSON.stringify({ ...r, cited: parseList(r.cited) })}\n`;
+    for (const { cursor: _cursor, ...r } of rows) yield `${JSON.stringify({ ...r, cited: parseList(r.cited), searches: parseList(r.searches), found: parseList(r.found) })}\n`;
     if (rows.length < 50) return;
     const last = rows[rows.length - 1];
     cursor = [String(last?.cursor), String(last?.chat), num(last?.seq)];

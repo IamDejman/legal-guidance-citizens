@@ -20,6 +20,10 @@ export interface ReplyRecord {
   outcome: Outcome;
   removed: number;
   cited: string[];
+  /** What the model searched the law for, with numbers and emails removed. */
+  searches?: string[];
+  /** Every provision the searches gave the model, by citation. */
+  found?: string[];
   model: string;
   tokens: { input: number; output: number; cacheRead: number; cacheWrite: number; cost: number | null } | null;
   firstTextMs: number | null;
@@ -91,19 +95,20 @@ export function dbRecorder(db: Db): Recorder {
       const t = r.tokens;
       await db.query(
         `insert into chat_replies (chat_id, seq, visitor, lang, question, reply, outcome, removed, cited, model,
-           input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost_usd, first_text_ms, total_ms)
-         values (cast($1 as uuid), $2, cast($3 as uuid), $4, $5, $6, $7, $8, cast($9 as jsonb), $10, $11, $12, $13, $14, $15, $16, $17)
+           input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost_usd, first_text_ms, total_ms, searches, found)
+         values (cast($1 as uuid), $2, cast($3 as uuid), $4, $5, $6, $7, $8, cast($9 as jsonb), $10, $11, $12, $13, $14, $15, $16, $17,
+           cast($18 as jsonb), cast($19 as jsonb))
          on conflict (chat_id, seq) do update set
            visitor = excluded.visitor, lang = excluded.lang, question = excluded.question, reply = excluded.reply,
            outcome = excluded.outcome, removed = excluded.removed, cited = excluded.cited, model = excluded.model,
            input_tokens = excluded.input_tokens, output_tokens = excluded.output_tokens,
            cache_read_tokens = excluded.cache_read_tokens, cache_write_tokens = excluded.cache_write_tokens,
            cost_usd = excluded.cost_usd, first_text_ms = excluded.first_text_ms, total_ms = excluded.total_ms,
-           rating = null, rated_at = null, created_at = now()`,
+           searches = excluded.searches, found = excluded.found, rating = null, rated_at = null, created_at = now()`,
         [
           r.chat, r.seq, r.visitor, r.lang, r.question, r.reply, r.outcome, r.removed, JSON.stringify(r.cited), r.model,
           t?.input ?? null, t?.output ?? null, t?.cacheRead ?? null, t?.cacheWrite ?? null, t?.cost ?? null,
-          r.firstTextMs, r.totalMs,
+          r.firstTextMs, r.totalMs, JSON.stringify(r.searches ?? []), JSON.stringify(r.found ?? []),
         ],
       );
     },

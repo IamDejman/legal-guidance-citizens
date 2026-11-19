@@ -100,3 +100,27 @@ export async function allProvisions(db: Db, scope: SearchOptions['scope'] = 'dra
   );
   return rows.map(toHit);
 }
+
+/** "ACJA 2015 s.6(1)" is part of section "ACJA 2015 s.6". */
+export const sectionOf = (ref: string): string => ref.replace(/\(.*$/, '');
+
+/** Every provision of these sections, in corpus order. A section with no text in scope is left out. */
+export async function bySections(db: Db, sections: string[], scope: SearchOptions['scope'] = 'draft'): Promise<Hit[]> {
+  if (!sections.length) return [];
+  const view = scope === 'live' ? 'live_chunks' : 'draft_chunks';
+  const rows = await db.query<Row>(
+    `select section_ref, heading_path, content, instrument_title, source_url, reviewed, 0 as rank
+     from ${view} where regexp_replace(section_ref, '\\(.*$', '') = any($1::text[]) order by id`,
+    [sections],
+  );
+  return rows.map(toHit);
+}
+
+/** Each instrument in scope, with the prefix its citations start with, such as "ACJA 2015". */
+export async function instruments(db: Db, scope: SearchOptions['scope'] = 'draft'): Promise<{ title: string; prefix: string }[]> {
+  const view = scope === 'live' ? 'live_chunks' : 'draft_chunks';
+  return db.query<{ title: string; prefix: string }>(
+    `select instrument_title as title, split_part(min(section_ref), ' s.', 1) as prefix
+     from ${view} group by instrument_title order by min(id)`,
+  );
+}
