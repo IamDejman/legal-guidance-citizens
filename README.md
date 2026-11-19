@@ -9,7 +9,7 @@ Early and unreviewed. Read this before using anything here.
 - **Corpus text is unreviewed.** It is machine-extracted and waiting for its second human check. See [corpus/README.md](corpus/README.md).
 - **Evaluation items are candidates.** All 44 carry `approved: false` until the founder has reviewed them. The Pidgin questions need a native-speaker pass.
 - **Written answers are unreviewed drafts.** All 19 guides in `guides/` were drafted by an AI from the corpus text and no lawyer has approved one. The review status is kept in the data and not shown on the page. See [guides/README.md](guides/README.md).
-- **The demo informs, it does not advise.** With an Anthropic API key set, an AI writes each reply from the whole corpus, and code removes any citation that is not in it. Without one it shows the matching guide and provisions. No accounts, no stored questions.
+- **The demo informs, it does not advise.** With an Anthropic API key set, an AI writes each reply from the whole corpus, and code removes any citation that is not in it. Without one it shows the matching guide and provisions. No accounts. When a chats database is set, every chat is saved for a year to improve answers, and the page says so.
 - **Page translations are unchecked.** The Hausa, Yoruba and Igbo words on the page were machine-translated and back-translated, and need a native speaker's review.
 - **Not yet in the corpus:** Police Act 2020 and Anti-Torture Act 2017, for the reasons given in the corpus README.
 
@@ -20,7 +20,7 @@ Early and unreviewed. Read this before using anything here.
 | `corpus/` | Constitution 1999 Chapter IV and the Administration of Criminal Justice Act 2015, as diffable text | CC0 1.0 |
 | `guides/` | 19 written answers to common situations, each resting on cited corpus provisions | CC BY 4.0 |
 | `evals/` | 44 questions (22 scenarios, English and Pidgin) with expected action, required citations and a reference answer, 73 questions for guide matching, and the baseline the gate holds | CC BY 4.0 |
-| `migrations/` | Postgres schema: jurisdictions, norm tiers, versioned instruments, provisions, conflicts, amendments, texts, retrieval chunks | Apache-2.0 |
+| `migrations/` | Postgres schema: jurisdictions, norm tiers, versioned instruments, provisions, conflicts, amendments, texts, retrieval chunks. `migrations/chats/` holds the separate schema for saved chats and analytics | Apache-2.0 |
 | `contacts/` | Legal Aid Council head office and state offices, police and human rights complaint lines, emergency number | CC0 1.0 |
 | `config/` | Which model writes replies | Apache-2.0 |
 | `src/`, `tools/`, `test/` | Ingest, search, evaluation runner, demo server, extraction tools, tests | Apache-2.0 |
@@ -55,8 +55,24 @@ Other environment variables:
 - `AI=off` forces it off.
 - `CHAT_DAILY_LIMIT` sets the replies the service writes per UTC day, default 500.
 - `MODEL_GENERATE` is `provider:model` and replaces the default from `config/models.json`.
+- `CHATS_CLUSTER_ARN` and `CHATS_SECRET_ARN` save chats to Aurora through the RDS Data API, with `CHATS_DATABASE` (default `chats`), `AWS_REGION`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
+- `CHATS_DATABASE_URL` saves chats to any Postgres server instead.
+- `ADMIN_PASSWORD` turns on the analytics page at `/admin`. It needs a chats database.
 
 `npm run eval -- --gate` exits with an error when any number below falls under [evals/baseline.json](evals/baseline.json). CI runs it on every pull request.
+
+## Saved chats and analytics
+
+With a chats database set, the page tells people under the message box that chats are saved to improve answers, and saving starts. There is no opt-out. Rows older than 365 days are deleted once a day. Without a chats database nothing is saved and the page does not say it is.
+
+What is saved:
+
+- **Each reply:** the question with numbers and emails removed, the reply as shown, outcome (done, failed, refusal, stopped), citations removed by the filter, provisions and contacts cited, model, tokens and cost, time to first text and total time, language, and the thumbs up or down. A retry replaces the saved reply and clears its rating.
+- **Page events:** `view` (screen width band, touch, installed app, returning visitor, referring site, `utm_*` tags; operating system, browser family and crawler flag are read from the User-Agent on the server), `language`, `starter`, `cite`, `source`, `contact`, `copy`, `retry`, `stop`, `new_chat`, `error`, `leave` (engaged seconds). The server accepts only these names and properties, each with its type (text, true or false, or a whole number).
+- Visitors and sessions are random ids made by the browser. No IP address, name or account is saved.
+- **Turned away:** a request refused by the rate limits or the daily cap is saved as a `limited` event, at most once a minute for each address, route and reason. The address itself is not saved.
+
+`/admin` signs in with HTTP Basic (any user name, `ADMIN_PASSWORD`). Ten wrong passwords a minute shut an address out for the rest of that minute. It shows usage, engagement, devices, sources, languages, reply quality and speed, cost, what people cite and contact, every chat with its events, and exports chats and events as JSON Lines. It is not indexed and cannot be framed.
 
 ## How an answer is made
 
@@ -99,6 +115,6 @@ On the held-out split, 7 of the 24 questions that have a guide matched it direct
 - A corpus version is immutable, and is published only when a reviewer other than its author is recorded.
 - Every provision has canonical English text; translations are separate rows with their own review status.
 - Search reads published text only in `live` scope. The demo reads drafts.
-- Questions reach the demo in the request body, never in the URL, and are not logged.
+- Questions reach the demo in the request body, never in the URL, and are not logged. Saved chats go to their own database, never the corpus database.
 - Every citation in a guide must resolve to corpus text, or the server does not start. A guide cannot be approved by the person who drafted it.
 - The demo allows 30 questions a minute per address and a daily cap on AI replies, and its content security policy allows no inline script or style and no third-party origin.

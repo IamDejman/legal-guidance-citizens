@@ -28,6 +28,7 @@ after(() => db.close());
 const fake = (make: (system: string, turns: Turn[]) => string[]): Llm & { seen: { system: string; turns: Turn[] }[] } => {
   const seen: { system: string; turns: Turn[] }[] = [];
   return {
+    model: 'fake',
     seen,
     async *stream(system, turns) {
       seen.push({ system, turns });
@@ -130,7 +131,7 @@ const citing = (): ReturnType<typeof fake> => fake((system) => ['Police must ', 
 
 test('without a model the chat endpoint is off', async () => {
   await withApp({}, async (base) => {
-    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: false });
+    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: false, kept: false });
     const res = await post(base, { consent: true, messages: [{ role: 'user', content: 'hi' }] });
     assert.equal(res.status, 503);
     assert.deepEqual(await res.json(), { error: 'ai_off' });
@@ -139,7 +140,7 @@ test('without a model the chat endpoint is off', async () => {
 
 test('chat checks consent and the shape of the conversation', async () => {
   await withApp({ llm: citing() }, async (base) => {
-    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: true });
+    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: true, kept: false });
     assert.equal((await fetch(`${base}/api/chat`)).status, 405);
     const res = await post(base, { messages: [{ role: 'user', content: 'hi' }] });
     assert.equal(res.status, 400);
@@ -255,7 +256,7 @@ test('every page language has the same words, keeps {number}, and has no em dash
   const file = new URL('../src/public/strings.js', import.meta.url).href;
   const mod: unknown = await import(file);
   const strings = (mod as { STRINGS: Record<string, Record<string, unknown>> }).STRINGS;
-  assert.deepEqual(Object.keys(strings), ['en', 'yo', 'ig', 'ha']);
+  assert.deepEqual(Object.keys(strings), ['en', 'pcm', 'yo', 'ig', 'ha']);
   const shape = (words: Record<string, unknown>): string[] =>
     Object.entries(words).flatMap(([k, v]) => (typeof v === 'object' && v !== null && !Array.isArray(v) ? Object.keys(v).map((f) => `${k}.${f}`) : [k])).sort();
   const en = strings.en ?? {};
@@ -269,6 +270,7 @@ test('every page language has the same words, keeps {number}, and has no em dash
 
 test('a refusal ends the stream with a refusal event', async () => {
   const llm: Llm = {
+    model: 'fake',
     stream: () => ({
       [Symbol.asyncIterator]: () => ({
         next: () => Promise.reject(new RefusalError('refused')),

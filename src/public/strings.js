@@ -1,5 +1,5 @@
 // The page's words in each language it offers. The law, act names and help offices stay in English,
-// as they are known in court. A native speaker should check yo, ig and ha before wide release.
+// as they are known in court. A native speaker should check pcm, yo, ig and ha before wide release.
 // Keep {number} in "call", and never use the em dash.
 export const STRINGS = {
   en: {
@@ -27,6 +27,9 @@ export const STRINGS = {
     "conversation": "Conversation",
     "noticeFirst": "By sending, you agree your messages go to Anthropic in the US to write replies. Leave out names and phone numbers.",
     "noticeAi": "AI can make mistakes. Legal information, not legal advice.",
+    "kept": "Chats and page use are kept for a year to improve this service.",
+    "good": "Good reply",
+    "bad": "Bad reply",
     "examples": [
       "Police arrested my brother last night. What are his rights?",
       "How long can police hold someone without taking them to court?",
@@ -39,6 +42,48 @@ export const STRINGS = {
       "refusal": "This can't be answered here. For help, contact the Legal Aid Council of Nigeria or a lawyer.",
       "too_large": "This chat is too long. Start a new chat to keep going.",
       "failed": "Something went wrong. Check your connection and try again."
+    }
+  },
+  pcm: {
+    "name": "Pidgin",
+    "title": "Naija Law on Arrest and Police Custody",
+    "hello": "Wetin happen?",
+    "language": "Language",
+    "message": "Message",
+    "describe": "Talk wetin happen…",
+    "reply": "Reply…",
+    "send": "Send",
+    "stop": "Stop",
+    "newChat": "New Chat",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "E don copy.",
+    "copyFailed": "E no fit copy.",
+    "retry": "Try again",
+    "writing": "E dey write…",
+    "ready": "Reply don ready.",
+    "stopped": "E don stop.",
+    "source": "Source",
+    "call": "Call {number}",
+    "examplesLabel": "Examples",
+    "conversation": "Conversation",
+    "noticeFirst": "If you send, you don agree say your message go reach Anthropic for America make dem write reply. No put name or phone number.",
+    "noticeAi": "AI fit make mistake. Na legal information be this, no be legal advice.",
+    "kept": "We dey keep chats and how people take use this page for one year, to make am better.",
+    "good": "Good reply",
+    "bad": "Bad reply",
+    "examples": [
+      "Police arrest my brother last night. Wetin be im rights?",
+      "How long police fit hold person before dem carry am go court?",
+      "Police dey ask for money before dem release am. Wetin I fit do?",
+      "I no get money for lawyer. Who fit help me free?"
+    ],
+    "failed": {
+      "too_many_requests": "Message don too much. Wait one minute, try again.",
+      "daily_limit": "This service don reach today limit. Try again tomorrow.",
+      "refusal": "We no fit answer this one here. For help, contact Legal Aid Council of Nigeria or lawyer.",
+      "too_large": "This chat don too long. Start new chat make you continue.",
+      "failed": "Something no work well. Check your network, try again."
     }
   },
   yo: {
@@ -66,6 +111,9 @@ export const STRINGS = {
     "conversation": "Ìjíròrò",
     "noticeFirst": "Tí o bá fi ránṣẹ́, o ti gbà pé àwọn ìránṣẹ́ rẹ yóò lọ sí ilé-iṣẹ́ Anthropic ní orílẹ̀-èdè Amẹ́ríkà, kí wọ́n lè kọ èsì. Má kọ orúkọ tàbí nọ́mbà fóònù.",
     "noticeAi": "AI lè ṣàṣìṣe. Ìmọ̀ nípa òfin ni èyí, kì í ṣe ìmọ̀ràn lọ́dọ̀ agbẹjọ́rò.",
+    "kept": "A máa ń tọ́jú àwọn ìfọ̀rọ̀wérọ̀ àti bí a ṣe ń lo ojú-ìwé yìí fún ọdún kan, láti mú iṣẹ́ yìí dára sí i.",
+    "good": "Èsì tó dára",
+    "bad": "Èsì tí kò dára",
     "examples": [
       "Ọlọ́pàá mú ẹ̀gbọ́n mi lálẹ́ àná. Kí ni ẹ̀tọ́ rẹ̀?",
       "Báwo ni ọlọ́pàá ṣe lè mú ẹnìkan pẹ́ tó kí wọ́n tó mú un lọ sí kóòtù?",
@@ -105,6 +153,9 @@ export const STRINGS = {
     "conversation": "Mkparịta ụka",
     "noticeFirst": "Ọ bụrụ na ị zipụ ozi, ị kwetala na ozi gị ga-aga na Anthropic n’Amerịka ka e dee azịza. Edela aha ma ọ bụ nọmba ekwentị.",
     "noticeAi": "AI nwere ike ịmehie. Ọ bụ ozi gbasara iwu, ọ bụghị ndụmọdụ iwu.",
+    "kept": "Anyị na-edebe mkparịta ụka na otú e si eji ibe a ruo otu afọ, iji meziwanye ọrụ a.",
+    "good": "Azịza dị mma",
+    "bad": "Azịza adịghị mma",
     "examples": [
       "Ndị uwe ojii jidere nwanne m nwoke n’abalị ụnyahụ. Gịnị bụ ikike ya?",
       "Ogologo oge ole ka ndị uwe ojii nwere ike ijide mmadụ tupu ha kpọga ya n'ụlọ ikpe?",
@@ -144,6 +195,9 @@ export const STRINGS = {
     "conversation": "Tattaunawa",
     "noticeFirst": "Idan ka aika, ka amince cewa saƙonninka za su tafi wurin Anthropic a Amurka domin a rubuta amsoshi. Kada ka rubuta sunaye ko lambobin waya.",
     "noticeAi": "AI na iya yin kuskure. Bayanin doka ne, ba shawarar doka ba.",
+    "kept": "Muna adana tattaunawa da yadda ake amfani da wannan shafi har shekara guda, domin inganta wannan sabis.",
+    "good": "Amsa mai kyau",
+    "bad": "Amsa mara kyau",
     "examples": [
       "ʼYan sanda sun kama ɗanʼuwana jiya da dare. Mene ne haƙƙinsa?",
       "Har tsawon wane lokaci ʼyan sanda za su iya tsare mutum ba tare da kai shi kotu ba?",

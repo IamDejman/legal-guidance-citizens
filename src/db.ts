@@ -67,17 +67,20 @@ export function openDb(): Promise<Db> {
   return url ? openPostgres(url) : openPglite(process.env.PGLITE_DIR);
 }
 
-/** Apply every migration that has not run yet, in filename order. */
-export async function migrate(db: Db): Promise<string[]> {
+/** The chat and analytics database's own migrations. */
+export const CHAT_MIGRATIONS = fileURLToPath(new URL('../migrations/chats/', import.meta.url));
+
+/** Apply every migration in `dir` that has not run yet, in filename order. */
+export async function migrate(db: Db, dir: string = MIGRATIONS_DIR): Promise<string[]> {
   await db.exec(
     'create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now())',
   );
   const done = new Set((await db.query<{ name: string }>('select name from schema_migrations')).map((r) => r.name));
-  const files = (await readdir(MIGRATIONS_DIR)).filter((f) => f.endsWith('.sql')).sort();
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.sql')).sort();
   const applied: string[] = [];
   for (const file of files) {
     if (done.has(file)) continue;
-    const sql = await readFile(path.join(MIGRATIONS_DIR, file), 'utf8');
+    const sql = await readFile(path.join(dir, file), 'utf8');
     await db.tx(async (t) => {
       await t.exec(sql);
       await t.query('insert into schema_migrations (name) values ($1)', [file]);

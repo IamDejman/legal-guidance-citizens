@@ -2,15 +2,43 @@ import { readFileSync } from 'node:fs';
 import Anthropic from '@anthropic-ai/sdk';
 
 export type Effort = 'low' | 'medium' | 'high' | 'xhigh' | 'max';
-export interface StageModel { provider: 'anthropic'; model: string; effort: Effort }
+/** US dollars per million tokens. Long rates apply when the whole prompt is over `longFrom` tokens. */
+export interface Price { input: number; output: number; cacheRead: number; cacheWrite: number }
+export interface Prices { short: Price; long: Price; longFrom: number }
+export interface StageModel { provider: 'anthropic'; model: string; effort: Effort; prices?: Prices }
 export interface Models { generate: StageModel }
 export interface Turn { role: 'user' | 'assistant'; content: string }
 
+/** Tokens one reply used. `cost` is in US dollars, when the model's prices are known. */
+export interface Usage { input: number; output: number; cacheRead: number; cacheWrite: number; cost: number | null }
+
 /** A model that streams reply text. The chat route talks only to this, so tests need no network. */
 export interface Llm {
-  /** Reply text as it is written. Throws RefusalError when the model declines. Stops when `signal` aborts. */
-  stream(system: string, turns: Turn[], signal: AbortSignal): AsyncIterable<string>;
+  /** The model's name, as recorded with each saved reply. */
+  readonly model: string;
+  /**
+   * Reply text as it is written. Throws RefusalError when the model declines. Stops when `signal` aborts. Calls
+   * `usage` once the reply is finished.
+   */
+  stream(system: string, turns: Turn[], signal: AbortSignal, usage?: (used: Usage) => void): AsyncIterable<string>;
 }
+
+/** What a reply cost, from its tokens. */
+export function priced(tokens: Omit<Usage, 'cost'>, prices?: Prices): Usage {
+  if (!prices) return { ...tokens, cost: null };
+  const prompt = tokens.input + tokens.cacheRead + tokens.cacheWrite;
+  const rate = prompt > prices.longFrom ? prices.long : prices.short;
+  const cost = (tokens.input * rate.input + tokens.output * rate.output + tokens.cacheRead * rate.cacheRead + tokens.cacheWrite * rate.cacheWrite) / 1e6;
+  return { ...tokens, cost };
+}
+
+const isPrice = (value: unknown): value is Price =>
+  typeof value === 'object' && value !== null && ['input', 'output', 'cacheRead', 'cacheWrite'].every((k) => typeof (value as Record<string, unknown>)[k] === 'number');
+const readPrices = (value: unknown): Prices | undefined => {
+  if (typeof value !== 'object' || value === null) return undefined;
+  const { short, long, longFrom } = value as Record<string, unknown>;
+  return isPrice(short) && isPrice(long) && typeof longFrom === 'number' ? { short, long, longFrom } : undefined;
+};
 
 export class RefusalError extends Error {}
 
@@ -36,13 +64,16 @@ export function resolveModels(env: NodeJS.ProcessEnv = process.env, file: URL = 
   }
   if (chosen.provider !== 'anthropic') throw new Error(`unsupported model provider "${chosen.provider}" for generate`);
   if (!chosen.model) throw new Error('no model named for generate: MODEL_GENERATE takes provider:model');
-  return { generate: { provider: 'anthropic', model: chosen.model, effort } };
+  // Prices belong to the configured model, so an override to another model records no cost.
+  const prices = chosen.model === model && 'prices' in stage ? readPrices(stage.prices) : undefined;
+  return { generate: { provider: 'anthropic', model: chosen.model, effort, ...(prices && { prices }) } };
 }
 
 export function anthropicLlm(models: Models, client: Anthropic = new Anthropic({ maxRetries: 1, timeout: 60_000 })): Llm {
+  const { model, effort, prices } = models.generate;
   return {
-    async *stream(system, turns, signal) {
-      const { model, effort } = models.generate;
+    model,
+    async *stream(system, turns, signal, usage) {
       // The system prompt holds the whole corpus and never changes between requests, so it is cached for an hour.
       const stream = client.messages.stream(
         {
@@ -57,7 +88,15 @@ export function anthropicLlm(models: Models, client: Anthropic = new Anthropic({
       for await (const event of stream) {
         if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') yield event.delta.text;
       }
-      if ((await stream.finalMessage()).stop_reason === 'refusal') throw new RefusalError('refused');
+      const final = await stream.finalMessage();
+      const used = final.usage;
+      usage?.(
+        priced(
+          { input: used.input_tokens, output: used.output_tokens, cacheRead: used.cache_read_input_tokens ?? 0, cacheWrite: used.cache_creation_input_tokens ?? 0 },
+          prices,
+        ),
+      );
+      if (final.stop_reason === 'refusal') throw new RefusalError('refused');
     },
   };
 }
