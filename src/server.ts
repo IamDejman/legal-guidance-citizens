@@ -1,11 +1,15 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { migrate, openDb, type Db } from './db.ts';
+import { migrate, openDb, openPostgres, type Db } from './db.ts';
+import { openDataApi } from './dataapi.ts';
+import { dbRecorder, isLang, isUuid, type EventRecord, type Outcome, type Props, type Recorder } from './record.ts';
+import { RANGES, adminCss, chatPage, dashboard, exportRows } from './admin.ts';
 import { brokenCitations, indexGuides, readGuides, type Guide } from './guides.ts';
 import { ingestCorpus } from './ingest.ts';
 import { allProvisions, byRefs, search, type Hit } from './search.ts';
-import { RefusalError, anthropicLlm, resolveModels, type Llm } from './models.ts';
+import { RefusalError, anthropicLlm, resolveModels, type Llm, type Usage } from './models.ts';
 import { buildSystem, citationFilter, contactRef, parseTurns, scrub } from './chat.ts';
 import { card, readContacts, type Contact } from './contacts.ts';
 
@@ -19,6 +23,30 @@ const FILES: Record<string, [file: string, type: string]> = {
 const MAX_BODY = 2048;
 const MAX_CHAT_BODY = 1024 * 1024;
 const MAX_QUESTION = 300;
+const MAX_EVENTS_BODY = 16 * 1024;
+const MAX_EVENTS = 25;
+
+/** A property's type: text, yes or no, or a whole number from 0 up, which the analytics page can add up. */
+type PropType = 'text' | 'flag' | 'count';
+/** What the page may report, and the properties each may carry. */
+const PAGE_EVENTS: Record<string, Readonly<Record<string, PropType>>> = {
+  view: {
+    ai: 'flag', returning: 'flag', width: 'text', touch: 'flag', standalone: 'flag', ref: 'text',
+    utm_source: 'text', utm_medium: 'text', utm_campaign: 'text',
+  },
+  language: { from: 'text', to: 'text' },
+  starter: { index: 'count' },
+  cite: { ref: 'text', seq: 'count' },
+  source: { ref: 'text' },
+  contact: { id: 'text', way: 'text', seq: 'count' },
+  copy: { seq: 'count' },
+  retry: { seq: 'count' },
+  stop: { seq: 'count' },
+  new_chat: { exchanges: 'count' },
+  error: { kind: 'text' },
+  leave: { seconds: 'count', exchanges: 'count' },
+};
+const MAX_COUNT = 10_000_000;
 
 const HEADERS = {
   'x-content-type-options': 'nosniff',
@@ -40,6 +68,10 @@ export interface AppOptions {
   dailyLimit?: number;
   /** Offices the model may point people to. Defaults to contacts/ng.json. */
   contacts?: Contact[];
+  /** Keeps chats and page events. Without it nothing is saved and the page does not say it is. */
+  recorder?: Recorder;
+  /** Opens the analytics page at /admin, behind HTTP Basic sign-in. Without it /admin does not exist. */
+  adminPassword?: string;
 }
 
 /** The system prompt and everything a reply may cite, by citation. */
@@ -73,19 +105,60 @@ export async function loadGuides(db: Db): Promise<Guide[]> {
   return guides;
 }
 
+const field = (body: unknown, key: string): unknown =>
+  typeof body === 'object' && body !== null && !Array.isArray(body) && key in body ? (body as Record<string, unknown>)[key] : undefined;
+const uuidOrNull = (value: unknown): string | null => (isUuid(value) ? value : null);
+
+/** Flat properties of the types `schema` gives, with short text. Null when any key or value is anything else. */
+function readProps(value: unknown, schema: Readonly<Record<string, PropType>>): Props | null {
+  if (value === undefined) return {};
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
+  const out: Props = {};
+  for (const [key, v] of Object.entries(value)) {
+    const type = Object.hasOwn(schema, key) ? schema[key] : undefined;
+    if (type === 'text' && typeof v === 'string' && v.length <= 200) out[key] = v;
+    else if (type === 'flag' && typeof v === 'boolean') out[key] = v;
+    else if (type === 'count' && Number.isSafeInteger(v) && Number(v) >= 0 && Number(v) <= MAX_COUNT) out[key] = Number(v);
+    else return null;
+  }
+  return out;
+}
+
+/** The operating system and browser family from a User-Agent header, and whether it is a crawler. */
+export function device(ua: string): { os: string; browser: string; bot: boolean } {
+  const os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Windows/.test(ua) ? 'Windows'
+    : /CrOS/.test(ua) ? 'ChromeOS' : /Macintosh|Mac OS X/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'Other';
+  const browser = /OPR\/|Opera/.test(ua) ? 'Opera' : /Edg\//.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung Internet'
+    : /UCBrowser/.test(ua) ? 'UC Browser' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome'
+    : /Safari/.test(ua) ? 'Safari' : 'Other';
+  return { os, browser, bot: /bot|crawl|spider|slurp|headless|lighthouse/i.test(ua) };
+}
+
+const digest = (text: string): Buffer => createHash('sha256').update(text).digest();
+/** True when the request signs in with HTTP Basic and the password matches. The user name is ignored. */
+function signedIn(req: IncomingMessage, password: string): boolean {
+  const header = req.headers.authorization ?? '';
+  if (!header.startsWith('Basic ')) return false;
+  const decoded = Buffer.from(header.slice(6), 'base64').toString('utf8');
+  const given = decoded.slice(decoded.indexOf(':') + 1);
+  return timingSafeEqual(digest(given), digest(password));
+}
+
 /** Fixed-window counter per address, held in memory. Returns seconds to wait, or 0 when allowed. */
-function limiter(limit: number, windowMs: number): (key: string) => number {
+function limiter(limit: number, windowMs: number): (key: string, add?: boolean) => number {
   const seen = new Map<string, { count: number; reset: number }>();
-  return (key) => {
+  // With `add` false it only reports the wait, without counting this call.
+  return (key, add = true) => {
     const now = Date.now();
     if (seen.size > 10_000) for (const [k, v] of seen) if (v.reset <= now) seen.delete(k);
     const entry = seen.get(key);
     if (!entry || entry.reset <= now) {
-      seen.set(key, { count: 1, reset: now + windowMs });
+      if (add) seen.set(key, { count: 1, reset: now + windowMs });
       return 0;
     }
-    entry.count += 1;
-    return entry.count > limit ? Math.ceil((entry.reset - now) / 1000) : 0;
+    if (add) entry.count += 1;
+    // A check without counting asks whether one more call would go over.
+    return entry.count + (add ? 0 : 1) > limit ? Math.ceil((entry.reset - now) / 1000) : 0;
   };
 }
 
@@ -93,16 +166,37 @@ function limiter(limit: number, windowMs: number): (key: string) => number {
  * Read-only demo: one page, the list of guides, one question endpoint and a chat endpoint. A question gets the
  * written guide it matches, or the closest guides to choose from, and the closest provisions. The chat endpoint,
  * when a model is given, streams a reply written from the whole corpus, citing provisions and help contacts that the
- * page shows as they arrive. Questions arrive in the request body, never in the URL, and are neither logged nor stored.
+ * page shows as they arrive. Questions arrive in the request body, never in the URL, and are never logged. With a
+ * recorder, each reply and what people do on the page are saved for the analytics page; without one, nothing is.
  */
 export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): Server {
   const index = indexGuides(guides);
   const wait = limiter(opts.limit ?? 30, opts.windowMs ?? 60_000);
   const chatWait = limiter(opts.chatLimit ?? 10, opts.windowMs ?? 60_000);
+  const eventWait = limiter(60, opts.windowMs ?? 60_000);
+  // Failed sign-ins only: ten a minute per address, after which the address is shut out until the minute is up.
+  const adminWait = limiter(10, opts.windowMs ?? 60_000);
+  const recorder = opts.recorder;
+  // Saving never holds up or breaks a reply. A failure is logged by name only, since its message could quote a chat.
+  const keep = (what: string, work: (r: Recorder) => Promise<unknown>): Promise<void> =>
+    recorder
+      ? work(recorder).then(
+          () => {},
+          (err: unknown) => console.error(`saving ${what} failed: ${err instanceof Error ? err.name : 'unknown'}`),
+        )
+      : Promise.resolve();
+  // Replies still being saved, so a thumbs up that arrives first waits for its reply instead of missing it.
+  const saving = new Map<string, Promise<void>>();
+  const note = (event: EventRecord): void => void keep('event', (r) => r.events([event]));
   const daily = { day: '', count: 0 };
   const caller = (req: IncomingMessage): string => {
     const forwarded = opts.trustProxy ? String(req.headers['x-forwarded-for'] ?? '').split(',').pop()?.trim() : '';
     return forwarded || req.socket.remoteAddress || '';
+  };
+  // A caller turned away is noted once a window per route and reason, so a flood of refused requests writes one row.
+  const awayWait = limiter(1, opts.windowMs ?? 60_000);
+  const turnedAway = (req: IncomingMessage, event: EventRecord & { props: { route: string; kind: string } }): void => {
+    if (!awayWait(`${caller(req)} ${event.props.route} ${event.props.kind}`)) note(event);
   };
 
   const contacts = opts.contacts ?? readContacts();
@@ -131,14 +225,101 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
     if (req.method === 'GET' && path === '/healthz') return json(res, 200, { ok: true });
     if (req.method === 'GET' && path === '/api/guides') return json(res, 200, guides.map((g) => ({ title: g.title, topic: g.topic })));
 
-    if (req.method === 'GET' && path === '/api/config') return json(res, 200, { ai: Boolean(opts.llm) });
+    if (req.method === 'GET' && path === '/api/config') return json(res, 200, { ai: Boolean(opts.llm), kept: Boolean(recorder) });
+
+    if (path === '/admin' || path === '/admin.css' || path.startsWith('/admin/')) {
+      const password = opts.adminPassword;
+      if (!password || !recorder) return json(res, 404, { error: 'not_found' });
+      const seconds = adminWait(caller(req), false);
+      if (seconds) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      if (!signedIn(req, password)) {
+        if (req.headers.authorization) adminWait(caller(req));
+        return send(res, 401, 'text/plain', 'Sign in to see analytics.', { 'www-authenticate': 'Basic realm="analytics", charset="UTF-8"' });
+      }
+      if (req.method !== 'GET') return json(res, 405, { error: 'method_not_allowed' });
+      const extra = { 'x-robots-tag': 'noindex', 'content-security-policy': `${HEADERS['content-security-policy']}; frame-ancestors 'none'` };
+      if (path === '/admin.css') return send(res, 200, 'text/css', adminCss, extra);
+      const query = new URL(req.url ?? '/', 'http://localhost').searchParams;
+      const asked = Number(query.get('days'));
+      const days = (RANGES as readonly number[]).includes(asked) ? asked : 30;
+      if (path === '/admin') {
+        const from = Number(query.get('from'));
+        return send(res, 200, 'text/html', await dashboard(recorder.db, days, Number.isInteger(from) && from > 0 ? from : 0), extra);
+      }
+      const what = path === '/admin/export/chats.jsonl' ? 'chats' : path === '/admin/export/events.jsonl' ? 'events' : null;
+      if (what) {
+        res.writeHead(200, {
+          ...HEADERS,
+          ...extra,
+          'content-type': 'application/x-ndjson; charset=utf-8',
+          'cache-control': 'no-store',
+          'content-disposition': `attachment; filename="${what}-${days}d-${new Date().toISOString().slice(0, 10)}.jsonl"`,
+        });
+        try {
+          for await (const line of exportRows(recorder.db, what, days)) if (!res.write(line)) await new Promise((go) => res.once('drain', go));
+        } catch (err: unknown) {
+          console.error(`export failed: ${err instanceof Error ? err.name : 'unknown'}`);
+        }
+        return void res.end();
+      }
+      const id = path.slice('/admin/chats/'.length);
+      const page = path.startsWith('/admin/chats/') && isUuid(id) ? await chatPage(recorder.db, id) : null;
+      return page ? send(res, 200, 'text/html', page, extra) : json(res, 404, { error: 'not_found' });
+    }
+
+    if (path === '/api/events') {
+      if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
+      if (!recorder) return json(res, 404, { error: 'not_found' });
+      const seconds = eventWait(caller(req));
+      if (seconds) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      const body: unknown = JSON.parse(await readBody(req, MAX_EVENTS_BODY));
+      const list = field(body, 'events');
+      if (!Array.isArray(list) || !list.length || list.length > MAX_EVENTS) return json(res, 400, { error: 'bad_request' });
+      const lang = field(body, 'lang');
+      const base = { visitor: uuidOrNull(field(body, 'visitor')), session: uuidOrNull(field(body, 'session')), lang: isLang(lang) ? lang : null };
+      const seen = device(String(req.headers['user-agent'] ?? ''));
+      const batch: EventRecord[] = [];
+      for (const item of list as unknown[]) {
+        const name = field(item, 'name');
+        const schema = typeof name === 'string' && Object.hasOwn(PAGE_EVENTS, name) ? PAGE_EVENTS[name] : undefined;
+        const props = schema && readProps(field(item, 'props'), schema);
+        if (typeof name !== 'string' || !props) return json(res, 400, { error: 'bad_request' });
+        // The device comes from the request, not the page, and crawlers are marked so they can be left out.
+        batch.push({ ...base, name, chat: uuidOrNull(field(item, 'chat')), props: name === 'view' ? { ...props, ...seen } : props });
+      }
+      keep('events', (r) => r.events(batch));
+      res.writeHead(204, HEADERS);
+      return void res.end();
+    }
+
+    if (path === '/api/feedback') {
+      if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
+      if (!recorder) return json(res, 404, { error: 'not_found' });
+      const seconds = eventWait(caller(req));
+      if (seconds) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      const body: unknown = JSON.parse(await readBody(req));
+      const chat = field(body, 'chat');
+      const seq = field(body, 'seq');
+      const rating = field(body, 'rating');
+      if (!isUuid(chat) || !Number.isInteger(seq) || typeof seq !== 'number' || seq < 0 || !(rating === 1 || rating === -1 || rating === null)) {
+        return json(res, 400, { error: 'bad_request' });
+      }
+      await saving.get(`${chat}:${seq}`);
+      if (!(await recorder.rate(chat, seq, rating))) return json(res, 404, { error: 'not_found' });
+      note({ name: 'feedback', visitor: uuidOrNull(field(body, 'visitor')), chat, props: { seq, rating: rating ?? 0 } });
+      res.writeHead(204, HEADERS);
+      return void res.end();
+    }
 
     if (path === '/api/search') {
       if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
       const seconds = wait(caller(req));
-      if (seconds) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      if (seconds) {
+        turnedAway(req, { name: 'limited', props: { route: 'search', kind: 'rate' } });
+        return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      }
       const body: unknown = JSON.parse(await readBody(req));
-      const q = typeof body === 'object' && body !== null && 'q' in body ? body.q : undefined;
+      const q = field(body, 'q');
       if (typeof q !== 'string' || !q.trim() || q.length > MAX_QUESTION) return json(res, 400, { error: 'bad_request' });
 
       const match = index.match(q);
@@ -154,26 +335,46 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
       };
       // Without a clear match the person picks from the closest written answers.
       const suggestions = match ? [] : index.closest(q, 3).map((g) => g.title);
+      note({
+        name: 'search',
+        visitor: uuidOrNull(field(body, 'visitor')),
+        session: uuidOrNull(field(body, 'session')),
+        props: { q: scrub(q.trim()), guide: match?.title ?? '', suggestions: suggestions.length, hits: hits.length },
+      });
       return json(res, 200, { guide, suggestions, hits });
     }
 
     if (path === '/api/chat') {
       if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
       if (!opts.llm) return json(res, 503, { error: 'ai_off' });
+      const llm = opts.llm;
+      const began = performance.now();
       const seconds = chatWait(caller(req));
-      if (seconds) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      if (seconds) {
+        turnedAway(req, { name: 'limited', props: { route: 'chat', kind: 'rate' } });
+        return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      }
       const body: unknown = JSON.parse(await readBody(req, MAX_CHAT_BODY));
-      const consent = typeof body === 'object' && body !== null && 'consent' in body ? body.consent : undefined;
-      if (consent !== true) return json(res, 400, { error: 'consent_required' });
-      const turns = parseTurns(typeof body === 'object' && body !== null && 'messages' in body ? body.messages : undefined);
+      if (field(body, 'consent') !== true) return json(res, 400, { error: 'consent_required' });
+      const turns = parseTurns(field(body, 'messages'));
       if (!turns) return json(res, 400, { error: 'bad_request' });
+      const chatId = uuidOrNull(field(body, 'chat'));
+      // The page numbers each message, and a retry keeps its number, so the saved reply is replaced rather than added.
+      const seqField = field(body, 'seq');
+      const seq = Number.isInteger(seqField) && typeof seqField === 'number' && seqField >= 0 && seqField < 10_000 ? seqField : null;
+      const visitor = uuidOrNull(field(body, 'visitor'));
+      const langField = field(body, 'lang');
+      const lang = isLang(langField) ? langField : null;
 
       const today = new Date().toISOString().slice(0, 10);
       if (daily.day !== today) {
         daily.day = today;
         daily.count = 0;
       }
-      if (daily.count >= (opts.dailyLimit ?? 500)) return json(res, 429, { error: 'daily_limit' });
+      if (daily.count >= (opts.dailyLimit ?? 500)) {
+        turnedAway(req, { name: 'limited', visitor, chat: chatId, lang, props: { route: 'chat', kind: 'daily' } });
+        return json(res, 429, { error: 'daily_limit' });
+      }
       daily.count += 1;
 
       // Earlier replies come back from the client, so they are scrubbed too.
@@ -187,6 +388,10 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
       const emit = (event: object): boolean => res.write(`${JSON.stringify(event)}\n`);
       // Each provision or contact goes out just before the first text that cites it, so the page can show it at once.
       let shown = 0;
+      let said = '';
+      let firstText: number | null = null;
+      let used: Usage | null = null;
+      let outcome: Outcome = 'failed';
       const write = (text: string): void => {
         const cited = filter.cited();
         for (const ref of cited.slice(shown)) {
@@ -196,21 +401,53 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
           else if (p) emit({ type: 'law', provision: { ref: p.ref, heading: p.heading, content: p.content, instrument: p.instrument, sourceUrl: p.sourceUrl } });
         }
         shown = cited.length;
-        if (text) emit({ type: 'text', text });
+        if (!text) return;
+        firstText ??= performance.now() - began;
+        said += text;
+        emit({ type: 'text', text });
       };
       try {
-        for await (const chunk of opts.llm.stream(system, scrubbed, stop.signal)) write(filter.push(chunk));
+        for await (const chunk of llm.stream(system, scrubbed, stop.signal, (u) => (used = u))) write(filter.push(chunk));
         write(filter.flush());
-        emit({ type: 'done', removed: filter.removed() });
+        if (stop.signal.aborted) outcome = 'stopped';
+        else {
+          emit({ type: 'done', removed: filter.removed() });
+          outcome = 'done';
+        }
         if (filter.removed()) console.log(`chat: removed ${filter.removed()} citations not in the sources`);
       } catch (err: unknown) {
-        if (!stop.signal.aborted) {
-          emit({ type: 'error', error: err instanceof RefusalError ? 'refusal' : 'failed' });
+        if (stop.signal.aborted) outcome = 'stopped';
+        else {
+          outcome = err instanceof RefusalError ? 'refusal' : 'failed';
+          emit({ type: 'error', error: outcome });
           // The error name only: its message could quote the question.
           console.error(`chat failed: ${err instanceof Error ? err.name : 'unknown'}`);
         }
       } finally {
         res.end();
+      }
+      if (chatId) {
+        const record = {
+          chat: chatId,
+          seq: seq ?? turns.filter((turn) => turn.role === 'user').length - 1,
+          visitor,
+          lang,
+          question: scrubbed[scrubbed.length - 1]?.content ?? '',
+          reply: said,
+          outcome,
+          removed: filter.removed(),
+          cited: filter.cited(),
+          model: llm.model,
+          tokens: used,
+          firstTextMs: firstText === null ? null : Math.round(firstText),
+          totalMs: Math.round(performance.now() - began),
+        };
+        const key = `${chatId}:${record.seq}`;
+        const saved = keep('reply', (r) => r.reply(record));
+        saving.set(key, saved);
+        void saved.then(() => {
+          if (saving.get(key) === saved) saving.delete(key);
+        });
       }
       return;
     }
@@ -235,11 +472,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await ingestCorpus(db);
   const port = Number(process.env.PORT ?? 3000);
   const llm = process.env.ANTHROPIC_API_KEY && process.env.AI !== 'off' ? anthropicLlm(resolveModels()) : undefined;
+  // Chats and analytics go to Aurora through the Data API when it is configured, or to any Postgres by URL.
+  const { CHATS_CLUSTER_ARN: cluster, CHATS_SECRET_ARN: secret, CHATS_DATABASE_URL: chatsUrl } = process.env;
+  const chatsDb = cluster && secret
+    ? await openDataApi({ resourceArn: cluster, secretArn: secret, database: process.env.CHATS_DATABASE ?? 'chats' })
+    : chatsUrl ? await openPostgres(chatsUrl) : undefined;
   const app = createApp(db, await loadGuides(db), {
     trustProxy: process.env.TRUST_PROXY === '1',
     llm,
     dailyLimit: Number(process.env.CHAT_DAILY_LIMIT) || 500,
     contacts: readContacts(),
+    recorder: chatsDb && dbRecorder(chatsDb),
+    adminPassword: process.env.ADMIN_PASSWORD || undefined,
   });
-  app.listen(port, () => console.log(`listening on http://localhost:${port}, AI chat ${llm ? 'on' : 'off'}`));
+  app.listen(port, () => console.log(`listening on http://localhost:${port}, AI chat ${llm ? 'on' : 'off'}, saving ${chatsDb ? 'on' : 'off'}`));
 }
