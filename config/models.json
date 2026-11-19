@@ -1,0 +1,3 @@
+{
+  "generate": { "provider": "anthropic", "model": "claude-haiku-5-5", "effort": "medium" }
+}

@@ -2,31 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1e1d" media="(prefers-color-scheme: dark)">
 <title>Nigerian Law on Arrest and Police Custody</title>
 <link rel="stylesheet" href="/app.css">
 </head>
-<body>
+<body class="empty">
 <header>
   <h1>Nigerian Law on Arrest and Police Custody</h1>
-  <button id="reset" class="btn" type="button" hidden>New Chat</button>
+  <button id="reset" class="icon" type="button" aria-label="New Chat" title="New Chat" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+  </button>
 </header>
 <main id="thread">
-  <div id="starters"></div>
-  <ol id="log"></ol>
+  <h2 id="hello">What happened?</h2>
+  <div id="langs" class="langs" role="group" aria-label="Language" hidden></div>
+  <ol id="log" aria-label="Conversation"></ol>
 </main>
 <footer>
+  <ul id="starters" aria-label="Examples"></ul>
   <form id="form">
-    <label class="sr" for="q">Question</label>
+    <label id="q-label" class="sr" for="q">Message</label>
     <textarea id="q" name="q" rows="1" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Ask about arrest or bail…"></textarea>
-    <button id="send" class="btn" type="submit">Ask</button>
+    <button id="send" class="icon" type="submit" aria-label="Send" title="Send">
+      <svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+      <svg class="halt" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
+    </button>
   </form>
-  <p class="notice">Legal information, not legal advice. Unreviewed means a second person has not yet checked it.</p>
+  <p id="notice" class="notice">Legal information, not legal advice.</p>
   <p id="status" class="sr" role="status"></p>
 </footer>
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-head">
+    <div>
+      <h2 id="sheet-title"></h2>
+      <p id="sheet-act" class="act"></p>
+    </div>
+    <button id="sheet-close" class="icon" type="button" aria-label="Close" title="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="sheet-body" class="sheet-body"></div>
+</dialog>
 <script type="module" src="/app.js"></script>
 </body>
 </html>
