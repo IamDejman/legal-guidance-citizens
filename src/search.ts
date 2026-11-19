@@ -91,3 +91,12 @@ export async function byRefs(db: Db, refs: string[], scope: SearchOptions['scope
   const hits = new Map(rows.map((r) => [r.section_ref, toHit(r)]));
   return [...new Set(refs)].flatMap((ref) => hits.get(ref) ?? []);
 }
+
+/** Every provision in scope, in corpus order. */
+export async function allProvisions(db: Db, scope: SearchOptions['scope'] = 'draft'): Promise<Hit[]> {
+  const view = scope === 'live' ? 'live_chunks' : 'draft_chunks';
+  const rows = await db.query<Row>(
+    `select section_ref, heading_path, content, instrument_title, source_url, reviewed, 0 as rank from ${view} order by id`,
+  );
+  return rows.map(toHit);
+}

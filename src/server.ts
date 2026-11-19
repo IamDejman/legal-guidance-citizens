@@ -4,15 +4,20 @@ import { fileURLToPath } from 'node:url';
 import { migrate, openDb, type Db } from './db.ts';
 import { brokenCitations, indexGuides, readGuides, type Guide } from './guides.ts';
 import { ingestCorpus } from './ingest.ts';
-import { byRefs, search } from './search.ts';
+import { allProvisions, byRefs, search, type Hit } from './search.ts';
+import { RefusalError, anthropicLlm, resolveModels, type Llm } from './models.ts';
+import { buildSystem, citationFilter, contactRef, parseTurns, scrub } from './chat.ts';
+import { card, readContacts, type Contact } from './contacts.ts';
 
 const PUBLIC = new URL('./public/', import.meta.url);
 const FILES: Record<string, [file: string, type: string]> = {
   '/': ['index.html', 'text/html'],
   '/app.css': ['app.css', 'text/css'],
   '/app.js': ['app.js', 'text/javascript'],
+  '/strings.js': ['strings.js', 'text/javascript'],
 };
 const MAX_BODY = 2048;
+const MAX_CHAT_BODY = 1024 * 1024;
 const MAX_QUESTION = 300;
 
 const HEADERS = {
@@ -27,7 +32,18 @@ export interface AppOptions {
   windowMs?: number;
   /** Set only behind a proxy that appends the caller's address to X-Forwarded-For. */
   trustProxy?: boolean;
+  /** Writes chat replies. Without it the chat endpoint answers 503 and the page uses search. */
+  llm?: Llm;
+  /** Chat replies one address may ask for per window. */
+  chatLimit?: number;
+  /** Chat replies the whole service writes per UTC day, to cap model spend. */
+  dailyLimit?: number;
+  /** Offices the model may point people to. Defaults to contacts/ng.json. */
+  contacts?: Contact[];
 }
+
+/** The system prompt and everything a reply may cite, by citation. */
+interface Prompt { system: string; law: Map<string, Hit>; contacts: Map<string, Contact>; allowed: Set<string> }
 
 function send(res: ServerResponse, status: number, type: string, body: string, extra: Record<string, string> = {}): void {
   res.writeHead(status, { ...HEADERS, 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store', ...extra });
@@ -37,12 +53,12 @@ function send(res: ServerResponse, status: number, type: string, body: string, e
 const json = (res: ServerResponse, status: number, body: unknown, extra?: Record<string, string>): void =>
   send(res, status, 'application/json', JSON.stringify(body), extra);
 
-async function readBody(req: IncomingMessage): Promise<string> {
+async function readBody(req: IncomingMessage, max = MAX_BODY): Promise<string> {
   const parts: Buffer[] = [];
   let size = 0;
   for await (const part of req as AsyncIterable<Buffer>) {
     size += part.length;
-    if (size > MAX_BODY) throw new RangeError('request body too large');
+    if (size > max) throw new RangeError('request body too large');
     parts.push(part);
   }
   return Buffer.concat(parts).toString('utf8');
@@ -74,16 +90,37 @@ function limiter(limit: number, windowMs: number): (key: string) => number {
 }
 
 /**
- * Read-only demo: one page, the list of guides, and one question endpoint. A question gets the
- * written guide it matches, or the closest guides to choose from, and the closest provisions. Questions arrive in the request
- * body, never in the URL, and are neither logged nor stored.
+ * Read-only demo: one page, the list of guides, one question endpoint and a chat endpoint. A question gets the
+ * written guide it matches, or the closest guides to choose from, and the closest provisions. The chat endpoint,
+ * when a model is given, streams a reply written from the whole corpus, citing provisions and help contacts that the
+ * page shows as they arrive. Questions arrive in the request body, never in the URL, and are neither logged nor stored.
  */
 export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): Server {
   const index = indexGuides(guides);
   const wait = limiter(opts.limit ?? 30, opts.windowMs ?? 60_000);
+  const chatWait = limiter(opts.chatLimit ?? 10, opts.windowMs ?? 60_000);
+  const daily = { day: '', count: 0 };
   const caller = (req: IncomingMessage): string => {
     const forwarded = opts.trustProxy ? String(req.headers['x-forwarded-for'] ?? '').split(',').pop()?.trim() : '';
     return forwarded || req.socket.remoteAddress || '';
+  };
+
+  const contacts = opts.contacts ?? readContacts();
+  // Built on the first chat and reused, so every conversation sends the same prompt and the provider can cache it.
+  let prompt: Promise<Prompt> | null = null;
+  const loadPrompt = (): Promise<Prompt> => {
+    if (!prompt) {
+      const made = allProvisions(db).then((provisions): Prompt => {
+        const law = new Map(provisions.map((p) => [p.ref, p]));
+        const byRef = new Map(contacts.map((c) => [contactRef(c.id), c]));
+        return { system: buildSystem({ provisions, guides, contacts }), law, contacts: byRef, allowed: new Set([...law.keys(), ...byRef.keys()]) };
+      });
+      made.catch(() => {
+        if (prompt === made) prompt = null;
+      });
+      prompt = made;
+    }
+    return prompt;
   };
 
   async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -93,6 +130,8 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
     if (req.method === 'GET' && file) return send(res, 200, file[1], await readFile(new URL(file[0], PUBLIC), 'utf8'));
     if (req.method === 'GET' && path === '/healthz') return json(res, 200, { ok: true });
     if (req.method === 'GET' && path === '/api/guides') return json(res, 200, guides.map((g) => ({ title: g.title, topic: g.topic })));
+
+    if (req.method === 'GET' && path === '/api/config') return json(res, 200, { ai: Boolean(opts.llm) });
 
     if (path === '/api/search') {
       if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
@@ -118,6 +157,64 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
       return json(res, 200, { guide, suggestions, hits });
     }
 
+    if (path === '/api/chat') {
+      if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
+      if (!opts.llm) return json(res, 503, { error: 'ai_off' });
+      const seconds = chatWait(caller(req));
+      if (seconds) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      const body: unknown = JSON.parse(await readBody(req, MAX_CHAT_BODY));
+      const consent = typeof body === 'object' && body !== null && 'consent' in body ? body.consent : undefined;
+      if (consent !== true) return json(res, 400, { error: 'consent_required' });
+      const turns = parseTurns(typeof body === 'object' && body !== null && 'messages' in body ? body.messages : undefined);
+      if (!turns) return json(res, 400, { error: 'bad_request' });
+
+      const today = new Date().toISOString().slice(0, 10);
+      if (daily.day !== today) {
+        daily.day = today;
+        daily.count = 0;
+      }
+      if (daily.count >= (opts.dailyLimit ?? 500)) return json(res, 429, { error: 'daily_limit' });
+      daily.count += 1;
+
+      // Earlier replies come back from the client, so they are scrubbed too.
+      const scrubbed = turns.map((t) => ({ ...t, content: scrub(t.content) }));
+      const stop = new AbortController();
+      res.on('close', () => stop.abort());
+      const { system, law, contacts: helpers, allowed } = await loadPrompt();
+      if (stop.signal.aborted) return;
+      const filter = citationFilter(allowed);
+      res.writeHead(200, { ...HEADERS, 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
+      const emit = (event: object): boolean => res.write(`${JSON.stringify(event)}\n`);
+      // Each provision or contact goes out just before the first text that cites it, so the page can show it at once.
+      let shown = 0;
+      const write = (text: string): void => {
+        const cited = filter.cited();
+        for (const ref of cited.slice(shown)) {
+          const contact = helpers.get(ref);
+          const p = law.get(ref);
+          if (contact) emit({ type: 'contact', ref, contact: card(contact) });
+          else if (p) emit({ type: 'law', provision: { ref: p.ref, heading: p.heading, content: p.content, instrument: p.instrument, sourceUrl: p.sourceUrl } });
+        }
+        shown = cited.length;
+        if (text) emit({ type: 'text', text });
+      };
+      try {
+        for await (const chunk of opts.llm.stream(system, scrubbed, stop.signal)) write(filter.push(chunk));
+        write(filter.flush());
+        emit({ type: 'done', removed: filter.removed() });
+        if (filter.removed()) console.log(`chat: removed ${filter.removed()} citations not in the sources`);
+      } catch (err: unknown) {
+        if (!stop.signal.aborted) {
+          emit({ type: 'error', error: err instanceof RefusalError ? 'refusal' : 'failed' });
+          // The error name only: its message could quote the question.
+          console.error(`chat failed: ${err instanceof Error ? err.name : 'unknown'}`);
+        }
+      } finally {
+        res.end();
+      }
+      return;
+    }
+
     return json(res, 404, { error: 'not_found' });
   }
 
@@ -137,6 +234,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await migrate(db);
   await ingestCorpus(db);
   const port = Number(process.env.PORT ?? 3000);
-  const app = createApp(db, await loadGuides(db), { trustProxy: process.env.TRUST_PROXY === '1' });
-  app.listen(port, () => console.log(`listening on http://localhost:${port}`));
+  const llm = process.env.ANTHROPIC_API_KEY && process.env.AI !== 'off' ? anthropicLlm(resolveModels()) : undefined;
+  const app = createApp(db, await loadGuides(db), {
+    trustProxy: process.env.TRUST_PROXY === '1',
+    llm,
+    dailyLimit: Number(process.env.CHAT_DAILY_LIMIT) || 500,
+    contacts: readContacts(),
+  });
+  app.listen(port, () => console.log(`listening on http://localhost:${port}, AI chat ${llm ? 'on' : 'off'}`));
 }

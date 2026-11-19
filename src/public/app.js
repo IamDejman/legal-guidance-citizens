@@ -1,10 +1,35 @@
+import { STRINGS } from './strings.js';
+
 const $ = (id) => document.getElementById(id);
-const form = $('form'), input = $('q'), send = $('send'), log = $('log');
-const starters = $('starters'), reset = $('reset'), status = $('status');
-const CLIP = 700;
-const FIRST = 3;
+const form = $('form'), input = $('q'), send = $('send'), log = $('log'), thread = $('thread');
+const starters = $('starters'), reset = $('reset'), status = $('status'), notice = $('notice');
+const hello = $('hello'), langs = $('langs'), title = document.querySelector('h1');
+const sheet = $('sheet'), sheetTitle = $('sheet-title'), sheetAct = $('sheet-act'), sheetBody = $('sheet-body');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-let pending = null;
+const fine = matchMedia('(pointer: fine)');
+
+// The server takes 40 turns: the last 19 exchanges and the new message.
+const KEEP = 19, MAX_USER = 2000, MAX_SEARCH = 300, MAX_REPLY = 8000, CLIP = 700;
+const SAVED = 'chat-1', AGREED = 'ai-consent-1', LANG = 'lang-1';
+const ACTS = {
+  'ACJA 2015': 'Administration of Criminal Justice Act 2015',
+  'CFRN 1999': 'Constitution of the Federal Republic of Nigeria 1999',
+};
+const ICONS = {
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  retry: '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+  web: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/>',
+};
+
+let ai = false;
+// The page's words, in the language the person picked. Search works only in English.
+let t = STRINGS.en;
+let busy = null;
+let exchanges = [];
+const nodes = new WeakMap();
 
 const el = (tag, cls, text) => {
   const node = document.createElement(tag);
@@ -18,27 +43,220 @@ const button = (cls, text, onClick) => {
   node.addEventListener('click', onClick);
   return node;
 };
-const count = (n) => `${n} ${n === 1 ? 'provision' : 'provisions'}`;
-// "ACJA 2015 s.8(2)" reads as "Section 8(2)" beside the name of the Act.
+const icon = (name) => {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = ICONS[name];
+  return svg;
+};
+const name = (node, text) => {
+  node.setAttribute('aria-label', text);
+  node.title = text;
+};
+const iconButton = (kind, text, onClick) => {
+  const node = button('icon', undefined, onClick);
+  name(node, text);
+  node.append(icon(kind));
+  return node;
+};
+const remember = (area, key, value) => {
+  try {
+    if (value === null) area.removeItem(key);
+    else area.setItem(key, value);
+  } catch {}
+};
+const recall = (area, key) => {
+  try {
+    return area.getItem(key);
+  } catch {
+    return null;
+  }
+};
+const motion = () => (calm.matches ? 'auto' : 'smooth');
+// The status region speaks only when its text changes, so it is emptied first and refilled a moment later.
+let saying = 0;
+const say = (text) => {
+  clearTimeout(saying);
+  status.textContent = '';
+  if (text) saying = setTimeout(() => (status.textContent = text), 100);
+};
+const http = (url) => typeof url === 'string' && /^https?:\/\//.test(url);
+const outside = (link) => {
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+};
+
+// "ACJA 2015 s.8(2)" reads as "Section 8(2), Administration of Criminal Justice Act 2015".
 const section = (ref) => {
   const at = ref.lastIndexOf(' s.');
   return at < 0 ? ref : `Section ${ref.slice(at + 3)}`;
 };
+const actName = (title) => title.replace(/,\s*(\d{4})$/, ' $1');
+const actOf = (ref, law) => (law ? actName(law.instrument) : ACTS[ref.slice(0, ref.lastIndexOf(' s.'))] ?? '');
+const label = (ref, law) => [section(ref), actOf(ref, law)].filter(Boolean).join(', ');
+const dial = (n) => (n.length === 11 ? `${n.slice(0, 4)} ${n.slice(4, 7)} ${n.slice(7)}` : n);
+const host = (url) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+};
+const CONTACT = /\[(contact:[a-z0-9-]+)\]/g;
+const CITE = /\[([^[\]]+ s\.[^[\]]+)\]/g;
 
-function provision(hit, level) {
+// The provision behind a citation, in a sheet over the conversation.
+let opener = null;
+const chipsIn = (ex) => [...(nodes.get(ex)?.body.querySelectorAll('.cite') ?? [])];
+function openLaw(ref, ex, from) {
+  const law = ex.law[ref];
+  if (!law) return;
+  opener = { from, ex, at: chipsIn(ex).indexOf(from) };
+  sheetTitle.textContent = section(ref);
+  sheetAct.textContent = actName(law.instrument);
+  const body = [];
+  if (law.heading) body.push(el('p', 'note', law.heading));
+  body.push(el('p', 'text', law.content));
+  for (const node of body) node.lang = 'en';
+  if (http(law.sourceUrl)) {
+    const acts = el('div', 'acts');
+    const link = outside(el('a', 'link', t.source));
+    link.href = law.sourceUrl;
+    acts.append(link);
+    body.push(acts);
+  }
+  sheetBody.replaceChildren(...body);
+  sheet.showModal();
+  sheetBody.scrollTop = 0;
+}
+$('sheet-close').addEventListener('click', () => sheet.close());
+sheet.addEventListener('click', (event) => {
+  if (event.target === sheet) sheet.close();
+});
+// The chip may have been redrawn while the sheet was open, so the same chip in the reply takes focus back.
+sheet.addEventListener('close', () => {
+  const back = opener?.from.isConnected ? opener.from : opener && chipsIn(opener.ex)[opener.at];
+  back?.focus({ preventScroll: true });
+  opener = null;
+});
+sheetTitle.lang = 'en';
+sheetAct.lang = 'en';
+
+// A span, not a button, so a long name wraps with the sentence instead of breaking out as a block.
+function chip(ref, ex) {
+  const node = el('span', 'cite', label(ref, ex.law[ref]));
+  node.setAttribute('role', 'button');
+  node.setAttribute('aria-haspopup', 'dialog');
+  node.tabIndex = 0;
+  node.lang = 'en';
+  node.translate = false;
+  node.addEventListener('click', () => openLaw(ref, ex, node));
+  node.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    openLaw(ref, ex, node);
+  });
+  return node;
+}
+
+function contactCard(c) {
+  const box = el('div', 'contact');
+  const english = (cls, text) => Object.assign(el('p', cls, text), { lang: 'en' });
+  box.append(english('name', c.name));
+  if (c.address) box.append(english('', c.address));
+  if (c.hours) box.append(english('', c.hours));
+  const ways = el('div', 'ways');
+  const way = (href, name, text, aria) => {
+    const link = el('a', 'way');
+    link.href = href;
+    if (aria) link.setAttribute('aria-label', aria);
+    if (http(href)) outside(link);
+    link.append(icon(name), text);
+    ways.append(link);
+  };
+  for (const n of c.phones) way(`tel:${n}`, 'phone', dial(n), t.call.replace('{number}', dial(n)));
+  if (c.email) way(`mailto:${c.email}`, 'mail', c.email);
+  if (http(c.website)) way(c.website, 'web', host(c.website));
+  if (ways.children.length) box.append(ways);
+  return box;
+}
+
+// Text with **bold** and [REF] citations. An unclosed ** while streaming bolds to the end, as it will once closed.
+function inline(parent, text, ex) {
+  text.split('**').forEach((part, i) => {
+    if (!part) return;
+    const into = i % 2 ? parent.appendChild(el('strong')) : parent;
+    let at = 0;
+    for (const m of part.matchAll(CITE)) {
+      if (m.index > at) into.append(part.slice(at, m.index));
+      into.append(chip(m[1], ex));
+      at = m.index + m[0].length;
+    }
+    if (at < part.length) into.append(part.slice(at));
+  });
+}
+
+// The small Markdown the model is asked to write: paragraphs, lists, bold, citations and contact markers.
+function render(container, raw, ex) {
+  const out = [];
+  let list = null;
+  for (const line of raw.split('\n')) {
+    const cards = [...line.matchAll(CONTACT)].flatMap((m) => (ex.contacts[m[1]] ? [contactCard(ex.contacts[m[1]])] : []));
+    const text = line.replace(CONTACT, '').replace(/^#{1,6}\s+/, '').trim();
+    const bullet = /^[-*•]\s+(.*)$/.exec(text);
+    const numbered = /^(\d+)[.)]\s+(.*)$/.exec(text);
+    if (bullet || numbered) {
+      const kind = bullet ? 'UL' : 'OL';
+      if (list?.tagName !== kind) {
+        list = el(kind.toLowerCase());
+        if (numbered && numbered[1] !== '1') list.start = Number(numbered[1]);
+        out.push(list);
+      }
+      const item = el('li');
+      inline(item, bullet ? bullet[1] : numbered[2], ex);
+      list.append(item);
+    } else if (text) {
+      list = null;
+      const p = el('p');
+      inline(p, text, ex);
+      out.push(p);
+    } else if (!cards.length) {
+      list = null;
+    }
+    if (cards.length) {
+      list = null;
+      out.push(...cards);
+    }
+  }
+  container.replaceChildren(...out);
+}
+
+// What Copy puts on the clipboard: citations as names, contacts as their numbers.
+function plain(ex) {
+  return ex.reply
+    .replace(CONTACT, (_, ref) => {
+      const c = ex.contacts[ref];
+      return c ? [c.name, ...c.phones.map(dial), c.email, c.website].filter(Boolean).join(', ') : '';
+    })
+    .replace(CITE, (_, ref) => `(${label(ref, ex.law[ref])})`)
+    .replaceAll('**', '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+// Search replies, used when the server has no model.
+function provision(hit) {
   const item = el('article', 'prov');
-  const margin = el('div');
-  const ref = el(level, '', section(hit.ref));
+  const ref = el('h3', '', section(hit.ref));
   ref.translate = false;
-  margin.append(ref);
-  if (hit.heading) margin.append(el('p', 'note', hit.heading));
-  margin.append(el('p', 'act', hit.instrument));
-  if (!hit.reviewed) margin.append(el('p', 'flag', 'Unreviewed'));
-
-  const body = el('div');
+  item.append(ref);
+  if (hit.heading) item.append(el('p', 'note', hit.heading));
+  item.append(el('p', 'act', actName(hit.instrument)));
   const long = hit.content.length > CLIP * 1.25;
   const cut = hit.content.lastIndexOf('\n', CLIP);
-  const short = long ? hit.content.slice(0, cut > 200 ? cut : CLIP) + ' …' : hit.content;
+  const short = long ? `${hit.content.slice(0, cut > 200 ? cut : CLIP)} …` : hit.content;
   const text = el('p', 'text', short);
   const acts = el('div', 'acts');
   if (long) {
@@ -51,180 +269,407 @@ function provision(hit, level) {
     more.setAttribute('aria-expanded', 'false');
     acts.append(more);
   }
-  if (hit.sourceUrl && /^https?:\/\//.test(hit.sourceUrl)) {
-    const link = el('a', 'link', 'Source');
+  if (http(hit.sourceUrl)) {
+    const link = outside(el('a', 'link', t.source));
     link.href = hit.sourceUrl;
-    link.rel = 'noopener noreferrer';
     acts.append(link);
   }
-  body.append(text, acts);
-  item.append(margin, body);
+  item.append(text);
+  if (acts.children.length) item.append(acts);
   return item;
 }
 
-// The first few provisions, with the rest behind one button.
-function provisions(hits, level) {
-  const nodes = hits.slice(0, FIRST).map((hit) => provision(hit, level));
-  const rest = hits.slice(FIRST);
-  if (rest.length) {
-    const more = button('btn rest', `Show ${rest.length} More`, () => {
-      const added = rest.map((hit) => provision(hit, level));
-      more.replaceWith(...added);
-      reach(added[0].querySelector(level));
-    });
-    nodes.push(more);
-  }
-  return nodes;
-}
-
-const reach = (heading) => {
-  heading.tabIndex = -1;
-  heading.focus({ preventScroll: true });
-};
-
 function points(items) {
-  const list = el('ul', 'points');
+  const list = el('ul');
   list.append(...items.map((item) => el('li', '', item)));
   return list;
 }
 
-function written(slot, guide, hits, q) {
-  status.textContent = `Answer to: ${guide.title}`;
-  const nodes = [];
-  if (guide.title.toLowerCase() !== q.toLowerCase()) nodes.push(el('p', 'lead', `Answering: ${guide.title}`));
-  nodes.push(el('p', 'answer', guide.answer));
-  if (!guide.reviewed) nodes.push(el('p', 'flag', 'Unreviewed'));
-  if (guide.conditions.length) nodes.push(el('h2', 'part', 'Conditions and Exceptions'), points(guide.conditions));
-  if (guide.steps.length) nodes.push(el('h2', 'part', 'What to Do Now'), points(guide.steps));
-  nodes.push(el('h2', 'part', 'The Law'), ...provisions(guide.law, 'h3'));
-  if (hits.length) {
-    const related = button('link rest', 'Show Related Provisions', () => {
-      const heading = el('h2', 'part', 'Related Provisions');
-      related.replaceWith(heading, ...provisions(hits, 'h3'));
-      reach(heading);
-    });
-    nodes.push(related);
+function found(slot, { guide, suggestions, hits }, q) {
+  if (guide) {
+    const out = [];
+    if (guide.title.toLowerCase() !== q.toLowerCase()) out.push(el('p', 'lead', guide.title));
+    out.push(el('p', 'answer', guide.answer));
+    if (guide.conditions.length) out.push(el('h3', 'part', 'Conditions and Exceptions'), points(guide.conditions));
+    if (guide.steps.length) out.push(el('h3', 'part', 'What to Do Now'), points(guide.steps));
+    out.push(el('h3', 'part', 'The Law'), ...guide.law.map(provision));
+    return slot.replaceChildren(...out);
   }
-  slot.replaceChildren(...nodes);
-}
-
-// The wording did not settle on one written answer, so the person picks.
-function choices(slot, suggestions, hits) {
-  status.textContent = `${suggestions.length} written ${suggestions.length === 1 ? 'answer' : 'answers'} may fit.`;
-  const list = el('ul', 'choices');
-  list.append(...suggestions.map((title) => {
-    const item = el('li');
-    item.append(button('link', title, () => ask(title)));
-    return item;
-  }));
-  slot.replaceChildren(el('p', 'lead', 'Which of these is your question?'), list, el('h2', 'part', 'Closest Provisions'), ...provisions(hits, 'h3'));
-}
-
-function show(slot, { guide, suggestions, hits }, q) {
-  if (guide) return written(slot, guide, hits, q);
-  if (suggestions.length) return choices(slot, suggestions, hits);
-  if (!hits.length) {
-    status.textContent = 'No matching provision.';
-    slot.replaceChildren(el('p', 'lead', 'Nothing here matches. Try the plain words for what happened, such as arrest, bail or statement.'));
-    return;
+  if (suggestions.length) {
+    const list = el('ul', 'choices');
+    list.append(...suggestions.map((title) => {
+      const item = el('li');
+      item.append(button('link', title, () => start(title)));
+      return item;
+    }));
+    return slot.replaceChildren(el('p', '', 'Which of these is your question?'), list, el('h3', 'part', 'Closest Provisions'), ...hits.map(provision));
   }
-  status.textContent = `No written answer. ${count(hits.length)}.`;
-  const lead = el('p', 'lead', `No written answer for this yet. ${hits.length > 1 ? `${count(hits.length)} on arrest and custody, closest first` : `${count(1)} on arrest and custody`}.`);
-  slot.replaceChildren(lead, ...provisions(hits, 'h2'));
+  if (!hits.length) return slot.replaceChildren(el('p', '', 'Nothing here matches. Try the plain words for what happened, such as arrest, bail or statement.'));
+  slot.replaceChildren(el('p', '', 'There is no written answer for this yet. These provisions are the closest.'), ...hits.map(provision));
 }
 
-async function answer(q, slot) {
-  const mine = new AbortController();
-  pending = mine;
-  send.disabled = true;
-  slot.replaceChildren(el('p', 'lead', 'Searching…'));
-  status.textContent = 'Searching…';
-  slot.parentElement.previousElementSibling.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
-  try {
-    const res = await fetch('/api/search', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ q }),
-      signal: mine.signal,
-    });
-    if (!res.ok) throw new Error(String(res.status));
-    show(slot, await res.json(), q);
-  } catch (err) {
-    if (mine.signal.aborted) return;
-    const busy = err instanceof Error && err.message === '429';
-    const lead = el('p', 'lead', busy ? 'Too many questions. Wait a minute and try again.' : 'Search failed. Check your connection and try again.');
-    status.textContent = lead.textContent;
-    lead.append(button('link', 'Try Again', () => answer(q, slot)));
-    slot.replaceChildren(lead);
-  } finally {
-    if (pending === mine) {
-      pending = null;
-      send.disabled = false;
+const FINAL = ['refusal', 'too_large', 'daily_limit'];
+
+// Each exchange is the person's message and the reply, drawn from its state.
+function view(ex) {
+  const you = el('li', 'you');
+  you.append(el('p', 'bubble', ex.q));
+  const bot = el('li', 'bot');
+  const body = el('div', 'reply');
+  body.tabIndex = -1;
+  const row = el('div', 'tools');
+  bot.append(body, row);
+  nodes.set(ex, { you, bot, body, row });
+  return [you, bot];
+}
+
+function paint(ex) {
+  const parts = nodes.get(ex);
+  if (!parts) return;
+  const { body } = parts;
+  if (ex.search) found(body, ex.search, ex.q);
+  else if (ex.reply || ex.error) {
+    if (ex.reply) redraw(ex);
+    else body.replaceChildren();
+    if (ex.error) {
+      const lead = el('p', 'lead', t.failed[ex.error] ?? t.failed.failed);
+      if (ex.error === 'too_large') lead.append(button('link', t.newChat, clear));
+      body.append(lead);
     }
+  } else {
+    const dots = el('div', 'thinking');
+    dots.setAttribute('aria-hidden', 'true');
+    dots.append(el('span'), el('span'), el('span'));
+    body.replaceChildren(dots);
   }
+  tools(ex);
 }
 
-function ask(q) {
-  if (pending) return;
-  document.body.classList.add('started');
-  starters.hidden = true;
-  reset.hidden = false;
-  const asked = el('li', 'msg q');
-  asked.append(el('span', 'mark', 'Q.'), el('p', 'asked', q));
-  const reply = el('li', 'msg a');
-  const slot = el('div');
-  reply.append(el('span', 'mark', 'A.'), slot);
-  log.append(asked, reply);
-  answer(q, slot);
+// Redraws a reply, keeping focus on the citation that had it.
+function redraw(ex) {
+  const at = chipsIn(ex).indexOf(document.activeElement);
+  render(nodes.get(ex).body, ex.reply, ex);
+  if (at >= 0) chipsIn(ex)[at]?.focus({ preventScroll: true });
 }
 
+// Streamed text is drawn at most once a frame.
+let frame = 0;
+const queued = new Set();
+const later = (ex) => {
+  queued.add(ex);
+  frame ||= requestAnimationFrame(() => {
+    frame = 0;
+    for (const each of queued) if (nodes.has(each)) redraw(each);
+    queued.clear();
+  });
+};
+
+function tools(ex) {
+  const { row, body } = nodes.get(ex);
+  const had = row.contains(document.activeElement);
+  const out = [];
+  if (ex.reply && busy?.ex !== ex) {
+    const copy = iconButton('copy', t.copy, async () => {
+      try {
+        await navigator.clipboard.writeText(plain(ex));
+        copy.replaceChildren(icon('check'));
+        say(t.copied);
+        setTimeout(() => copy.replaceChildren(icon('copy')), 1500);
+      } catch {
+        say(t.copyFailed);
+      }
+    });
+    out.push(copy);
+  }
+  const last = ex === exchanges[exchanges.length - 1];
+  const retryable = ex.error ? !FINAL.includes(ex.error) : Boolean(ex.reply || ex.search);
+  if (last && !busy && retryable) out.push(iconButton('retry', t.retry, () => run(ex)));
+  row.replaceChildren(...out);
+  row.hidden = !out.length;
+  if (had && !row.contains(document.activeElement)) body.focus({ preventScroll: true });
+}
+const retools = () => exchanges.forEach((ex) => nodes.has(ex) && tools(ex));
+
+function save() {
+  const done = exchanges.filter((ex) => (ex.reply || ex.search) && !ex.error).map(({ q, reply, law, contacts, search }) => ({ q, reply, law, contacts, search }));
+  remember(sessionStorage, SAVED, done.length ? JSON.stringify(done) : null);
+}
+
+// The message scrolls to the top with room beneath for the reply to grow into.
+function pin(ex) {
+  const { you, bot } = nodes.get(ex);
+  for (const other of log.querySelectorAll('.bot')) other.style.minHeight = '';
+  bot.style.minHeight = `${Math.max(0, thread.clientHeight - you.offsetHeight - 76)}px`;
+  you.scrollIntoView({ block: 'start', behavior: motion() });
+}
+
+const ready = () => {
+  send.disabled = !busy && !input.value.trim();
+};
+function setBusy() {
+  const on = Boolean(busy);
+  send.classList.toggle('busy', on);
+  name(send, on ? t.stop : t.send);
+  ready();
+  retools();
+}
+function empty() {
+  const none = !exchanges.length;
+  document.body.classList.toggle('empty', none);
+  reset.hidden = none;
+  if (ai) input.placeholder = none ? t.describe : t.reply;
+}
 const fit = () => {
   input.style.height = 'auto';
-  input.style.height = `${Math.min(input.scrollHeight + 4, 160)}px`;
+  input.style.height = `${Math.min(input.scrollHeight, 192)}px`;
+  ready();
 };
+
+// A message stopped before any reply is taken back, so it can be edited and sent again.
+function drop(ex) {
+  const parts = nodes.get(ex);
+  parts?.you.remove();
+  parts?.bot.remove();
+  exchanges = exchanges.filter((each) => each !== ex);
+  input.value = ex.q;
+  fit();
+  empty();
+  retools();
+  input.focus();
+}
+
+function start(q) {
+  if (busy) return;
+  const ex = { q, reply: '', law: {}, contacts: {} };
+  const fromStarter = starters.contains(document.activeElement);
+  exchanges.push(ex);
+  log.append(...view(ex));
+  empty();
+  pin(ex);
+  if (!fine.matches) input.blur();
+  // The starter that had focus is hidden now.
+  if (fromStarter) (fine.matches ? input : nodes.get(ex).body).focus({ preventScroll: true });
+  run(ex);
+}
+
+async function run(ex) {
+  if (busy) return;
+  const controller = new AbortController();
+  busy = { controller, ex };
+  Object.assign(ex, { reply: '', error: '', law: {}, contacts: {}, search: undefined });
+  paint(ex);
+  setBusy();
+  say(t.writing);
+  let off = false;
+  try {
+    if (ai) {
+      remember(localStorage, AGREED, 'yes');
+      notice.textContent = t.noticeAi;
+      await chat(ex, controller.signal);
+    } else {
+      await search(ex, controller.signal);
+    }
+    say(t.ready);
+  } catch (err) {
+    const reason = err instanceof Error ? err.message : 'failed';
+    if (controller.signal.aborted) say(t.stopped);
+    else if (reason === 'ai_off') off = true;
+    else {
+      ex.error = Object.hasOwn(t.failed, reason) ? reason : 'failed';
+      // A refused reply is withdrawn, not left half written.
+      if (ex.error === 'refusal') ex.reply = '';
+      say(t.failed[ex.error]);
+    }
+  } finally {
+    busy = null;
+  }
+  setBusy();
+  if (!exchanges.includes(ex)) return;
+  if (off) {
+    useSearch();
+    return run(ex);
+  }
+  if (controller.signal.aborted && !ex.reply.trim()) return drop(ex);
+  paint(ex);
+  save();
+}
+
+const turns = (ex) => {
+  const before = exchanges.slice(0, exchanges.indexOf(ex)).filter((e) => e.reply.trim() && !e.search && !e.error).slice(-KEEP);
+  return [
+    ...before.flatMap((e) => [{ role: 'user', content: e.q }, { role: 'assistant', content: e.reply.slice(0, MAX_REPLY) }]),
+    { role: 'user', content: ex.q },
+  ];
+};
+
+async function chat(ex, signal) {
+  const res = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ consent: true, messages: turns(ex) }),
+    signal,
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(typeof body.error === 'string' ? body.error : 'failed');
+  }
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = '', finished = false;
+  const handle = (event) => {
+    if (event.type === 'law') ex.law[event.provision.ref] = event.provision;
+    else if (event.type === 'contact') ex.contacts[event.ref] = event.contact;
+    else if (event.type === 'text') {
+      ex.reply += event.text;
+      later(ex);
+    } else if (event.type === 'done') finished = true;
+    else if (event.type === 'error') throw new Error(event.error === 'refusal' ? 'refusal' : 'failed');
+  };
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += value;
+    const lines = buffer.split('\n');
+    buffer = lines.pop();
+    for (const line of lines) if (line) handle(JSON.parse(line));
+  }
+  if (!finished || !ex.reply.trim()) throw new Error('failed');
+}
+
+async function search(ex, signal) {
+  const res = await fetch('/api/search', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ q: ex.q.slice(0, MAX_SEARCH) }),
+    signal,
+  });
+  if (!res.ok) throw new Error(res.status === 429 ? 'too_many_requests' : 'failed');
+  ex.search = await res.json();
+}
+
+function clear() {
+  busy?.controller.abort();
+  exchanges = [];
+  log.replaceChildren();
+  remember(sessionStorage, SAVED, null);
+  say('');
+  empty();
+  input.focus();
+}
+
+function examples(list) {
+  starters.replaceChildren(...list.map((text) => {
+    const item = el('li');
+    item.append(button('', text, () => start(text)));
+    return item;
+  }));
+}
+
+// The person's saved pick, else their device's language, else English.
+function chosen() {
+  const saved = recall(localStorage, LANG);
+  if (saved && Object.hasOwn(STRINGS, saved)) return saved;
+  for (const tag of navigator.languages ?? []) {
+    const code = tag.slice(0, 2).toLowerCase();
+    if (Object.hasOwn(STRINGS, code)) return code;
+  }
+  return 'en';
+}
+
+function speak(code) {
+  t = STRINGS[code];
+  document.documentElement.lang = code;
+  document.title = t.title;
+  title.textContent = t.title;
+  hello.textContent = t.hello;
+  $('q-label').textContent = t.message;
+  name(reset, t.newChat);
+  name($('sheet-close'), t.close);
+  starters.setAttribute('aria-label', t.examplesLabel);
+  log.setAttribute('aria-label', t.conversation);
+  langs.setAttribute('aria-label', t.language);
+  for (const each of langs.querySelectorAll('button')) each.setAttribute('aria-pressed', String(each.value === code));
+  if (ai) {
+    notice.textContent = recall(localStorage, AGREED) === 'yes' ? t.noticeAi : t.noticeFirst;
+    examples(t.examples);
+  }
+  empty();
+  setBusy();
+  exchanges.forEach(paint);
+}
+langs.append(...Object.entries(STRINGS).map(([code, words]) => {
+  const pick = button('', words.name, () => {
+    remember(localStorage, LANG, code);
+    speak(code);
+  });
+  pick.lang = code;
+  pick.value = code;
+  return pick;
+}));
+
+function useSearch() {
+  ai = false;
+  langs.hidden = true;
+  speak('en');
+  input.maxLength = MAX_SEARCH;
+  input.placeholder = 'Ask about arrest or bail…';
+  notice.textContent = 'Legal information, not legal advice.';
+  fetch('/api/guides')
+    .then((res) => (res.ok ? res.json() : []))
+    .then((guides) => {
+      const firsts = new Map();
+      for (const guide of guides) if (!firsts.has(guide.topic)) firsts.set(guide.topic, guide.title);
+      examples([...firsts.values()].slice(0, 4));
+    })
+    .catch(() => examples([]));
+}
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (busy) return busy.controller.abort();
   const q = input.value.trim();
-  if (!q || pending) return input.focus();
+  if (!q) return input.focus();
   input.value = '';
   fit();
-  ask(q);
+  start(q);
 });
 input.addEventListener('input', fit);
 input.addEventListener('keydown', (event) => {
-  if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+  if (event.key !== 'Enter' || event.shiftKey || event.isComposing || !fine.matches) return;
   event.preventDefault();
-  form.requestSubmit();
+  if (!busy) form.requestSubmit();
 });
-reset.addEventListener('click', () => {
-  if (pending) pending.abort();
-  pending = null;
-  send.disabled = false;
-  log.replaceChildren();
-  status.textContent = '';
-  document.body.classList.remove('started');
-  starters.hidden = false;
-  reset.hidden = true;
-  input.focus();
-});
+const keys = () => {
+  input.enterKeyHint = fine.matches ? 'send' : 'enter';
+};
+fine.addEventListener('change', keys);
+keys();
+reset.addEventListener('click', clear);
 
-// Home lists every written answer by the problem it covers. Asking still works if this fails.
-fetch('/api/guides')
-  .then((res) => (res.ok ? res.json() : []))
-  .then((guides) => {
-    const topics = new Map();
-    for (const guide of guides) topics.set(guide.topic, [...(topics.get(guide.topic) ?? []), guide.title]);
-    starters.replaceChildren(...[...topics].map(([topic, titles]) => {
-      const group = el('section', 'topic');
-      const questions = el('ul');
-      questions.append(...titles.map((title) => {
-        const item = el('li');
-        item.append(button('link', title, () => ask(title)));
-        return item;
-      }));
-      group.append(el('h2', '', topic), questions);
-      return group;
-    }));
+// A chat from earlier in this tab comes back after a reload.
+try {
+  const saved = JSON.parse(recall(sessionStorage, SAVED) ?? '[]');
+  if (Array.isArray(saved)) {
+    exchanges = saved
+      .filter((ex) => ex && typeof ex.q === 'string' && typeof ex.reply === 'string')
+      .map((ex) => ({ ...ex, law: ex.law ?? {}, contacts: ex.contacts ?? {} }));
+    for (const ex of exchanges) log.append(...view(ex));
+    exchanges.forEach(paint);
+    empty();
+    thread.scrollTop = thread.scrollHeight;
+  }
+} catch {
+  remember(sessionStorage, SAVED, null);
+}
+speak(chosen());
+
+// With a model key on the server the page chats. Without it, or if this fails, it searches.
+fetch('/api/config')
+  .then((res) => (res.ok ? res.json() : { ai: false }))
+  .then((config) => {
+    if (!config.ai) return useSearch();
+    ai = true;
+    input.maxLength = MAX_USER;
+    langs.hidden = false;
+    speak(chosen());
   })
-  .catch(() => {});
+  .catch(useSearch);
