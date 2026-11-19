@@ -98,7 +98,8 @@ test('the demo serves the page and answers a search without taking the question 
 
     const ok = await post(JSON.stringify({ q: 'arrested in place of a suspect' }));
     assert.equal(ok.status, 200);
-    const { hits } = (await ok.json()) as { hits: { ref: string }[] };
+    const { guide, suggestions, hits } = (await ok.json()) as { guide: unknown; suggestions: string[]; hits: { ref: string }[] };
+    assert.deepEqual([guide, suggestions], [null, []]);
     assert.ok(hits.some((h) => h.ref === 'ACJA 2015 s.7'));
 
     assert.equal((await fetch(`${base}/api/search?q=bail`)).status, 405);

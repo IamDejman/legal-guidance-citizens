@@ -1,4 +1,5 @@
 import type { Db } from './db.ts';
+import { expand } from './lexicon.ts';
 
 export interface Hit {
   ref: string;
@@ -17,7 +18,23 @@ export interface SearchOptions {
   scope?: 'live' | 'draft';
 }
 
+type Row = {
+  section_ref: string; heading_path: string; content: string; instrument_title: string;
+  source_url: string | null; reviewed: boolean; rank: number;
+};
+
+const toHit = (r: Row): Hit => ({
+  ref: r.section_ref,
+  heading: r.heading_path.split(' > ').slice(1).join(' > ').replace(/^s\.\S+\s*/, ''),
+  content: r.content,
+  instrument: r.instrument_title,
+  sourceUrl: r.source_url,
+  reviewed: r.reviewed,
+  rank: Number(r.rank),
+});
+
 const MAX_TERMS = 24;
+const MAX_EXPANDED = 40;
 
 /** Words a tsquery can take verbatim. Anything else in the question is dropped, never interpolated. */
 export function queryTerms(question: string): string[] {
@@ -26,20 +43,18 @@ export function queryTerms(question: string): string[] {
 }
 
 /**
- * Lexical retrieval over statute chunks. Any query word may match. Each matched word counts by
+ * Lexical retrieval over statute chunks. The question is widened with the statute words its
+ * everyday and Pidgin words stand for, then any query word may match. Each matched word counts by
  * how rare it is in the corpus and is normalised for provision length (BM25 with binary term
  * frequency, k1 1.2, b 0.75), with a bonus when the word is in the section heading. This is the
  * baseline the embedding retriever has to beat, and what the demo serves.
  */
 export async function search(db: Db, question: string, opts: SearchOptions = {}): Promise<Hit[]> {
-  const terms = queryTerms(question);
+  const terms = expand(queryTerms(question)).slice(0, MAX_EXPANDED);
   if (!terms.length) return [];
   const view = opts.scope === 'live' ? 'live_chunks' : 'draft_chunks';
   const limit = Math.min(Math.max(opts.limit ?? 8, 1), 50);
-  const rows = await db.query<{
-    section_ref: string; heading_path: string; content: string; instrument_title: string;
-    source_url: string | null; reviewed: boolean; rank: number;
-  }>(
+  const rows = await db.query<Row>(
     `with term as materialized (
        select distinct plainto_tsquery('english', t) as q from unnest($1::text[]) as t
      ), hit as materialized (
@@ -62,13 +77,17 @@ export async function search(db: Db, question: string, opts: SearchOptions = {})
      order by scored.rank desc, c.id`,
     [terms, limit],
   );
-  return rows.map((r) => ({
-    ref: r.section_ref,
-    heading: r.heading_path.split(' > ').slice(1).join(' > ').replace(/^s\.\S+\s*/, ''),
-    content: r.content,
-    instrument: r.instrument_title,
-    sourceUrl: r.source_url,
-    reviewed: r.reviewed,
-    rank: Number(r.rank),
-  }));
+  return rows.map(toHit);
+}
+
+/** The provisions with these refs, in the order given. A ref with no text in scope is left out. */
+export async function byRefs(db: Db, refs: string[], scope: SearchOptions['scope'] = 'draft'): Promise<Hit[]> {
+  const view = scope === 'live' ? 'live_chunks' : 'draft_chunks';
+  const rows = await db.query<Row>(
+    `select section_ref, heading_path, content, instrument_title, source_url, reviewed, 0 as rank
+     from ${view} where section_ref = any($1::text[])`,
+    [refs],
+  );
+  const hits = new Map(rows.map((r) => [r.section_ref, toHit(r)]));
+  return [...new Set(refs)].flatMap((ref) => hits.get(ref) ?? []);
 }
