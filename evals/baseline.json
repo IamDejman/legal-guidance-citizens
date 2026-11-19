@@ -1,0 +1,5 @@
+{
+  "recall_at_5": { "en": 0.59, "pcm": 0.56 },
+  "guides": { "right": 34, "wrong": 0 },
+  "matching": { "tuned": { "right": 29, "wrong": 1 }, "held_out": { "right": 17, "wrong": 0 } }
+}

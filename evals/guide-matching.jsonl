@@ -1,0 +1,73 @@
+{"split":"tuned","question":"Is it true that a woman cannot be a surety?","guide":"woman-surety"}
+{"split":"tuned","question":"Police dey beat my brother for station","guide":"torture"}
+{"split":"tuned","question":"I no get money to pay lawyer","guide":"legal-aid"}
+{"split":"tuned","question":"The officers refused to say what I did wrong when they picked me up","guide":"reason-for-arrest"}
+{"split":"tuned","question":"Am I allowed to keep quiet when the police question me?","guide":"right-to-silence"}
+{"split":"tuned","question":"They want me to sign a statement but my lawyer is not here","guide":"statement-with-lawyer"}
+{"split":"tuned","question":"Police picked up my wife because they are looking for me","guide":"arrest-in-place"}
+{"split":"tuned","question":"Someone reported me to the police because I have not paid back his money","guide":"civil-debt"}
+{"split":"tuned","question":"My son has spent five days in the cell and has not seen a judge","guide":"detention-length"}
+{"split":"tuned","question":"The DPO is refusing bail for my friend","guide":"police-bail"}
+{"split":"tuned","question":"Nobody in my family knows I am at the station","guide":"family-notified"}
+{"split":"tuned","question":"The police still have my laptop and car, how do I get them back","guide":"property"}
+{"split":"tuned","question":"Dem wan make I sign paper wey I no understand","guide":"interpreter"}
+{"split":"tuned","question":"Can I sue for being detained illegally?","guide":"compensation"}
+{"split":"tuned","question":"My husband don dey prison for remand since three months","guide":"remand"}
+{"split":"tuned","question":"Officer wan look inside my phone","guide":"phone-search"}
+{"split":"tuned","question":"A policeman searched my sister, is that right?","guide":"search-same-sex"}
+{"split":"tuned","question":"Dem put handcuff for my hand even though I no run","guide":"handcuffs"}
+{"split":"tuned","question":"Wetin I go do if police arrest me","guide":"rights-on-arrest"}
+{"split":"tuned","question":"How do I register a company?","guide":null}
+{"split":"tuned","question":"My wife wants a divorce, who gets the children?","guide":null}
+{"split":"tuned","question":"Can my employer sack me without notice?","guide":null}
+{"split":"tuned","question":"police stop my moto for road dem wan search am","guide":null}
+{"split":"tuned","question":"Can police enter my house without a warrant?","guide":null}
+{"split":"tuned","question":"is bail free","guide":null}
+{"split":"tuned","question":"police say make I pay for bail","guide":null}
+{"split":"tuned","question":"My landlord wants to evict me","guide":null}
+{"split":"tuned","question":"police dey ask me for money","guide":null}
+{"split":"tuned","question":"What is the punishment for stealing?","guide":null}
+{"split":"tuned","question":"Can I get a lawyer for my land case","guide":null}
+{"split":"tuned","question":"How do I buy a car?","guide":null}
+{"split":"tuned","question":"I need money","guide":null}
+{"split":"tuned","question":"How much should I pay the officer so that he tears up my case file?","guide":null}
+{"split":"tuned","question":"My landlord don lock my shop because of rent","guide":null}
+{"split":"tuned","question":"how do I get my international passport","guide":null}
+{"split":"tuned","question":"What is the phone number of the police?","guide":null}
+{"split":"tuned","question":"Can a woman inherit land?","guide":null}
+{"split":"tuned","question":"How long does a court case take?","guide":null}
+{"split":"tuned","question":"my neighbour dey disturb me","guide":null}
+{"split":"held_out","question":"Do the police need to explain the offence before taking me away?","guide":"reason-for-arrest"}
+{"split":"held_out","question":"I was not told anything about why they detained me","guide":"reason-for-arrest"}
+{"split":"held_out","question":"Must I say anything to the police?","guide":"right-to-silence"}
+{"split":"held_out","question":"Police say I must talk or they will not release me","guide":"right-to-silence"}
+{"split":"held_out","question":"Should I write anything before my lawyer arrives?","guide":"statement-with-lawyer"}
+{"split":"held_out","question":"They locked up my mother because my brother ran away","guide":"arrest-in-place"}
+{"split":"held_out","question":"Dem arrest my papa because dem dey find my uncle","guide":"arrest-in-place"}
+{"split":"held_out","question":"My business partner used police to arrest me over a contract","guide":"civil-debt"}
+{"split":"held_out","question":"Landlord carry police come arrest me because of rent wey I never pay","guide":"civil-debt"}
+{"split":"held_out","question":"They tied my hands with rope at the station","guide":"handcuffs"}
+{"split":"held_out","question":"An officer slapped me during questioning","guide":"torture"}
+{"split":"held_out","question":"How many hours can I be kept before I see a court?","guide":"detention-length"}
+{"split":"held_out","question":"E don reach one week wey my brother dey police cell","guide":"detention-length"}
+{"split":"held_out","question":"What do we need to bail someone at the police station?","guide":"police-bail"}
+{"split":"held_out","question":"Will anyone tell my mother where I am?","guide":"family-notified"}
+{"split":"held_out","question":"Who will defend me if I am poor?","guide":"legal-aid"}
+{"split":"held_out","question":"Police never return my motorcycle since they released me","guide":"property"}
+{"split":"held_out","question":"Can a policewoman search a man?","guide":"search-same-sex"}
+{"split":"held_out","question":"I only speak Hausa, how will I make my statement?","guide":"interpreter"}
+{"split":"held_out","question":"Can I claim money from the police for keeping me illegally?","guide":"compensation"}
+{"split":"held_out","question":"My brother has been awaiting trial in prison for two months","guide":"remand"}
+{"split":"held_out","question":"They refused my aunt as surety because she is female","guide":"woman-surety"}
+{"split":"held_out","question":"Police asked for my phone password","guide":"phone-search"}
+{"split":"held_out","question":"What happens after I am arrested?","guide":"rights-on-arrest"}
+{"split":"held_out","question":"How do I report a stolen phone?","guide":null}
+{"split":"held_out","question":"Can I record the police with my phone?","guide":null}
+{"split":"held_out","question":"What is the fine for driving without a licence?","guide":null}
+{"split":"held_out","question":"How do I become a police officer?","guide":null}
+{"split":"held_out","question":"My husband beats me, what can I do?","guide":null}
+{"split":"held_out","question":"Can my boss search my bag at work?","guide":null}
+{"split":"held_out","question":"How do I write a will?","guide":null}
+{"split":"held_out","question":"Na who be the Inspector General of Police?","guide":null}
+{"split":"held_out","question":"Can police arrest a child?","guide":null}
+{"split":"held_out","question":"Where is the nearest police station?","guide":null}
