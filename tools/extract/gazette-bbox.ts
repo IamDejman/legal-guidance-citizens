@@ -6,6 +6,7 @@
 // config.json: { "meta": {...}, "start": "ENACTED by", "end": "SCHEDULES", "firstSection": 1,
 //   "lastSection": 870, "division": regex, "geometry": { "headerY", "rectoBodyX", "versoBodyX",
 //   "rectoMarginX", "versoMarginMaxX", "indentUnit" }, "dropMargin": [regex...], "fixes": [...] }
+// The other keys of Config are options for one gazette's layout, each off unless set.
 // Text is only regrouped. Citation notes in the margin ("Cap. I 24, LFN, 2004.") are dropped from
 // the section heading when they match a dropMargin pattern; nothing is added or retyped.
 
@@ -21,7 +22,7 @@ interface Config {
   division: string;
   /** 1-based PDF pages whose body text is printed mirrored; their glyphs are read right to left. */
   mirroredPages?: number[];
-  geometry: { headerY: number; rectoBodyX: number; versoBodyX: number; rectoMarginX: number; versoMarginMaxX: number; indentUnit: number; mirrorRightX?: number; mirrorMarginMaxX?: number; spaceGap?: number };
+  geometry: { headerY: number; rectoBodyX: number; versoBodyX: number; rectoMarginX: number; versoMarginMaxX: number; indentUnit: number; mirrorRightX?: number; mirrorMarginMaxX?: number; spaceGap?: number; /** Largest gap between two lines of one marginal note, 12.4 when absent. */ noteGap?: number };
   /** A margin line matching one of these starts a citation note, dropped with its wrapped lines. */
   dropMargin?: string[];
   /** A whole marginal note matching one of these ("Second Schedule.") is a cross-reference, not a heading. */
@@ -31,6 +32,27 @@ interface Config {
   /** Text artefacts of the PDF's text layer replaced before parsing (italic letters printed with a gap). */
   textFixes?: { find: string; replace: string; why: string }[];
   fixes?: { find: string; replace: string; why: string }[];
+  /** A Chapter or Part title runs over the lines that follow it: capital lines straight after it are its title, not cross-headings. */
+  divisionWraps?: boolean;
+  /** Body lines break words with a hyphen: join them where the dictionary knows the whole word, keeping hyphenPrefixes. */
+  joinBrokenWords?: boolean;
+  /** Paragraphs that wrap back to the body's left edge: see BuildOptions.dedentAfterStop. */
+  dedentAfterStop?: boolean;
+  /** A lettered label at the left edge after an unfinished line is a wrapped cross-reference too ("section 20 / (j) of this Act"). */
+  letteredWraps?: boolean;
+  /** The naira sign is printed as a struck N, which the text layer gives as a plain N: an N straight before a figure is written ₦, except in a chapter number ("Cap. N107"). */
+  nairaSign?: boolean;
+  /**
+   * Schedules kept after the sections, each from the line that names it ("FOURTH SCHEDULE") to the line that opens the
+   * next one. A schedule is printed across the page with no marginal notes: its paragraphs open on an indented line.
+   */
+  keepSchedules?: { name: string; next: string }[];
+  /** A row that runs the end of one provision into the start of the next ("... of the person. 127. Any person who"): it is split before each text given, which must be found once. */
+  splitRows?: string[];
+  /** Subsections can open at the left edge here: a label there is a wrapped cross-reference only when its text goes on in lower case ("(1) of this section"). */
+  wrapsRunOn?: boolean;
+  /** A body line can take the first words of the note line beside it, leaving the rest as a line of its own: the pieces of one note line are read left to right. */
+  noteLinesAcross?: boolean;
 }
 
 const [htmlPath, configPath, outPath] = process.argv.slice(2);
@@ -68,6 +90,16 @@ interface Frag { x0: number; x1: number; y: number; text: string; words: { x0: n
 const html = await readFile(htmlPath, 'utf8');
 const pages = html.split('<page ').slice(1);
 const lines: LayoutLine[] = [];
+const splits: string[] = [];
+/** Every line below the running head, across the whole page width, for the schedules. */
+const full: { page: number; x0: number; text: string }[] = [];
+// Small capitals come out as "P ART A—C ORPORATE": a lone capital and the rest of its word.
+const clean = (raw: string): string => {
+  let text = raw.replace(/\s+/g, ' ').trim();
+  if (!/[a-z]/.test(text)) text = text.replace(/(^|[ —])([A-Z]) (?=[A-Z]{2})/g, '$1$2');
+  for (const fix of config.textFixes ?? []) text = text.split(fix.find).join(fix.replace);
+  return text;
+};
 const dropRes = (config.dropMargin ?? []).map((r) => new RegExp(r));
 const dropNoteRes = (config.dropNotes ?? []).map((r) => new RegExp(r));
 
@@ -78,6 +110,13 @@ pages.forEach((page, pageIndex) => {
     frags.push({ x0: Number(m[1]), x1: Number(m[3]), y: Number(m[2]), text: words.map((w) => w.t).join(' ').replace(/\s+/g, ' ').trim(), words });
   }
   const head = frags.filter((f) => f.y < g.headerY);
+  let rowY = -Infinity;
+  for (const f of frags.filter((f) => f.y >= g.headerY).sort((a, b) => a.y - b.y || a.x0 - b.x0)) {
+    const row = full.at(-1);
+    if (row && Math.abs(f.y - rowY) < 3) row.text += ' ' + f.text;
+    else full.push({ page: pageIndex, x0: f.x0, text: f.text });
+    rowY = f.y;
+  }
   const mirrored = config.mirroredPages?.includes(pageIndex + 1) ?? false;
   const verso = mirrored || head.some((f) => /^A ?\d+$/.test(f.text) && f.x0 < 200);
   const recto = head.some((f) => /^A ?\d+$/.test(f.text) && f.x0 >= 200);
@@ -115,7 +154,7 @@ pages.forEach((page, pageIndex) => {
     }
   }
   const body = rest.filter((f) => !isMargin(f)).sort((a, b) => a.y - b.y || a.x0 - b.x0);
-  const margin = rest.filter(isMargin).sort((a, b) => a.y - b.y);
+  const margin = rest.filter(isMargin).sort((a, b) => a.y - b.y || (config.noteLinesAcross ? a.x0 - b.x0 : 0));
   const bodyX = verso ? g.versoBodyX : g.rectoBodyX;
 
   const rows: { y: number; parts: Frag[]; note: string[] }[] = [];
@@ -131,7 +170,7 @@ pages.forEach((page, pageIndex) => {
   for (const f of margin) {
     const last = notes.at(-1)?.at(-1);
     // A note ends at a full stop or at a gap wider than the note's own line spacing.
-    if (last && f.y - last.y < 12.4 && !/\.$/.test(last.text)) notes.at(-1)?.push(f);
+    if (last && f.y - last.y < (g.noteGap ?? 12.4) && !/\.$/.test(last.text)) notes.at(-1)?.push(f);
     else notes.push([f]);
   }
   for (const note of notes) {
@@ -155,23 +194,35 @@ pages.forEach((page, pageIndex) => {
 
   for (const r of rows) {
     const parts = r.parts.sort((a, b) => a.x0 - b.x0);
-    let text = parts.map((p) => p.text).join(' ').replace(/\s+/g, ' ');
-    // Small capitals come out as "P ART A—C ORPORATE": a lone capital and the rest of its word.
-    if (!/[a-z]/.test(text)) text = text.replace(/(^|[ —])([A-Z]) (?=[A-Z]{2})/g, '$1$2');
-    for (const fix of config.textFixes ?? []) text = text.split(fix.find).join(fix.replace);
+    const text = clean(parts.map((p) => p.text).join(' '));
     const first = parts[0] as Frag;
     const indent = Math.round((first.ind ?? first.x0 - bodyX) / g.indentUnit);
+    const cut = (config.splitRows ?? []).find((at) => text.indexOf(at) > 0);
+    if (cut) {
+      splits.push(cut);
+      lines.push({ indent, text: text.slice(0, text.indexOf(cut)).trim() });
+      lines.push({ indent: 0, text: text.slice(text.indexOf(cut)), margin: r.note.join(' ') || undefined });
+      continue;
+    }
     lines.push({ indent, text, margin: r.note.join(' ') || undefined });
   }
 });
 
+for (const at of config.splitRows ?? []) {
+  const count = splits.filter((s) => s === at).length;
+  if (count !== 1) throw new Error(`splitRows text must be found once, found ${count}: "${at}"`);
+}
 const from = lines.findIndex((l) => l.text.includes(config.start));
 const to = lines.findIndex((l, i) => i > from && l.text.startsWith(config.end));
 if (from < 0 || to < 0) throw new Error('start or end marker not found');
 const crossHeadings: string[] = [];
+let inTitle = false;
 const body = lines.slice(from + 1, to).filter((l) => {
+  const division = new RegExp(config.division).test(l.text);
+  const title = inTitle && !/[a-z]/.test(l.text) && /[A-Z]/.test(l.text);
+  inTitle = (config.divisionWraps ?? false) && (division || title);
   // Centred small-capital cross-headings sit between sections and belong to none of them.
-  if (/[a-z]/.test(l.text) || new RegExp(config.division).test(l.text) || !/[A-Z]/.test(l.text)) return true;
+  if (/[a-z]/.test(l.text) || division || title || !/[A-Z]/.test(l.text)) return true;
   crossHeadings.push(l.text);
   return false;
 }).map((l) => ({
@@ -186,7 +237,7 @@ const merged: LayoutLine[] = [];
 const wraps: string[] = [];
 for (const l of body) {
   const prev = merged.at(-1);
-  if (prev && /^\(\d+[A-Z]?\)/.test(l.text) && l.indent < 3 && prev.text && !/[.;:—]$/.test(prev.text)) {
+  if (prev && (config.letteredWraps ? /^\((\d+[A-Z]?|[a-z]{1,2})\)/ : /^\(\d+[A-Z]?\)/).test(l.text) && l.indent < 3 && prev.text && !/[.;:—]$/.test(prev.text) && !(config.wrapsRunOn && /^\([^)]*\) [A-Z]/.test(l.text))) {
     wraps.push(`${prev.text.slice(-30)} | ${l.text.slice(0, 30)}`);
     prev.text += ' ' + l.text;
     if (l.margin) prev.margin = [prev.margin, l.margin].filter(Boolean).join(' ');
@@ -196,7 +247,15 @@ for (const l of body) {
 }
 const items = buildItems(
   merged,
-  { firstSection: config.firstSection, division: new RegExp(config.division), dedentBelow: 'label' },
+  {
+    firstSection: config.firstSection,
+    division: new RegExp(config.division),
+    dedentBelow: 'label',
+    dedentAfterStop: config.dedentAfterStop,
+    dehyphenate: config.joinBrokenWords
+      ? (left, right) => ((config.hyphenPrefixes ?? []).includes(left.toLowerCase()) ? null : dehyphenate(left, right))
+      : undefined,
+  },
   warn,
 );
 checkSubsections(items, warn);
@@ -213,6 +272,26 @@ for (const item of sections) {
 }
 
 let out = renderCorpus(config.meta, items);
+for (const kept of config.keepSchedules ?? []) {
+  const rows = full.map((r) => ({ ...r, text: clean(r.text) }));
+  const named = rows.flatMap((r, i) => (r.text === kept.name ? [i] : []));
+  const start = named[0] ?? -1;
+  const stop = rows.findIndex((r, i) => i > start && r.text === kept.next);
+  if (named.length !== 1 || stop < 0) throw new Error(`schedule "${kept.name}" must be named once and be followed by "${kept.next}"`);
+  // Under the name: the sections the schedule serves ("Section 58"), a cross-reference left out like those in the margin.
+  const under = rows.slice(start + 1, stop).filter((r, i) => i > 0 || !/^Sections? \d/.test(r.text));
+  const titled = under.findIndex((r) => /[a-z]/.test(r.text));
+  const text = under.slice(titled);
+  const paragraphs: string[] = [];
+  for (const r of text) {
+    const left = Math.min(...text.filter((o) => o.page === r.page).map((o) => o.x0));
+    if (!paragraphs.length || r.x0 - left >= 2 * g.indentUnit) paragraphs.push(r.text);
+    else paragraphs[paragraphs.length - 1] = joinNote(paragraphs.at(-1) ?? '', r.text);
+  }
+  if (titled < 1 || !paragraphs.length) throw new Error(`schedule "${kept.name}" has no title or no text`);
+  out += [`## ${kept.name}. ${under.slice(0, titled).map((r) => r.text).join(' ')}`, '', ...paragraphs, ''].join('\n');
+}
+if (config.nairaSign) out = out.replace(/(?<!Cap\.? )\bN(?=\d)/g, '₦');
 for (const fix of config.fixes ?? []) {
   const count = out.split(fix.find).length - 1;
   if (count !== 1) throw new Error(`fix must match exactly once, matched ${count}: "${fix.find}"`);

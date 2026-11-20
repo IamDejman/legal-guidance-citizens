@@ -33,6 +33,11 @@ export interface BuildOptions {
   dedentBelow: 'label' | 'text';
   /** The section heading is printed after the number ("33. Right to life") rather than in the margin. */
   headingInline?: boolean;
+  /**
+   * Some paragraphs wrap back to the body's left edge, like closing words: a dedent then closes a
+   * paragraph only where its text has reached a stop (". ; :" or a dash).
+   */
+  dedentAfterStop?: boolean;
   /** Joins a word broken across lines; returns null to keep the hyphen. */
   dehyphenate?: (left: string, right: string) => string | null;
   /** The title is printed on the line under "CHAPTER IV": that line joins the heading after " - ". */
@@ -128,7 +133,7 @@ export function buildItems(lines: LayoutLine[], opts: BuildOptions, warn: (msg: 
     // "(3)" opening a wrapped line is a cross-reference when the line before ends "... subsection".
     const crossRef = last !== undefined && (CROSS_REF_TAIL.test(last) || CROSS_REF_LIST_TAIL.test(last));
     const startsLabel = LABEL.test(text) && !crossRef;
-    const dedent = labelIndent >= 0 && line.indent <= labelIndent - 3;
+    const dedent = labelIndent >= 0 && line.indent <= labelIndent - 3 && (!opts.dedentAfterStop || /([.;:—–]|[^A-Za-z]-)$/.test(last ?? ''));
     const lettered = startsLabel && !/^\(\d/.test(text);
     // Definitions in an interpretation section are unlabelled paragraphs that open with a quote mark
     // ("“", '"', or two single quotes in OCR). The one before ends in punctuation, "; and" or "; or",
