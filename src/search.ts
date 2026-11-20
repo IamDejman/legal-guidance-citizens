@@ -25,7 +25,7 @@ type Row = {
 
 const toHit = (r: Row): Hit => ({
   ref: r.section_ref,
-  heading: r.heading_path.split(' > ').slice(1).join(' > ').replace(/^(?:s\.|para )\S+\s*/, ''),
+  heading: r.heading_path.split(' > ').slice(1).join(' > ').replace(/^(?:(?:s\.|para )\S+|[A-Z][a-z]+ Schedule)\s*/, ''),
   content: r.content,
   instrument: r.instrument_title,
   sourceUrl: r.source_url,

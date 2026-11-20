@@ -64,6 +64,13 @@ test('the citation filter keeps an allowed citation split across any chunk bound
   }
 });
 
+test('the citation filter keeps a schedule cited by name', async () => {
+  const r = await run(['NTA 2025 Fourth Schedule'], 'The first band is taxed at 0% [NTA 2025 Fourth Schedule], not [NTA 2025 Fifth Schedule].');
+  assert.equal(r.out, 'The first band is taxed at 0% [NTA 2025 Fourth Schedule], not.');
+  assert.deepEqual(r.cited, ['NTA 2025 Fourth Schedule']);
+  assert.equal(r.removed, 1);
+});
+
 test('the citation filter drops a citation that is not allowed, with its space', async () => {
   const r = await run([], 'Yes [FAKE 1 s.1].');
   assert.equal(r.out, 'Yes.');

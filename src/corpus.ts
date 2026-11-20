@@ -34,6 +34,9 @@ const REQUIRED = ['slug', 'title', 'ref_prefix', 'kind', 'jurisdiction', 'citati
  *
  * A judgment (`kind: judgment`) holds selected passages instead: `## 37. Speaker` is paragraph 37
  * of the published judgment, cited "<prefix> para 37", and its lines are never split into subsections.
+ *
+ * A schedule kept with its Act is `## FOURTH SCHEDULE. Title`, cited "<prefix> Fourth Schedule". It is stored at
+ * level `part`, holds its own text, and its lines are never split into subsections either.
  */
 export function parseCorpus(raw: string, file = ''): CorpusFile {
   const lines = raw.split('\n');
@@ -91,6 +94,21 @@ export function parseCorpus(raw: string, file = ''): CorpusFile {
     }
 
     if (line.startsWith('## ')) {
+      const schedule = judgment ? null : /^## ([A-Z])([A-Z]+) SCHEDULE\.\s*(.*)$/.exec(line);
+      if (schedule) {
+        const name = `${schedule[1]}${schedule[2]?.toLowerCase()} Schedule`;
+        division = null;
+        section = block = add({
+          level: 'part',
+          number: null,
+          heading: schedule[3] || null,
+          text: '',
+          ref: `${prefix} ${name}`,
+          parentRef: null,
+          headingPath: `${prefix} > ${name} ${schedule[3] ?? ''}`.trim(),
+        });
+        continue;
+      }
       const m = /^## (\d+[A-Z]?)\.\s*(.*)$/.exec(line);
       if (!m) throw new Error(`${file}: bad section heading "${line}"`);
       const at = judgment ? `para ${m[1]}` : `s.${m[1]}`;
@@ -107,7 +125,7 @@ export function parseCorpus(raw: string, file = ''): CorpusFile {
     }
 
     if (!section || !block) throw new Error(`${file}: text outside any section: "${line.slice(0, 60)}"`);
-    const sub = judgment ? null : /^\((\d+[A-Z]?)\)/.exec(line);
+    const sub = section.level === 'section' ? /^\((\d+[A-Z]?)\)/.exec(line) : null;
     const ref = sub ? `${section.ref}(${sub[1]})` : '';
     // A repeated number is a source irregularity, not a new subsection: keep it in the open block.
     if (sub && !refs.has(ref)) {
