@@ -190,3 +190,31 @@ test('with no way to sign in, or nowhere to keep accounts, nobody is asked', asy
     assert.equal((await ask(base, 0, '', {})).status, 200);
   }, { recorder: undefined });
 });
+
+test('a signed-in person can list and open their saved chats, and nobody else can', async () => {
+  await signInApp(async (base, chats, sent) => {
+    assert.equal((await fetch(`${base}/api/chats`)).status, 401);
+    const cookie = await signInByEmail(base, sent);
+    const get = (path: string, as = cookie): Promise<Response> => fetch(`${base}${path}`, { headers: { cookie: as } });
+    assert.deepEqual(await (await get('/api/chats')).json(), { chats: [] });
+
+    for (const seq of [0, 1]) assert.equal((await ask(base, seq, cookie)).status, 200);
+    await saved(chats, 2);
+    await chats.query(`update chat_replies set cited = '["ACJA 2015 s.7", "no such section"]', rating = -1 where seq = 1`);
+    assert.deepEqual(await (await get('/api/chats')).json(), { chats: [{ id: CHAT, title: 'Question 0' }] });
+
+    const { exchanges } = (await (await get(`/api/chats/${CHAT}`)).json()) as { exchanges: { seq: number; q: string; reply: string; rating: number | null; law: Record<string, { heading: string }>; contacts: object }[] };
+    assert.deepEqual(exchanges.map((e) => [e.seq, e.q, e.reply, e.rating, Object.keys(e.law)]), [
+      [0, 'Question 0', 'A reply.', null, []],
+      [1, 'Question 1', 'A reply.', -1, ['ACJA 2015 s.7']],
+    ]);
+    assert.ok(exchanges[1]?.law['ACJA 2015 s.7']?.heading);
+
+    assert.equal((await get('/api/chats/not-a-chat')).status, 404);
+    assert.equal((await get(`/api/chats/${VISITOR}`)).status, 404);
+    await chats.query(`insert into users (email) values ('other@example.com')`);
+    await chats.query(`update chat_replies set user_id = (select id from users where email = 'other@example.com')`);
+    assert.equal((await get(`/api/chats/${CHAT}`)).status, 404, 'a chat of another account');
+    assert.deepEqual(await (await get('/api/chats')).json(), { chats: [] });
+  });
+});

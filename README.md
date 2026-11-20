@@ -91,6 +91,8 @@ With a chats database and a way to sign in set, a visitor gets two complete repl
 
 An account is a verified email address. The browser holds a 90-day session cookie (`HttpOnly`, `SameSite=Lax`), and the database holds only its hash. The privacy page shows the address and deletes the account and its chats.
 
+A signed-in person's chats follow them: the clock button in the header lists their last 30 chats, newest first, and opening one puts it on screen to read or carry on, on any device. `GET /api/chats` and `GET /api/chats/<id>` answer only for the account in the session cookie.
+
 ## How an answer is made
 
 With AI on:
