@@ -157,7 +157,7 @@ test('page events are checked against the list of names and properties, and view
   const { chats, recorder } = await chatsDb();
   try {
     await withApp({ recorder }, async (base) => {
-      assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: false, kept: true });
+      assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: false, kept: true, signIn: [] });
       const send = (events: unknown[], ua = ANDROID): Promise<Response> =>
         postJson(base, '/api/events', { visitor: VISITOR, session: SESSION, lang: 'ha', events }, { 'user-agent': ua });
       assert.equal((await send([{ name: 'view', props: { ai: true, touch: true, utm_source: 'flyer' } }, { name: 'cite', chat: CHAT, props: { ref: 'X', seq: 0 } }])).status, 204);
