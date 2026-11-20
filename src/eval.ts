@@ -16,7 +16,7 @@ export const MATCHING_FILE = fileURLToPath(new URL('../evals/guide-matching.json
 export const EVAL_FILE = fileURLToPath(new URL('../evals/police-interaction.jsonl', import.meta.url));
 /** Yoruba, Igbo and Hausa items, for the model's searches only: plain search cannot read these languages. */
 export const MULTILINGUAL_FILE = fileURLToPath(new URL('../evals/multilingual.jsonl', import.meta.url));
-/** Police law beyond arrest, work, renting and land, family, business, and citizenship: the item's category is its area. */
+/** Police law beyond arrest, work, renting and land, family, business, citizenship, and tax: the item's category is its area. */
 export const AREAS_FILE = fileURLToPath(new URL('../evals/everyday-law.jsonl', import.meta.url));
 /** What the model searched for on each item in the last live run, replayed offline by the gate. */
 export const SEARCHES_FILE = fileURLToPath(new URL('../evals/searches.jsonl', import.meta.url));
