@@ -138,21 +138,11 @@ textarea::placeholder { color: var(--muted); opacity: 1; }
 #send:not(.busy) .halt, #send.busy .go { display: none; }
 .notice { margin: .45rem 0 0; color: var(--muted); font-size: .75rem; line-height: 1.4; text-align: center; text-wrap: balance; }
 
-#starters { display: grid; gap: .5rem; margin-bottom: .75rem; list-style: none; }
-body:not(.empty) #starters { display: none; }
-#starters button {
-  width: 100%; min-height: 2.75rem; padding: .55rem .9rem; border: 1px solid var(--line); border-radius: .9rem;
-  background: var(--raised); color: var(--ink); text-align: left; line-height: 1.35;
-}
-#starters button:hover { background: var(--soft); }
-
-/* On a wide screen the empty page centres the composer, with the examples beneath it. */
+/* On a wide screen the empty page centres the composer. */
 @media (min-width: 44rem) {
   .empty { grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); }
   .empty main { place-items: end center; align-content: end; padding-bottom: 1.75rem; }
   .empty footer { display: flex; flex-direction: column; }
-  .empty #starters { order: 1; grid-template-columns: 1fr 1fr; margin: 1rem 0 0; }
-  .empty .notice { order: 2; }
 }
 
 /* A provision opens beside the reply on a wide screen and from the bottom on a phone. */

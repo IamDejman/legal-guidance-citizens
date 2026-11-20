@@ -74,7 +74,7 @@ With a chats database set, the privacy page linked under the message box tells p
 What is saved:
 
 - **Each reply:** the question with numbers and emails removed, the reply as shown, what the AI searched the law for (numbers and emails removed) and the provisions its searches returned, outcome (done, failed, refusal, stopped), citations removed by the filter, provisions and contacts cited, model, tokens and cost, time to first text and total time, language, and the thumbs up or down. A retry replaces the saved reply and clears its rating.
-- **Page events:** `view` (screen width band, touch, installed app, returning visitor, referring site, `utm_*` tags; operating system, browser family and crawler flag are read from the User-Agent on the server), `language`, `starter`, `cite`, `source`, `contact`, `copy`, `retry`, `stop`, `new_chat`, `error`, `leave` (engaged seconds). The server accepts only these names and properties, each with its type (text, true or false, or a whole number).
+- **Page events:** `view` (screen width band, touch, installed app, returning visitor, referring site, `utm_*` tags; operating system, browser family and crawler flag are read from the User-Agent on the server), `language`, `cite`, `source`, `contact`, `copy`, `retry`, `stop`, `new_chat`, `error`, `leave` (engaged seconds). The server accepts only these names and properties, each with its type (text, true or false, or a whole number).
 - Visitors and sessions are random ids made by the browser. No IP address, name or account is saved.
 - **Turned away:** a request refused by the rate limits or the daily cap is saved as a `limited` event, at most once a minute for each address, route and reason. The address itself is not saved.
 
