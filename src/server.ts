@@ -12,7 +12,7 @@ import { ingestCorpus } from './ingest.ts';
 import { byRefs, instruments, search } from './search.ts';
 import { lawSearch } from './retrieve.ts';
 import { RefusalError, anthropicLlm, resolveModels, type Llm, type Usage } from './models.ts';
-import { buildSystem, citationFilter, contactRef, parseTurns, scrub } from './chat.ts';
+import { buildSystem, citationFilter, contactRef, detailGuard, parseTurns, scrub } from './chat.ts';
 import { card, readContacts, type Contact } from './contacts.ts';
 
 const PUBLIC = new URL('./public/', import.meta.url);
@@ -70,6 +70,8 @@ export interface AppOptions {
   llm?: Llm;
   /** Chat replies one address may ask for per window. */
   chatLimit?: number;
+  /** Replies one address may have in 24 hours, so no one caller uses up the day's replies. */
+  addressDaily?: number;
   /** Chat replies the whole service writes per UTC day, to cap model spend. */
   dailyLimit?: number;
   /** Offices the model may point people to. Defaults to contacts/ng.json. */
@@ -188,6 +190,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
   const index = indexGuides(guides);
   const wait = limiter(opts.limit ?? 30, opts.windowMs ?? 60_000);
   const chatWait = limiter(opts.chatLimit ?? 10, opts.windowMs ?? 60_000);
+  const dayWait = limiter(opts.addressDaily ?? 60, 24 * 60 * 60_000);
   const eventWait = limiter(60, opts.windowMs ?? 60_000);
   // Failed sign-ins only: ten a minute per address, after which the address is shut out until the minute is up.
   const adminWait = limiter(10, opts.windowMs ?? 60_000);
@@ -480,6 +483,10 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
         lastFree = had + 1 >= FREE_REPLIES;
       }
 
+      if (dayWait(caller(req))) {
+        turnedAway(req, { name: 'limited', visitor, chat: chatId, lang, props: { route: 'chat', kind: 'address' } });
+        return json(res, 429, { error: 'address_limit' });
+      }
       const today = new Date().toISOString().slice(0, 10);
       if (daily.day !== today) {
         daily.day = today;
@@ -500,6 +507,8 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
       // The model searches the law as it writes, and may cite only what its searches returned in this reply.
       const law = lawSearch(db);
       const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) }, law);
+      // Addresses and numbers reach the page only on contact cards, whatever the model is talked into writing.
+      const guard = detailGuard();
       res.writeHead(200, { ...HEADERS, 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
       const emit = (event: object): boolean => res.write(`${JSON.stringify(event)}\n`);
       // Each provision or contact goes out just before the first text that cites it, so the page can show it at once.
@@ -523,13 +532,14 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
         emit({ type: 'text', text });
       };
       try {
-        for await (const chunk of llm.stream(system, scrubbed, stop.signal, { tools: [law.tool], usage: (u) => (used = u) })) write(await filter.push(chunk));
-        write(filter.flush());
+        for await (const chunk of llm.stream(system, scrubbed, stop.signal, { tools: [law.tool], usage: (u) => (used = u) })) write(guard.push(await filter.push(chunk)));
+        write(guard.push(filter.flush()) + guard.flush());
         if (stop.signal.aborted) outcome = 'stopped';
         else {
           emit({ type: 'done', removed: filter.removed(), ...(lastFree && { signIn: true }) });
           outcome = 'done';
         }
+        if (guard.removed()) console.log(`chat: removed ${guard.removed()} addresses or numbers the model wrote`);
         if (filter.removed()) console.log(`chat: removed ${filter.removed()} citations not in the sources`);
         for (const c of filter.corrected()) console.log(`chat: cited ${c.to} in place of ${c.from}`);
       } catch (err: unknown) {
@@ -606,6 +616,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     trustProxy: process.env.TRUST_PROXY === '1',
     llm,
     dailyLimit: Number(process.env.CHAT_DAILY_LIMIT) || 500,
+    addressDaily: Number(process.env.CHAT_ADDRESS_DAILY_LIMIT) || 60,
     contacts: readContacts(),
     recorder: chatsDb && dbRecorder(chatsDb),
     adminPassword: process.env.ADMIN_PASSWORD || undefined,

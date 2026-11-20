@@ -49,6 +49,7 @@ export const STRINGS = {
       "bad_code": "That code is wrong or has expired.",
       "too_many_requests": "Too many messages. Wait a minute and try again.",
       "daily_limit": "This service has reached today's limit. Try again tomorrow.",
+      "address_limit": "You have reached today's limit. Try again tomorrow.",
       "refusal": "This can't be answered here. For help, contact the Legal Aid Council of Nigeria or a lawyer.",
       "too_large": "This chat is too long. Start a new chat to keep going.",
       "failed": "Something went wrong. Check your connection and try again."
@@ -101,6 +102,7 @@ export const STRINGS = {
       "bad_code": "That code no correct or e don expire.",
       "too_many_requests": "Message don too much. Wait one minute, try again.",
       "daily_limit": "This service don reach today limit. Try again tomorrow.",
+      "address_limit": "You don reach today limit. Try again tomorrow.",
       "refusal": "We no fit answer this one here. For help, contact Legal Aid Council of Nigeria or lawyer.",
       "too_large": "This chat don too long. Start new chat make you continue.",
       "failed": "Something no work well. Check your network, try again."
@@ -153,6 +155,7 @@ export const STRINGS = {
       "bad_code": "Kóòdù yẹn kò tọ́ tàbí àkókò rẹ̀ ti kọjá.",
       "too_many_requests": "Ìránṣẹ́ pọ̀ jù. Dúró ìṣẹ́jú kan kí o tún gbìyànjú.",
       "daily_limit": "Iṣẹ́ yìí ti dé òpin tí ó lè ṣe lónìí. Tún gbìyànjú lọ́la.",
+      "address_limit": "O ti dé òpin tòní. Tún gbìyànjú lọ́la.",
       "refusal": "A kò lè dáhùn èyí níbí. Fún ìrànlọ́wọ́, kàn sí Legal Aid Council of Nigeria tàbí agbẹjọ́rò.",
       "too_large": "Ìjíròrò yìí ti gùn jù. Bẹ̀rẹ̀ ìjíròrò tuntun kí o lè tẹ̀síwájú.",
       "failed": "Nǹkan kan kò lọ dáadáa. Ṣàyẹ̀wò ìsopọ̀ ayélujára rẹ kí o tún gbìyànjú."
@@ -205,6 +208,7 @@ export const STRINGS = {
       "bad_code": "Koodu ahụ ezighị ezi ma ọ bụ oge ya agwụla.",
       "too_many_requests": "Ozi gị dị ọtụtụ nke ukwuu. Chere nkeji, nwaa ọzọ.",
       "daily_limit": "Ọrụ a ruola oke ya taa. Nwaa ọzọ echi.",
+      "address_limit": "Ị ruola oke nke taa. Nwaa ọzọ echi.",
       "refusal": "Enweghị ike ịza nke a ebe a. Ka e nyere gị aka, kpọtụrụ Legal Aid Council of Nigeria ma ọ bụ onye ọka iwu.",
       "too_large": "Mkparịta ụka a dị ogologo nke ukwuu. Malite mkparịta ụka ọhụrụ ka ị gaa n’ihu.",
       "failed": "Ihe adịghị mma mere. Lelee njikọ ịntanetị gị, nwaa ọzọ."
@@ -257,6 +261,7 @@ export const STRINGS = {
       "bad_code": "Lambar ba daidai ba ce ko lokacinta ya ƙare.",
       "too_many_requests": "Saƙonni sun yi yawa. Ka jira minti ɗaya, sai ka sake gwadawa.",
       "daily_limit": "Wannan sabis ɗin ya kai iyakar yau. Ka sake gwadawa gobe.",
+      "address_limit": "Ka kai iyakar yau. Ka sake gwadawa gobe.",
       "refusal": "Ba za a iya amsa wannan a nan ba. Don taimako, ka tuntuɓi Legal Aid Council of Nigeria ko lauya.",
       "too_large": "Wannan tattaunawar ta yi tsawo. Ka fara sabuwa don ci gaba.",
       "failed": "Wani abu bai tafi daidai ba. Ka duba intanet ɗinka, sai ka sake gwadawa."
