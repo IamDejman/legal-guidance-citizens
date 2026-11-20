@@ -57,11 +57,12 @@ async function until<T>(read: () => Promise<T | undefined>): Promise<T> {
   throw new Error('timed out');
 }
 
-const reply = (text: string[], usage = true): Llm => ({
+const reply = (text: string[], usage = true, search?: unknown): Llm => ({
   model: 'fake-model',
-  async *stream(_system, _turns, _signal, used) {
+  async *stream(_system, _turns, _signal, opts) {
+    if (search) await opts?.tools?.[0]?.run(search);
     for (const piece of text) yield piece;
-    if (usage) used?.({ input: 1000, output: 200, cacheRead: 40000, cacheWrite: 0, cost: 0.005 });
+    if (usage) opts?.usage?.({ input: 1000, output: 200, cacheRead: 40000, cacheWrite: 0, cost: 0.005 });
   },
 });
 
@@ -192,18 +193,23 @@ test('page events are checked against the list of names and properties, and view
 test('a chat reply is saved with its outcome, timing and cost, and can be rated', async () => {
   const { chats, recorder } = await chatsDb();
   try {
-    await withApp({ recorder, llm: reply(['Bail at the station ', 'is free.']) }, async (base) => {
+    const searching = reply(['Bail at the station ', 'is free [ACJA 2015 s.30(1)].'], true, { queries: ['bail at the police station 08031234567'], refs: ['ACJA 2015 s.30'] });
+    await withApp({ recorder, llm: searching }, async (base) => {
       const ask = (seq: number): Promise<Response> =>
         postJson(base, '/api/chat', { consent: true, chat: CHAT, seq, visitor: VISITOR, lang: 'en', messages: [{ role: 'user', content: 'Is bail free? Call 08031234567' }] });
       await (await ask(4)).text();
       // A thumbs up sent the moment the reply ends waits for the save instead of missing it.
       assert.equal((await postJson(base, '/api/feedback', { chat: CHAT, seq: 4, rating: 1, visitor: VISITOR })).status, 204);
       const [row] = await chats.query(
-        'select seq, question, reply, outcome, model, input_tokens, cost_usd, rating, first_text_ms, total_ms from chat_replies',
+        'select seq, question, reply, outcome, model, input_tokens, cost_usd, rating, first_text_ms, total_ms, searches, found, cited from chat_replies',
       );
       assert.equal(row?.seq, 4, 'the number the page gave');
       assert.ok(!String(row?.question).includes('08031234567'), 'numbers are removed before saving');
-      assert.equal(row?.reply, 'Bail at the station is free.');
+      assert.equal(row?.reply, 'Bail at the station is free [ACJA 2015 s.30(1)].');
+      assert.equal((row?.searches as string[]).length, 1);
+      assert.ok(!(row?.searches as string[])[0]?.includes('08031234567'), 'numbers are removed from searches too');
+      assert.ok((row?.found as string[]).includes('ACJA 2015 s.30(1)'), 'what the searches gave is saved');
+      assert.deepEqual(row?.cited, ['ACJA 2015 s.30(1)']);
       assert.equal(row?.outcome, 'done');
       assert.equal(row?.model, 'fake-model');
       assert.equal(row?.input_tokens, 1000);
@@ -247,7 +253,8 @@ test('analytics need a password, shut out repeated wrong ones, and export what i
     });
     await recorder.reply({
       chat: CHAT, seq: 0, visitor: VISITOR, lang: 'yo', question: 'Can police hold him for a week?', reply: 'No.', outcome: 'done', removed: 0,
-      cited: ['CFRN 1999 s.35(5)', 'contact:lac-hq'], model: 'm', tokens: { input: 10, output: 5, cacheRead: 0, cacheWrite: 0, cost: 0.001 },
+      cited: ['CFRN 1999 s.35(5)', 'contact:lac-hq'], searches: ['detention without trial'], found: ['CFRN 1999 s.35(4)', 'CFRN 1999 s.35(5)'],
+      model: 'm', tokens: { input: 10, output: 5, cacheRead: 0, cacheWrite: 0, cost: 0.001 },
       firstTextMs: 500, totalMs: 2000,
     });
     await recorder.events([{ name: 'view', visitor: VISITOR, session: SESSION, props: { ai: true, os: 'Android', browser: 'Chrome', bot: false } }]);
@@ -262,13 +269,16 @@ test('analytics need a password, shut out repeated wrong ones, and export what i
       assert.equal(page.headers.get('x-robots-tag'), 'noindex');
       assert.match(page.headers.get('content-security-policy') ?? '', /frame-ancestors 'none'/);
       const html = await page.text();
-      for (const words of ['Analytics', 'Can police hold him for a week?', 'CFRN 1999 s.35(5)', 'lac-hq', 'Yorùbá', 'Android']) assert.ok(html.includes(words), words);
+      for (const words of ['Analytics', 'Can police hold him for a week?', 'CFRN 1999 s.35(5)', 'lac-hq', 'Yorùbá', 'Android', 'Law searches', 'detention without trial'])
+        assert.ok(html.includes(words), words);
       assert.ok(!/—/.test(html), 'no em dash');
       assert.equal((await fetch(`${base}/admin`, { method: 'POST', headers: basic(PASSWORD) })).status, 405);
 
       const chat = await fetch(`${base}/admin/chats/${CHAT}`, { headers: basic(PASSWORD) });
       assert.equal(chat.status, 200);
-      assert.ok((await chat.text()).includes('No.'));
+      const transcript = await chat.text();
+      assert.ok(transcript.includes('No.'));
+      assert.ok(transcript.includes('<q>detention without trial</q>') && transcript.includes('2 provisions found'));
       assert.equal((await fetch(`${base}/admin/chats/not-a-uuid`, { headers: basic(PASSWORD) })).status, 404);
 
       const exported = await fetch(`${base}/admin/export/chats.jsonl?days=30`, { headers: basic(PASSWORD) });
@@ -276,6 +286,8 @@ test('analytics need a password, shut out repeated wrong ones, and export what i
       const lines = (await exported.text()).split('\n').filter(Boolean).map((l) => JSON.parse(l) as Record<string, unknown>);
       assert.equal(lines.length, 1);
       assert.equal(lines[0]?.question, 'Can police hold him for a week?');
+      assert.deepEqual(lines[0]?.searches, ['detention without trial']);
+      assert.deepEqual(lines[0]?.found, ['CFRN 1999 s.35(4)', 'CFRN 1999 s.35(5)']);
       const events = (await (await fetch(`${base}/admin/export/events.jsonl`, { headers: basic(PASSWORD) })).text()).split('\n').filter(Boolean);
       assert.equal(events.length, 1);
 

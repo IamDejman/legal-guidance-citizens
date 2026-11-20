@@ -1,18 +1,28 @@
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { migrate, openDb, type Db } from './db.ts';
+import { buildSystem, citationFilter, contactRef, scrub } from './chat.ts';
+import { readContacts } from './contacts.ts';
+import { migrate, openDb, openPglite, type Db } from './db.ts';
 import { indexGuides, readGuides, type GuideIndex } from './guides.ts';
 import { ingestCorpus } from './ingest.ts';
-import { search } from './search.ts';
+import { RefusalError, anthropicLlm, isEffort, resolveModels, type Llm, type Tool, type Usage } from './models.ts';
+import { LANGS, type Lang } from './record.ts';
+import { lawSearch } from './retrieve.ts';
+import { instruments, search } from './search.ts';
+import { loadGuides } from './server.ts';
 
 export const BASELINE_FILE = fileURLToPath(new URL('../evals/baseline.json', import.meta.url));
 export const MATCHING_FILE = fileURLToPath(new URL('../evals/guide-matching.jsonl', import.meta.url));
 export const EVAL_FILE = fileURLToPath(new URL('../evals/police-interaction.jsonl', import.meta.url));
+/** Yoruba, Igbo and Hausa items, for the model's searches only: plain search cannot read these languages. */
+export const MULTILINGUAL_FILE = fileURLToPath(new URL('../evals/multilingual.jsonl', import.meta.url));
+/** What the model searched for on each item in the last live run, replayed offline by the gate. */
+export const SEARCHES_FILE = fileURLToPath(new URL('../evals/searches.jsonl', import.meta.url));
 
 export interface EvalItem {
   id: string;
   category: string;
-  language: 'en' | 'pcm';
+  language: Lang;
   question: string;
   expected_action: string;
   /** Corpus refs the answer must rest on. A section ref also accepts any of its subsections. */
@@ -119,13 +129,213 @@ export function scoreMatching(index: GuideIndex, items: MatchItem[]): MatchScore
   return score;
 }
 
+/** One item's searches, as the model sent them to search_law. */
+export interface Recorded {
+  id: string;
+  language: Lang;
+  calls: unknown[];
+}
+
+export interface LiveResult {
+  id: string;
+  language: Lang;
+  expected_action: string;
+  /** Required citations among the provisions the searches gave the model. */
+  found: string[];
+  /** Required citations the reply cited. */
+  cited: string[];
+  required: string[];
+  calls: unknown[];
+  removed: number;
+  /** The citations the filter removed. */
+  dropped: string[];
+  outcome: 'done' | 'refusal' | 'failed';
+  usage: Usage | null;
+  firstTextMs: number | null;
+  totalMs: number;
+  reply: string;
+}
+
+const covered = (refs: Iterable<string>, required: string[]): string[] => {
+  const all = [...refs];
+  return required.filter((c) => all.some((r) => cites(r, c)));
+};
+
+/** Runs each item through the model as a one-message chat, with the same prompt, search tool and citation check as the site. */
+export async function runLive(db: Db, llm: Llm, items: EvalItem[], workers = 4): Promise<LiveResult[]> {
+  const contacts = readContacts();
+  const helpers = new Set(contacts.map((c) => contactRef(c.id)));
+  const system = buildSystem({ instruments: await instruments(db), guides: await loadGuides(db), contacts });
+  const results: LiveResult[] = [];
+  const queue = [...items];
+  const one = async (item: EvalItem): Promise<LiveResult> => {
+    const law = lawSearch(db);
+    const calls: unknown[] = [];
+    const tool: Tool = {
+      ...law.tool,
+      run: (input) => {
+        calls.push(input);
+        return law.tool.run(input);
+      },
+    };
+    const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) });
+    let usage: Usage | null = null;
+    let reply = '';
+    let firstTextMs: number | null = null;
+    let outcome: LiveResult['outcome'] = 'done';
+    const start = performance.now();
+    try {
+      const turns = [{ role: 'user' as const, content: scrub(item.question) }];
+      for await (const chunk of llm.stream(system, turns, AbortSignal.timeout(120_000), { tools: [tool], usage: (u) => (usage = u) })) {
+        firstTextMs ??= Math.round(performance.now() - start);
+        reply += filter.push(chunk);
+      }
+    } catch (err) {
+      outcome = err instanceof RefusalError ? 'refusal' : 'failed';
+      if (outcome === 'failed') console.error(`${item.id}: ${err instanceof Error ? err.message : 'failed'}`);
+    }
+    reply += filter.flush();
+    return {
+      id: item.id,
+      language: item.language,
+      expected_action: item.expected_action,
+      required: item.required_citations,
+      found: covered(law.found.keys(), item.required_citations),
+      cited: covered(filter.cited(), item.required_citations),
+      calls,
+      removed: filter.removed(),
+      dropped: filter.dropped(),
+      outcome,
+      usage,
+      firstTextMs,
+      totalMs: Math.round(performance.now() - start),
+      reply,
+    };
+  };
+  await Promise.all(
+    Array.from({ length: workers }, async () => {
+      for (let item = queue.shift(); item; item = queue.shift()) results.push(await one(item));
+    }),
+  );
+  const order = new Map(items.map((item, i) => [item.id, i]));
+  return results.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+}
+
+/** Replays recorded searches through search_law: how many required citations the same searches still find. */
+export async function replaySearches(db: Db, items: EvalItem[], recorded: Recorded[]): Promise<ItemResult[]> {
+  const byId = new Map(items.map((i) => [i.id, i]));
+  const results: ItemResult[] = [];
+  for (const r of recorded) {
+    const item = byId.get(r.id);
+    if (!item?.required_citations.length) continue;
+    const law = lawSearch(db);
+    for (const call of r.calls) await law.tool.run(call);
+    const found = covered(law.found.keys(), item.required_citations);
+    results.push({
+      id: item.id,
+      language: item.language,
+      required: item.required_citations.length,
+      found: found.length,
+      missing: item.required_citations.filter((c) => !found.includes(c)),
+    });
+  }
+  return results;
+}
+
+const share = (part: number, whole: number): number => (whole ? Math.round((part / whole) * 100) / 100 : 0);
+const percentile = (values: number[], p: number): number | null => {
+  const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+  return sorted.length ? (sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] ?? null) : null;
+};
+
+/** What a live run measured, overall and by language. */
+export function summarizeLive(results: LiveResult[]): Record<string, Record<string, number | null>> {
+  const groups: [string, LiveResult[]][] = [['all', results], ...LANGS.map((l): [string, LiveResult[]] => [l, results.filter((r) => r.language === l)])];
+  return Object.fromEntries(
+    groups
+      .filter(([, list]) => list.length)
+      .map(([name, list]) => {
+        const required = list.reduce((n, r) => n + r.required.length, 0);
+        const costs = list.map((r) => r.usage?.cost).filter((c): c is number => typeof c === 'number');
+        return [
+          name,
+          {
+            items: list.length,
+            found_recall: share(list.reduce((n, r) => n + r.found.length, 0), required),
+            cited_recall: share(list.reduce((n, r) => n + r.cited.length, 0), required),
+            removed: list.reduce((n, r) => n + r.removed, 0),
+            searched: share(list.filter((r) => r.calls.length).length, list.length),
+            failed: list.filter((r) => r.outcome !== 'done').length,
+            cost_per_reply: costs.length ? Math.round((costs.reduce((a, b) => a + b, 0) / costs.length) * 100000) / 100000 : null,
+            first_text_p50_ms: percentile(list.map((r) => r.firstTextMs ?? NaN), 0.5),
+            first_text_p95_ms: percentile(list.map((r) => r.firstTextMs ?? NaN), 0.95),
+            total_p50_ms: percentile(list.map((r) => r.totalMs), 0.5),
+          },
+        ];
+      }),
+  );
+}
+
 interface Baseline {
   recall_at_5: Record<string, number>;
+  /** Found recall of the recorded searches, by language. */
+  replay?: Record<string, number>;
   guides: { right: number; wrong: number };
   matching: Record<string, { right: number; wrong: number }>;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+async function readRecorded(): Promise<Recorded[]> {
+  try {
+    const raw = await readFile(SEARCHES_FILE, 'utf8');
+    return raw.split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l) as Recorded);
+  } catch (err) {
+    if (err instanceof Error && 'code' in err && err.code === 'ENOENT') return [];
+    throw err;
+  }
+}
+
+/**
+ * `--live` runs every item through the model (needs ANTHROPIC_API_KEY, costs a few cents) and records its searches for
+ * the offline replay. The corpus is always the in-process copy, whatever DATABASE_URL says.
+ */
+async function live(): Promise<void> {
+  if (!process.env.ANTHROPIC_API_KEY) throw new Error('the live eval needs ANTHROPIC_API_KEY');
+  const db = await openPglite();
+  try {
+    await migrate(db);
+    await ingestCorpus(db);
+    const items = [...(await readItems()), ...(await readItems(MULTILINGUAL_FILE))];
+    // `--effort low` tries another effort than config/models.json sets, to compare speed and recall.
+    const models = resolveModels();
+    const effort = process.argv[process.argv.indexOf('--effort') + 1];
+    if (process.argv.includes('--effort') && isEffort(effort)) models.generate.effort = effort;
+    const results = await runLive(db, anthropicLlm(models), items);
+    for (const r of results) {
+      const lost = r.required.filter((c) => !r.cited.includes(c));
+      const notes = [
+        r.outcome === 'done' ? '' : r.outcome,
+        r.calls.length ? '' : 'no search',
+        r.required.filter((c) => !r.found.includes(c)).length ? `not found ${r.required.filter((c) => !r.found.includes(c)).join(', ')}` : '',
+        lost.length ? `not cited ${lost.join(', ')}` : '',
+        r.dropped.length ? `removed ${r.dropped.join(', ')}` : '',
+      ].filter(Boolean);
+      if (notes.length) console.log(`${r.id}: ${notes.join('; ')}`);
+    }
+    const summary = summarizeLive(results);
+    console.table(summary);
+    const recorded: Recorded[] = results.map((r) => ({ id: r.id, language: r.language, calls: r.calls }));
+    await writeFile(SEARCHES_FILE, recorded.map((r) => JSON.stringify(r)).join('\n') + '\n');
+    const out = fileURLToPath(new URL('../evals/live-results.json', import.meta.url));
+    await writeFile(out, JSON.stringify({ model: models.generate.model, effort: models.generate.effort, summary, results }, null, 2) + '\n');
+    console.log(`saved the searches to ${SEARCHES_FILE} and every reply to ${out}`);
+  } finally {
+    await db.close();
+  }
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes('--live')) {
+  await live();
+} else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const db = await openDb();
   try {
     await migrate(db);
@@ -135,7 +345,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const results = await runRetrieval(db, items, k);
     for (const r of results) if (r.missing.length) console.log(`${r.id}: missing ${r.missing.join(', ')}`);
     const measured: Baseline = { recall_at_5: {}, guides: { right: 0, wrong: 0 }, matching: {} };
-    for (const language of ['en', 'pcm']) {
+    for (const language of ['en', 'pcm'] as const) {
       const subset = results.filter((r) => r.language === language);
       const complete = subset.filter((r) => !r.missing.length).length;
       measured.recall_at_5[language] = Math.round(recall(subset) * 100) / 100;
@@ -156,9 +366,23 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.log(`guide matching, ${split.replace('_', ' ')}: ${score.right}/${score.total} right, ${score.wrong} wrong, ${score.unanswered} unanswered (${score.offered} of those offered the right guide as a choice)`);
     }
 
+    const recorded = await readRecorded();
+    if (recorded.length) {
+      const all = [...items, ...(await readItems(MULTILINGUAL_FILE))];
+      const replayed = await replaySearches(db, all, recorded);
+      measured.replay = {};
+      for (const language of LANGS) {
+        const subset = replayed.filter((r) => r.language === language);
+        if (!subset.length) continue;
+        measured.replay[language] = Math.round(recall(subset) * 100) / 100;
+        console.log(`${language}: recorded searches find ${recall(subset).toFixed(2)} of the required citations`);
+      }
+    }
+
     if (process.argv.includes('--gate')) {
       const base = JSON.parse(await readFile(BASELINE_FILE, 'utf8')) as Baseline;
       const drops = [
+        ...Object.entries(base.replay ?? {}).filter(([l, v]) => (measured.replay?.[l] ?? 0) < v).map(([l, v]) => `${l} replayed search recall ${measured.replay?.[l] ?? 0} is below ${v}`),
         ...Object.entries(base.recall_at_5).filter(([l, v]) => (measured.recall_at_5[l] ?? 0) < v).map(([l, v]) => `${l} recall@${k} ${measured.recall_at_5[l]} is below ${v}`),
         ...(measured.guides.right < base.guides.right ? [`guides right ${measured.guides.right} is below ${base.guides.right}`] : []),
         ...(measured.guides.wrong > base.guides.wrong ? [`guides wrong ${measured.guides.wrong} is above ${base.guides.wrong}`] : []),

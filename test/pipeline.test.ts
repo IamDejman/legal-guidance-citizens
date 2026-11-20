@@ -5,7 +5,7 @@ import { migrate, openPglite, type Db } from '../src/db.ts';
 import { parseCorpus, readCorpus } from '../src/corpus.ts';
 import { ingestCorpus, ingestFile } from '../src/ingest.ts';
 import { queryTerms, search } from '../src/search.ts';
-import { cites, readItems, recall, runRetrieval } from '../src/eval.ts';
+import { MULTILINGUAL_FILE, cites, readItems, recall, replaySearches, runRetrieval } from '../src/eval.ts';
 import { createApp } from '../src/server.ts';
 import { SAMPLE } from './sample.ts';
 
@@ -84,6 +84,21 @@ test('every evaluation item is well formed and cites provisions that exist', asy
   }
   const results = await runRetrieval(db, items);
   assert.ok(recall(results) > 0 && recall(results) <= 1);
+
+  const others = await readItems(MULTILINGUAL_FILE);
+  assert.deepEqual([...new Set(others.map((i) => i.language))], ['yo', 'ig', 'ha']);
+  assert.equal(new Set([...items, ...others].map((i) => i.id)).size, items.length + others.length);
+  for (const item of others) {
+    assert.ok(item.question && item.reference_answer && item.expected_action && !item.approved, item.id);
+    for (const c of item.required_citations) assert.ok([...refs].some((r) => cites(r, c)), `${item.id}: ${c} is not in the corpus`);
+  }
+});
+
+test('recorded searches replay through search_law and count the required citations they find', async () => {
+  const items = await readItems();
+  const [replayed] = await replaySearches(db, items, [{ id: 'detention-length-en', language: 'en', calls: [{ queries: ['brought before a court within a reasonable time'] }, { queries: ['x'], refs: ['CFRN 1999 s.35'] }] }]);
+  assert.deepEqual(replayed, { id: 'detention-length-en', language: 'en', required: 2, found: 2, missing: [] });
+  assert.deepEqual(await replaySearches(db, items, [{ id: 'nope', language: 'en', calls: [] }]), []);
 });
 
 test('the demo serves the page and answers a search without taking the question in the URL', async () => {

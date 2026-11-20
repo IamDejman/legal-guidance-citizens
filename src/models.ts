@@ -12,16 +12,35 @@ export interface Turn { role: 'user' | 'assistant'; content: string }
 /** Tokens one reply used. `cost` is in US dollars, when the model's prices are known. */
 export interface Usage { input: number; output: number; cacheRead: number; cacheWrite: number; cost: number | null }
 
+/** A tool the model may call while it writes a reply. */
+export interface Tool {
+  name: string;
+  description: string;
+  /** JSON Schema for the input. */
+  schema: Record<string, unknown>;
+  /** Runs one call. The text goes back to the model; `error` marks a call it should correct. */
+  run(input: unknown): Promise<{ text: string; error?: boolean }>;
+}
+
+export interface StreamOptions {
+  tools?: Tool[];
+  /** Called once with the tokens of every model call the reply took. */
+  usage?: (used: Usage) => void;
+}
+
 /** A model that streams reply text. The chat route talks only to this, so tests need no network. */
 export interface Llm {
   /** The model's name, as recorded with each saved reply. */
   readonly model: string;
   /**
-   * Reply text as it is written. Throws RefusalError when the model declines. Stops when `signal` aborts. Calls
-   * `usage` once the reply is finished.
+   * Reply text as it is written. The model may call `tools` before or while it writes. Throws RefusalError when the
+   * model declines. Stops when `signal` aborts.
    */
-  stream(system: string, turns: Turn[], signal: AbortSignal, usage?: (used: Usage) => void): AsyncIterable<string>;
+  stream(system: string, turns: Turn[], signal: AbortSignal, opts?: StreamOptions): AsyncIterable<string>;
 }
+
+/** Rounds of tool calls a reply may take before the model has to answer with what it has. */
+export const TOOL_ROUNDS = 2;
 
 /** What a reply cost, from its tokens. */
 export function priced(tokens: Omit<Usage, 'cost'>, prices?: Prices): Usage {
@@ -31,6 +50,15 @@ export function priced(tokens: Omit<Usage, 'cost'>, prices?: Prices): Usage {
   const cost = (tokens.input * rate.input + tokens.output * rate.output + tokens.cacheRead * rate.cacheRead + tokens.cacheWrite * rate.cacheWrite) / 1e6;
   return { ...tokens, cost };
 }
+
+/** Two usages added together. The cost is known only when both are. */
+export const addUsage = (a: Usage, b: Usage): Usage => ({
+  input: a.input + b.input,
+  output: a.output + b.output,
+  cacheRead: a.cacheRead + b.cacheRead,
+  cacheWrite: a.cacheWrite + b.cacheWrite,
+  cost: a.cost === null || b.cost === null ? null : a.cost + b.cost,
+});
 
 const isPrice = (value: unknown): value is Price =>
   typeof value === 'object' && value !== null && ['input', 'output', 'cacheRead', 'cacheWrite'].every((k) => typeof (value as Record<string, unknown>)[k] === 'number');
@@ -43,7 +71,7 @@ const readPrices = (value: unknown): Prices | undefined => {
 export class RefusalError extends Error {}
 
 const EFFORTS: readonly string[] = ['low', 'medium', 'high', 'xhigh', 'max'];
-const isEffort = (value: unknown): value is Effort => typeof value === 'string' && EFFORTS.includes(value);
+export const isEffort = (value: unknown): value is Effort => typeof value === 'string' && EFFORTS.includes(value);
 
 /** The model for each stage, from config/models.json. MODEL_GENERATE (`provider:model`) overrides the generate stage. */
 export function resolveModels(env: NodeJS.ProcessEnv = process.env, file: URL = new URL('../config/models.json', import.meta.url)): Models {
@@ -73,30 +101,75 @@ export function anthropicLlm(models: Models, client: Anthropic = new Anthropic({
   const { model, effort, prices } = models.generate;
   return {
     model,
-    async *stream(system, turns, signal, usage) {
-      // The system prompt holds the whole corpus and never changes between requests, so it is cached for an hour.
-      const stream = client.messages.stream(
-        {
-          model,
-          max_tokens: 8000,
-          system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral', ttl: '1h' } }],
-          messages: turns,
-          output_config: { effort },
-        },
-        { signal },
-      );
-      for await (const event of stream) {
-        if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') yield event.delta.text;
+    async *stream(system, turns, signal, opts = {}) {
+      const tools = opts.tools ?? [];
+      const messages: Anthropic.MessageParam[] = turns.map((t) => ({ role: t.role, content: t.content }));
+      let used: Usage | null = null;
+      let wrote = false;
+      // Rounds already paid for are reported even when a later one fails or the person stops the reply.
+      try {
+        for (let round = 0; ; round += 1) {
+          // The rules, notes and contacts, with the tools ahead of them, never change between requests, so they are
+          // cached for an hour. On the last round the model has to answer with what it has found.
+          const stream = client.messages.stream(
+            {
+              model,
+              max_tokens: 8000,
+              system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral', ttl: '1h' } }],
+              messages,
+              output_config: { effort },
+              ...(tools.length && {
+                tools: tools.map((t) => ({ name: t.name, description: t.description, input_schema: t.schema as Anthropic.Tool.InputSchema })),
+                tool_choice: round < TOOL_ROUNDS ? { type: 'auto' as const } : { type: 'none' as const },
+              }),
+            },
+            { signal },
+          );
+          // Text from a later round starts a new paragraph.
+          let gap = wrote;
+          for await (const event of stream) {
+            if (event.type !== 'content_block_delta' || event.delta.type !== 'text_delta' || !event.delta.text) continue;
+            if (gap) {
+              yield '\n\n';
+              gap = false;
+            }
+            wrote = true;
+            yield event.delta.text;
+          }
+          const final = await stream.finalMessage();
+          const u = final.usage;
+          const step = priced(
+            { input: u.input_tokens, output: u.output_tokens, cacheRead: u.cache_read_input_tokens ?? 0, cacheWrite: u.cache_creation_input_tokens ?? 0 },
+            prices,
+          );
+          used = used ? addUsage(used, step) : step;
+          const calls = final.content.filter((b): b is Anthropic.ToolUseBlock => b.type === 'tool_use');
+          if (final.stop_reason === 'refusal') throw new RefusalError('refused');
+          // A reply cut off by the length limit is not a finished answer.
+          if (final.stop_reason === 'max_tokens' || final.stop_reason === 'model_context_window_exceeded') {
+            throw new Error(`reply cut off: ${final.stop_reason}`);
+          }
+          if (final.stop_reason !== 'tool_use' || !calls.length || signal.aborted) return;
+          // Thinking and tool calls go back exactly as they came, followed by one result for each call. Calls run one
+          // at a time, so each sees what the ones before it gave, and a failed call is an error result, not a failed reply.
+          messages.push({ role: 'assistant', content: final.content });
+          const results: Anthropic.ToolResultBlockParam[] = [];
+          for (const call of calls) {
+            const tool = tools.find((t) => t.name === call.name);
+            let out: Awaited<ReturnType<Tool['run']>>;
+            try {
+              out = tool ? await tool.run(call.input) : { text: `There is no tool named ${call.name}.`, error: true };
+            } catch (err) {
+              console.error(`tool ${call.name} failed: ${err instanceof Error ? err.name : 'unknown'}`);
+              out = { text: 'The tool failed. Try again, or answer without it.', error: true };
+            }
+            results.push({ type: 'tool_result', tool_use_id: call.id, content: out.text, ...(out.error && { is_error: true }) });
+          }
+          messages.push({ role: 'user', content: results });
+        }
+      } finally {
+        if (used) opts.usage?.(used);
       }
-      const final = await stream.finalMessage();
-      const used = final.usage;
-      usage?.(
-        priced(
-          { input: used.input_tokens, output: used.output_tokens, cacheRead: used.cache_read_input_tokens ?? 0, cacheWrite: used.cache_creation_input_tokens ?? 0 },
-          prices,
-        ),
-      );
-      if (final.stop_reason === 'refusal') throw new RefusalError('refused');
     },
   };
 }

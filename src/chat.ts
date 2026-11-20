@@ -46,28 +46,42 @@ const splitRefs = (inner: string): string[] => inner.split(/\s*[;,]\s*/).map((pa
 const plain = (text: string): string => text.replaceAll(EM_DASH, ' - ');
 
 /**
- * Streams model text through and keeps only citations in `allowed`. A bracket is held until it
- * closes, so a citation split across chunks is judged whole.
+ * Streams model text through and keeps only citations in `allowed`, which may grow while the reply is written. A
+ * bracket is held until it closes, so a citation split across chunks is judged whole.
  */
-export function citationFilter(allowed: Set<string>): {
+export function citationFilter(allowed: { has(ref: string): boolean }): {
   push(chunk: string): string;
   flush(): string;
   removed(): number;
+  /** The citations removed, as written. */
+  dropped(): string[];
   cited(): string[];
 } {
   let held: string | null = null;
   // A space seen directly before a possible bracket, not yet written.
   let space = false;
-  let dropped = 0;
+  const dropped: string[] = [];
   const cited: string[] = [];
 
+  // A paragraph inside a provision that is allowed, such as s.35(1)(c) inside s.35(1), cites that provision.
+  const nearest = (ref: string): string | null => {
+    let r = ref;
+    while (!allowed.has(r)) {
+      const up = r.replace(/\([^()]*\)$/, '');
+      if (up === r) return null;
+      r = up;
+    }
+    return r;
+  };
   const close = (inner: string): string => {
     const kept: string[] = [];
     for (const part of splitRefs(inner)) {
-      if (allowed.has(part)) {
-        kept.push(`[${part}]`);
-        if (!cited.includes(part)) cited.push(part);
-      } else dropped += 1;
+      const ref = nearest(part);
+      if (ref === null) dropped.push(part);
+      else if (!kept.includes(`[${ref}]`)) {
+        kept.push(`[${ref}]`);
+        if (!cited.includes(ref)) cited.push(ref);
+      }
     }
     return kept.length ? (space ? ' ' : '') + kept.join(' ') : '';
   };
@@ -83,7 +97,13 @@ export function citationFilter(allowed: Set<string>): {
       let out = '';
       for (const ch of chunk) {
         if (held !== null) {
-          if (ch === ']') {
+          if (ch === '[') {
+            // A bracket inside a bracket starts again there, so the inner one is judged as a citation.
+            const trail = held.endsWith(' ');
+            out += giveUp(`[${trail ? held.slice(0, -1) : held}`);
+            held = '';
+            space = trail;
+          } else if (ch === ']') {
             out += close(held);
             held = null;
             space = false;
@@ -98,6 +118,9 @@ export function citationFilter(allowed: Set<string>): {
           held = '';
           continue;
         }
+        // Only a judged citation closes a bracket, so a bracket given up earlier can never be closed around an
+        // unchecked ref.
+        if (ch === ']') continue;
         if (space) {
           out += ' ';
           space = false;
@@ -110,7 +133,8 @@ export function citationFilter(allowed: Set<string>): {
     flush() {
       return held !== null ? giveUp(`[${held}`) : giveUp('');
     },
-    removed: () => dropped,
+    removed: () => dropped.length,
+    dropped: () => [...dropped],
     cited: () => [...cited],
   };
 }
@@ -129,13 +153,15 @@ How you write:
 - Never use the em dash character.
 
 What you say about the law:
-- The provisions in <law> are the only law you know. State a legal rule only when a provision there supports it. If <law> does not cover the question, say so plainly and suggest the Legal Aid Council or a lawyer.
-- After a sentence that states the law, cite its provision in square brackets with the exact ref, for example [ACJA 2015 s.2(1)]. One ref per bracket, at most two citations per sentence. Use square brackets for nothing else.
+- You find the law with the search_law tool. It holds this Nigerian law: {{INSTRUMENTS}}.
+- Before you state any legal rule, search for it, even if an earlier reply already covered it: you know only what your searches in this reply return. Search in English with the words a statute would use, such as "arrest without warrant" or "bail at police station", whatever language the person writes in. Put several short queries in one call, and search again only if the results miss something you need. Do not write anything before you search. A greeting, or a message with no question about the law, needs no search.
+- The provisions your searches return are the only law you know. State a legal rule only when one of them supports it. If they do not cover the question, say so plainly and suggest the Legal Aid Council or a lawyer.
+- After a sentence that states the law, cite its provision in square brackets with the exact ref the search gave, for example [ACJA 2015 s.6(1)]. One ref per bracket, at most two citations per sentence. Use square brackets for nothing else.
 - In your sentences, write the names of laws in full: "the Administration of Criminal Justice Act 2015" and "the Constitution of the Federal Republic of Nigeria 1999". After the first mention, "the Act" or "the Constitution" is fine. Never write ACJA or CFRN outside the brackets. Do not repeat section numbers in sentences; the citation shows them.
-- The Constitution applies everywhere in Nigeria. The Administration of Criminal Justice Act 2015 applies to federal offences and to offences in the Federal Capital Territory [ACJA 2015 s.2(1)]; most states have their own similar law. Say so when it matters to the answer.
+- The Constitution applies everywhere in Nigeria. The Administration of Criminal Justice Act 2015 applies to federal offences and to offences in the Federal Capital Territory; most states have their own similar law. Say so when it matters to the answer.
 - You may add practical tips without a citation, such as staying calm, noting the officers' names and station, or asking for a lawyer. Never present a tip as law.
 - Never predict how a case will end, and never tell someone how to plead.
-- <notes> are plain-language summaries written for this service. Where a note and <law> differ, follow <law>. Never cite a note.
+- <notes> are plain-language summaries written for this service, to help you understand situations and know what to search for. Where a note and the law differ, follow the law. Never cite a note.
 
 Contacts:
 - To give a contact, put its marker on a line by itself, for example [contact:lac-lagos]. The page shows the address, phone numbers and email. Never write phone numbers, email addresses or web addresses yourself.
@@ -156,22 +182,29 @@ export const actName = (title: string): string => title.replace(/,\s*(\d{4})$/, 
 /** The citation a contact marker stands for in a reply. */
 export const contactRef = (id: string): string => `contact:${id}`;
 
-/**
- * The rules, then every provision, the guides as notes and the contacts, as one system prompt. It is the same for
- * every conversation, so the model provider can cache it.
- */
-export function buildSystem(sources: { provisions: Hit[]; guides: Guide[]; contacts: Contact[] }): string {
+/** Provisions as the model reads them: grouped by act, each under its exact citation and heading. */
+export function renderLaw(provisions: Hit[]): string {
   const acts = new Map<string, Hit[]>();
-  for (const p of sources.provisions) acts.set(p.instrument, [...(acts.get(p.instrument) ?? []), p]);
-  const law = [...acts].map(([title, provisions]) => {
-    let heading = '';
-    const lines = provisions.map((p) => {
-      const head = p.heading && p.heading !== heading ? ` ${body(p.heading)}` : '';
-      heading = p.heading;
-      return `[${body(p.ref)}]${head}\n${body(p.content)}`;
-    });
-    return `<act name="${attr(actName(title))}">\n${lines.join('\n\n')}\n</act>`;
-  });
+  for (const p of provisions) acts.set(p.instrument, [...(acts.get(p.instrument) ?? []), p]);
+  return [...acts]
+    .map(([title, list]) => {
+      let heading = '';
+      const lines = list.map((p) => {
+        const head = p.heading && p.heading !== heading ? ` ${body(p.heading)}` : '';
+        heading = p.heading;
+        return `[${body(p.ref)}]${head}\n${body(p.content)}`;
+      });
+      return `<act name="${attr(actName(title))}">\n${lines.join('\n\n')}\n</act>`;
+    })
+    .join('\n');
+}
+
+/**
+ * The rules, the guides as notes and the contacts, as one system prompt. The law itself comes from searches. It is
+ * the same for every conversation, so the model provider can cache it.
+ */
+export function buildSystem(sources: { instruments: { title: string; prefix: string }[]; guides: Guide[]; contacts: Contact[] }): string {
+  const held = sources.instruments.map((i) => `the ${actName(i.title)}, cited ${i.prefix}`).join('; ') || 'none yet';
   const notes = sources.guides.map((g) => {
     const lines = [`<note title="${attr(g.title)}">`, body(g.answer)];
     if (g.conditions.length) lines.push('Conditions:', ...g.conditions.map((c) => `- ${body(c)}`));
@@ -181,8 +214,7 @@ export function buildSystem(sources: { provisions: Hit[]; guides: Guide[]; conta
   });
   const contacts = sources.contacts.map((c) => `[${contactRef(c.id)}] ${body(c.name)} (${body(c.state)}). ${body(c.for)}`);
   return [
-    RULES,
-    `<law>\n${law.join('\n')}\n</law>`,
+    RULES.replace('{{INSTRUMENTS}}', body(held)),
     `<notes>\n${notes.join('\n')}\n</notes>`,
     `<contacts>\n${contacts.join('\n')}\n</contacts>`,
   ].join('\n\n');
