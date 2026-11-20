@@ -32,5 +32,12 @@
   "firstSection": 1,
   "lastSection": 52,
   "headingWrap": true,
-  "partContinue": "^\\s*and rights of occupiers\\s*$"
+  "partContinue": "^\\s*and rights of occupiers\\s*$",
+  "fixes": [
+    {
+      "find": "improvement or corps thereon",
+      "replace": "improvement or crops thereon",
+      "why": "s.29(6)(b): the source page itself prints \"corps\"; the subsections around it print \"crops\", the only word it can be. This corrects the source copy, not an extraction error"
+    }
+  ]
 }

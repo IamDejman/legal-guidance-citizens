@@ -3241,6 +3241,21 @@
       "find": "Regulation 24 (I) and (2)",
       "replace": "Regulation 24 (1) and (2)",
       "why": "the page prints the figure 1"
+    },
+    {
+      "find": "recruit cons tables into",
+      "replace": "recruit constables into",
+      "why": "s.18(5): the scan spaces letters unevenly; one word on the page"
+    },
+    {
+      "find": "Policing Committtee.",
+      "replace": "Policing Committee.",
+      "why": "s.116(2): the scan itself prints \"Committtee\", with three t's. This corrects the printed copy, not a reading error: checked against the page image"
+    },
+    {
+      "find": "any given tine hold",
+      "replace": "any given time hold",
+      "why": "s.121(3): a blot sits on the m in the scan and it reads as \"tine\"; the page prints \"time\""
     }
   ]
 }

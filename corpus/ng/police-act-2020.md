@@ -197,7 +197,7 @@ A person appointed as a member of the Police Force shall, prior to the commencem
 (e) the Commandant of Police Academy Wudil, Kano ;
 (f) a representative each of the Police Colleges ; and
 (g) the officer in-charge of the legal section of the Nigeria Police Force.
-(5) The recruitment of recruit cons tables into the Nigeria Police Force shall be of national spread across each State of the Federation.
+(5) The recruitment of recruit constables into the Nigeria Police Force shall be of national spread across each State of the Federation.
 (6) The members of the Police Recruitment Committee shall have power to delegate officers, not below the rank of Chief Superintendent of Police, to represent them at any meeting or recruitment exercise.
 (7) The decision of the Police Recruitment Committee is final on any matter concerning the recruitment of recruit constables into the Nigeria Police Force.
 (8) Every police officer shall, on recruitment or appointment, serve in the Nigeria Police Force for a period of 35 years or until he attains the age of 60 years, whichever is earlier.
@@ -1112,7 +1112,7 @@ Provided that a special constable appointed in respect of a police area within t
 (c) promote co-operation between the Police and the community in fulfilling the needs of the community regarding policing ;
 (d) improve the police service to the community ; and
 (e) improve transparency and accountability in the provision of police services to the community.
-(2) This section does not prevent police liaison with the community by means other than Policing Committee, Sub-Policing Committee and Divisional Policing Committtee.
+(2) This section does not prevent police liaison with the community by means other than Policing Committee, Sub-Policing Committee and Divisional Policing Committee.
 
 ## 117. Duties of community policing officers
 
@@ -1168,7 +1168,7 @@ A State Community Policing Committee or Divisional Community Policing Sub-Commit
 (d) in the case of men, has at least 86.36 centimetres chest measurement when fully expanded ;
 (e) is of good character and physically fit ; and
 (f) has signified his willingness to serve as a traffic warden.
-(3) The Police Service Commission on the recommendation of the Inspector-General of Police shall from time to time by notice published in the Federal Government Gazette, fix the maximum number of persons who may at any given tine hold office under this section; and a person shall not be enlisted as a traffic warden if his enlistment would cause the number for the time being so fixed to be exceeded.
+(3) The Police Service Commission on the recommendation of the Inspector-General of Police shall from time to time by notice published in the Federal Government Gazette, fix the maximum number of persons who may at any given time hold office under this section; and a person shall not be enlisted as a traffic warden if his enlistment would cause the number for the time being so fixed to be exceeded.
 (4) The Inspector-General of Police may—
 (a) from time to time with the approval of the Police Service Commission, fix the maximum number of traffic wardens who may, at any time hold appointments in any State ;
 (b) at his own discretion, fix the maximum number of traffic wardens who may, at any time, hold any particular rank in the Warden Service in any State ; and

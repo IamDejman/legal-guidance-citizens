@@ -597,7 +597,7 @@ then, until her absence has exceeded such a period (if any) as may be prescribed
 ## 56. Underground work
 
 (1) Subject to subsection (2) of this section, no woman shall be employed on underground work in any mine.
-(2) Subjection (1) of this section shall not apply to-
+(2) Subsection (1) of this section shall not apply to-
 (a) women holding positions of management who do not perform manual labour; or
 (b) women employed in health and welfare services; or
 (c) women who in course of their studies spend a period of training in underground parts of a mine; or
@@ -698,7 +698,7 @@ The Minister may make regulations providing for-
 
 ## 66. Labour health areas
 
-Where the Minister is satisfied that an industrial or agricultural undertaking is situated in an area which, having regard to the exiting medical and health conditions and facilities, water supplies and communications, is remote and isolated, he may by order declare the area a labour health area; and, during the period of employment of any worker in a labour health area, the employer shall provide such facilities and make such arrangements as may be specified by regulations made under section 67 of this Act, and shall otherwise comply with the requirements of any such regulations.
+Where the Minister is satisfied that an industrial or agricultural undertaking is situated in an area which, having regard to the existing medical and health conditions and facilities, water supplies and communications, is remote and isolated, he may by order declare the area a labour health area; and, during the period of employment of any worker in a labour health area, the employer shall provide such facilities and make such arrangements as may be specified by regulations made under section 67 of this Act, and shall otherwise comply with the requirements of any such regulations.
 
 ## 67. Regulations
 
@@ -737,7 +737,7 @@ The Minister, in respect of labour health areas or any particular labour health 
 (a) provide for the registration of employers (or specific classes of employers) generally or in specific areas to be prescribed in the regulations;
 (b) prescribe the manner of, and conditions for, registration and the person by whom and the manner in which the register is to be maintained;
 (c) prescribe the circumstances in which employers may be refused registration or struck off the register;
-(d) without prejudice to the generality of paragraph (c) of this subsection, provide for employers to be refused registration or to be struck off the register, as the case maybe, if they fail to comply with conditions specified in the regulations;
+(d) without prejudice to the generality of paragraph (c) of this subsection, provide for employers to be refused registration or to be struck off the register, as the case may be, if they fail to comply with conditions specified in the regulations;
 (e) prohibit the employment of citizens as workers by unregistered employers;
 (f) impose penalties for contraventions of the regulations not exceeding a fine of N1,500 or imprisonment for a term of two years, or both; and
 (g) contain such incidental or related provisions as the Minister thinks necessary or expedient.
