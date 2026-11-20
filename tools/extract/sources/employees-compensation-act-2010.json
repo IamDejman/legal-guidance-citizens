@@ -1244,6 +1244,11 @@
       "find": "means from 6am-6pm \"remuneration\"",
       "replace": "means from 6am-6pm\n\"remuneration\"",
       "why": "p.42: the definition of remuneration starts a new line"
+    },
+    {
+      "find": "of this sub-section, shall be deemed to have committed",
+      "replace": "of this sub-section,\nshall be deemed to have committed",
+      "why": "p.40: the closing words start a new line in the print"
     }
   ]
 }

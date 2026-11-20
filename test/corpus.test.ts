@@ -46,6 +46,7 @@ test('the published corpus parses and its sections run in sequence', async () =>
     'ng-labour-act': [1, 92],
     'ng-land-use-act': [1, 52],
     'ng-matrimonial-causes-act': [1, 115],
+    'ng-pension-reform-act-2014': [1, 121],
     'ng-police-act-2020': [1, 142],
   };
   assert.deepEqual(files.map((f) => f.meta.slug).sort(), Object.keys(expected).sort());

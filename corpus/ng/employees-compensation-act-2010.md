@@ -661,7 +661,8 @@ The Board may waive any requirement under this Act for an illiterate person to p
 (2) Where an offence under this Act is committed by a body corporate, every-
 (a) director, manager, secretary or other officers of the body corporate;
 (b) partner or officer of the firm; or
-(c) person who was purporting to act in such capacity mentioned in paragraphs (a) and (b) of this sub-section, shall be deemed to have committed the offence unless he proves that the act or omission constituting the offence took place without his knowledge, consent, connivance or neglect or he took reasonable steps to prevent the commission of the offence.
+(c) person who was purporting to act in such capacity mentioned in paragraphs (a) and (b) of this sub-section,
+shall be deemed to have committed the offence unless he proves that the act or omission constituting the offence took place without his knowledge, consent, connivance or neglect or he took reasonable steps to prevent the commission of the offence.
 
 ## 72. Repeal of Cap. W 6, LFN and Savings
 
