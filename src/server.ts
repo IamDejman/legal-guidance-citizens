@@ -236,6 +236,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
   const signInWait = limiter(20, opts.windowMs ?? 60_000);
   // Codes mailed to one address: three in ten minutes, so the form cannot be used to flood an inbox.
   const mailWait = limiter(3, 10 * 60_000);
+  const pastWait = limiter(60, opts.windowMs ?? 60_000);
   const who = async (req: IncomingMessage): Promise<Account | null> => {
     const token = accounts && cookie(req, 'sid');
     if (!accounts || !token) return null;
@@ -347,6 +348,37 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
     if (req.method === 'GET' && path === '/api/config') {
       const signIn = accounts ? [ways.google && 'google', ways.mail && 'email'].filter(Boolean) : [];
       return json(res, 200, { ai: Boolean(opts.llm), kept: Boolean(recorder), signIn });
+    }
+
+    // A signed-in person's saved chats, so one started on a phone can be read and continued on a laptop.
+    if (accounts && req.method === 'GET' && (path === '/api/chats' || path.startsWith('/api/chats/'))) {
+      const account = await who(req);
+      if (!account) return json(res, 401, { error: 'signin_required' });
+      const seconds = pastWait(account.id);
+      if (seconds) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      if (path === '/api/chats') return json(res, 200, { chats: await accounts.chats(account) });
+      const id = path.slice('/api/chats/'.length);
+      const replies = isUuid(id) ? await accounts.chat(account, id) : [];
+      if (!replies.length) return json(res, 404, { error: 'not_found' });
+      // The provisions and contacts each reply cited are read again, as only their citations are saved.
+      const { contacts: helpers } = await loadPrompt();
+      const law = new Map((await byRefs(db, [...new Set(replies.flatMap((r) => r.cited))].filter((ref) => !helpers.has(ref)))).map((p) => [p.ref, p]));
+      return json(res, 200, {
+        exchanges: replies.map((r) => ({
+          seq: r.seq,
+          q: r.question,
+          reply: r.reply,
+          rating: r.rating,
+          law: Object.fromEntries(r.cited.flatMap((ref) => {
+            const p = law.get(ref);
+            return p ? [[ref, { ref: p.ref, heading: p.heading, content: p.content, instrument: p.instrument, sourceUrl: p.sourceUrl }]] : [];
+          })),
+          contacts: Object.fromEntries(r.cited.flatMap((ref) => {
+            const contact = helpers.get(ref);
+            return contact ? [[ref, card(contact)]] : [];
+          })),
+        })),
+      });
     }
 
     if (accounts && (path === '/api/me' || path === '/api/signout' || path.startsWith('/api/signin/'))) {
