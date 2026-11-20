@@ -20,6 +20,7 @@ Every file is machine-extracted and has **not** had its second check against the
 | `ng/cama-2020.md` | Sections 1 to 870, schedules omitted | As enacted, later amendments not applied | [nipc.gov.ng gazetted copy](https://nipc.gov.ng/assets/resources/companies-and-allied-matters-act-2020/cama-2020-gazetted.pdf), PDF text layer | `3723358a6a4d1c582921a5e626a5c215a0bf611efa997ec0fca53763b7887726` |
 | `ng/anti-torture-act-2017.md` | Sections 1 to 14 | As enacted in the Official Gazette, later amendments not applied | [Wikisource copy of the gazette](https://upload.wikimedia.org/wikisource/en/9/90/Anti-Torture_Act%2C_2017.pdf), page scans, OCR | `aac8ea69f1fa31a9a12be9bbcccc6a6e8868b1f44a734148bc92334137f8a2ee` |
 | `ng/police-act-2020.md` | Sections 1 to 142, schedule omitted | As enacted in the Official Gazette, later amendments not applied | [Wikisource copy of the gazette](https://upload.wikimedia.org/wikisource/en/4/4f/Nigeria_Police_Act%2C_2020.pdf), page scans, OCR, 641 corrections read off the page images | `df156bafc42f79b15b27f83d7afeefeb160221171e85751eb33e11bb69d766ef` |
+| `ng/employees-compensation-act-2010.md` | Sections 1 to 74, schedules omitted | Authenticated copy of the Bill as passed and assented to, not the Official Gazette print | [placng.org copy](https://placng.org/i/wp-content/uploads/2019/12/Employees-Compensation-Act-2010.pdf), page scans, OCR, 243 corrections read off the page images | `dac254308175b31fa6ea16d892fc58fc504f3933eb1e5b9dd8eb0f81a8784cbf` |
 
 The ACJA source is a third-party copy, not the Official Gazette. The Constitution's `effective_date` (1999-05-29) has not been checked against a source.
 
@@ -116,9 +117,22 @@ Police Act 2020:
 - Each page of the scan carries a red watermark. It is painted out before OCR: a pixel whose red exceeds its green and its blue by more than 25 is made white.
 - In this gazette a paragraph's later lines start at the left margin, so the extractor cannot tell them from closing words; the 42 it split are joined in the `fixes` list.
 
+Employees' Compensation Act 2010:
+
+- The source is the National Assembly's enrolled copy, headed "A Bill For". Its last pages carry the Clerk's certificate under the Acts Authentication Act and the President's assent of 17 December 2010, so it is the Act as passed and not a draft. The commencement bracket is blank in this copy, so `effective_date` is empty.
+- The cover prints "Employee's Compensation Act, 2010"; section 74 gives the short title as "Employees' Compensation Act, 2010", and that is used.
+- Sections 21, 51, 52 and 53 have no full stop after the section number. Section 38(1) has no full stop at its end.
+- Section 32 has a subsection (2) and no "(1)" label. Section 39(1)(b) numbers a third item "(iii)" that reads as paragraph (c). Section 17(12) letters two runs of paragraphs (a) and (b).
+- A full stop is printed where a comma is expected in sections 9(8), 12(3), 38(4) and 53(3), and in the definitions of "employee", "monthly payments", "permanent partial disability" and "permanent total disability" in section 73.
+- Printed wording kept: "reduction or earnings" (s.10(3)), "The employee" (s.11(c)), "monthly rate or compensation" (s.17(1)(b)(ii)), "is permitted to practises" (s.27(4)), "by a decision adopt" (s.43), "the Fund subsection (1)" (s.70(2)).
+- Section 73 opens "member" with a double quotation mark and closes it with a single one, ends the definition of "Board" with a full stop and the definition of "reasonable hour" with nothing.
+- The copy prints hyphens and short dashes alike before paragraphs; both are written as a hyphen. The naira sign is printed as ₦.
+- Statute references printed beside the marginal notes ("Second Schedule", "Cap. M8 LFN. 2004", "Act No. 2, 2004") are not reproduced.
+- Vision skipped five printed lines (in sections 17(7), 17(11), 26(5) and 53(3)). Each was found by counting the lines of ink on every page against the OCR rows, and is restored in the `fixes` list.
+
 ## Not in this release
 
-- **Employee's Compensation Act 2010, Pension Reform Act 2014.** The Pension Reform Act copy found is 65 pages of page scans, and its OCR and the check against the page images are not done. The Employee's Compensation Act copy found is the enrolled copy, not the gazette, and is not extracted yet.
+- **Pension Reform Act 2014.** The copy found is 65 pages of page scans, and its OCR and the check against the page images are not done.
 - **Violence Against Persons (Prohibition) Act 2015.** The copy found is headed "A Bill For". A Bill is never used; it needs a copy that shows the assent.
 - **Federal Competition and Consumer Protection Act 2018.** The only scan found is too blurred for OCR, and no second copy was found to check a reading against.
 - **National Minimum Wage Act 2019 and its 2024 amendment.** No copy was found on a site that allows this use, and no official copy of the 2024 amendment was found at all.

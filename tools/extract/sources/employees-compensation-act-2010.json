@@ -1,0 +1,1249 @@
+{
+  "meta": {
+    "slug": "ng-employees-compensation-act-2010",
+    "title": "Employees' Compensation Act, 2010",
+    "ref_prefix": "ECA 2010",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Employees' Compensation Act, 2010",
+    "status": "in_force",
+    "effective_date": "",
+    "law_as_at": "2010-12-17",
+    "text_state": "authenticated copy of the Bill as passed and assented to, not the Official Gazette print",
+    "coverage": "sections 1 to 74, schedules omitted",
+    "source_url": "https://placng.org/i/wp-content/uploads/2019/12/Employees-Compensation-Act-2010.pdf",
+    "source_sha256": "dac254308175b31fa6ea16d892fc58fc504f3933eb1e5b9dd8eb0f81a8784cbf",
+    "retrieved": "2026-11-20",
+    "extraction": "ocr of page scans (Vision revision 2), body and marginal notes read as separate columns, section numbers and five skipped lines read off the page images",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "ENACTED by the National Assembly of the Federal Republic of Nigeria",
+  "end": "SCHEDULES",
+  "yMin": 0.05,
+  "yMax": 0.99,
+  "marginX": 0.6,
+  "romanX": 20,
+  "headingInline": false,
+  "division": "^PART [IVXL]+\\s?[-—–. ]",
+  "firstSection": 1,
+  "lastSection": 74,
+  "fixes": [
+    {
+      "find": "(1)Subject to the provisions of sections 3 and 70 of this Act, this Act shall",
+      "replace": "(1) Subject to the provisions of sections 3 and 70 of this Act, this Act shall",
+      "why": "p.5: word spacing"
+    },
+    {
+      "find": "PART HI - PROCEDURES FOR MAKING CLAIMS",
+      "replace": "PART 11- PROCEDURES FOR MAKING CLAIMS",
+      "why": "p.6: misread, read from the page image"
+    },
+    {
+      "find": "employee in a workplace within the scope of this Act, the employec, or in",
+      "replace": "employee in a workplace within the scope of this Act, the employee, or in",
+      "why": "p.6: misread, read from the page image"
+    },
+    {
+      "find": "(3) The employce shall, if he or she is fit to do so and on request of the",
+      "replace": "(3) The employee shall, if he or she is fit to do so and on request of the",
+      "why": "p.6: misread, read from the page image"
+    },
+    {
+      "find": "(2) Unless an application is filed or a determination is made within onc year",
+      "replace": "(2) Unless an application is filed or a determination is made within one year",
+      "why": "p.7: misread, read from the page image"
+    },
+    {
+      "find": "may pay the compensation for an occupational discase provided under",
+      "replace": "may pay the compensation for an occupational disease provided under",
+      "why": "p.8: misread, read from the page image"
+    },
+    {
+      "find": "(1)Any employce, whether or not in a workplace, who suffers any disabling",
+      "replace": "(1)Any employee, whether or not in a workplace, who suffers any disabling",
+      "why": "p.8: misread, read from the page image"
+    },
+    {
+      "find": "(4) Where the injury or disease is caused by accident and the accident arosc",
+      "replace": "(4) Where the injury or disease is caused by accident and the accident arose",
+      "why": "p.9: misread, read from the page image"
+    },
+    {
+      "find": "disability following the personal injury or discase that may reasonably be",
+      "replace": "disability following the personal injury or disease that may reasonably be",
+      "why": "p.9: misread, read from the page image"
+    },
+    {
+      "find": "1S -",
+      "replace": "is -",
+      "why": "p.9: misread, read from the page image"
+    },
+    {
+      "find": "capacity of the employce thereby leading to mental stress, such situation",
+      "replace": "capacity of the employee thereby leading to mental stress, such situation",
+      "why": "p.9: misread, read from the page image"
+    },
+    {
+      "find": "(1) Where-",
+      "replace": "(1) Where -",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "from carning full remuneration at the workplace;",
+      "replace": "from earning full remuneration at the workplace;",
+      "why": "p.9: misread, read from the page image"
+    },
+    {
+      "find": "(b) the death of an employee is caused by an occupational discase;",
+      "replace": "(b) the death of an employee is caused by an occupational disease;",
+      "why": "p.9: misread, read from the page image"
+    },
+    {
+      "find": "which the employee was employed, whether under one or morc",
+      "replace": "which the employee was employed, whether under one or more",
+      "why": "p.10: misread, read from the page image"
+    },
+    {
+      "find": "entitled to compensation for the disability or death unless the employce -",
+      "replace": "entitled to compensation for the disability or death unless the employee -",
+      "why": "p.10: misread, read from the page image"
+    },
+    {
+      "find": "(b) was free from the disease and complicating discase before",
+      "replace": "(b) was free from the disease and complicating disease before",
+      "why": "p.10: misread, read from the page image"
+    },
+    {
+      "find": "(5) Where an employee has been exposed to the agent causing the discase in",
+      "replace": "(5) Where an employee has been exposed to the agent causing the disease in",
+      "why": "p.10: misread, read from the page image"
+    },
+    {
+      "find": "for the proportion of the impairment following the hearing impairnent",
+      "replace": "for the proportion of the impairment following the hearing impairment",
+      "why": "p.11: misread, read from the page image"
+    },
+    {
+      "find": "(6) Where an employee suffers from hearing impairment caused by exposurc",
+      "replace": "(6) Where an employee suffers from hearing impairment caused by exposure",
+      "why": "p.11: misread, read from the page image"
+    },
+    {
+      "find": "outside the normal workplace which would otherwise entitle the employce to",
+      "replace": "outside the normal workplace which would otherwise entitle the employee to",
+      "why": "p.12: misread, read from the page image"
+    },
+    {
+      "find": "reason of law or contract, express or implied, to which an employec,",
+      "replace": "reason of law or contract, express or implied, to which an employee,",
+      "why": "p.12: misread, read from the page image"
+    },
+    {
+      "find": "(4) Where the Board is satistied that, due to physical or mental disability, an",
+      "replace": "(4) Where the Board is satisfied that, due to physical or mental disability, an",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": "(5) An application for compensation filed by a parent or guardian on behalt",
+      "replace": "(5) An application for compensation filed by a parent or guardian on behalf",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": "of any dependant of a deceased employce, who is under 18 years of age,",
+      "replace": "of any dependant of a deceased employee, who is under 18 years of age,",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": "(G)",
+      "replace": "(6)",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": "subrogated to the rights of the employce or dependant and may maintain",
+      "replace": "subrogated to the rights of the employee or dependant and may maintain",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": "scction, have exclusive competence to determine whether to maintain an",
+      "replace": "section, have exclusive competence to determine whether to maintain an",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": "from maintaining an action upon contract or indemnity agreement agamst",
+      "replace": "from maintaining an action upon contract or indemnity agreement against",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": "(b) remuncration paid by an employer during the period of disability for",
+      "replace": "(b) remuneration paid by an employer during the period of disability for",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "bencfit or right to compensation to which the employee or the dependants",
+      "replace": "benefit or right to compensation to which the employee or the dependants",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "year or to a fine of not less than N100,000.00 or to both such",
+      "replace": "year or to a fine of not less than ₦100,000.00 or to both such",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "contributed from the remuneration of the employce.",
+      "replace": "contributed from the remuneration of the employee.",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "(a) be liable on conviction to a fine of not less than N1, 000, 000; and",
+      "replace": "(a) be liable on conviction to a fine of not less than ₦1,000,000; and",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "expedient, regardless of the date on which the cmployee first became",
+      "replace": "expedient, regardless of the date on which the employee first became",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "(2) The Board may, where it considers it necessary, provide counscling",
+      "replace": "(2) The Board may, where it considers it necessary, provide counseling",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "be paid to the dependants of the deccased-",
+      "replace": "be paid to the dependants of the deceased-",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "(1) and two or more children, a monthly payment of a sum",
+      "replace": "(i) and two or more children, a monthly payment of a sum",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "deccased employee as at the date of death,",
+      "replace": "deceased employee as at the date of death,",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "(iv) who, at the date of the death of the employce is not an",
+      "replace": "(iv) who, at the date of the death of the employee is not an",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "payable if the deceased employce had, at the date of",
+      "replace": "payable if the deceased employee had, at the date of",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "payable if the deceased employee had, at the datc of",
+      "replace": "payable if the deceased employee had, at the date of",
+      "why": "p.16: misread, read from the page image"
+    },
+    {
+      "find": "determine the period of the monthly payment for such timc",
+      "replace": "determine the period of the monthly payment for such time",
+      "why": "p.16: misread, read from the page image"
+    },
+    {
+      "find": "reasonable and proportionate to the pecuniary loss suflered",
+      "replace": "reasonable and proportionate to the pecuniary loss suffered",
+      "why": "p.16: misread, read from the page image"
+    },
+    {
+      "find": "(i1) the compensation is payable only to a spouse, a child or",
+      "replace": "(ii) the compensation is payable only to a spouse, a child or",
+      "why": "p.16: misread, read from the page image"
+    },
+    {
+      "find": "or an administrator of the estate of the deceased cmploycc in",
+      "replace": "or an administrator of the estate of the deceased employee in",
+      "why": "p.16: misread, read from the page image"
+    },
+    {
+      "find": "manner satistactory to the Board, the same allowance shall",
+      "replace": "manner satisfactory to the Board, the same allowance shall",
+      "why": "p.17: misread, read from the page image"
+    },
+    {
+      "find": "or the extent of impairment of work ability or earning capacily, pay the",
+      "replace": "or the extent of impairment of work ability or earning capacity, pay the",
+      "why": "p.17: misread, read from the page image"
+    },
+    {
+      "find": "which their children also reside, the children are deemed to bo",
+      "replace": "which their children also reside, the children are deemed to be",
+      "why": "p.17: misread, read from the page image"
+    },
+    {
+      "find": "spouse, or children living with that spouse, and the employce and",
+      "replace": "spouse, or children living with that spouse, and the employee and",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "(1) living separate and apart for a period of less than 3",
+      "replace": "(i) living separate and apart for a period of less than 3",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "had not occurred",
+      "replace": "had not occurred.",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "(a) no children, for a period of 3 ycars; or",
+      "replace": "(a) no children, for a period of 3 years; or",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "widow or widower by reason of the scparation and the amount of",
+      "replace": "widow or widower by reason of the separation and the amount of",
+      "why": "p.19: misread, read from the page image"
+    },
+    {
+      "find": "(b) is a dependent spousc and more than one child, half to the",
+      "replace": "(b) is a dependent spouse and more than one child, half to the",
+      "why": "p.19: misread, read from the page image"
+    },
+    {
+      "find": "(c) are children but no dependent spousc, among the children in equal",
+      "replace": "(c) are children but no dependent spouse, among the children in equal",
+      "why": "p.19: misread, read from the page image"
+    },
+    {
+      "find": "(12) If a dependant is entitled to reccive compensation as a result of the -",
+      "replace": "(12) If a dependant is entitled to receive compensation as a result of the -",
+      "why": "p.19: misread, read from the page image"
+    },
+    {
+      "find": "the employee or the deceased employec's dependants by the Government, the",
+      "replace": "the employee or the deceased employee's dependants by the Government, the",
+      "why": "p.19: misread, read from the page image"
+    },
+    {
+      "find": "employce.",
+      "replace": "employee.",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "(3) The Board may, by regulations published in the Federal Gazette, revisc",
+      "replace": "(3) The Board may, by regulations published in the Federal Gazette, revise",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "section with respect to the employec,",
+      "replace": "section with respect to the employee,",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "that is equal to 90 per cent of the difference between the remuncration of",
+      "replace": "that is equal to 90 per cent of the difference between the remuneration of",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "Board considers better represents the loss of carnings of the employee",
+      "replace": "Board considers better represents the loss of earnings of the employee",
+      "why": "p.21: misread, read from the page image"
+    },
+    {
+      "find": "(i) the emplo yce is carning after the injury; or",
+      "replace": "(i) the employee is earning after the injury; or",
+      "why": "p.21: misread, read from the page image"
+    },
+    {
+      "find": "(ii) the Board estimates the employee is capable of carning in a",
+      "replace": "(ii) the Board estimates the employee is capable of earning in a",
+      "why": "p.21: misread, read from the page image"
+    },
+    {
+      "find": "(5) A payment may be made under sub-section (4) of this scction only if the",
+      "replace": "(5) A payment may be made under sub-section (4) of this section only if the",
+      "why": "p.21: misread, read from the page image"
+    },
+    {
+      "find": "employce at the time of the injury and the disability resulting from the",
+      "replace": "employee at the time of the injury and the disability resulting from the",
+      "why": "p.21: misread, read from the page image"
+    },
+    {
+      "find": "Board shall consider the ability of the employce to continue in his or her",
+      "replace": "Board shall consider the ability of the employee to continue in his or her",
+      "why": "p.21: misread, read from the page image"
+    },
+    {
+      "find": "which the Board considers is capable of impairing the employce's",
+      "replace": "which the Board considers is capable of impairing the employee's",
+      "why": "p.21: misread, read from the page image"
+    },
+    {
+      "find": "(ii) the Board is satisfied that the employee would retire atter the",
+      "replace": "(ii) the Board is satisfied that the employee would retire after the",
+      "why": "p.21: misread, read from the page image"
+    },
+    {
+      "find": "(ii1) the date the employce would retire, as may be detcrmined by",
+      "replace": "(iii) the date the employee would retire, as may be determined by",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "Act. (<)",
+      "replace": "Act. (2)",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "The payment referred to in sub-section (1) of this section shall not bc",
+      "replace": "The payment referred to in sub-section (1) of this section shall not be",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "(I) In addition to the other compensation provided by this Act, the Board",
+      "replace": "(1) In addition to the other compensation provided by this Act, the Board",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "necessary at the time of the injury, and thercafter during the disability, to",
+      "replace": "necessary at the time of the injury, and thereafter during the disability, to",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "employee when, under its direction, the employce is undergoing",
+      "replace": "employee when, under its direction, the employee is undergoing",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "compensation, regardless of the date the employce first became entitled",
+      "replace": "compensation, regardless of the date the employee first became entitled",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "expense of the Board on terms fixed by the Board and the cmployer",
+      "replace": "expense of the Board on terms fixed by the Board and the employer",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "controt of the Board and the Board may enter into contract with any",
+      "replace": "control of the Board and the Board may enter into contract with any",
+      "why": "p.23: misread, read from the page image"
+    },
+    {
+      "find": "(7) Without limiting the powers of the Board under this section to supervisc",
+      "replace": "(7) Without limiting the powers of the Board under this section to supervise",
+      "why": "p.23: misread, read from the page image"
+    },
+    {
+      "find": "injury, or; where there is no personal injury, if the accident is",
+      "replace": "injury, or, where there is no personal injury, if the accident is",
+      "why": "p.23: misread, read from the page image"
+    },
+    {
+      "find": "employee, provide the employce with protective eye glasses.",
+      "replace": "employee, provide the employee with protective eye glasses.",
+      "why": "p.23: misread, read from the page image"
+    },
+    {
+      "find": "or if the specialist continues to treat the employce after",
+      "replace": "or if the specialist continues to treat the employee after",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "the specialist is regularly treating the employce, the",
+      "replace": "the specialist is regularly treating the employee, the",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "this Act to attend to an injured employce is subject to the same duties and",
+      "replace": "this Act to attend to an injured employee is subject to the same duties and",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "that the—",
+      "replace": "that the-",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "health care under this Act shall confine his or her treatment to injuries to Cap. M8",
+      "replace": "health care under this Act shall confine his or her treatment to injuries to",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "Act or the Board, commits an oflence under this Act, and the",
+      "replace": "Act or the Board, commits an offence under this Act, and the",
+      "why": "p.25: misread, read from the page image"
+    },
+    {
+      "find": "(6) The deductions made by the Board under sub-scction (5) of this section",
+      "replace": "(6) The deductions made by the Board under sub-section (5) of this section",
+      "why": "p.26: misread, read from the page image"
+    },
+    {
+      "find": "(8) An application made under sub-section (4) or (6) of this scction shall be",
+      "replace": "(8) An application made under sub-section (4) or (6) of this section shall be",
+      "why": "p.26: misread, read from the page image"
+    },
+    {
+      "find": "be paid to the employce as part of his or her accrued retirement benefits in",
+      "replace": "be paid to the employee as part of his or her accrued retirement benefits in",
+      "why": "p.26: misread, read from the page image"
+    },
+    {
+      "find": "(f) cooperate with the National Council for Occupational Safcty",
+      "replace": "(f) cooperate with the National Council for Occupational Safety",
+      "why": "p.27: misread, read from the page image"
+    },
+    {
+      "find": "(1) Every employer shall, within the tirst 2 years of the commencement oi",
+      "replace": "(1) Every employer shall, within the first 2 years of the commencement of",
+      "why": "p.27: misread, read from the page image"
+    },
+    {
+      "find": "(b) for different assessment rates applicable to cach class and subclass",
+      "replace": "(b) for different assessment rates applicable to each class and sub-class",
+      "why": "p.27: misread, read from the page image"
+    },
+    {
+      "find": "(1) The Board shall assess employers for such sums in such manner. form",
+      "replace": "(1) The Board shall assess employers for such sums in such manner, form",
+      "why": "p.27: misread, read from the page image"
+    },
+    {
+      "find": "Act.\n(З)",
+      "replace": "Act.\n(3)",
+      "why": "p.28: misread, read from the page image"
+    },
+    {
+      "find": "due on the I\" January in the year for which it relates.",
+      "replace": "due on the 1st January in the year for which it relates.",
+      "why": "p.28: misread, read from the page image"
+    },
+    {
+      "find": "(1) The Board may provide for different assessment rates applicable to cach",
+      "replace": "(1) The Board may provide for different assessment rates applicable to each",
+      "why": "p.28: misread, read from the page image"
+    },
+    {
+      "find": "(1) For the purposes of this section, the Board may establish classes and subclasses",
+      "replace": "(1) For the purposes of this section, the Board may establish classes and sub-classes",
+      "why": "p.29: misread, read from the page image"
+    },
+    {
+      "find": "(З)",
+      "replace": "(3)",
+      "why": "p.29: misread, read from the page image"
+    },
+    {
+      "find": "(i) an emplo yer, independent operator or industr'y,",
+      "replace": "(i) an employer, independent operator or industry,",
+      "why": "p.29: misread, read from the page image"
+    },
+    {
+      "find": "(1) withdraw from a sub-class -",
+      "replace": "(f) withdraw from a sub-class -",
+      "why": "p.29: misread, read from the page image"
+    },
+    {
+      "find": "(2) Where the employer fails to comply with sub-scction (1) of this section,",
+      "replace": "(2) Where the employer fails to comply with sub-section (1) of this section,",
+      "why": "p.30: misread, read from the page image"
+    },
+    {
+      "find": "for an individual or a fine of not less than N1,000,000 for a body",
+      "replace": "for an individual or a fine of not less than ₦1,000,000 for a body",
+      "why": "p.30: misread, read from the page image"
+    },
+    {
+      "find": "corporate shall be deemed to have committed the offencc and shall be",
+      "replace": "corporate shall be deemed to have committed the offence and shall be",
+      "why": "p.30: misread, read from the page image"
+    },
+    {
+      "find": "or a fine of N100,000 or to both such imprisonment and fine.",
+      "replace": "or a fine of ₦100,000 or to both such imprisonment and fine.",
+      "why": "p.30: misread, read from the page image"
+    },
+    {
+      "find": "Board may deem an amount to be the carnings for that employee.",
+      "replace": "Board may deem an amount to be the earnings for that employee.",
+      "why": "p.31: misread, read from the page image"
+    },
+    {
+      "find": "than one industry, the Board may require separate statements for cach",
+      "replace": "than one industry, the Board may require separate statements for each",
+      "why": "p.31: misread, read from the page image"
+    },
+    {
+      "find": "per cent of the ordinary assessinent of that employer for the same year,",
+      "replace": "per cent of the ordinary assessment of that employer for the same year,",
+      "why": "p.32: misread, read from the page image"
+    },
+    {
+      "find": "exceeding 133 per cent of the empioyer's ordinary assessment for the",
+      "replace": "exceeding 133 per cent of the employer's ordinary assessment for the",
+      "why": "p.32: misread, read from the page image"
+    },
+    {
+      "find": "(<)",
+      "replace": "(2)",
+      "why": "p.32: misread, read from the page image"
+    },
+    {
+      "find": "(1) Where any person or organization employs an independent contractor 1o",
+      "replace": "(1) Where any person or organization employs an independent contractor to",
+      "why": "p.32: misread, read from the page image"
+    },
+    {
+      "find": "(5) In the absence of any term in the contract to the contrary, wherc -",
+      "replace": "(5) In the absence of any term in the contract to the contrary, where -",
+      "why": "p.32: misread, read from the page image"
+    },
+    {
+      "find": "sufficient, the Board may require such further security as it decms",
+      "replace": "sufficient, the Board may require such further security as it deems",
+      "why": "p.33: misread, read from the page image"
+    },
+    {
+      "find": "provided when required, the Board may assess a penalty in an amount cqual",
+      "replace": "provided when required, the Board may assess a penalty in an amount equal",
+      "why": "p.33: misread, read from the page image"
+    },
+    {
+      "find": "()",
+      "replace": "(1)",
+      "why": "p.33: misread, read from the page image"
+    },
+    {
+      "find": "section may require and take a statement respecting the subject matter of'",
+      "replace": "section may require and take a statement respecting the subject matter of",
+      "why": "p.34: misread, read from the page image"
+    },
+    {
+      "find": "(b) require the production of any licence, document, record or report.",
+      "replace": "(b) require the production of any licence, document, record or report,",
+      "why": "p.35: misread, read from the page image"
+    },
+    {
+      "find": "(d) in any inspection, examination or inquiry, shall be accompanicd",
+      "replace": "(d) in any inspection, examination or inquiry, shall be accompanied",
+      "why": "p.35: misread, read from the page image"
+    },
+    {
+      "find": "dependants for any injury, discase or disability arising out of or",
+      "replace": "dependants for any injury, disease or disability arising out of or",
+      "why": "p.36: misread, read from the page image"
+    },
+    {
+      "find": "(c) payment of remuneration and allowances of members and stalf",
+      "replace": "(c) payment of remuneration and allowances of members and staff",
+      "why": "p.36: misread, read from the page image"
+    },
+    {
+      "find": "The Board shall cause to be prepared not later than 31\" day of August in each",
+      "replace": "The Board shall cause to be prepared not later than 31st day of August in each",
+      "why": "p.37: misread, read from the page image"
+    },
+    {
+      "find": "year, an estimate of its income and expenditures for the succceding year.",
+      "replace": "year, an estimate of its income and expenditures for the succeeding year.",
+      "why": "p.37: misread, read from the page image"
+    },
+    {
+      "find": "The Board shall cause to be kept proper accounts and records of the F'und and",
+      "replace": "The Board shall cause to be kept proper accounts and records of the Fund and",
+      "why": "p.37: misread, read from the page image"
+    },
+    {
+      "find": "such account shall not later than 4 months after the end of cach year, be",
+      "replace": "such account shall not later than 4 months after the end of each year, be",
+      "why": "p.37: misread, read from the page image"
+    },
+    {
+      "find": "(i) Central Bank o f Nigeria,",
+      "replace": "(i) Central Bank of Nigeria,",
+      "why": "p.37: word spacing"
+    },
+    {
+      "find": "its standing orders and supplementary rules for its procecdings.",
+      "replace": "its standing orders and supplementary rules for its proceedings.",
+      "why": "p.37: misread, read from the page image"
+    },
+    {
+      "find": "(4) The Board shall not later than the 31\" March in each year submit an",
+      "replace": "(4) The Board shall not later than the 31st March in each year submit an",
+      "why": "p.38: misread, read from the page image"
+    },
+    {
+      "find": "(5) The Investment Committee shall forward the report referred to in subsection",
+      "replace": "(5) The Investment Committee shall forward the report referred to in sub-section",
+      "why": "p.38: misread, read from the page image"
+    },
+    {
+      "find": "The Investinent Committee shall -",
+      "replace": "The Investment Committee shall -",
+      "why": "p.38: misread, read from the page image"
+    },
+    {
+      "find": "months or a fine not exceeding N200,000 or to both; or",
+      "replace": "months or a fine not exceeding ₦200,000 or to both; or",
+      "why": "p.38: misread, read from the page image"
+    },
+    {
+      "find": "exceeding one year or to a fine not exceeding N500,000 or",
+      "replace": "exceeding one year or to a fine not exceeding ₦500,000 or",
+      "why": "p.38: misread, read from the page image"
+    },
+    {
+      "find": "(1) No member, employec, agent of the Board or person authorized to make",
+      "replace": "(1) No member, employee, agent of the Board or person authorized to make",
+      "why": "p.38: misread, read from the page image"
+    },
+    {
+      "find": "(I)",
+      "replace": "(1)",
+      "why": "p.39: misread, read from the page image"
+    },
+    {
+      "find": "conviction to a fine of A20, 000 for the first case of non-compliance or",
+      "replace": "conviction to a fine of ₦20,000 for the first case of non-compliance or",
+      "why": "p.40: misread, read from the page image"
+    },
+    {
+      "find": "imprisonment for a term not exceeding 1 year or N100, 000 for every",
+      "replace": "imprisonment for a term not exceeding 1 year or ₦100,000 for every",
+      "why": "p.40: misread, read from the page image"
+    },
+    {
+      "find": "knowiedge, consent, connivance or neglect or he took reasonable steps",
+      "replace": "knowledge, consent, connivance or neglect or he took reasonable steps",
+      "why": "p.40: misread, read from the page image"
+    },
+    {
+      "find": "or done under any cnactment repealed by this Act shall, if in force at the",
+      "replace": "or done under any enactment repealed by this Act shall, if in force at the",
+      "why": "p.40: misread, read from the page image"
+    },
+    {
+      "find": "specialist accredited by the Board for the purposcs of this Act;",
+      "replace": "specialist accredited by the Board for the purposes of this Act;",
+      "why": "p.41: misread, read from the page image"
+    },
+    {
+      "find": "dependent upon his carnings at the time of his death, or would, but for the",
+      "replace": "dependent upon his earnings at the time of his death, or would, but for the",
+      "why": "p.41: misread, read from the page image"
+    },
+    {
+      "find": "contract of employment to employ any other person as an employec or",
+      "replace": "contract of employment to employ any other person as an employee or",
+      "why": "p.41: misread, read from the page image"
+    },
+    {
+      "find": "\"invalid spouse\" means a spouse incapable of carning income in any",
+      "replace": "\"invalid spouse\" means a spouse incapable of earning income in any",
+      "why": "p.42: misread, read from the page image"
+    },
+    {
+      "find": "occupation by reason of some specific discase or bodily or mental",
+      "replace": "occupation by reason of some specific disease or bodily or mental",
+      "why": "p.42: misread, read from the page image"
+    },
+    {
+      "find": "calculated, capable of being expressed in terms of moncy and fixed by",
+      "replace": "calculated, capable of being expressed in terms of money and fixed by",
+      "why": "p.42: misread, read from the page image"
+    },
+    {
+      "find": "cohabited with the employec, and to whom the employee is legally married.",
+      "replace": "cohabited with the employee, and to whom the employee is legally married,",
+      "why": "p.42: misread, read from the page image"
+    },
+    {
+      "find": "needs to be or is required to be in the couise of employment;",
+      "replace": "needs to be or is required to be in the course of employment;",
+      "why": "p.43: misread, read from the page image"
+    },
+    {
+      "find": "\"work-related\" in reference to a disability of an employce means a disability",
+      "replace": "\"work-related\" in reference to a disability of an employee means a disability",
+      "why": "p.43: misread, read from the page image"
+    },
+    {
+      "find": "arising out of and in the course of employment of an cmployec.",
+      "replace": "arising out of and in the course of employment of an employee.",
+      "why": "p.43: misread, read from the page image"
+    },
+    {
+      "find": "'This Act may be cited as the Employees' Compensation Act, 2010.",
+      "replace": "This Act may be cited as the Employees' Compensation Act, 2010.",
+      "why": "p.43: misread, read from the page image"
+    },
+    {
+      "find": "## 2. Scope and application. etc",
+      "replace": "## 2. Scope and application, etc.",
+      "why": "s.2: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 4. Employee's nofification of mnjury or",
+      "replace": "## 4. Employee's notification of injury",
+      "why": "s.4: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 5. Employer's obligation to report death. injury or disease of an employce",
+      "replace": "## 5. Employer's obligation to report death, injury or disease of an employee",
+      "why": "s.5: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 7. Compensation for mnury",
+      "replace": "## 7. Compensation for injury",
+      "why": "s.7: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 9. Compensation for occupational discase",
+      "replace": "## 9. Compensation for occupational disease",
+      "why": "s.9: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 10. Compensation lor hearing ipairment",
+      "replace": "## 10. Compensation for hearing impairment",
+      "why": "s.10: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 11. Compensation for injunes occumne oulside the nomal workplace",
+      "replace": "## 11. Compensation for injuries occurring outside the normal workplace",
+      "why": "s.11: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 12. Limitation of actions, subrogation, etc",
+      "replace": "## 12. Limitation of actions, subrogation, etc.",
+      "why": "s.12: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 14. Contribution b3 employces for compensation prohibited",
+      "replace": "## 14. Contribution by employees for compensation prohibited",
+      "why": "s.14: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 15. Compensation not assignable or liable to altachment",
+      "replace": "## 15. Compensation not assignable or liable to attachment",
+      "why": "s.15: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 16. Vocational rehabilitation. CIC",
+      "replace": "## 16. Vocational rehabilitation, etc",
+      "why": "s.16: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 18. Compensation relating 1o enemy warlike actions",
+      "replace": "## 18. Compensation relating to enemy warlike actions",
+      "why": "s.18: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 19. Period for makng payments",
+      "replace": "## 19. Period for making payments",
+      "why": "s.19: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 20. Prool of existence of dependants",
+      "replace": "## 20. Proof of existence of dependants",
+      "why": "s.20: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 21. Permianent fotal disability",
+      "replace": "## 21. Permanent total disability",
+      "why": "s.21: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 22. Permanent partial disability or disligurement Second Schedule Second Schedule",
+      "replace": "## 22. Permanent partial disability or disfigurement",
+      "why": "s.22: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 24. Temporary totat disability Second Schedule",
+      "replace": "## 24. Temporary total disability",
+      "why": "s.24: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 25. Temporary partial disabilty Second Schedule",
+      "replace": "## 25. Temporary partial disability",
+      "why": "s.25: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 27. Duty of aceredited medical practhoner and other specialists LEN. 2004 Cap. M8 LFN. 2004",
+      "replace": "## 27. Duty of accredited medical practitioner and other specialists",
+      "why": "s.27: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 28. Relirement benefits Ac1 No. 2.2001 Act No. 2.200H1 Act No. 2, 2001 Act No. 2,2001",
+      "replace": "## 28. Retirement benefits",
+      "why": "s.28: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 29. Payment of retrement benefits",
+      "replace": "## 29. Payment of retirement benefits",
+      "why": "s.29: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 32. Fanetions of the Board",
+      "replace": "## 32. Functions of the Board",
+      "why": "s.32: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 33. Employers contribution lo the Fund",
+      "replace": "## 33. Employers' contribution to the Fund",
+      "why": "s.33: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 36. Liability tor assessment. elc",
+      "replace": "## 36. Liability for assessment, etc",
+      "why": "s.36: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 39. Emplayer to provide estimate of payrolls",
+      "replace": "## 39. Employer to provide estimate of payrolls",
+      "why": "s.39: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 40. Statement and estimate of SauuIa",
+      "replace": "## 40. Statement and estimate of earnings",
+      "why": "s.40: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 41. Employer's expenence accounts",
+      "replace": "## 41. Employer's experience accounts",
+      "why": "s.41: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 42. Super assessmen",
+      "replace": "## 42. Super assessment",
+      "why": "s.42: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 43. Merit raling",
+      "replace": "## 43. Merit rating",
+      "why": "s.43: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 44. LJabtity 1or assessment of independent contraciors and sub-contraciors",
+      "replace": "## 44. Liability for assessment of independent contractors and sub-contractors",
+      "why": "s.44: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 46. Penalty for non- paynient of assessment or provision of sccurily",
+      "replace": "## 46. Penalty for non-payment of assessment or provision of security",
+      "why": "s.46: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 49. T emporany mndastry",
+      "replace": "## 49. Temporary industry",
+      "why": "s.49: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 51. Employer ceasing to be an employ er",
+      "replace": "## 51. Employer ceasing to be an employer",
+      "why": "s.51: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 52. Records of remaneration ard operations",
+      "replace": "## 52. Records of remuneration and operations",
+      "why": "s.52: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 55. Kight of appeal",
+      "replace": "## 55. Right of appeal",
+      "why": "s.55: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 56. Establishment of the Lamployees* Compensation ·and",
+      "replace": "## 56. Establishment of the Employees' Compensation Fund",
+      "why": "s.56: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 57. Management of the Fund, etc",
+      "replace": "## 57. Management of the Fund, etc.",
+      "why": "s.57: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 59. Annual estimates. eiC",
+      "replace": "## 59. Annual estimates, etc.",
+      "why": "s.59: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 61. Annual repons. elc",
+      "replace": "## 61. Annual reports, etc",
+      "why": "s.61: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 62. the independent Investient Committee",
+      "replace": "## 62. Establishment of the Independent Investment Committee",
+      "why": "s.62: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 63. Funetions of the Investment Committec",
+      "replace": "## 63. Functions of the Investment Committee",
+      "why": "s.63: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 64. ",
+      "replace": "## 64. Power to make regulations",
+      "why": "s.64: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 66. Confidentianty",
+      "replace": "## 66. Confidentiality",
+      "why": "s.66: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 67. Non- compellabihy",
+      "replace": "## 67. Non-compellability",
+      "why": "s.67: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 69. Iiteracy",
+      "replace": "## 69. Illiteracy",
+      "why": "s.69: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 70. Pronty as to amounts due to the Fund in the case of cmployer's insolvency",
+      "replace": "## 70. Priority as to amounts due to the Fund in the case of employer's insolvency",
+      "why": "s.70: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 71. General penalt",
+      "replace": "## 71. General penalty",
+      "why": "s.71: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 72. Kepeal of Cap. W 6. LFN and Savings",
+      "replace": "## 72. Repeal of Cap. W 6, LFN and Savings",
+      "why": "s.72: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "civilian capacity. PART 11- PROCEDURES FOR MAKING CLAIMS\n",
+      "replace": "civilian capacity.\n\n# PART II - PROCEDURES FOR MAKING CLAIMS\n",
+      "why": "p.6: the Part II heading was read as body text and its numeral misread"
+    },
+    {
+      "find": "injury occupational disease on a form",
+      "replace": "injury or occupational disease on a form",
+      "why": "p.6: \"or\" at the line end was not read"
+    },
+    {
+      "find": "section 4 of this Act. every",
+      "replace": "section 4 of this Act, every",
+      "why": "p.7: comma read as a full stop"
+    },
+    {
+      "find": "settlement of such claim. The Board may make rules",
+      "replace": "settlement of such claim.\n(8) The Board may make rules",
+      "why": "p.7: subsection label (8) was not read"
+    },
+    {
+      "find": "(1)Any employee",
+      "replace": "(1) Any employee",
+      "why": "p.8: word spacing"
+    },
+    {
+      "find": "contrary is shown. and",
+      "replace": "contrary is shown, and",
+      "why": "p.11: comma read as a full stop"
+    },
+    {
+      "find": "election under this section. (6) If",
+      "replace": "election under this section.\n(6) If",
+      "why": "p.13: subsection (6) starts a new line"
+    },
+    {
+      "find": "body corporate; it shall",
+      "replace": "body corporate, it shall",
+      "why": "p.14: comma read as a semicolon"
+    },
+    {
+      "find": "monthly rate or\ncompensation under",
+      "replace": "monthly rate or compensation under",
+      "why": "p.15: line joined"
+    },
+    {
+      "find": "of this section; or (ii) the compensation",
+      "replace": "of this section; or\n(ii) the compensation",
+      "why": "p.16: sub-paragraph (ii) starts a new line"
+    },
+    {
+      "find": "living separate and apart and there\n",
+      "replace": "living separate and apart and there was -\n",
+      "why": "p.17: the short line \"was -\" was not read"
+    },
+    {
+      "find": "to the spouse or н children",
+      "replace": "to the spouse or children",
+      "why": "p.18: a pen mark at the head of the page read as a letter"
+    },
+    {
+      "find": "those children equal to the\n(b) no court",
+      "replace": "those children equal to the periodic payments due under the order or agreement; or\n(b) no court",
+      "why": "p.18: one printed line was not read"
+    },
+    {
+      "find": "sharing formula shall be where\n",
+      "replace": "sharing formula shall be where there -\n",
+      "why": "p.19: the short line \"there -\" was not read"
+    },
+    {
+      "find": "(b) subsequent death of another employee, the total",
+      "replace": "(b) subsequent death of another employee,\nthe total",
+      "why": "p.19: the closing words start a new line at the margin"
+    },
+    {
+      "find": "of this paragraph, or (iii) the date",
+      "replace": "of this paragraph, or\n(iii) the date",
+      "why": "p.21: sub-paragraph (iii) starts a new line"
+    },
+    {
+      "find": "section 22(3) of this Act. (2) The payment",
+      "replace": "section 22(3) of this Act.\n(2) The payment",
+      "why": "p.22: subsection (2) starts a new line"
+    },
+    {
+      "find": "shall be determined by the\n(6) The fees",
+      "replace": "shall be determined by the Board.\n(6) The fees",
+      "why": "p.23: the short line \"Board.\" was not read"
+    },
+    {
+      "find": "resumption of work. to furnish",
+      "replace": "resumption of work, to furnish",
+      "why": "p.24: comma read as a full stop"
+    },
+    {
+      "find": "supervision and control of the Board\n(3) Unless",
+      "replace": "supervision and control of the Board.\n(3) Unless",
+      "why": "p.24: full stop not read"
+    },
+    {
+      "find": "(o) is in addition",
+      "replace": "(b) is in addition",
+      "why": "p.25: paragraph label misread"
+    },
+    {
+      "find": "section 62 of this Act:\n(c) fix",
+      "replace": "section 62 of this Act;\n(c) fix",
+      "why": "p.26: semicolon read as a colon"
+    },
+    {
+      "find": "# PART VI EMPLOYERS'",
+      "replace": "# PART VI - EMPLOYERS'",
+      "why": "p.27: the dash in the heading was not read"
+    },
+    {
+      "find": "class or subclass based upon",
+      "replace": "class or sub-class based upon",
+      "why": "p.29: the word is broken at the line end; hyphenated as it is everywhere else in the Act"
+    },
+    {
+      "find": "the employer operates. (3) The Board may",
+      "replace": "the employer operates.\n(3) The Board may",
+      "why": "p.29: subsection (3) starts a new line"
+    },
+    {
+      "find": "separate class or subclass; or",
+      "replace": "separate class or sub-class; or",
+      "why": "p.29: the word is broken at the line end; hyphenated as it is everywhere else in the Act"
+    },
+    {
+      "find": "(i) an employer, independent operator or industry.\n(ii) a part of the sub-class",
+      "replace": "(i) an employer, independent operator or industry,\n(ii) a part of the sub-class",
+      "why": "p.29: comma read as a full stop"
+    },
+    {
+      "find": "not later than the 31 December",
+      "replace": "not later than the 31st December",
+      "why": "p.30: the raised \"st\" was not read"
+    },
+    {
+      "find": "purpose of assessment. regard",
+      "replace": "purpose of assessment, regard",
+      "why": "p.30: comma read as a full stop"
+    },
+    {
+      "find": "N100,000 or to both imprisonment",
+      "replace": "₦100,000 or to both imprisonment",
+      "why": "p.30: naira sign read as N"
+    },
+    {
+      "find": "directed by the Board. but",
+      "replace": "directed by the Board, but",
+      "why": "p.32: comma read as a full stop"
+    },
+    {
+      "find": "employer's experience account. (2) Where",
+      "replace": "employer's experience account.\n(2) Where",
+      "why": "p.32: subsection (2) starts a new line"
+    },
+    {
+      "find": "contract or subcontract or both",
+      "replace": "contract or sub-contract or both",
+      "why": "p.32: the word is broken at the line end; hyphenated as it is everywhere else in the Act"
+    },
+    {
+      "find": "payable to a subcontractor the amount",
+      "replace": "payable to a sub-contractor the amount",
+      "why": "p.32: the word is broken at the line end; hyphenated as it is everywhere else in the Act"
+    },
+    {
+      "find": "notice from the e Board",
+      "replace": "notice from the Board",
+      "why": "p.34: a mark in the margin read as a letter"
+    },
+    {
+      "find": "subject matter of an examination\n(4) For",
+      "replace": "subject matter of an examination under this section.\n(4) For",
+      "why": "p.34: the short line \"under this section.\" was not read"
+    },
+    {
+      "find": "FINANCLAL",
+      "replace": "FINANCIAL",
+      "why": "p.36: heading misread"
+    },
+    {
+      "find": "(t) any other money",
+      "replace": "(f) any other money",
+      "why": "p.36: paragraph label misread"
+    },
+    {
+      "find": "# PART VIII- ESTABLISHMENT OF THE INDEPENDENT\n",
+      "replace": "# PART VIII- ESTABLISHMENT OF THE INDEPENDENT INVESTMENT COMMITTEE, ETC.\n",
+      "why": "p.37: the heading runs over two lines"
+    },
+    {
+      "find": "a representative of the --",
+      "replace": "a representative of the -",
+      "why": "p.37: dash"
+    },
+    {
+      "find": "# PART IX-MISCELLANEOUS",
+      "replace": "# PART IX- MISCELLANEOUS",
+      "why": "p.38: word spacing"
+    },
+    {
+      "find": "\ngenerally for giving full effect",
+      "replace": "\nThe Minister may, on the recommendation of the Board, make regulations generally for giving full effect",
+      "why": "p.38: the first line of section 64 sits a little above its number and was left out"
+    },
+    {
+      "find": "the property of any director; manager",
+      "replace": "the property of any director, manager",
+      "why": "p.39: comma read as a semicolon"
+    },
+    {
+      "find": "\"industry includes",
+      "replace": "\"industry\" includes",
+      "why": "p.41: closing quotation mark not read"
+    },
+    {
+      "find": "\"permanent partial disability? means",
+      "replace": "\"permanent partial disability\" means",
+      "why": "p.42: closing quotation mark misread"
+    },
+    {
+      "find": "means from 6am-6pm \"remuneration\"",
+      "replace": "means from 6am-6pm\n\"remuneration\"",
+      "why": "p.42: the definition of remuneration starts a new line"
+    }
+  ]
+}
