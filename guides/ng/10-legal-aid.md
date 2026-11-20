@@ -4,7 +4,7 @@ title: I cannot afford a lawyer. Who can help me?
 topic: At the Station
 language: en
 cites: ACJA 2015 s.6(2) | ACJA 2015 s.17(2)
-asks: free lawyer after arrest | no money for a lawyer | who represents poor suspects | I no get money for lawyer | where I fit see free lawyer
+asks: free lawyer after arrest | no money for a lawyer | who represents poor suspects | I no get money for lawyer | where I fit see free lawyer | who will defend me if I am poor | I no get money to pay lawyer
 drafted_by: ai-draft
 ---
 

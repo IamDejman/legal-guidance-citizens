@@ -4,7 +4,7 @@ title: Can the police handcuff me?
 topic: Arrest
 language: en
 cites: ACJA 2015 s.5
-asks: can police handcuff someone who is not resisting | police put handcuffs on me for nothing | is it legal to tie up a suspect | dem chain my hand | police fit handcuff person wey no dey struggle
+asks: can police handcuff someone who is not resisting | police put handcuffs on me for nothing | is it legal to tie up a suspect | dem chain my hand | police fit handcuff person wey no dey struggle | they tied my hands with rope
 drafted_by: ai-draft
 ---
 

@@ -1,7 +1,7 @@
 {
-  "recall_at_5": { "en": 0.48, "pcm": 0.48 },
-  "guides": { "right": 34, "wrong": 0 },
-  "matching": { "tuned": { "right": 29, "wrong": 1 }, "held_out": { "right": 17, "wrong": 0 } },
-  "replay": { "en": 0.93, "pcm": 0.95, "yo": 0.89, "ig": 0.89, "ha": 0.78 },
-  "areas": { "police": 0.91, "employment": 1, "tenancy": 0.75, "family": 1, "business": 0.75 }
+  "recall_at_5": { "en": 0.56, "pcm": 0.48 },
+  "guides": { "right": 35, "wrong": 0 },
+  "matching": { "tuned": { "right": 63, "wrong": 1 }, "held_out": { "right": 19, "wrong": 0 } },
+  "replay": { "en": 0.95, "pcm": 0.95, "yo": 0.89, "ig": 0.89, "ha": 0.89 },
+  "areas": { "police": 0.91, "employment": 1, "tenancy": 0.88, "family": 1, "business": 0.75 }
 }

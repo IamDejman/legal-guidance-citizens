@@ -4,7 +4,7 @@ title: Can the police search my phone?
 topic: Searches and Property
 language: en
 cites: CFRN 1999 s.37 | ACJA 2015 s.9(1)
-asks: police want to check my phone at a checkpoint | officer asked me to unlock my phone | police going through my messages | police wan check my phone for road | dem say make I open my phone
+asks: police want to check my phone at a checkpoint | officer asked me to unlock my phone | police going through my messages | police wan check my phone for road | dem say make I open my phone | officer wants to look inside my phone
 drafted_by: ai-draft
 ---
 

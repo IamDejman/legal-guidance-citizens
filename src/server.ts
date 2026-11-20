@@ -2,17 +2,16 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { migrate, openDb, openPostgres, type Db } from './db.ts';
-import { openDataApi } from './dataapi.ts';
+import { migrate, openDb, type Db } from './db.ts';
 import { FREE_REPLIES, SESSION_DAYS, dbAccounts, emailOf, googleSignIn, type Account, type GoogleSignIn, type Mailer } from './accounts.ts';
-import { dbRecorder, isLang, isUuid, type EventRecord, type Outcome, type Props, type Recorder } from './record.ts';
+import { dbRecorder, openChats, isLang, isUuid, type EventRecord, type Outcome, type Props, type Recorder } from './record.ts';
 import { RANGES, adminCss, chatPage, dashboard, exportRows } from './admin.ts';
 import { brokenCitations, indexGuides, readGuides, type Guide } from './guides.ts';
 import { ingestCorpus } from './ingest.ts';
 import { byRefs, instruments, search } from './search.ts';
 import { lawSearch } from './retrieve.ts';
 import { RefusalError, anthropicLlm, resolveModels, type Llm, type Usage } from './models.ts';
-import { buildSystem, citationFilter, contactRef, parseTurns, scrub } from './chat.ts';
+import { buildSystem, citationFilter, contactRef, detailGuard, parseTurns, scrub } from './chat.ts';
 import { card, readContacts, type Contact } from './contacts.ts';
 
 const PUBLIC = new URL('./public/', import.meta.url);
@@ -70,6 +69,8 @@ export interface AppOptions {
   llm?: Llm;
   /** Chat replies one address may ask for per window. */
   chatLimit?: number;
+  /** Replies one address may have in 24 hours, so no one caller uses up the day's replies. */
+  addressDaily?: number;
   /** Chat replies the whole service writes per UTC day, to cap model spend. */
   dailyLimit?: number;
   /** Offices the model may point people to. Defaults to contacts/ng.json. */
@@ -188,6 +189,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
   const index = indexGuides(guides);
   const wait = limiter(opts.limit ?? 30, opts.windowMs ?? 60_000);
   const chatWait = limiter(opts.chatLimit ?? 10, opts.windowMs ?? 60_000);
+  const dayWait = limiter(opts.addressDaily ?? 60, 24 * 60 * 60_000);
   const eventWait = limiter(60, opts.windowMs ?? 60_000);
   // Failed sign-ins only: ten a minute per address, after which the address is shut out until the minute is up.
   const adminWait = limiter(10, opts.windowMs ?? 60_000);
@@ -220,6 +222,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
   const signInWait = limiter(20, opts.windowMs ?? 60_000);
   // Codes mailed to one address: three in ten minutes, so the form cannot be used to flood an inbox.
   const mailWait = limiter(3, 10 * 60_000);
+  const pastWait = limiter(60, opts.windowMs ?? 60_000);
   const who = async (req: IncomingMessage): Promise<Account | null> => {
     const token = accounts && cookie(req, 'sid');
     if (!accounts || !token) return null;
@@ -268,6 +271,37 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
     if (req.method === 'GET' && path === '/api/config') {
       const signIn = accounts ? [ways.google && 'google', ways.mail && 'email'].filter(Boolean) : [];
       return json(res, 200, { ai: Boolean(opts.llm), kept: Boolean(recorder), signIn });
+    }
+
+    // A signed-in person's saved chats, so one started on a phone can be read and continued on a laptop.
+    if (accounts && req.method === 'GET' && (path === '/api/chats' || path.startsWith('/api/chats/'))) {
+      const account = await who(req);
+      if (!account) return json(res, 401, { error: 'signin_required' });
+      const seconds = pastWait(account.id);
+      if (seconds) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      if (path === '/api/chats') return json(res, 200, { chats: await accounts.chats(account) });
+      const id = path.slice('/api/chats/'.length);
+      const replies = isUuid(id) ? await accounts.chat(account, id) : [];
+      if (!replies.length) return json(res, 404, { error: 'not_found' });
+      // The provisions and contacts each reply cited are read again, as only their citations are saved.
+      const { contacts: helpers } = await loadPrompt();
+      const law = new Map((await byRefs(db, [...new Set(replies.flatMap((r) => r.cited))].filter((ref) => !helpers.has(ref)))).map((p) => [p.ref, p]));
+      return json(res, 200, {
+        exchanges: replies.map((r) => ({
+          seq: r.seq,
+          q: r.question,
+          reply: r.reply,
+          rating: r.rating,
+          law: Object.fromEntries(r.cited.flatMap((ref) => {
+            const p = law.get(ref);
+            return p ? [[ref, { ref: p.ref, heading: p.heading, content: p.content, instrument: p.instrument, sourceUrl: p.sourceUrl }]] : [];
+          })),
+          contacts: Object.fromEntries(r.cited.flatMap((ref) => {
+            const contact = helpers.get(ref);
+            return contact ? [[ref, card(contact)]] : [];
+          })),
+        })),
+      });
     }
 
     if (accounts && (path === '/api/me' || path === '/api/signout' || path.startsWith('/api/signin/'))) {
@@ -480,6 +514,10 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
         lastFree = had + 1 >= FREE_REPLIES;
       }
 
+      if (dayWait(caller(req))) {
+        turnedAway(req, { name: 'limited', visitor, chat: chatId, lang, props: { route: 'chat', kind: 'address' } });
+        return json(res, 429, { error: 'address_limit' });
+      }
       const today = new Date().toISOString().slice(0, 10);
       if (daily.day !== today) {
         daily.day = today;
@@ -500,6 +538,8 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
       // The model searches the law as it writes, and may cite only what its searches returned in this reply.
       const law = lawSearch(db);
       const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) }, law);
+      // Addresses and numbers reach the page only on contact cards, whatever the model is talked into writing.
+      const guard = detailGuard();
       res.writeHead(200, { ...HEADERS, 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
       const emit = (event: object): boolean => res.write(`${JSON.stringify(event)}\n`);
       // Each provision or contact goes out just before the first text that cites it, so the page can show it at once.
@@ -523,13 +563,14 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
         emit({ type: 'text', text });
       };
       try {
-        for await (const chunk of llm.stream(system, scrubbed, stop.signal, { tools: [law.tool], usage: (u) => (used = u) })) write(await filter.push(chunk));
-        write(filter.flush());
+        for await (const chunk of llm.stream(system, scrubbed, stop.signal, { tools: [law.tool], usage: (u) => (used = u) })) write(guard.push(await filter.push(chunk)));
+        write(guard.push(filter.flush()) + guard.flush());
         if (stop.signal.aborted) outcome = 'stopped';
         else {
           emit({ type: 'done', removed: filter.removed(), ...(lastFree && { signIn: true }) });
           outcome = 'done';
         }
+        if (guard.removed()) console.log(`chat: removed ${guard.removed()} addresses or numbers the model wrote`);
         if (filter.removed()) console.log(`chat: removed ${filter.removed()} citations not in the sources`);
         for (const c of filter.corrected()) console.log(`chat: cited ${c.to} in place of ${c.from}`);
       } catch (err: unknown) {
@@ -596,16 +637,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await ingestCorpus(db);
   const port = Number(process.env.PORT ?? 3000);
   const llm = process.env.ANTHROPIC_API_KEY && process.env.AI !== 'off' ? anthropicLlm(resolveModels()) : undefined;
-  // Chats and analytics go to Aurora through the Data API when it is configured, or to any Postgres by URL.
-  const { CHATS_CLUSTER_ARN: cluster, CHATS_SECRET_ARN: secret, CHATS_DATABASE_URL: chatsUrl } = process.env;
-  const chatsDb = cluster && secret
-    ? await openDataApi({ resourceArn: cluster, secretArn: secret, database: process.env.CHATS_DATABASE ?? 'chats' })
-    : chatsUrl ? await openPostgres(chatsUrl) : undefined;
+  const chatsDb = await openChats();
   const { GOOGLE_CLIENT_ID: googleId, GOOGLE_CLIENT_SECRET: googleSecret } = process.env;
   const app = createApp(db, await loadGuides(db), {
     trustProxy: process.env.TRUST_PROXY === '1',
     llm,
     dailyLimit: Number(process.env.CHAT_DAILY_LIMIT) || 500,
+    addressDaily: Number(process.env.CHAT_ADDRESS_DAILY_LIMIT) || 60,
     contacts: readContacts(),
     recorder: chatsDb && dbRecorder(chatsDb),
     adminPassword: process.env.ADMIN_PASSWORD || undefined,

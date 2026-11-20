@@ -4,7 +4,7 @@ title: Can a male officer search a woman?
 topic: Searches and Property
 language: en
 cites: ACJA 2015 s.9(3) | ACJA 2015 s.9(1)
-asks: who can search a female suspect | body search by the opposite sex | search of a woman by policemen | man police fit search woman | female officer for search
+asks: who can search a female suspect | body search by the opposite sex | search of a woman by policemen | man police fit search woman | female officer for search | a policeman searched my sister
 drafted_by: ai-draft
 ---
 

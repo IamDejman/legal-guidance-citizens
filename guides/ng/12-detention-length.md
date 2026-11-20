@@ -4,7 +4,7 @@ title: How long can the police hold me before taking me to court?
 topic: Bail and Court
 language: en
 cites: CFRN 1999 s.35(4) | CFRN 1999 s.35(5) | CFRN 1999 s.35(7) | ACJA 2015 s.30(1) | ACJA 2015 s.32(1)
-asks: how many days can police keep someone in a cell | police detention time limit | can the police hold me for a week | how long before I must be charged to court | how many days police fit lock person | dem don keep am for station since last week
+asks: how many days can police keep someone in a cell | police detention time limit | can the police hold me for a week | how long before I must be charged to court | how many days police fit lock person | dem don keep am for station since last week | he has spent five days in the cell and has not seen a judge
 drafted_by: ai-draft
 ---
 

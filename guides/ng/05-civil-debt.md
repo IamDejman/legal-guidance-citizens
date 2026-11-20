@@ -4,7 +4,7 @@ title: Can I be arrested for a civil wrong or breach of contract?
 topic: Arrest
 language: en
 cites: ACJA 2015 s.8(2)
-asks: can police arrest me over a debt | arrested because I owe money | police arrest for an unpaid loan | police fit arrest person because of debt | I dey owe person money, e carry police come
+asks: can police arrest me over a debt | arrested because I owe money | police arrest for an unpaid loan | police fit arrest person because of debt | I dey owe person money, e carry police come | reported me to the police because I have not paid back his money | business partner used police over a contract
 drafted_by: ai-draft
 ---
 

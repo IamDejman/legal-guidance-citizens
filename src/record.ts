@@ -1,4 +1,5 @@
-import { CHAT_MIGRATIONS, migrate, type Db } from './db.ts';
+import { openDataApi } from './dataapi.ts';
+import { CHAT_MIGRATIONS, migrate, openPostgres, type Db } from './db.ts';
 
 /** Saved chats and analytics are deleted after this many days. The page tells people so. */
 export const KEEP_DAYS = 365;
@@ -58,6 +59,13 @@ export interface Recorder {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 export const isUuid = (value: unknown): value is string => typeof value === 'string' && UUID.test(value);
 export const isLang = (value: unknown): value is Lang => typeof value === 'string' && (LANGS as readonly string[]).includes(value);
+
+/** The chats database: Aurora through the Data API when it is configured, or any Postgres by URL. */
+export async function openChats(env: NodeJS.ProcessEnv = process.env): Promise<Db | undefined> {
+  const { CHATS_CLUSTER_ARN: cluster, CHATS_SECRET_ARN: secret, CHATS_DATABASE_URL: url } = env;
+  if (cluster && secret) return openDataApi({ resourceArn: cluster, secretArn: secret, database: env.CHATS_DATABASE ?? 'chats' });
+  return url ? openPostgres(url) : undefined;
+}
 
 /**
  * Records into a Postgres database with the chat migrations. The schema is made on first use, and once a day the
