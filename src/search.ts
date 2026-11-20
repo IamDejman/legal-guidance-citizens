@@ -104,6 +104,15 @@ export async function allProvisions(db: Db, scope: SearchOptions['scope'] = 'dra
 /** "ACJA 2015 s.6(1)" is part of section "ACJA 2015 s.6". */
 export const sectionOf = (ref: string): string => ref.replace(/\(.*$/, '');
 
+/** Sections whose corpus file marks them always retrievable: Chapter IV of the Constitution, the fundamental rights. */
+export async function alwaysRetrievable(db: Db, scope: SearchOptions['scope'] = 'draft'): Promise<Set<string>> {
+  const view = scope === 'live' ? 'live_chunks' : 'draft_chunks';
+  const rows = await db.query<{ section_ref: string }>(
+    `select c.section_ref from ${view} c join provisions p on p.id = c.source_id where p.always_retrievable`,
+  );
+  return new Set(rows.map((r) => sectionOf(r.section_ref)));
+}
+
 /** Every provision of these sections, in corpus order. A section with no text in scope is left out. */
 export async function bySections(db: Db, sections: string[], scope: SearchOptions['scope'] = 'draft'): Promise<Hit[]> {
   if (!sections.length) return [];

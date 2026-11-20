@@ -28,6 +28,11 @@ test('ingest stores the corpus once and leaves unreviewed text unpublished', asy
 
   const second = await ingestCorpus(db);
   assert.ok(second.every((r) => r.status === 'unchanged'));
+
+  // The Constitution is held whole, and only Chapter IV of it is always retrievable.
+  const always = await db.query<{ ref: string }>("select ref from provisions where always_retrievable and ref like 'CFRN 1999 %'");
+  const sections = [...new Set(always.map((r) => Number(/ s\.(\d+)/.exec(r.ref)?.[1])))].sort((x, y) => x - y);
+  assert.deepEqual(sections, Array.from({ length: 14 }, (_, i) => 33 + i));
   assert.equal(await count('select count(*) as n from provisions'), provisions);
   assert.equal(await count('select count(*) as n from instrument_versions'), files.length);
 
