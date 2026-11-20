@@ -6,11 +6,11 @@ import path from 'node:path';
 export const CORPUS_DIR = fileURLToPath(new URL('../corpus/', import.meta.url));
 
 export interface CorpusProvision {
-  level: 'part' | 'chapter' | 'section' | 'subsection';
+  level: 'part' | 'chapter' | 'section' | 'subsection' | 'paragraph';
   number: string | null;
   heading: string | null;
   text: string;
-  /** Citable reference, unique within the instrument: "ACJA 2015 s.6(2)". */
+  /** Citable reference, unique within the instrument: "ACJA 2015 s.6(2)", or "2014 NGSC 15 para 37" in a judgment. */
   ref: string;
   parentRef: string | null;
   /** Context shown with a retrieved chunk. Empty for provisions that are never retrieved on their own. */
@@ -25,12 +25,15 @@ export interface CorpusFile {
   provisions: CorpusProvision[];
 }
 
-const REQUIRED = ['slug', 'title', 'ref_prefix', 'kind', 'jurisdiction', 'norm_tier', 'citation', 'extracted_by'];
+const REQUIRED = ['slug', 'title', 'ref_prefix', 'kind', 'jurisdiction', 'citation', 'extracted_by'];
 
 /**
  * Corpus file format: `key: value` front matter between `---` lines, `# Part or Chapter`,
  * `## 12. Section heading`, then one paragraph per line. A line opening "(3)" starts
  * subsection 3; lettered paragraphs "(a)" stay inside the provision they belong to.
+ *
+ * A judgment (`kind: judgment`) holds selected passages instead: `## 37. Speaker` is paragraph 37
+ * of the published judgment, cited "<prefix> para 37", and its lines are never split into subsections.
  */
 export function parseCorpus(raw: string, file = ''): CorpusFile {
   const lines = raw.split('\n');
@@ -44,7 +47,10 @@ export function parseCorpus(raw: string, file = ''): CorpusFile {
     if (at < 0) throw new Error(`${file}: bad front matter line "${line}"`);
     meta[line.slice(0, at).trim()] = line.slice(at + 1).trim();
   }
-  for (const key of REQUIRED) if (!meta[key]) throw new Error(`${file}: front matter is missing "${key}"`);
+  const judgment = meta.kind === 'judgment';
+  for (const key of judgment ? REQUIRED : [...REQUIRED, 'norm_tier']) {
+    if (!meta[key]) throw new Error(`${file}: front matter is missing "${key}"`);
+  }
   const prefix = meta.ref_prefix ?? '';
 
   const provisions: CorpusProvision[] = [];
@@ -87,20 +93,21 @@ export function parseCorpus(raw: string, file = ''): CorpusFile {
     if (line.startsWith('## ')) {
       const m = /^## (\d+[A-Z]?)\.\s*(.*)$/.exec(line);
       if (!m) throw new Error(`${file}: bad section heading "${line}"`);
+      const at = judgment ? `para ${m[1]}` : `s.${m[1]}`;
       section = block = add({
-        level: 'section',
+        level: judgment ? 'paragraph' : 'section',
         number: m[1] ?? '',
         heading: m[2] || null,
         text: '',
-        ref: `${prefix} s.${m[1]}`,
+        ref: `${prefix} ${at}`,
         parentRef: division?.ref ?? null,
-        headingPath: `${prefix} > s.${m[1]} ${m[2] ?? ''}`.trim(),
+        headingPath: `${prefix} > ${at} ${m[2] ?? ''}`.trim(),
       });
       continue;
     }
 
     if (!section || !block) throw new Error(`${file}: text outside any section: "${line.slice(0, 60)}"`);
-    const sub = /^\((\d+[A-Z]?)\)/.exec(line);
+    const sub = judgment ? null : /^\((\d+[A-Z]?)\)/.exec(line);
     const ref = sub ? `${section.ref}(${sub[1]})` : '';
     // A repeated number is a source irregularity, not a new subsection: keep it in the open block.
     if (sub && !refs.has(ref)) {

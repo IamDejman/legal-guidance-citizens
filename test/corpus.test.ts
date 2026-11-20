@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { parseCorpus, readCorpus } from '../src/corpus.ts';
-import { SAMPLE } from './sample.ts';
+import { JUDGMENT, SAMPLE } from './sample.ts';
 
 test('parses front matter, divisions, sections and subsections', () => {
   const file = parseCorpus(SAMPLE, 'sample.md');
@@ -23,9 +23,29 @@ test('rejects a file without required front matter or with a repeated section', 
   assert.throws(() => parseCorpus('no front matter', 'x.md'), /missing front matter/);
 });
 
+test('a judgment holds paragraphs under their published numbers and never splits them into subsections', () => {
+  const file = parseCorpus(JUDGMENT, 'case.md');
+  assert.deepEqual(file.provisions.map((p) => [p.ref, p.level, p.headingPath]), [
+    ['2014 NGSC 15 para 37', 'paragraph', '2014 NGSC 15 > para 37 Judge, JSC'],
+    ['2014 NGSC 15 para 38', 'paragraph', '2014 NGSC 15 > para 38 Judge, JSC'],
+  ]);
+  assert.match(file.provisions[1]?.text ?? '', /^\(1\) The first condition[^]*\n\(2\) The second/);
+  assert.throws(() => parseCorpus(JUDGMENT.replace('kind: judgment', 'kind: statute'), 'case.md'), /missing "norm_tier"/);
+});
+
 test('the published corpus parses and its sections run in sequence', async () => {
   const files = await readCorpus();
-  const expected: Record<string, [number, number]> = { 'ng-acja-2015': [1, 495], 'ng-constitution-1999': [33, 46] };
+  const expected: Record<string, [number, number]> = {
+    'ng-acja-2015': [1, 495],
+    'ng-anti-torture-act-2017': [1, 14],
+    'ng-cama-2020': [1, 870],
+    'ng-childs-rights-act-2003': [1, 278],
+    'ng-constitution-1999': [33, 46],
+    'ng-la-tenancy-law-2011': [1, 49],
+    'ng-labour-act': [1, 92],
+    'ng-land-use-act': [1, 52],
+    'ng-matrimonial-causes-act': [1, 115],
+  };
   assert.deepEqual(files.map((f) => f.meta.slug).sort(), Object.keys(expected).sort());
   for (const file of files) {
     const [first, last] = expected[file.meta.slug ?? ''] ?? [0, 0];

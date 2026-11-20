@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "slug": "ng-childs-rights-act-2003",
+    "title": "Child's Rights Act 2003",
+    "ref_prefix": "CRA 2003",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Child's Rights Act 2003 (Act No. 26 of 2003), Cap. C50 LFN 2004",
+    "status": "in_force",
+    "effective_date": "2003-07-31",
+    "law_as_at": "",
+    "text_state": "Laws of the Federation 2004 text",
+    "coverage": "sections 1 to 278, schedules omitted",
+    "source_url": "https://placng.org/lawsofnigeria/laws/C50.pdf",
+    "source_sha256": "4d0694acbfb3e5ef1ad7eab475a4141cd1b036672f909633668ae17d0f012ed7",
+    "retrieved": "2026-11-20",
+    "extraction": "pdf text layer",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "[Commencement.]",
+  "end": "SCHEDULES",
+  "headingInline": true,
+  "partLine": "^PART [IVXLC]+$",
+  "partContinue": "^\\s*Implementation Committees\\s*$",
+  "division": "^PART [IVXLC]+ - ",
+  "drop": [
+    "^\\s*(Rights of a Child|Unlawful Sexual Intercourse, etc\\.|Use of Children in Other Criminal Activities|Child Labour|Other Forms of Sexual Abuse and Exploitation|Other Forms of Exploitation|Recruitment into the Armed Forces|Harmful Publication|Miscellaneous|Investigation|Adjudication|Non.institutional Treatment|Institutional Treatment|Research, Planning, Policy Formulation and Evaluation|Release and Post.\\s*release Supervision|National Child Rights Implementation Committee|State Child Rights Implementation Committee|Local Government Child Rights Implementation Committee)\\s*$",
+    "^\\s*_+\\s*$"
+  ],
+  "normalizeHyphens": true,
+  "firstSection": 1,
+  "lastSection": 278,
+  "sectionIndentMax": 10,
+  "fixes": [
+    {
+      "find": "inform the person concerned of his rights under this section (3) Where the recipient",
+      "replace": "inform the person concerned of his rights under this section\n(3) Where the recipient",
+      "why": "s.169: the source prints (3) as its own subsection on a new line; the extractor read it as a cross-reference and joined it to paragraph (2)(b). Layout only, no words changed. Checked in the text layer at the source line break; the page was not rendered"
+    },
+    {
+      "find": " [L.F.N. 2004 Cap. L1.] Buying, Selling, etc., for the Purpose of Begging And Prostitution, etc.",
+      "replace": " [L.F.N. 2004 Cap. L1.]",
+      "why": "s.29: the heading of the next section (page 24) leaked onto the end of this line; it is the first line of the s.30 heading as printed. Layout only. Checked against the page image"
+    },
+    {
+      "find": "for the purpose of\n\nhawking or begging for alms or prostitution, etc.\n(1) No person",
+      "replace": "for the purpose of hawking or begging for alms or prostitution, etc.\n\n(1) No person",
+      "why": "s.30: the heading prints over two lines on page 25; the extractor kept the second line as body text. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": " [Editorial Note: Subsection (4) omitted. Numbering as per Gazette.]",
+      "replace": "\n[Editorial Note: Subsection (4) omitted. Numbering as per Gazette.]",
+      "why": "s.38: page 28 of the source prints this as its own paragraph or heading line; the extractor joined it. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "under this section (6) The Minister may",
+      "replace": "under this section\n(6) The Minister may",
+      "why": "s.165: page 103 of the source prints this as its own paragraph or heading line; the extractor joined it. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "under section 58 (1) of this Act \"education authority\" means",
+      "replace": "under section 58 (1) of this Act\n\"education authority\" means",
+      "why": "s.277 'education authority': page 176 of the source prints this as its own paragraph or heading line; the extractor joined it. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "under section 68 of this Act \"prescribed\" means",
+      "replace": "under section 68 of this Act\n\"prescribed\" means",
+      "why": "s.277 'prescribed': page 176 of the source prints this as its own paragraph or heading line; the extractor joined it. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "Commission Act' \" \"Comptroller-General”",
+      "replace": "Commission Act' \"\n\"Comptroller-General”",
+      "why": "s.277 'Comptroller-General': page 178 of the source prints this as its own paragraph or heading line; the extractor joined it. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "section 55(9) of this Act \"contact order\" means",
+      "replace": "section 55(9) of this Act\n\"contact order\" means",
+      "why": "s.277 'contact order': page 179 of the source prints this as its own paragraph or heading line; the extractor joined it. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "this section; A reference in this section-",
+      "replace": "this section;\nA reference in this section-",
+      "why": "s.277 'A reference in this section': page 184 of the source prints this as its own paragraph or heading line; the extractor joined it. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "maintenance \"voluntary home” has",
+      "replace": "maintenance\n\"voluntary home” has",
+      "why": "s.277 'voluntary home': page 184 of the source prints this as its own paragraph or heading line; the extractor joined it. Layout only, no words changed. Checked against the page image"
+    }
+  ]
+}

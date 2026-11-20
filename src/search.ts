@@ -25,7 +25,7 @@ type Row = {
 
 const toHit = (r: Row): Hit => ({
   ref: r.section_ref,
-  heading: r.heading_path.split(' > ').slice(1).join(' > ').replace(/^s\.\S+\s*/, ''),
+  heading: r.heading_path.split(' > ').slice(1).join(' > ').replace(/^(?:s\.|para )\S+\s*/, ''),
   content: r.content,
   instrument: r.instrument_title,
   sourceUrl: r.source_url,
@@ -116,11 +116,25 @@ export async function bySections(db: Db, sections: string[], scope: SearchOption
   return rows.map(toHit);
 }
 
-/** Each instrument in scope, with the prefix its citations start with, such as "ACJA 2015". */
-export async function instruments(db: Db, scope: SearchOptions['scope'] = 'draft'): Promise<{ title: string; prefix: string }[]> {
+export type Instrument = {
+  title: string;
+  /** What its citations start with, such as "ACJA 2015" or "2014 NGSC 15". */
+  prefix: string;
+  /** Where the instrument itself says it applies, if it limits that. */
+  applies: string | null;
+  judgment: boolean;
+  /** The rank of its tier in the hierarchy of norms, 1 for the Constitution; null for a judgment. */
+  tier: number | null;
+};
+
+/** Each instrument in scope, in the order it was loaded. */
+export async function instruments(db: Db, scope: SearchOptions['scope'] = 'draft'): Promise<Instrument[]> {
   const view = scope === 'live' ? 'live_chunks' : 'draft_chunks';
-  return db.query<{ title: string; prefix: string }>(
-    `select instrument_title as title, split_part(min(section_ref), ' s.', 1) as prefix
-     from ${view} group by instrument_title order by min(id)`,
+  return db.query<Instrument>(
+    `select i.title, i.ref_prefix as prefix, i.applies, i.kind = 'judgment' as judgment, t.rank as tier
+     from instruments i
+     left join norm_tiers t on t.id = i.norm_tier_id
+     where exists (select 1 from ${view} c where c.instrument_slug = i.slug)
+     order by i.id`,
   );
 }

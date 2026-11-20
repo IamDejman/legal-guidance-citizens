@@ -5,9 +5,9 @@ import { migrate, openPglite, type Db } from '../src/db.ts';
 import { parseCorpus, readCorpus } from '../src/corpus.ts';
 import { ingestCorpus, ingestFile } from '../src/ingest.ts';
 import { queryTerms, search } from '../src/search.ts';
-import { MULTILINGUAL_FILE, cites, readItems, recall, replaySearches, runRetrieval } from '../src/eval.ts';
+import { AREAS_FILE, MULTILINGUAL_FILE, cites, readItems, recall, replaySearches, runRetrieval } from '../src/eval.ts';
 import { createApp } from '../src/server.ts';
-import { SAMPLE } from './sample.ts';
+import { JUDGMENT, SAMPLE } from './sample.ts';
 
 let db: Db;
 
@@ -20,18 +20,16 @@ after(() => db.close());
 const count = async (sql: string): Promise<number> => Number((await db.query<{ n: string }>(sql))[0]?.n);
 
 test('ingest stores the corpus once and leaves unreviewed text unpublished', async () => {
+  const files = await readCorpus();
   const first = await ingestCorpus(db);
-  assert.deepEqual(first.map((r) => [r.slug, r.status, r.published]), [
-    ['ng-acja-2015', 'created', false],
-    ['ng-constitution-1999', 'created', false],
-  ]);
+  assert.deepEqual(first.map((r) => [r.slug, r.status, r.published]), files.map((f) => [f.meta.slug, 'created', false]));
   const provisions = await count('select count(*) as n from provisions');
   assert.equal(provisions, first.reduce((n, r) => n + r.provisions, 0));
 
   const second = await ingestCorpus(db);
   assert.ok(second.every((r) => r.status === 'unchanged'));
   assert.equal(await count('select count(*) as n from provisions'), provisions);
-  assert.equal(await count('select count(*) as n from instrument_versions'), 2);
+  assert.equal(await count('select count(*) as n from instrument_versions'), files.length);
 
   assert.equal(await count('select count(*) as n from live_chunks'), 0);
   assert.ok((await count('select count(*) as n from draft_chunks')) > 1000);
@@ -60,9 +58,20 @@ test('a version is published only with a reviewer who is not its author', async 
   assert.deepEqual(live.map((h) => [h.ref, h.reviewed]), [['SA 2020 s.3', true]]);
 });
 
+test('a judgment is stored outside the hierarchy of legislation and found by its paragraph', async () => {
+  assert.equal((await ingestFile(db, parseCorpus(JUDGMENT, 'case.md'))).status, 'created');
+  const [row] = await db.query<{ kind: string; norm_tier_id: string | null; ref_prefix: string }>(
+    `select kind, norm_tier_id, ref_prefix from instruments where slug = 'ng-case-sample-v-state'`,
+  );
+  assert.deepEqual(row, { kind: 'judgment', norm_tier_id: null, ref_prefix: '2014 NGSC 15' });
+  const hits = await search(db, 'confession made voluntarily', { limit: 1 });
+  assert.deepEqual(hits.map((h) => [h.ref, h.heading]), [['2014 NGSC 15 para 37', 'Judge, JSC']]);
+  await assert.rejects(db.query(`update instruments set norm_tier_id = null where slug = 'ng-acja-2015'`), /norm_tier/);
+});
+
 test('search ranks the provision that states a right first and ignores unusable input', async () => {
-  const hits = await search(db, 'right to remain silent', { limit: 3 });
-  assert.ok(hits.some((h) => h.ref === 'CFRN 1999 s.35(2)'));
+  const hits = await search(db, 'right to remain silent', { limit: 4 });
+  assert.equal(hits[0]?.ref, 'CFRN 1999 s.35(2)');
   assert.ok(hits.some((h) => h.ref === 'ACJA 2015 s.6(2)'));
   assert.equal(hits[0]?.reviewed, false);
   assert.ok(hits[0]?.sourceUrl?.startsWith('https://'));
@@ -87,8 +96,12 @@ test('every evaluation item is well formed and cites provisions that exist', asy
 
   const others = await readItems(MULTILINGUAL_FILE);
   assert.deepEqual([...new Set(others.map((i) => i.language))], ['yo', 'ig', 'ha']);
-  assert.equal(new Set([...items, ...others].map((i) => i.id)).size, items.length + others.length);
-  for (const item of others) {
+  const areas = await readItems(AREAS_FILE);
+  assert.deepEqual([...new Set(areas.map((i) => i.category))].sort(), ['business', 'employment', 'family', 'police', 'tenancy']);
+  for (const language of ['en', 'pcm']) assert.equal(areas.filter((i) => i.language === language).length, areas.length / 2);
+  const all = [...items, ...others, ...areas];
+  assert.equal(new Set(all.map((i) => i.id)).size, all.length);
+  for (const item of [...others, ...areas]) {
     assert.ok(item.question && item.reference_answer && item.expected_action && !item.approved, item.id);
     for (const c of item.required_citations) assert.ok([...refs].some((r) => cites(r, c)), `${item.id}: ${c} is not in the corpus`);
   }
@@ -109,7 +122,7 @@ test('the demo serves the page and answers a search without taking the question 
 
     const page = await fetch(base);
     assert.equal(page.status, 200);
-    assert.match(await page.text(), /<h1>Nigerian Law on Arrest and Police Custody<\/h1>/);
+    assert.match(await page.text(), /<h1>Nigerian Law for Everyday Life<\/h1>/);
 
     const ok = await post(JSON.stringify({ q: 'arrested in place of a suspect' }));
     assert.equal(ok.status, 200);

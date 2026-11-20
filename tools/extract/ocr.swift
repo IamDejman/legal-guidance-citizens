@@ -2,8 +2,16 @@ import Foundation
 import Vision
 import AppKit
 
-// Usage: ocr <png>...  -> TSV: file, x, y(top), w, h, confidence, text
-for path in CommandLine.arguments.dropFirst() {
+// Usage: ocr [--revision N] <png>...  -> TSV: file, x, y(top), w, h, confidence, text
+// --revision picks the recognition model; record it in the config's extraction note. Revision 3 (the default) fails on
+// some Macs with an e5rt error, where revision 2 still runs.
+var paths = Array(CommandLine.arguments.dropFirst())
+var revision: Int? = nil
+if paths.first == "--revision", paths.count > 1, let n = Int(paths[1]) {
+    revision = n
+    paths.removeFirst(2)
+}
+for path in paths {
     guard let img = NSImage(contentsOfFile: path),
           let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
         FileHandle.standardError.write("cannot read \(path)\n".data(using: .utf8)!)
@@ -13,6 +21,7 @@ for path in CommandLine.arguments.dropFirst() {
     req.recognitionLevel = .accurate
     req.usesLanguageCorrection = true
     req.recognitionLanguages = ["en-GB"]
+    if let r = revision { req.revision = r }
     do {
         try VNImageRequestHandler(cgImage: cg, options: [:]).perform([req])
     } catch {

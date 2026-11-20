@@ -19,22 +19,27 @@ export interface IngestResult {
 export async function ingestFile(db: Db, file: CorpusFile): Promise<IngestResult> {
   const m = file.meta;
   return db.tx(async (t) => {
-    const [tier] = await t.query<{ jurisdiction_id: string; tier_id: string }>(
+    // A judgment has no norm tier; legislation must name one that exists.
+    const [tier] = await t.query<{ jurisdiction_id: string; tier_id: string | null }>(
       `select j.id as jurisdiction_id, n.id as tier_id
        from jurisdictions j
        join jurisdictions c on c.slug = split_part(j.slug, '-', 1)
-       join norm_tiers n on n.country_jurisdiction_id = c.id and n.rank = $2
+       left join norm_tiers n on n.country_jurisdiction_id = c.id and n.rank = $2
        where j.slug = $1`,
-      [m.jurisdiction, Number(m.norm_tier)],
+      [m.jurisdiction, m.kind === 'judgment' ? null : Number(m.norm_tier)],
     );
-    if (!tier) throw new Error(`${file.file}: unknown jurisdiction "${m.jurisdiction}" or norm tier ${m.norm_tier}`);
+    if (!tier || (m.kind !== 'judgment' && !tier.tier_id)) {
+      throw new Error(`${file.file}: unknown jurisdiction "${m.jurisdiction}" or norm tier ${m.norm_tier}`);
+    }
 
     await t.query(
-      `insert into instruments (slug, title, kind, jurisdiction_id, norm_tier_id, citation, status, law_as_at, source_url)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      `insert into instruments (slug, title, kind, jurisdiction_id, norm_tier_id, citation, status, law_as_at, source_url, ref_prefix, applies)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
        on conflict (slug) do update set title = excluded.title, citation = excluded.citation,
-         status = excluded.status, law_as_at = excluded.law_as_at, source_url = excluded.source_url`,
-      [m.slug, m.title, m.kind, tier.jurisdiction_id, tier.tier_id, m.citation, m.status || 'in_force', m.law_as_at || null, m.source_url || null],
+         status = excluded.status, law_as_at = excluded.law_as_at, source_url = excluded.source_url,
+         ref_prefix = excluded.ref_prefix, applies = excluded.applies`,
+      [m.slug, m.title, m.kind, tier.jurisdiction_id, tier.tier_id, m.citation, m.status || 'in_force', m.law_as_at || null, m.source_url || null,
+        m.ref_prefix, m.applies || null],
     );
     const [instrument] = await t.query<{ id: string }>('select id from instruments where slug = $1', [m.slug]);
     if (!instrument) throw new Error(`${file.file}: instrument was not stored`);
@@ -47,7 +52,8 @@ export async function ingestFile(db: Db, file: CorpusFile): Promise<IngestResult
       return { slug: m.slug ?? '', status: 'unchanged', versionNo: existing.version_no, provisions: 0, chunks: 0, published: false };
     }
 
-    const note = [m.text_state, m.coverage, m.extraction && `extraction: ${m.extraction}`, m.source_sha256 && `source sha256 ${m.source_sha256}`]
+    const note = [m.text_state, m.coverage, m.extraction && `extraction: ${m.extraction}`, m.licence && `licence: ${m.licence}, ${m.attribution ?? ''}`,
+      m.source_sha256 && `source sha256 ${m.source_sha256}`]
       .filter(Boolean)
       .join('; ');
     const [version] = await t.query<{ id: string; version_no: number }>(
@@ -75,7 +81,8 @@ export async function ingestFile(db: Db, file: CorpusFile): Promise<IngestResult
     await t.query(
       `insert into provisions (version_id, level, number, heading, text, ref, position, always_retrievable)
        select $1::bigint, x.level, x.num, x.heading, x.body, x.ref, x.pos, $3::boolean
-       from jsonb_to_recordset($2::jsonb) as x (level text, num text, heading text, body text, ref text, pos int)`,
+       from jsonb_to_recordset($2::jsonb) as x (level text, num text, heading text, body text, ref text, pos int)
+       order by x.pos`,
       [version.id, json, m.always_retrievable === 'true'],
     );
     await t.query(
@@ -90,12 +97,14 @@ export async function ingestFile(db: Db, file: CorpusFile): Promise<IngestResult
        select id, 'en', text, 'canonical' from provisions where version_id = $1`,
       [version.id],
     );
+    // Chunk ids follow the order of the text: a section's provisions are read back in id order.
     const chunks = await t.query(
       `insert into chunks (source_type, source_id, version_id, heading_path, section_ref, content, token_count)
        select 'provision', p.id, $1::bigint, x.heading_path, p.ref, p.text, x.tokens
        from jsonb_to_recordset($2::jsonb) as x (ref text, heading_path text, tokens int)
        join provisions p on p.version_id = $1 and p.ref = x.ref
        where x.heading_path is not null
+       order by p.position
        returning id`,
       [version.id, json],
     );

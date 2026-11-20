@@ -16,6 +16,8 @@ export const MATCHING_FILE = fileURLToPath(new URL('../evals/guide-matching.json
 export const EVAL_FILE = fileURLToPath(new URL('../evals/police-interaction.jsonl', import.meta.url));
 /** Yoruba, Igbo and Hausa items, for the model's searches only: plain search cannot read these languages. */
 export const MULTILINGUAL_FILE = fileURLToPath(new URL('../evals/multilingual.jsonl', import.meta.url));
+/** Police law beyond arrest, work, renting and land, family, and business: the item's category is its area. */
+export const AREAS_FILE = fileURLToPath(new URL('../evals/everyday-law.jsonl', import.meta.url));
 /** What the model searched for on each item in the last live run, replayed offline by the gate. */
 export const SEARCHES_FILE = fileURLToPath(new URL('../evals/searches.jsonl', import.meta.url));
 
@@ -280,6 +282,8 @@ interface Baseline {
   recall_at_5: Record<string, number>;
   /** Found recall of the recorded searches, by language. */
   replay?: Record<string, number>;
+  /** Found recall of the recorded searches on the everyday-law items, by area. */
+  areas?: Record<string, number>;
   guides: { right: number; wrong: number };
   matching: Record<string, { right: number; wrong: number }>;
 }
@@ -304,7 +308,7 @@ async function live(): Promise<void> {
   try {
     await migrate(db);
     await ingestCorpus(db);
-    const items = [...(await readItems()), ...(await readItems(MULTILINGUAL_FILE))];
+    const items = [...(await readItems()), ...(await readItems(MULTILINGUAL_FILE)), ...(await readItems(AREAS_FILE))];
     // `--effort low` tries another effort than config/models.json sets, to compare speed and recall.
     const models = resolveModels();
     const effort = process.argv[process.argv.indexOf('--effort') + 1];
@@ -368,7 +372,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes(
 
     const recorded = await readRecorded();
     if (recorded.length) {
-      const all = [...items, ...(await readItems(MULTILINGUAL_FILE))];
+      const areaItems = await readItems(AREAS_FILE);
+      const all = [...items, ...(await readItems(MULTILINGUAL_FILE)), ...areaItems];
       const replayed = await replaySearches(db, all, recorded);
       measured.replay = {};
       for (const language of LANGS) {
@@ -377,12 +382,21 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes(
         measured.replay[language] = Math.round(recall(subset) * 100) / 100;
         console.log(`${language}: recorded searches find ${recall(subset).toFixed(2)} of the required citations`);
       }
+      measured.areas = {};
+      for (const area of new Set(areaItems.map((i) => i.category))) {
+        const ids = new Set(areaItems.filter((i) => i.category === area).map((i) => i.id));
+        const subset = replayed.filter((r) => ids.has(r.id));
+        if (!subset.length) continue;
+        measured.areas[area] = Math.round(recall(subset) * 100) / 100;
+        console.log(`${area}: recorded searches find ${recall(subset).toFixed(2)} of the required citations`);
+      }
     }
 
     if (process.argv.includes('--gate')) {
       const base = JSON.parse(await readFile(BASELINE_FILE, 'utf8')) as Baseline;
       const drops = [
         ...Object.entries(base.replay ?? {}).filter(([l, v]) => (measured.replay?.[l] ?? 0) < v).map(([l, v]) => `${l} replayed search recall ${measured.replay?.[l] ?? 0} is below ${v}`),
+        ...Object.entries(base.areas ?? {}).filter(([a, v]) => (measured.areas?.[a] ?? 0) < v).map(([a, v]) => `${a} replayed search recall ${measured.areas?.[a] ?? 0} is below ${v}`),
         ...Object.entries(base.recall_at_5).filter(([l, v]) => (measured.recall_at_5[l] ?? 0) < v).map(([l, v]) => `${l} recall@${k} ${measured.recall_at_5[l]} is below ${v}`),
         ...(measured.guides.right < base.guides.right ? [`guides right ${measured.guides.right} is below ${base.guides.right}`] : []),
         ...(measured.guides.wrong > base.guides.wrong ? [`guides wrong ${measured.guides.wrong} is above ${base.guides.wrong}`] : []),

@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "slug": "ng-la-tenancy-law-2011",
+    "title": "Tenancy Law 2011",
+    "ref_prefix": "Lagos TL 2011",
+    "kind": "statute",
+    "jurisdiction": "ng-la",
+    "norm_tier": "4",
+    "citation": "Tenancy Law of Lagos State 2011 (Law No. 14 of 2011)",
+    "applies": "Lagos State, except the areas and premises its section 1 excludes",
+    "status": "in_force",
+    "effective_date": "2011-08-24",
+    "law_as_at": "2011-08-26",
+    "text_state": "as enacted in the Official Gazette, later amendments not applied",
+    "coverage": "sections 1 to 49, forms schedule not in the source copy",
+    "source_url": "https://faolex.fao.org/docs/pdf/nig120551.pdf",
+    "source_sha256": "feca8a8cb8fc01005dcffe69dce24c9d0ce593e0bd8d620ec4d4f903d405a6c6",
+    "retrieved": "2026-11-20",
+    "extraction": "pdf text layer",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "The Lagos State House of Assembly enacts as follows:",
+  "sectionNormalize": true,
+  "sectionIndentMax": 8,
+  "arrangement": {
+    "after": "Arrangement of Sections",
+    "before": "Supplement to Lagos State of Nigeria Official Gazette Extraordinary"
+  },
+  "division": "^$^",
+  "normalizeHyphens": true,
+  "firstSection": 1,
+  "lastSection": 49,
+  "fixes": [
+    {
+      "find": "for a yearly tenant and six\n(6) months for a monthly tenant",
+      "replace": "for a yearly tenant and six (6) months for a monthly tenant",
+      "why": "s.4: the line wraps after \"six\" and the next line begins with the amount in brackets, not a subsection label; the extractor read it as a subsection. Layout only, no words changed. Checked against the text layer line breaks"
+    },
+    {
+      "find": "or to three\n(3) months imprisonment",
+      "replace": "or to three (3) months imprisonment",
+      "why": "s.4: the line wraps after \"three\" and the next line begins with the amount in brackets, not a subsection label; the extractor read it as a subsection. Layout only, no words changed. Checked against the text layer line breaks"
+    }
+  ]
+}

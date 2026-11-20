@@ -1,17 +1,17 @@
 import { renderLaw } from './chat.ts';
 import type { Db } from './db.ts';
 import type { Tool } from './models.ts';
-import { bySections, search, sectionOf, type Hit } from './search.ts';
+import { bySections, instruments, search, sectionOf, type Hit } from './search.ts';
 
 const MAX_QUERIES = 4;
 const MAX_QUERY = 200;
 const MAX_REFS = 6;
 /** Provisions each query ranks across all the law. */
 const PER_QUERY = 10;
-/** Provisions each query reads to find every act's best sections. */
-const DEPTH = 30;
-/** Sections of each act that rank within their act, per query. */
-const ACT_BEST = 2;
+/** Provisions each query reads to find the Constitution's best sections. */
+const DEPTH = 50;
+/** Sections of the Constitution that also rank within it, per query. */
+const ACT_BEST = 1;
 /** Sections one call returns. */
 const SECTIONS = 8;
 /** A section up to this many characters is returned whole; a longer one, only the provisions that matched. */
@@ -43,11 +43,13 @@ export function lawSearch(db: Db): LawSearch {
   const queries: string[] = [];
   /** Sections sent whole in this reply. */
   const given = new Set<string>();
+  /** The Constitution, by title. */
+  let supreme: Promise<Set<string>> | null = null;
 
   const tool: Tool = {
     name: 'search_law',
     description:
-      'Searches the Nigerian law this service holds and returns the provisions that match, each under its exact citation. ' +
+      'Searches the Nigerian law and court judgments this service holds and returns the provisions and passages that match, each under its exact citation. ' +
       'Write queries in English, in the words a statute would use, whatever language the person writes in. ' +
       'Several short queries in one call find more than one long one. Use refs to read a section you know by its citation.',
     schema: {
@@ -58,7 +60,7 @@ export function lawSearch(db: Db): LawSearch {
           items: { type: 'string', maxLength: MAX_QUERY },
           minItems: 1,
           maxItems: MAX_QUERIES,
-          description: 'Short searches such as "arrest without warrant", "bail at police station", "right to remain silent".',
+          description: 'Short searches such as "arrest without warrant", "notice to quit", "termination of employment", "share of estate".',
         },
         refs: {
           type: 'array',
@@ -80,17 +82,20 @@ export function lawSearch(db: Db): LawSearch {
       // Sections asked for by citation come first, then sections by fused rank across the queries.
       const score = new Map<string, number>(refs.map((r) => [sectionOf(r), Infinity]));
       const matched = new Set<string>(refs);
+      supreme ??= instruments(db).then((list) => new Set(list.filter((i) => i.tier === 1).map((i) => i.title)));
+      const constitution = await supreme;
       for (const q of asked) {
-        // Sections are ranked by section, so one with several matching provisions does not push the next one down,
-        // and each act's best sections are also ranked within their act, so a long act does not bury a short one.
+        // Sections are ranked by section, so one with several matching provisions does not push the next one down.
+        // The Constitution's best sections are also ranked within it, as its general words rarely match a question
+        // as closely as a long Act's do. Other Acts compete on rank alone: a bonus for each of many Acts would fill
+        // the reply with Acts the question is not about.
         const seen = new Map<string, boolean>();
-        const inAct = new Map<string, number>();
+        let own = 0;
         for (const [i, hit] of (await search(db, q, { limit: DEPTH })).entries()) {
           const s = sectionOf(hit.ref);
           if (!seen.has(s)) {
-            const own = inAct.get(hit.instrument) ?? 0;
-            inAct.set(hit.instrument, own + 1);
-            const add = (i < PER_QUERY ? 1 / (RRF + seen.size) : 0) + (own < ACT_BEST ? 1 / (RRF + own) : 0);
+            const best = constitution.has(hit.instrument) && own++ < ACT_BEST ? 1 / (RRF + own - 1) : 0;
+            const add = (i < PER_QUERY ? 1 / (RRF + seen.size) : 0) + best;
             seen.set(s, add > 0);
             if (add) score.set(s, (score.get(s) ?? 0) + add);
           }

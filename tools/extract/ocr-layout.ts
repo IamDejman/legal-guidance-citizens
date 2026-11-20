@@ -24,6 +24,16 @@ interface Config {
   division: string;
   firstSection: number;
   lastSection: number;
+  /** Character columns per page width for indents. Default 150; a gazette whose first-line indent is just over 6 columns needs 100. */
+  columns?: number;
+  /** 'commonest' takes the page's left edge from the commonest full-width line, for scans with stray marks left of the margin. */
+  leftEdge?: 'commonest';
+  /** A gazette prints the notes of its even pages left of the body: fragments that end before the body starts are notes too. */
+  marginLeft?: boolean;
+  /** The first row of every page is its running header (page number, Act number, short title) and is dropped. */
+  headerRow?: boolean;
+  /** Body rows matching one of these are dropped: sub-headings printed between sections. */
+  drop?: string[];
   fixes: { find: string; replace: string; why: string }[];
 }
 
@@ -37,6 +47,8 @@ if (!tsvPath || !configPath || !outPath) {
 const config = JSON.parse(await readFile(configPath, 'utf8')) as Config;
 const warnings: string[] = [];
 const warn = (msg: string) => warnings.push(msg);
+const columns = config.columns ?? 150;
+const drop = (config.drop ?? []).map((d) => new RegExp(d));
 
 const byPage = new Map<string, Fragment[]>();
 for (const row of (await readFile(tsvPath, 'utf8')).split('\n')) {
@@ -49,10 +61,24 @@ for (const row of (await readFile(tsvPath, 'utf8')).split('\n')) {
 
 const lines: LayoutLine[] = [];
 for (const page of [...byPage.keys()].sort()) {
-  const fragments = (byPage.get(page) ?? []).sort((a, b) => a.y - b.y);
+  let fragments = (byPage.get(page) ?? []).sort((a, b) => a.y - b.y);
+  if (config.headerRow) {
+    const top = fragments[0]?.y ?? 0;
+    const header = fragments.filter((f) => f.y - top < 0.012);
+    // A header is a few short pieces; a full line here means the header was not read and the body starts the page.
+    if (header.every((f) => f.w < 0.35)) fragments = fragments.filter((f) => !header.includes(f));
+    else warn(`${page}: first row is not a running header: "${header.map((f) => f.text).join(' ').slice(0, 60)}"`);
+  }
   // Odd and even pages sit at different offsets; full-width lines mark the body's left edge.
   const wide = fragments.filter((f) => f.w > 0.5).map((f) => f.x);
-  const offset = wide.length ? Math.min(...wide) : 0;
+  let offset = wide.length ? Math.min(...wide) : 0;
+  if (config.leftEdge === 'commonest') {
+    // Bins of 1% of page width; the fullest wins, the leftmost on a tie.
+    const bins = new Map<number, number[]>();
+    for (const x of wide) bins.set(Math.round(x * 100), [...(bins.get(Math.round(x * 100)) ?? []), x]);
+    const best = [...bins.entries()].sort((a, b) => b[1].length - a[1].length || a[0] - b[0])[0];
+    offset = best ? Math.min(...best[1]) : 0;
+  }
   const rows: Fragment[][] = [];
   for (const f of fragments) {
     const row = rows.at(-1);
@@ -61,8 +87,9 @@ for (const page of [...byPage.keys()].sort()) {
   }
   for (const row of rows) {
     row.sort((a, b) => a.x - b.x);
-    const body = row.filter((f) => f.x - offset < config.marginX);
-    const margin = row.filter((f) => f.x - offset >= config.marginX).map((f) => f.text).join(' ');
+    const isNote = (f: Fragment) => f.x - offset >= config.marginX || (config.marginLeft === true && f.x + f.w < offset - 0.005);
+    const body = row.filter((f) => !isNote(f));
+    const margin = row.filter(isNote).map((f) => f.text).join(' ');
     const first = body[0];
     if (!first) {
       lines.push({ indent: 0, text: '', margin });
@@ -70,11 +97,12 @@ for (const page of [...byPage.keys()].sort()) {
     }
     const x = first.x - offset;
     let text = body.map((f) => f.text).join(' ');
+    if (drop.some((d) => d.test(text))) continue;
     text = normaliseLabel(text, x, `${page}`);
     // A label and its text are separate OCR fragments; the second one marks the text's left edge.
     const second = /^[({\[]?[0-9A-Za-z¡!|]{1,4}\)$/.test(first.text) ? body[1] : undefined;
     const textX = second ? second.x - offset : x;
-    lines.push({ indent: Math.round(x * 150), textIndent: Math.round(textX * 150), text, margin: margin || undefined });
+    lines.push({ indent: Math.round(x * columns), textIndent: Math.round(textX * columns), text, margin: margin || undefined });
   }
 }
 
@@ -135,6 +163,7 @@ for (const item of items) {
 const sections = items.filter((i) => i.kind === 'section');
 const last = sections.at(-1);
 if (last?.kind !== 'section' || last.section.number !== config.lastSection) {
+  for (const w of warnings) console.error('  ' + w);
   throw new Error(`expected to end at section ${config.lastSection}, ended at ${last?.kind === 'section' ? last.section.number : 'none'}`);
 }
 

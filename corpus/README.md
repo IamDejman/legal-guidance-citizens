@@ -12,8 +12,17 @@ Every file is machine-extracted and has **not** had its second check against the
 | --- | --- | --- | --- | --- |
 | `ng/constitution-1999-chapter-4.md` | Chapter IV, sections 33 to 46 | Laws of the Federation 2004 text, Alteration Acts not applied | [placng.org C23.pdf](https://placng.org/lawsofnigeria/laws/C23.pdf), page scans, OCR | `3fc548030d7c3a272654085906251cf0885d44a12c3a1767e008802b9afbce7c` |
 | `ng/acja-2015.md` | Sections 1 to 495, schedules omitted | As enacted, later amendments not applied | [policinglaw.info copy](https://www.policinglaw.info/assets/downloads/2015_Administration_of_Criminal_Justice_Act.pdf), PDF text layer | `acd895f94edc66df88563e89c8e1788c00f0dd674a75043e85e8c3fbd2ec4335` |
+| `ng/labour-act.md` | Sections 1 to 92, schedule omitted | Laws of the Federation 2004 text | [placng.org L1.pdf](https://placng.org/lawsofnigeria/laws/L1.pdf), the scan's embedded OCR text layer, 247 corrections read off the page images | `cc7a9a8835ca1decd02d79d318053e3eb6f09d535a5f29a9fd02d512b6056341` |
+| `ng/la-tenancy-law-2011.md` | Sections 1 to 49, forms schedule not in the source copy | As enacted in the Official Gazette, later amendments not applied | [faolex.fao.org nig120551.pdf](https://faolex.fao.org/docs/pdf/nig120551.pdf), PDF text layer | `feca8a8cb8fc01005dcffe69dce24c9d0ce593e0bd8d620ec4d4f903d405a6c6` |
+| `ng/land-use-act.md` | Sections 1 to 52 | Laws of the Federation 2004 text | [faolex.fao.org nig67625.pdf](https://faolex.fao.org/docs/pdf/nig67625.pdf), PDF text layer | `f6c4941db41a264ba32f94acf693b4eefbbfb37a4467daa954e6b325aaa71553` |
+| `ng/matrimonial-causes-act.md` | Sections 1 to 115, schedules omitted | Laws of the Federation 2004 text | [placng.org M7.pdf](https://placng.org/lawsofnigeria/laws/M7.pdf), PDF text layer | `b816334658362ca37e824cc1859ad95ba546577060f70260ac7fd4fdef6ce936` |
+| `ng/childs-rights-act-2003.md` | Sections 1 to 278, schedules omitted | Laws of the Federation 2004 text | [placng.org C50.pdf](https://placng.org/lawsofnigeria/laws/C50.pdf), PDF text layer | `4d0694acbfb3e5ef1ad7eab475a4141cd1b036672f909633668ae17d0f012ed7` |
+| `ng/cama-2020.md` | Sections 1 to 870, schedules omitted | As enacted, later amendments not applied | [nipc.gov.ng gazetted copy](https://nipc.gov.ng/assets/resources/companies-and-allied-matters-act-2020/cama-2020-gazetted.pdf), PDF text layer | `3723358a6a4d1c582921a5e626a5c215a0bf611efa997ec0fca53763b7887726` |
+| `ng/anti-torture-act-2017.md` | Sections 1 to 14 | As enacted in the Official Gazette, later amendments not applied | [Wikisource copy of the gazette](https://upload.wikimedia.org/wikisource/en/9/90/Anti-Torture_Act%2C_2017.pdf), page scans, OCR | `aac8ea69f1fa31a9a12be9bbcccc6a6e8868b1f44a734148bc92334137f8a2ee` |
 
 The ACJA source is a third-party copy, not the Official Gazette. The Constitution's `effective_date` (1999-05-29) has not been checked against a source.
+
+Where a law applies only in part of the country, its front matter says so in `applies`, in words taken from the law itself. The Tenancy Law binds Lagos State only, and not in the areas its section 1 excludes. The Child's Rights Act binds a state only once that state has adopted it; the Act itself does not say which states have, so its file has no `applies` line. The Matrimonial Causes Act covers marriages under the Marriage Act, not customary or Islamic marriages.
 
 ## File format
 
@@ -23,11 +32,14 @@ The ACJA source is a third-party copy, not the Official Gazette. The Constitutio
 - One paragraph per line. A line opening `(2)` starts subsection 2. Lettered paragraphs `(a)`, `(i)` stay inside their provision.
 - References: `ACJA 2015 s.6(2)`, `CFRN 1999 s.35(2)`.
 
+A court judgment uses the same file with `kind: judgment` and no `norm_tier`. Each `## 37. Speaker` holds paragraph 37 as the judgment numbers it, and lines inside a paragraph never become subsections. The reference is the case's neutral citation and the paragraph, such as `2014 NGSC 15 para 37`. No judgment is in this release: see below.
+
 ## Rules for the text
 
 1. No text is written from memory. Everything comes from a source file named in the front matter.
 2. Section numbers must run in sequence to a known last section, or extraction fails.
-3. An OCR correction is made only after reading the page image, and only as an entry in the `fixes` list of the source config (`tools/extract/sources/`), with the page and the reason. The Constitution file carries 33 such corrections.
+3. An OCR correction is made only after reading the page image, and only as an entry in the `fixes` list of the source config (`tools/extract/sources/`), with the page and the reason. The Constitution file carries 33 such corrections, the Labour Act 247 and the Anti-Torture Act 73.
+5. A source is used only where its site allows it. NigeriaLII marks its pages `ai-input=no`, and lawnigeria.com disallows AI crawlers, so neither is used. LawPavilion and NWLR are never used.
 4. Irregularities in the source are kept as printed and listed below.
 
 ## Source irregularities kept as printed
@@ -41,10 +53,65 @@ Administration of Criminal Justice Act 2015:
 - Section 296(4) letters its paragraphs (a), (b), (d).
 - Part headings use different dashes and spacing.
 
+Labour Act:
+
+- The naira sign prints as N.
+- Section 39(2) has two paragraphs (b). Section 40(2) letters its paragraphs out of order.
+- Printed wording kept: "Subjection" in s.56(2), "exiting" in s.66, "maybe" in s.68(2)(d), and the cross-references in s.31 and s.33 as printed.
+- Quotation marks print as doubled apostrophes.
+- Section 39(2)(e): the scan is not legible at "passed fit to perform"; the text layer's reading is kept.
+
+Tenancy Law 2011 (Lagos):
+
+- Printed typos kept: "b4i1ding" (s.44(1)), "faci1ities", "mense profits", "efflux ion", "24 th" (s.49), and the heading of s.39.
+- Section 30 prints subsection (5) after (3).
+- The forms in the schedule are not in the source copy.
+- Section 16 prints a line out of place ("cause the tenant to As soon as the term ..."). Section 25(1) prints "an .order". Section 47 prints "tules" and "lodgings. gaming".
+
+Land Use Act:
+
+- The commencement note "[Commencement.)" is not reproduced. The title of Part II, printed over two lines, is joined.
+- Section 28(2) labels its first paragraph "(c)". Section 29 prints "corps" and section 39 "Act. .".
+- Section 51(1) prints "includes the planting of any crops of economic value;" twice. Its definition of "occupier" breaks "sub-lessee" across a line, so the first spelling of the pair "sublessee or sub-lessee" is not certain.
+
+Matrimonial Causes Act:
+
+- Printed typos kept: "cornpetent", "maner", "Whertr-", "ajudge", "jndicial", "le-gal", "partiesr-", "ofrestitution", "atfi.rmation", "oilier", "date ob which", "a least", "his Act".
+- Section 15(2) labels a paragraph "(if)". Section 15(2)(g) prints "decree or restitution", section 17(2) "anyone period" and section 112(1)(g) "informa pauperis".
+
+Child's Rights Act 2003:
+
+- Section 38 prints subsection (5) after (3). Section 165 prints (6) and (7) after (4) and (5).
+- Section 248 labels subsection 1 "(i)". Section 277 has no "(1)" label.
+- Printed typos kept: "Stat Government", "(Iii)", "psycho tropic".
+- Section 38 carries the source's own note "[Editorial Note: Subsection (4) omitted. Numbering as per Gazette.]".
+- Section 277 prints "; ." after several definitions, closes some with no punctuation, and defines "contact order" twice.
+
+Companies and Allied Matters Act 2020:
+
+- Page A 91 (sections 125 to 127) is printed mirrored in the source PDF and is read in reverse.
+- Section 126(1)(b) prints "them,the". Spaces before punctuation are kept as printed.
+- The italic label "(f)" carries a gap in the text layer and is closed in all 50 places it occurs.
+- The 105 cross-headings between groups of sections are not reproduced; they are not part of any section.
+- Cross-references the extractor could not match to a section are kept as printed (14).
+
+Anti-Torture Act 2017:
+
+- The arrangement of sections lists 13 sections; the body numbers 14, and the body is followed.
+- Sections 5, 7 and 8 print a dash between the section number and "(1)". It is not reproduced.
+- Sections 1(a) and 2(2)(a)(xiv) end " : and". Spaces before semicolons are kept as printed.
+- The closing words of section 2(1) are their own paragraph, after paragraph (c).
+- The scan prints most commas as full stops; each one corrected is in the `fixes` list.
+
 ## Not in this release
 
-- **Police Act 2020.** The only copy found is a scan too degraded for reliable OCR. Needs a clean or gazette copy.
-- **Anti-Torture Act 2017.** The available scan crops the margin that carries the section numbers, its arrangement of sections lists 13 sections where the body has 14 marginal notes, and no second copy could be retrieved to settle the numbering. Needs the Official Gazette copy. ACJA s.8 and Constitution s.34 cover the prohibition of torture meanwhile.
+- **Police Act 2020, Employee's Compensation Act 2010, Pension Reform Act 2014.** The copies found are page scans. Their OCR and the check against the page images are not finished.
+- **Violence Against Persons (Prohibition) Act 2015.** The copy found is headed "A Bill For". A Bill is never used; it needs a copy that shows the assent.
+- **Federal Competition and Consumer Protection Act 2018.** The only scan found is too blurred for OCR, and no second copy was found to check a reading against.
+- **National Minimum Wage Act 2019 and its 2024 amendment.** No copy was found on a site that allows this use, and no official copy of the 2024 amendment was found at all.
+- **Recovery of Premises Act (FCT).** The only copy found is a watermarked photograph of a book.
+- **Wills Law.** The copies found are behind a paywall.
+- **Court judgments.** NigeriaLII marks its pages `ai-input=no`, and no other permitted source of judgments was found. The file format and the citation format for judgments are in place.
 
 ## Regenerating
 
@@ -53,4 +120,6 @@ pdftotext -layout act.pdf act.txt
 node tools/extract/text-layer.ts act.txt tools/extract/sources/acja-2015.json corpus/ng/acja-2015.md
 ```
 
-Scanned sources go through `tools/extract/ocr.swift` (macOS Vision) and `tools/extract/ocr-layout.ts`.
+Other layouts have their own copy of the extractor: `text-layer-parts.ts` (a Part heading on two lines), `text-layer-scan.ts` (a scan's embedded OCR text layer) and `gazette-bbox.ts` (a gazette whose marginal notes alternate sides, read from `pdftotext -bbox-layout`).
+
+Scanned sources go through `tools/extract/ocr.swift` (macOS Vision) and `tools/extract/ocr-layout.ts`. A gazette scan sets `columns` and `leftEdge` in its config. Vision's default recognition model (revision 3) fails on some Macs with an `e5rtError`; `ocr --revision 2` uses the previous model, and the source config records which one was used. Run one OCR process at a time: parallel runs overload the Neural Engine compiler and hang.

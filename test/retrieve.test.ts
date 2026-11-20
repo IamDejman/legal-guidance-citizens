@@ -76,7 +76,7 @@ test('search_law says when nothing matched', async () => {
   assert.deepEqual(law.queries, ['zzzz qqqq']);
 });
 
-test('search_law gives each act its best match, so the long ACJA does not bury the Constitution', async () => {
+test('search_law gives the Constitution its best match, so a long Act does not bury it', async () => {
   const law = lawSearch(db);
   const out = await law.tool.run({ queries: ['time limit to bring arrested person before court', 'bail at police station'] });
   const given = refs(out.text);

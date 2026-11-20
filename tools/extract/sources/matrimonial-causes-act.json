@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "slug": "ng-matrimonial-causes-act",
+    "title": "Matrimonial Causes Act",
+    "ref_prefix": "MCA",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Matrimonial Causes Act, Cap. M7 LFN 2004",
+    "status": "in_force",
+    "effective_date": "1970-03-17",
+    "law_as_at": "",
+    "text_state": "Laws of the Federation 2004 text",
+    "coverage": "sections 1 to 115, schedules omitted",
+    "source_url": "https://placng.org/lawsofnigeria/laws/M7.pdf",
+    "source_sha256": "b816334658362ca37e824cc1859ad95ba546577060f70260ac7fd4fdef6ce936",
+    "retrieved": "2026-11-20",
+    "extraction": "pdf text layer",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "[Commencement. ]",
+  "end": "SCHEDULES",
+  "headingInline": true,
+  "partLine": "^PART [IVXLC]+$",
+  "division": "^PART [IVXLC]+ - ",
+  "drop": [
+    "^\\s*Matrimonial Causes Act\\s*$",
+    "^\\s*(Reconciliation|Dissolution of marriage|Nullity of marriage|Restitution of conjugal rights|Judicial separation|Jactitation of marriage|General)\\s*$"
+  ],
+  "firstSection": 1,
+  "lastSection": 115,
+  "normalizeHyphens": true,
+  "fixes": [
+    {
+      "find": "or\u2219atfi.rmation",
+      "replace": "or atfi.rmation",
+      "why": "page 35 (s.112(1)(d)): the text layer has a bullet operator where the page image shows a plain space; the misprint atfi.rmation is printed and kept"
+    },
+    {
+      "find": "a person author-ised by any enactment",
+      "replace": "a person authorised by any enactment",
+      "why": "s.13: page 9 breaks the word author-/ised at a line end; the hyphen is only the line-break hyphen. Checked against the page image"
+    }
+  ]
+}
