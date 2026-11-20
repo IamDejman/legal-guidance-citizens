@@ -179,13 +179,18 @@ const outside = (link) => {
 };
 
 // "ACJA 2015 s.8(2)" reads as "Section 8(2), Administration of Criminal Justice Act 2015".
+// A judgment passage, "2014 NGSC 15 para 37", reads "[2014] NGSC 15, para 37" after the case name.
+const CASE_REF = /^(\d{4}) ([A-Z]+) (\d+) para (\S+)$/;
 const section = (ref) => {
+  const c = CASE_REF.exec(ref);
+  if (c) return `[${c[1]}] ${c[2]} ${c[3]}, para ${c[4]}`;
   const at = ref.lastIndexOf(' s.');
   return at < 0 ? ref : `Section ${ref.slice(at + 3)}`;
 };
 const actName = (title) => title.replace(/,\s*(\d{4})$/, ' $1');
 const actOf = (ref, law) => (law ? actName(law.instrument) : ACTS[ref.slice(0, ref.lastIndexOf(' s.'))] ?? '');
-const label = (ref, law) => [section(ref), actOf(ref, law)].filter(Boolean).join(', ');
+const label = (ref, law) =>
+  CASE_REF.test(ref) ? [actOf(ref, law), section(ref)].filter(Boolean).join(' ') : [section(ref), actOf(ref, law)].filter(Boolean).join(', ');
 const dial = (n) => (n.length === 11 ? `${n.slice(0, 4)} ${n.slice(4, 7)} ${n.slice(7)}` : n);
 const host = (url) => {
   try {
@@ -195,7 +200,7 @@ const host = (url) => {
   }
 };
 const CONTACT = /\[(contact:[a-z0-9-]+)\]/g;
-const CITE = /\[([^[\]]+ s\.[^[\]]+)\]/g;
+const CITE = /\[([^[\]]+ (?:s\.|para \d)[^[\]]*)\]/g;
 
 // The provision behind a citation, in a sheet over the conversation.
 let opener = null;

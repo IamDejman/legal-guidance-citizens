@@ -1,0 +1,1311 @@
+{
+  "meta": {
+    "slug": "ng-labour-act",
+    "title": "Labour Act",
+    "ref_prefix": "Labour Act",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Labour Act, Cap. L1 LFN 2004",
+    "status": "in_force",
+    "effective_date": "1971-08-01",
+    "law_as_at": "2004-12-31",
+    "text_state": "Laws of the Federation 2004 text",
+    "coverage": "sections 1 to 92, schedule omitted",
+    "source_url": "https://placng.org/lawsofnigeria/laws/L1.pdf",
+    "source_sha256": "cc7a9a8835ca1decd02d79d318053e3eb6f09d535a5f29a9fd02d512b6056341",
+    "retrieved": "2026-11-20",
+    "extraction": "ocr of page scans",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "[Commencement.]",
+  "end": "SCHEDULE",
+  "firstSection": 1,
+  "lastSection": 92,
+  "division": "^PART [IVXl]+\\s*$",
+  "headingInline": true,
+  "dedentBelow": "label",
+  "drop": [
+    "^\\s*CAP\\.\\s*L",
+    "^\\s*[Ll]abour Act\\s*$",
+    "^\\s*lAbour Act\\s*$",
+    "\\[[Il]ssue",
+    "^\\s*[-~·.•_=\\s]{8,}$",
+    "^\\s*L[lI1]\\s*-\\s*\\d+\\s*$",
+    "^\\s*\\[[^\\]]*\\]\\s*$",
+    "^\\s{10,}General\\ provisions\\ as\\ to\\ protection\\ of\\ wages,\\ contracts\\ of\\ employment\\s*$",
+    "^\\s{10,}and\\ terms\\ and\\ conditions\\ of\\ employment\\s*$",
+    "^\\s{10,}Protection\\ of\\ wages\\s*$",
+    "^\\s{10,}Contracts\\ of\\ employment\\s*$",
+    "^\\s{10,}Terms\\ and\\ conditions\\ of\\ employment\\s*$",
+    "^\\s{10,}General\\s*$",
+    "^\\s{10,}Recruiters\\ and\\ recruiting\\ generally\\s*$",
+    "^\\s{10,}Recruiting\\ for\\ employment\\ in\\ Nigeria\\s*$",
+    "^\\s{10,}Recruiting\\ for\\ employment\\ outside\\ Nigeria\\s*$",
+    "^\\s{10,}Enforcement\\ provisions\\s*$",
+    "^\\s{10,}Special\\ classes\\ of\\ worker\\ and\\ miscellaneous\\ special\\ provisions\\s*$",
+    "^\\s{10,}Apprentices\\s*$",
+    "^\\s{10,}Employment\\ of\\ women\\s*$",
+    "^\\s{10,}Young\\ persons\\s*$",
+    "^\\s{10,}Domestic\\ service\\s*$",
+    "^\\s{10,}Labour\\ health\\ areas\\s*$",
+    "^\\s{10,}Registration,\\ employment\\ exchanges,\\ etc\\.\\s*$",
+    "^\\s{10,}Forced\\ labour\\s*$",
+    "^\\s{10,}Supplemental\\s*$",
+    "^\\s{10,}Records\\ and\\ returns\\s*$",
+    "^\\s{10,}Administration\\s*$",
+    "^\\s{10,}Settlement\\ of\\ disputes\\s*$",
+    "^\\s{10,}Miscellaneous\\s*$",
+    "^\\s{10,}Recruiting\\s*$"
+  ],
+  "preFixes": [
+    {
+      "find": "7 4. Labour required in emergencies",
+      "replace": "74. Labour required in emergencies",
+      "why": "space inside the section number 74 in the scan's text layer (p. L1-41)"
+    },
+    {
+      "find": "87, Contracts made abroad",
+      "replace": "87. Contracts made abroad",
+      "why": "comma printed for the full stop after section number 87 (p. L1-56)"
+    }
+  ],
+  "fixes": [
+    {
+      "find": ";\n(j) g",
+      "replace": ";\n(f) g",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-24 shows the printed text"
+    },
+    {
+      "find": "d\n(j) m",
+      "replace": "d\n(f) m",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-35 shows the printed text"
+    },
+    {
+      "find": ";\n(j) t",
+      "replace": ";\n(f) t",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-37 shows the printed text"
+    },
+    {
+      "find": ";\n(j) i",
+      "replace": ";\n(f) i",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-38 shows the printed text"
+    },
+    {
+      "find": "d\n(j) p",
+      "replace": "d\n(f) p",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-39 shows the printed text"
+    },
+    {
+      "find": "gs;\n(j) pre",
+      "replace": "gs;\n(f) pre",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-40 shows the printed text"
+    },
+    {
+      "find": ";\n(j) h",
+      "replace": ";\n(f) h",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-43 shows the printed text"
+    },
+    {
+      "find": "r;\n(j) pr",
+      "replace": "r;\n(f) pr",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-50 shows the printed text"
+    },
+    {
+      "find": "r\n(j) a",
+      "replace": "r\n(f) a",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-54 shows the printed text"
+    },
+    {
+      "find": "(cl)",
+      "replace": "(d)",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-36 shows the printed text"
+    },
+    {
+      "find": "(cf)",
+      "replace": "(d)",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-39 shows the printed text"
+    },
+    {
+      "find": ";\n(tf) t",
+      "replace": ";\n(d) t",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-43 shows the printed text"
+    },
+    {
+      "find": "\n(tf)",
+      "replace": " (d)",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-47 shows the printed text"
+    },
+    {
+      "find": "r\n(h) a",
+      "replace": "r\n(b) a",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-40 shows the printed text"
+    },
+    {
+      "find": ", (j) a",
+      "replace": ", (f) a",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-24 shows the printed text"
+    },
+    {
+      "find": "tenus",
+      "replace": "terms",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-24 shows the printed text"
+    },
+    {
+      "find": "for em-\nployment outside",
+      "replace": "for employment outside",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-16 shows the printed text"
+    },
+    {
+      "find": "air-ports",
+      "replace": "airports",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-52 shows the printed text"
+    },
+    {
+      "find": "; lfJ ",
+      "replace": ";\n(f) ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-29 shows the printed text"
+    },
+    {
+      "find": "; (j} ",
+      "replace": ";\n(j) ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-24 shows the printed text"
+    },
+    {
+      "find": "; or ({) ",
+      "replace": "; or\n(f) ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-40 shows the printed text"
+    },
+    {
+      "find": "; ifJ ",
+      "replace": ";\n(f) ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-7 shows the printed text"
+    },
+    {
+      "find": "; and (fJ ",
+      "replace": "; and\n(f) ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-21 shows the printed text"
+    },
+    {
+      "find": "; and (cfJ ",
+      "replace": "; and\n(d) ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-39 shows the printed text"
+    },
+    {
+      "find": "·party",
+      "replace": "party",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-7 shows the printed text"
+    },
+    {
+      "find": "section II of",
+      "replace": "section 11 of",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-7 shows the printed text"
+    },
+    {
+      "find": "d it t",
+      "replace": "d fit t",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": " '?r",
+      "replace": "",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-10 shows the printed text"
+    },
+    {
+      "find": ". '\n",
+      "replace": ".\n",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-21 shows the printed text"
+    },
+    {
+      "find": "generalJy",
+      "replace": "generally",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-20 shows the printed text"
+    },
+    {
+      "find": "prentises",
+      "replace": "premises",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-45 shows the printed text"
+    },
+    {
+      "find": "betaken",
+      "replace": "be taken",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-12 shows the printed text"
+    },
+    {
+      "find": "subsection(!)",
+      "replace": "subsection (1)",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-30 shows the printed text"
+    },
+    {
+      "find": "n (!) (",
+      "replace": "n (1) (",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-30 shows the printed text"
+    },
+    {
+      "find": "(!)",
+      "replace": "(1)",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-43 shows the printed text"
+    },
+    {
+      "find": "N!OO",
+      "replace": "N100",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-36 shows the printed text"
+    },
+    {
+      "find": "#500",
+      "replace": "N500",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-30 shows the printed text"
+    },
+    {
+      "find": "r !be u",
+      "replace": "r the u",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": "n !be c",
+      "replace": "n the c",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": "s !be M",
+      "replace": "s the M",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": "a) !be nu",
+      "replace": "a) the nu",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": "e !be w",
+      "replace": "e the w",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": ") !be n",
+      "replace": ") the n",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": ") !be w",
+      "replace": ") the w",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": "!be",
+      "replace": "the",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": "genera11y",
+      "replace": "generally",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-38 shows the printed text"
+    },
+    {
+      "find": "manner of. and",
+      "replace": "manner of, and",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-38 shows the printed text"
+    },
+    {
+      "find": "two years. or both",
+      "replace": "two years, or both",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-38 shows the printed text"
+    },
+    {
+      "find": "Compensation Act. a worker",
+      "replace": "Compensation Act, a worker",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-12 shows the printed text"
+    },
+    {
+      "find": "the worker. if so requested",
+      "replace": "the worker, if so requested",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-12 shows the printed text"
+    },
+    {
+      "find": "of this Act. sections 27",
+      "replace": "of this Act, sections 27",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-20 shows the printed text"
+    },
+    {
+      "find": "Nigeria. and full pay",
+      "replace": "Nigeria, and full pay",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "blankets. cooking",
+      "replace": "blankets, cooking",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "by fraud. falsehood",
+      "replace": "by fraud, falsehood",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-26 shows the printed text"
+    },
+    {
+      "find": "State Government. to the Commissioner",
+      "replace": "State Government, to the Commissioner",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-48 shows the printed text"
+    },
+    {
+      "find": "The Minister. with the prior",
+      "replace": "The Minister, with the prior",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-50 shows the printed text"
+    },
+    {
+      "find": "manufactured. altered",
+      "replace": "manufactured, altered",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-52 shows the printed text"
+    },
+    {
+      "find": "repaired. ornamented",
+      "replace": "repaired, ornamented",
+      "why": "OCR error in the scan's text layer; checked against the page image"
+    },
+    {
+      "find": "viaduct. sewer",
+      "replace": "viaduct, sewer",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-52 shows the printed text"
+    },
+    {
+      "find": "wharves. warehouses",
+      "replace": "wharves, warehouses",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-52 shows the printed text"
+    },
+    {
+      "find": "Comntissioner",
+      "replace": "Commissioner",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-45 shows the printed text"
+    },
+    {
+      "find": "Regnlations",
+      "replace": "Regulations",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-35 shows the printed text"
+    },
+    {
+      "find": "Undergronnd",
+      "replace": "Underground",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-31 shows the printed text"
+    },
+    {
+      "find": "accompauied",
+      "replace": "accompanied",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-21 shows the printed text"
+    },
+    {
+      "find": "auendance",
+      "replace": "attendance",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-37 shows the printed text"
+    },
+    {
+      "find": ", auy e",
+      "replace": ", any e",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "auy",
+      "replace": "any",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": " au ",
+      "replace": " an ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "uilty of an offence aud on conviction shall",
+      "replace": "uilty of an offence and on conviction shall",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "t aud a",
+      "replace": "t and a",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "e aud o",
+      "replace": "e and o",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "s aud i",
+      "replace": "s and i",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": ") aud (",
+      "replace": ") and (",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": " aud ",
+      "replace": " and ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "begrm",
+      "replace": "begun",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-7 shows the printed text"
+    },
+    {
+      "find": "botb",
+      "replace": "both",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "comntit",
+      "replace": "commit",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-47 shows the printed text"
+    },
+    {
+      "find": "crintinal",
+      "replace": "criminal",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-47 shows the printed text"
+    },
+    {
+      "find": "dnring",
+      "replace": "during",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-19 shows the printed text"
+    },
+    {
+      "find": "empJoyer",
+      "replace": "employer",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-8 shows the printed text"
+    },
+    {
+      "find": "emplayer",
+      "replace": "employer",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-44 shows the printed text"
+    },
+    {
+      "find": "exantine",
+      "replace": "examine",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-44 shows the printed text"
+    },
+    {
+      "find": "fantily",
+      "replace": "family",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-32 shows the printed text"
+    },
+    {
+      "find": "t shall be gnilty of an offe",
+      "replace": "t shall be guilty of an offe",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-43 shows the printed text"
+    },
+    {
+      "find": "gnilty",
+      "replace": "guilty",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-43 shows the printed text"
+    },
+    {
+      "find": "imptisonment",
+      "replace": "imprisonment",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "inay",
+      "replace": "may",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-36 shows the printed text"
+    },
+    {
+      "find": "industtial",
+      "replace": "industrial",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-39 shows the printed text"
+    },
+    {
+      "find": "inunediately",
+      "replace": "immediately",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-48 shows the printed text"
+    },
+    {
+      "find": " jonrney ",
+      "replace": " journey ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-19 shows the printed text"
+    },
+    {
+      "find": "jonrneys",
+      "replace": "journeys",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-19 shows the printed text"
+    },
+    {
+      "find": "thorised labonr officer,",
+      "replace": "thorised labour officer,",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-43 shows the printed text"
+    },
+    {
+      "find": " labonr ",
+      "replace": " labour ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-48 shows the printed text"
+    },
+    {
+      "find": "montbly",
+      "replace": "monthly",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": " nnder ",
+      "replace": " under ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": "nndertaking",
+      "replace": "undertaking",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-31 shows the printed text"
+    },
+    {
+      "find": "nnmber",
+      "replace": "number",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-29 shows the printed text"
+    },
+    {
+      "find": "ntight",
+      "replace": "might",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-47 shows the printed text"
+    },
+    {
+      "find": "particnlar",
+      "replace": "particular",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-5 shows the printed text"
+    },
+    {
+      "find": "perntitted",
+      "replace": "permitted",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-30 shows the printed text"
+    },
+    {
+      "find": "pnrsuant",
+      "replace": "pursuant",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-43 shows the printed text"
+    },
+    {
+      "find": "recniiter",
+      "replace": "recruiter",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-17 shows the printed text"
+    },
+    {
+      "find": "recnrlter",
+      "replace": "recruiter",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-53 shows the printed text"
+    },
+    {
+      "find": "reconunendation",
+      "replace": "recommendation",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-16 shows the printed text"
+    },
+    {
+      "find": "s repattiated u",
+      "replace": "s repatriated u",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-20 shows the printed text"
+    },
+    {
+      "find": "repattiated",
+      "replace": "repatriated",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-20 shows the printed text"
+    },
+    {
+      "find": "rigbts",
+      "replace": "rights",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-29 shows the printed text"
+    },
+    {
+      "find": "serlous",
+      "replace": "serious",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-44 shows the printed text"
+    },
+    {
+      "find": "specitied",
+      "replace": "specified",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-29 shows the printed text"
+    },
+    {
+      "find": "i) tbe co",
+      "replace": "i) the co",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "f tbe l",
+      "replace": "f the l",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "n tbe j",
+      "replace": "n the j",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "b) tbe ci",
+      "replace": "b) the ci",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": ") tbe c",
+      "replace": ") the c",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "o tbe c",
+      "replace": "o the c",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "m tbe d",
+      "replace": "m the d",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "o tbe d",
+      "replace": "o the d",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "m tbe p",
+      "replace": "m the p",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "n tbe c",
+      "replace": "n the c",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "o tbe w",
+      "replace": "o the w",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "of tbe cl",
+      "replace": "of the cl",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": ", tbe p",
+      "replace": ", the p",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "g tbe a",
+      "replace": "g the a",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "f tbe r",
+      "replace": "f the r",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "t tbe e",
+      "replace": "t the e",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "f tbe F",
+      "replace": "f the F",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "t tbe f",
+      "replace": "t the f",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "n of tbe comp",
+      "replace": "n of the comp",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "nt tbe co",
+      "replace": "nt the co",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "or tbe pa",
+      "replace": "or the pa",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "t tbe h",
+      "replace": "t the h",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "f tbe c",
+      "replace": "f the c",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "t tbe c",
+      "replace": "t the c",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "t of tbe proc",
+      "replace": "t of the proc",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "d tbe w",
+      "replace": "d the w",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "f tbe f",
+      "replace": "f the f",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "n tbe p",
+      "replace": "n the p",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "of tbe pr",
+      "replace": "of the pr",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "d tbe l",
+      "replace": "d the l",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "h tbe c",
+      "replace": "h the c",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "r tbe p",
+      "replace": "r the p",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "of tbe pa",
+      "replace": "of the pa",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "f tbe p",
+      "replace": "f the p",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "y tbe p",
+      "replace": "y the p",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": " tbe ",
+      "replace": " the ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "o tbis s",
+      "replace": "o this s",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "s of tbis Act,",
+      "replace": "s of this Act,",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "of tbis Ac",
+      "replace": "of this Ac",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "f tbis A",
+      "replace": "f this A",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "b tbis A",
+      "replace": "b this A",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "tbis",
+      "replace": "this",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "o Ibis s",
+      "replace": "o this s",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": "b Ibis P",
+      "replace": "b this P",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "f Ibis A",
+      "replace": "f this A",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "Ibis",
+      "replace": "this",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "e witb t",
+      "replace": "e with t",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "d witb r",
+      "replace": "d with r",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-23 shows the printed text"
+    },
+    {
+      "find": "y witb t",
+      "replace": "y with t",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "witb",
+      "replace": "with",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "terntinate",
+      "replace": "terminate",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-10 shows the printed text"
+    },
+    {
+      "find": "thcit",
+      "replace": "their",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-52 shows the printed text"
+    },
+    {
+      "find": "thiuk",
+      "replace": "think",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-16 shows the printed text"
+    },
+    {
+      "find": "whlch",
+      "replace": "which",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-19 shows the printed text"
+    },
+    {
+      "find": "wtitten",
+      "replace": "written",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-8 shows the printed text"
+    },
+    {
+      "find": "otber",
+      "replace": "other",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "!bird",
+      "replace": "third",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "r !ban t",
+      "replace": "r than t",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "!ban",
+      "replace": "than",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "d !bat h",
+      "replace": "d that h",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-15 shows the printed text"
+    },
+    {
+      "find": "!bat",
+      "replace": "that",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "s hy n",
+      "replace": "s by n",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-9 shows the printed text"
+    },
+    {
+      "find": " hy ",
+      "replace": " by ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-53 shows the printed text"
+    },
+    {
+      "find": "fme",
+      "replace": "fine",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "s of every pennit granted un",
+      "replace": "s of every permit granted un",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-16 shows the printed text"
+    },
+    {
+      "find": "pennit",
+      "replace": "permit",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-16 shows the printed text"
+    },
+    {
+      "find": "ding NSOO or t",
+      "replace": "ding N500 or t",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "NSOO",
+      "replace": "N500",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-50 shows the printed text"
+    },
+    {
+      "find": "NlOO",
+      "replace": "N100",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-32 shows the printed text"
+    },
+    {
+      "find": "le to a fine not exceeding Nl,OOO or to imprisonment for a t",
+      "replace": "le to a fine not exceeding N1,000 or to imprisonment for a t",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 or L1-45 shows the printed text"
+    },
+    {
+      "find": "Nl,OOO",
+      "replace": "N1,000",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 or L1-45 shows the printed text"
+    },
+    {
+      "find": "=Nl,SOO",
+      "replace": "N1,500",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-38 shows the printed text"
+    },
+    {
+      "find": "Sociallnsnrance",
+      "replace": "Social Insurance",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-43 shows the printed text"
+    },
+    {
+      "find": "Ifthe",
+      "replace": "If the",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-46 shows the printed text"
+    },
+    {
+      "find": "section (1) ofthis section sha",
+      "replace": "section (1) of this section sha",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-31 shows the printed text"
+    },
+    {
+      "find": "ofthis",
+      "replace": "of this",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-31 or L1-32 shows the printed text"
+    },
+    {
+      "find": "ofthat",
+      "replace": "of that",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-9 shows the printed text"
+    },
+    {
+      "find": "oflaw",
+      "replace": "of law",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-22 shows the printed text"
+    },
+    {
+      "find": "ofraw",
+      "replace": "of raw",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-34 shows the printed text"
+    },
+    {
+      "find": "ofredundancy",
+      "replace": "of redundancy",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-13 shows the printed text"
+    },
+    {
+      "find": "oflabour",
+      "replace": "of labour",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-47 shows the printed text"
+    },
+    {
+      "find": "offunctions",
+      "replace": "of functions",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-45 shows the printed text"
+    },
+    {
+      "find": "oflabonrrenders",
+      "replace": "of labour renders",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-19 shows the printed text"
+    },
+    {
+      "find": "arecruiter",
+      "replace": "a recruiter",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-27 shows the printed text"
+    },
+    {
+      "find": "retlllTI",
+      "replace": "return",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-22 shows the printed text"
+    },
+    {
+      "find": "miscellan~us",
+      "replace": "miscellaneous",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-17 shows the printed text"
+    },
+    {
+      "find": "contrihutlon.-.",
+      "replace": "contributions",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-6 shows the printed text"
+    },
+    {
+      "find": "prem-Ises",
+      "replace": "premises",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-5 shows the printed text"
+    },
+    {
+      "find": "regular-ity",
+      "replace": "regularity",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-17 shows the printed text"
+    },
+    {
+      "find": "in· dustry",
+      "replace": "industry",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-39 shows the printed text"
+    },
+    {
+      "find": "heating",
+      "replace": "hearing",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": " lf ",
+      "replace": " If ",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-49 shows the printed text"
+    },
+    {
+      "find": "(dJ",
+      "replace": "(d)",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "recognisance'~)",
+      "replace": "recognisance'')",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-47 shows the printed text"
+    },
+    {
+      "find": "wells~ and",
+      "replace": "wells; and",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-42 shows the printed text"
+    },
+    {
+      "find": "_remuneration",
+      "replace": "remuneration",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-5 shows the printed text"
+    },
+    {
+      "find": "_ at",
+      "replace": " at",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-21 shows the printed text"
+    },
+    {
+      "find": " with subsection (I) of this section.",
+      "replace": " with subsection (1) of this section.",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-6 or L1-26 shows the printed text"
+    },
+    {
+      "find": "on (I) or",
+      "replace": "on (1) or",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-7 shows the printed text"
+    },
+    {
+      "find": "s of subsection (I) of this section",
+      "replace": "s of subsection (1) of this section",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-11 shows the printed text"
+    },
+    {
+      "find": "n (l) o",
+      "replace": "n (1) o",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-13 shows the printed text"
+    },
+    {
+      "find": "under subsection (I) of this section.",
+      "replace": "under subsection (1) of this section.",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-13 shows the printed text"
+    },
+    {
+      "find": "ce under subsection (I) of this section-\n(a",
+      "replace": "ce under subsection (1) of this section-\n(a",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-14 or L1-26 or L1-36 shows the printed text"
+    },
+    {
+      "find": " under subsection (I) of this section a",
+      "replace": " under subsection (1) of this section a",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-16 shows the printed text"
+    },
+    {
+      "find": "under subsection (I) of this section;",
+      "replace": "under subsection (1) of this section;",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-20 shows the printed text"
+    },
+    {
+      "find": "on (I) (b",
+      "replace": "on (1) (b",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-22 shows the printed text"
+    },
+    {
+      "find": "h subsection (I) of this sect",
+      "replace": "h subsection (1) of this sect",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-26 shows the printed text"
+    },
+    {
+      "find": "under subsection (I) of this section,",
+      "replace": "under subsection (1) of this section,",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-26 shows the printed text"
+    },
+    {
+      "find": "e under subsection (I) of this section it",
+      "replace": "e under subsection (1) of this section it",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-36 shows the printed text"
+    },
+    {
+      "find": " under subsection (I) of this section i",
+      "replace": " under subsection (1) of this section i",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-38 shows the printed text"
+    },
+    {
+      "find": "under subsection (I) of this section-",
+      "replace": "under subsection (1) of this section-",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-38 or L1-41 or L1-50 shows the printed text"
+    },
+    {
+      "find": "f subsection (I) of this sect",
+      "replace": "f subsection (1) of this sect",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-42 shows the printed text"
+    },
+    {
+      "find": "h under subsection (I) of this section sh",
+      "replace": "h under subsection (1) of this section sh",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-43 shows the printed text"
+    },
+    {
+      "find": "ion under subsection (I) of this section may-",
+      "replace": "ion under subsection (1) of this section may-",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-43 shows the printed text"
+    },
+    {
+      "find": "on (I) (k",
+      "replace": "on (1) (k",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-45 shows the printed text"
+    },
+    {
+      "find": "n (l) (",
+      "replace": "n (1) (",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-45 shows the printed text"
+    },
+    {
+      "find": "n (I) (",
+      "replace": "n (1) (",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-45 shows the printed text"
+    },
+    {
+      "find": "n under subsection (I) of this section ma",
+      "replace": "n under subsection (1) of this section ma",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-45 shows the printed text"
+    },
+    {
+      "find": " under subsection (I) of this section s",
+      "replace": " under subsection (1) of this section s",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-46 shows the printed text"
+    },
+    {
+      "find": "y subsection (I) of this sect",
+      "replace": "y subsection (1) of this sect",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-46 shows the printed text"
+    },
+    {
+      "find": "r subsection (I) of this sect",
+      "replace": "r subsection (1) of this sect",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-50 shows the printed text"
+    },
+    {
+      "find": "n (I) o",
+      "replace": "n (1) o",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-51 shows the printed text"
+    },
+    {
+      "find": "5 (I) o",
+      "replace": "5 (1) o",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-32 shows the printed text"
+    },
+    {
+      "find": "1 (I) o",
+      "replace": "1 (1) o",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "(I)",
+      "replace": "(1)",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-41 shows the printed text"
+    },
+    {
+      "find": "( 1)",
+      "replace": "(1)",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-48 shows the printed text"
+    },
+    {
+      "find": "g a fine of N 1,500 or imprison",
+      "replace": "g a fine of N1,500 or imprison",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-37 shows the printed text"
+    },
+    {
+      "find": "N 1,500",
+      "replace": "N1,500",
+      "why": "OCR error or damaged label in the scan's text layer; the page image L1-37 shows the printed text"
+    },
+    {
+      "find": "# PART I\n",
+      "replace": "# PART I - General provisions as to protection of wages, contracts of employment and terms and conditions of employment\n",
+      "why": "part title dropped with the running heads; wording and numeral read from the page image L1-4"
+    },
+    {
+      "find": "# PART II\n",
+      "replace": "# PART II - Recruiting\n",
+      "why": "part title dropped with the running heads; wording and numeral read from the page image L1-15"
+    },
+    {
+      "find": "# PART Ill\n",
+      "replace": "# PART III - Special classes of worker and miscellaneous special provisions\n",
+      "why": "part title dropped with the running heads; wording and numeral read from the page image L1-28"
+    },
+    {
+      "find": "# PART IV\n",
+      "replace": "# PART IV - Supplemental\n",
+      "why": "part title dropped with the running heads; wording and numeral read from the page image L1-42"
+    },
+    {
+      "find": "illegal, noll and void",
+      "replace": "illegal, null and void",
+      "why": "s.1(3): the scan's text layer misreads this; the page image (PDF page 5) shows the printed text"
+    },
+    {
+      "find": "(including an apprentice). at least twelve working days",
+      "replace": "(including an apprentice), at least twelve working days",
+      "why": "s.18(1)(b): the scan's text layer misreads this; the page image (PDF page 13) shows the printed text"
+    },
+    {
+      "find": "under subsection (1) of this section.\nshall be paid with respect to that period",
+      "replace": "under subsection (1) of this section,\nshall be paid with respect to that period",
+      "why": "s.18(4): the scan's text layer misreads this; the page image (PDF page 13) shows the printed text"
+    },
+    {
+      "find": "Act; [Cap. W6.1 ''foreign contract''",
+      "replace": "Act;\n[Cap. W6.]\n''foreign contract''",
+      "why": "s.91(1): PDF page 52 prints the note [Cap. W6.] on its own line and each definition as its own paragraph; the text layer reads the closing bracket as 1 and runs them together. Checked against the page image"
+    },
+    {
+      "find": "their first-mentioned person",
+      "replace": "that first-mentioned person",
+      "why": "s.91(1) 'employer': the scan's text layer misreads this; the page image (PDF page 52) shows the printed text"
+    },
+    {
+      "find": "This Act may be cited as the Labour Act",
+      "replace": "This Act may be cited as the Labour Act.",
+      "why": "s.92: the scan's text layer misreads this; the page image (PDF page 54) shows the printed text"
+    }
+  ]
+}

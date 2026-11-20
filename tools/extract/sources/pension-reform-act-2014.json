@@ -1,0 +1,1064 @@
+{
+  "meta": {
+    "slug": "ng-pension-reform-act-2014",
+    "title": "Pension Reform Act, 2014",
+    "ref_prefix": "PRA 2014",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Pension Reform Act, 2014",
+    "status": "in_force",
+    "effective_date": "2014-07-01",
+    "law_as_at": "2014-07-01",
+    "text_state": "authenticated copy of the Bill as passed and assented to, not the Official Gazette print",
+    "coverage": "sections 1 to 121, schedules omitted",
+    "source_url": "https://www.pencom.gov.ng/wp-content/uploads/2018/01/PRA_2014.pdf",
+    "source_sha256": "66c91953049132f1eb69f030282b8c0005ec89f31af8e1f87546a03f7f413889",
+    "retrieved": "2026-11-20",
+    "extraction": "ocr of page scans (Vision revision 2), body and marginal notes read as separate columns",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "ENACTED by the National Assembly of the Federal Republic of Nigeria",
+  "end": "SCHEDULES",
+  "yMin": 0.05,
+  "yMax": 0.99,
+  "marginX": 0.6,
+  "romanX": 20,
+  "headingInline": false,
+  "division": "^PART [IVXL]+\\s?[-—–. ]",
+  "firstSection": 1,
+  "lastSection": 121,
+  "fixes": [
+    {
+      "find": "retircment",
+      "replace": "retirement",
+      "why": "p.7: misread, read from the page image"
+    },
+    {
+      "find": "thc",
+      "replace": "the",
+      "why": "p.7: misread, read from the page image"
+    },
+    {
+      "find": "guidclines",
+      "replace": "guidelines",
+      "why": "p.7: misread, read from the page image"
+    },
+    {
+      "find": "Goverments",
+      "replace": "Governments",
+      "why": "p.8: misread, read from the page image"
+    },
+    {
+      "find": "any employce",
+      "replace": "any employee",
+      "why": "p.8: misread, read from the page image"
+    },
+    {
+      "find": "Scheme,",
+      "replace": "Scheme.",
+      "why": "p.8: misread, read from the page image"
+    },
+    {
+      "find": "caiculated",
+      "replace": "calculated",
+      "why": "p.9: misread, read from the page image"
+    },
+    {
+      "find": " -. (6)",
+      "replace": "\n(6)",
+      "why": "p.9: label misread, so the paragraph ran into the one before; read from the page image"
+    },
+    {
+      "find": "of this section; a properly",
+      "replace": "of this section, a properly",
+      "why": "p.9: misread, read from the page image"
+    },
+    {
+      "find": " (đ)",
+      "replace": "\n(d)",
+      "why": "p.10: label misread, so the paragraph ran into the one before; read from the page image"
+    },
+    {
+      "find": "• employment",
+      "replace": "employment",
+      "why": "p.10: misread, read from the page image"
+    },
+    {
+      "find": "relcasc",
+      "replace": "release",
+      "why": "p.11: misread, read from the page image"
+    },
+    {
+      "find": "employce.",
+      "replace": "employee.",
+      "why": "p.11: misread, read from the page image"
+    },
+    {
+      "find": "An employce",
+      "replace": "An employee",
+      "why": "p.12: misread, read from the page image"
+    },
+    {
+      "find": "the Fedcration.",
+      "replace": "the Federation.",
+      "why": "p.12: misread, read from the page image"
+    },
+    {
+      "find": "shall bo a",
+      "replace": "shall be a",
+      "why": "p.12: misread, read from the page image"
+    },
+    {
+      "find": "The Accountant-Gencral of",
+      "replace": "The Accountant-General of",
+      "why": "p.12: misread, read from the page image"
+    },
+    {
+      "find": "Wherc",
+      "replace": "Where",
+      "why": "p.12: misread, read from the page image"
+    },
+    {
+      "find": "the employce",
+      "replace": "the employee",
+      "why": "p.12: misread, read from the page image"
+    },
+    {
+      "find": "subséction",
+      "replace": "subsection",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": "acknowiedgement",
+      "replace": "acknowledgement",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": " - (5)",
+      "replace": "\n(5)",
+      "why": "p.14: label misread, so the paragraph ran into the one before; read from the page image"
+    },
+    {
+      "find": "froin",
+      "replace": "from",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "represent cach",
+      "replace": "represent each",
+      "why": "p.16: misread, read from the page image"
+    },
+    {
+      "find": " . (2)",
+      "replace": "\n(2)",
+      "why": "p.16: label misread, so the paragraph ran into the one before; read from the page image"
+    },
+    {
+      "find": "cither",
+      "replace": "either",
+      "why": "p.17: misread, read from the page image"
+    },
+    {
+      "find": "guidehnes",
+      "replace": "guidelines",
+      "why": "p.17: misread, read from the page image"
+    },
+    {
+      "find": "matters;\n(1)",
+      "replace": "matters;\n(i)",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "Local Goverment",
+      "replace": "Local Government",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "oversec",
+      "replace": "oversee",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "levics",
+      "replace": "levies",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "(i) appoint",
+      "replace": "(j) appoint",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "(1) taking",
+      "replace": "(i) taking",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "Board:",
+      "replace": "Board;",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "of employces as",
+      "replace": "of employees as",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "gencrality",
+      "replace": "generality",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "under this Act\n",
+      "replace": "under this Act.\n",
+      "why": "p.21: misread, read from the page image"
+    },
+    {
+      "find": "cmployees",
+      "replace": "employees",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "30\"h",
+      "replace": "30th",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "ycar",
+      "replace": "year",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "subscction",
+      "replace": "subsection",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "nccessary",
+      "replace": "necessary",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "N500,000.00",
+      "replace": "₦500,000.00",
+      "why": "p.23: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "Federal Goverment shall",
+      "replace": "Federal Government shall",
+      "why": "p.23: misread, read from the page image"
+    },
+    {
+      "find": "of Govemment",
+      "replace": "of Government",
+      "why": "p.23: misread, read from the page image"
+    },
+    {
+      "find": "employces",
+      "replace": "employees",
+      "why": "p.23: misread, read from the page image"
+    },
+    {
+      "find": "scction",
+      "replace": "section",
+      "why": "p.23: misread, read from the page image"
+    },
+    {
+      "find": "Capital \"Territory",
+      "replace": "Capital Territory",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "'The Federal",
+      "replace": "The Federal",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": ".. appropriation",
+      "replace": "appropriation",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "payment:",
+      "replace": "payment.",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "retirement bencfit",
+      "replace": "retirement benefit",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "(1) the Information",
+      "replace": "(f) the Information",
+      "why": "p.25: misread, read from the page image"
+    },
+    {
+      "find": "deternine",
+      "replace": "determine",
+      "why": "p.25: misread, read from the page image"
+    },
+    {
+      "find": "tìme",
+      "replace": "time",
+      "why": "p.26: misread, read from the page image"
+    },
+    {
+      "find": "Directorate*).",
+      "replace": "Directorate\").",
+      "why": "p.26: misread, read from the page image"
+    },
+    {
+      "find": "Director;",
+      "replace": "Director,",
+      "why": "p.26: misread, read from the page image"
+    },
+    {
+      "find": "The Federal Goverment and",
+      "replace": "The Federal Government and",
+      "why": "p.27: misread, read from the page image"
+    },
+    {
+      "find": "Schemc",
+      "replace": "Scheme",
+      "why": "p.27: misread, read from the page image"
+    },
+    {
+      "find": "in the Federal Goverment Pension Transitional",
+      "replace": "in the Federal Government Pension Transitional",
+      "why": "p.27: misread, read from the page image"
+    },
+    {
+      "find": "Gencral",
+      "replace": "General",
+      "why": "p.27: misread, read from the page image"
+    },
+    {
+      "find": "section5 (1) (b)of",
+      "replace": "section 5 (1) (b) of",
+      "why": "p.28: printed closed up, space added"
+    },
+    {
+      "find": " (Đ",
+      "replace": "\n(f)",
+      "why": "p.28: label misread, so the paragraph ran into the one before; read from the page image"
+    },
+    {
+      "find": "retircd",
+      "replace": "retired",
+      "why": "p.30: misread, read from the page image"
+    },
+    {
+      "find": "market returs",
+      "replace": "market returns",
+      "why": "p.30: misread, read from the page image"
+    },
+    {
+      "find": "bencficiaries",
+      "replace": "beneficiaries",
+      "why": "p.30: misread, read from the page image"
+    },
+    {
+      "find": "imuediately",
+      "replace": "immediately",
+      "why": "p.31: misread, read from the page image"
+    },
+    {
+      "find": "N50, 000,000.00",
+      "replace": "₦50, 000,000.00",
+      "why": "p.32: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "thanN5, 000,000",
+      "replace": "than ₦5, 000,000",
+      "why": "p.32: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "(L)",
+      "replace": "(2)",
+      "why": "p.32: misread, read from the page image"
+    },
+    {
+      "find": "N25,000,000,000",
+      "replace": "₦25,000,000,000",
+      "why": "p.33: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "Pund",
+      "replace": "Fund",
+      "why": "p.33: misread, read from the page image"
+    },
+    {
+      "find": "time:",
+      "replace": "time;",
+      "why": "p.33: misread, read from the page image"
+    },
+    {
+      "find": "cach",
+      "replace": "each",
+      "why": "p.33: misread, read from the page image"
+    },
+    {
+      "find": "(1) satisfies",
+      "replace": "(f) satisfies",
+      "why": "p.33: misread, read from the page image"
+    },
+    {
+      "find": "carlier",
+      "replace": "earlier",
+      "why": "p.33: misread, read from the page image"
+    },
+    {
+      "find": "(1)of this",
+      "replace": "(1) of this",
+      "why": "p.35: printed closed up, space added"
+    },
+    {
+      "find": "• (c)",
+      "replace": "(c)",
+      "why": "p.35: misread, read from the page image"
+    },
+    {
+      "find": "within30daysofthe",
+      "replace": "within 30 days of the",
+      "why": "p.35: printed closed up, space added"
+    },
+    {
+      "find": "exteral",
+      "replace": "external",
+      "why": "p.35: misread, read from the page image"
+    },
+    {
+      "find": "Admínistrator",
+      "replace": "Administrator",
+      "why": "p.35: misread, read from the page image"
+    },
+    {
+      "find": "than N10, 000,000 for",
+      "replace": "than ₦10, 000,000 for",
+      "why": "p.36: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "Admninistrator",
+      "replace": "Administrator",
+      "why": "p.36: misread, read from the page image"
+    },
+    {
+      "find": "sharcholding",
+      "replace": "shareholding",
+      "why": "p.37: misread, read from the page image"
+    },
+    {
+      "find": "N1,000,000",
+      "replace": "₦1,000,000",
+      "why": "p.38: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "specifed",
+      "replace": "specified",
+      "why": "p.38: misread, read from the page image"
+    },
+    {
+      "find": "Adininistrator",
+      "replace": "Administrator",
+      "why": "p.38: misread, read from the page image"
+    },
+    {
+      "find": "fomulate",
+      "replace": "formulate",
+      "why": "p.39: misread, read from the page image"
+    },
+    {
+      "find": "detemine",
+      "replace": "determine",
+      "why": "p.39: misread, read from the page image"
+    },
+    {
+      "find": "Fedcration",
+      "replace": "Federation",
+      "why": "p.40: misread, read from the page image"
+    },
+    {
+      "find": "All tees",
+      "replace": "All fees",
+      "why": "p.41: misread, read from the page image"
+    },
+    {
+      "find": "returs",
+      "replace": "returns",
+      "why": "p.41: misread, read from the page image"
+    },
+    {
+      "find": "Act:",
+      "replace": "Act;",
+      "why": "p.42: misread, read from the page image"
+    },
+    {
+      "find": "Administrators:",
+      "replace": "Administrators;",
+      "why": "p.44: misread, read from the page image"
+    },
+    {
+      "find": "excrcising",
+      "replace": "exercising",
+      "why": "p.45: misread, read from the page image"
+    },
+    {
+      "find": "Thc",
+      "replace": "The",
+      "why": "p.45: misread, read from the page image"
+    },
+    {
+      "find": "dircctors",
+      "replace": "directors",
+      "why": "p.45: misread, read from the page image"
+    },
+    {
+      "find": "recciving",
+      "replace": "receiving",
+      "why": "p.45: misread, read from the page image"
+    },
+    {
+      "find": "not less than N500, 000 for",
+      "replace": "not less than ₦500, 000 for",
+      "why": "p.45: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "spccial",
+      "replace": "special",
+      "why": "p.45: misread, read from the page image"
+    },
+    {
+      "find": "satished",
+      "replace": "satisfied",
+      "why": "p.45: misread, read from the page image"
+    },
+    {
+      "find": " (i1)",
+      "replace": "\n(ii)",
+      "why": "p.46: label misread, so the paragraph ran into the one before; read from the page image"
+    },
+    {
+      "find": " (IV)",
+      "replace": "\n(iv)",
+      "why": "p.46: label misread, so the paragraph ran into the one before; read from the page image"
+    },
+    {
+      "find": "govemance",
+      "replace": "governance",
+      "why": "p.47: misread, read from the page image"
+    },
+    {
+      "find": "N250,000",
+      "replace": "₦250,000",
+      "why": "p.47: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "#5, 000,000",
+      "replace": "₦5, 000,000",
+      "why": "p.48: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "finc",
+      "replace": "fine",
+      "why": "p.48: misread, read from the page image"
+    },
+    {
+      "find": "Federal Goverment of",
+      "replace": "Federal Government of",
+      "why": "p.48: misread, read from the page image"
+    },
+    {
+      "find": "than N10, 000,000",
+      "replace": "than ₦10, 000,000",
+      "why": "p.48: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "N5, 000,000",
+      "replace": "₦5, 000,000",
+      "why": "p.48: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "every~",
+      "replace": "every-",
+      "why": "p.48: misread, read from the page image"
+    },
+    {
+      "find": "N200, 000",
+      "replace": "₦200, 000",
+      "why": "p.49: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "N100, 000",
+      "replace": "₦100, 000",
+      "why": "p.49: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "noticc",
+      "replace": "notice",
+      "why": "p.51: misread, read from the page image"
+    },
+    {
+      "find": "claims:",
+      "replace": "claims.",
+      "why": "p.51: misread, read from the page image"
+    },
+    {
+      "find": "insection109",
+      "replace": "in section 109",
+      "why": "p.51: printed closed up, space added"
+    },
+    {
+      "find": "Sccretary",
+      "replace": "Secretary",
+      "why": "p.51: misread, read from the page image"
+    },
+    {
+      "find": "officer;",
+      "replace": "officer,",
+      "why": "p.52: misread, read from the page image"
+    },
+    {
+      "find": "N10, 000,000.00",
+      "replace": "₦10, 000,000.00",
+      "why": "p.52: the struck N of the naira sign read as another character"
+    },
+    {
+      "find": "Cornmission.",
+      "replace": "Commission.",
+      "why": "p.52: misread, read from the page image"
+    },
+    {
+      "find": "\n(1)The Commission",
+      "replace": "\n(1) The Commission",
+      "why": "p.52: printed closed up, space added"
+    },
+    {
+      "find": "cxcept",
+      "replace": "except",
+      "why": "p.53: misread, read from the page image"
+    },
+    {
+      "find": "repcaled",
+      "replace": "repealed",
+      "why": "p.53: misread, read from the page image"
+    },
+    {
+      "find": "reccive",
+      "replace": "receive",
+      "why": "p.55: misread, read from the page image"
+    },
+    {
+      "find": "rclation",
+      "replace": "relation",
+      "why": "p.55: misread, read from the page image"
+    },
+    {
+      "find": "deccased",
+      "replace": "deceased",
+      "why": "p.55: misread, read from the page image"
+    },
+    {
+      "find": ". \"closed",
+      "replace": "\"closed",
+      "why": "p.55: misread, read from the page image"
+    },
+    {
+      "find": "section17(1)",
+      "replace": "section 17(1)",
+      "why": "p.55: printed closed up, space added"
+    },
+    {
+      "find": "carned",
+      "replace": "earned",
+      "why": "p.55: misread, read from the page image"
+    },
+    {
+      "find": "## 1. ",
+      "replace": "## 1. Objectives",
+      "why": "s.1: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 3. Contributory Pension Scheme",
+      "replace": "## 3. Establishment of Contributory Pension Scheme",
+      "why": "s.3: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 5. Exemption from the Scheme. Second Schedule",
+      "replace": "## 5. Exemption from the Scheme",
+      "why": "s.5: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 6. Supervision of retirement benefits of empioyees exempted from the Scheme",
+      "replace": "## 6. Supervision of retirement benefits of employees exempted from the Scheme",
+      "why": "s.6: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 7. ",
+      "replace": "## 7. Retirement benefits",
+      "why": "s.7: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 8. Death of an employee. Cap117LFN, 2004",
+      "replace": "## 8. Death of an employee",
+      "why": "s.8: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 10. Excmption from taxes",
+      "replace": "## 10. Exemption from taxes",
+      "why": "s.10: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 12. Contributions of the Federal Goverment and Federal Capital Territory Administration",
+      "replace": "## 12. Contributions of the Federal Government and Federal Capital Territory Administration",
+      "why": "s.12: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 15. Transfer of entitlement from defined bencfits scheme into the Scheme",
+      "replace": "## 15. Transfer of entitlement from defined benefits scheme into the Scheme",
+      "why": "s.15: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 17. National Pension Commission",
+      "replace": "## 17. Establishment of the National Pension Commission",
+      "why": "s.17: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 18. Objects of the Commission,",
+      "replace": "## 18. Objects of the Commission",
+      "why": "s.18: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 19. Governing Board of the Commission First Schedule",
+      "replace": "## 19. Governing Board of the Commission",
+      "why": "s.19: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 21. Cessation of'office,",
+      "replace": "## 21. Cessation of office",
+      "why": "s.21: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 23. Commission",
+      "replace": "## 23. Functions of the Commission",
+      "why": "s.23: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 24. Powers of the Commission,",
+      "replace": "## 24. Powers of the Commission",
+      "why": "s.24: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 26. of the Director - General and Commissioners",
+      "replace": "## 26. Appointment and tenure of the Director - General and Commissioners",
+      "why": "s.26: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 28. Other staff of the Conumission",
+      "replace": "## 28. Other staff of the Commission",
+      "why": "s.28: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 30. Estabfishment of Departments, Divisions and Special Units",
+      "replace": "## 30. Establishment of Departments, Divisions and Special Units",
+      "why": "s.30: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 32. Commission",
+      "replace": "## 32. Fund of the Commission",
+      "why": "s.32: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 34. Annual estimates:",
+      "replace": "## 34. Annual estimates",
+      "why": "s.34: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 39. Retirement Benefit Bond Redemption Fund",
+      "replace": "## 39. Federal Government Retirement Benefit Bond Redemption Fund",
+      "why": "s.39: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 40. Goverment obligation to be a charge on the Consolidated Revenue Fund",
+      "replace": "## 40. Government obligation to be a charge on the Consolidated Revenue Fund",
+      "why": "s.40: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 45. Functions of the Federal Govemment and Federal Capital Territory Pension Transitional Arrangements Direcforates",
+      "replace": "## 45. Functions of the Federal Government and Federal Capital Territory Pension Transitional Arrangements Directorates",
+      "why": "s.45: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 49. Cessation of the Federal Goverment Pension Transitional Arrangements Directorate and the Federal Capital Territory Pension Transitional Arrangements Directorate",
+      "replace": "## 49. Cessation of the Federal Government Pension Transitional Arrangements Directorate and the Federal Capital Territory Pension Transitional Arrangements Directorate",
+      "why": "s.49: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 50. scheme in the private sector",
+      "replace": "## 50. Existing pension scheme in the private sector",
+      "why": "s.50: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 52. • The Commission-to regulate closed pension administrator",
+      "replace": "## 52. The Commission to regulate closed pension administrator",
+      "why": "s.52: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 54. ",
+      "replace": "## 54. Pension Fund Administrators",
+      "why": "s.54: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 62. Requirements for a Jicence as Pension Fund Custodian",
+      "replace": "## 62. Requirements for a licence as Pension Fund Custodian",
+      "why": "s.62: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 68. Extemal auditor's obligation to report to the Commission",
+      "replace": "## 68. External auditor's obligation to report to the Commission",
+      "why": "s.68: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 72. Operation of branch offices by a Pension Fund Admunistrator and Pension Fund Custodian",
+      "replace": "## 72. Operation of branch offices by a Pension Fund Administrator and Pension Fund Custodian",
+      "why": "s.72: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 73. Retums on frauds and forgeries",
+      "replace": "## 73. Returns on frauds and forgeries",
+      "why": "s.73: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 76. Penalty for non- compliance",
+      "replace": "## 76. Penalty for non-compliance",
+      "why": "s.76: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 84. Minimum pension guarantee. Cap. N88 LFN, 2004",
+      "replace": "## 84. Minimum pension guarantee",
+      "why": "s.84: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 85. funds",
+      "replace": "## 85. Investment of pension funds",
+      "why": "s.85: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 86. Modes of investments of pension funds. Cap. 124 LFN, 2004",
+      "replace": "## 86. Modes of investments of pension funds",
+      "why": "s.86: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 90. Additional restriction on investments. Cap. 124 LFN, 2004",
+      "replace": "## 90. Additional restriction on investments",
+      "why": "s.90: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 91. Penalty of Pension Fund Administrator for non- compliance",
+      "replace": "## 91. Penalty of Pension Fund Administrator for non-compliance",
+      "why": "s.91: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 92. Ponsion Fund Custodians",
+      "replace": "## 92. Supervision and examination of Pension Fund Administrators and Pension Fund Custodians",
+      "why": "s.92: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 94. Powers of'examiners",
+      "replace": "## 94. Powers of examiners",
+      "why": "s.94: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 99. ",
+      "replace": "## 99. Offences and penalties",
+      "why": "s.99: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 101. Offences relating to Pension Fund Custodian,",
+      "replace": "## 101. Offences relating to Pension Fund Custodian",
+      "why": "s.101: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 104. Penalty for refusing to give information, etc",
+      "replace": "## 104. Penalty for refusing to give information, etc.",
+      "why": "s.104: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 106. ",
+      "replace": "## 106. Disputes resolution",
+      "why": "s.106: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 107. Arbitration and arbitral awards. Cap. A18 LFN, 2004 Cap. A18 LFN, 2004",
+      "replace": "## 107. Arbitration and arbitral awards",
+      "why": "s.107: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 108. Application of Public • Officers Protection Act",
+      "replace": "## 108. Application of Public Officers Protection Act",
+      "why": "s.108: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 109. Limitation of logal actions",
+      "replace": "## 109. Limitation of legal actions",
+      "why": "s.109: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 114. • Obligation of confidentiality by the Commission",
+      "replace": "## 114. Obligation of confidentiality by the Commission",
+      "why": "s.114: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 116. Exemption of pension funds from liquidation process or gamishee proceedings",
+      "replace": "## 116. Exemption of pension funds from liquidation process or garnishee proceedings",
+      "why": "s.116: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 121. Citation ..",
+      "replace": "## 121. Citation",
+      "why": "s.121: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "(i) carry out public awareness",
+      "replace": "(f) carry out public awareness",
+      "why": "p.17: label misread, read from the page image"
+    },
+    {
+      "find": "(1) promote and offer technical",
+      "replace": "(i) promote and offer technical",
+      "why": "p.18: label misread, read from the page image"
+    },
+    {
+      "find": "(1) move pension funds and assets",
+      "replace": "(i) move pension funds and assets",
+      "why": "p.18: label misread, read from the page image"
+    },
+    {
+      "find": "(1) request the Accountant-General",
+      "replace": "(l) request the Accountant-General",
+      "why": "p.19: label misread, read from the page image"
+    },
+    {
+      "find": "(1) grants, gifts or donations",
+      "replace": "(f) grants, gifts or donations",
+      "why": "p.21: label misread, read from the page image"
+    },
+    {
+      "find": "(1) where there has been an event or occurrence which affects",
+      "replace": "(f) where there has been an event or occurrence which affects",
+      "why": "p.36: label misread, read from the page image"
+    },
+    {
+      "find": "under section 74\n(2) of this Act, unless with the prior approval",
+      "replace": "under section 74 (2) of this Act, unless with the prior approval",
+      "why": "p.38: \"section 74 (2)\" is broken across two lines, and the \"(2)\" was read as a subsection label"
+    },
+    {
+      "find": "(I) Notwithstanding the provisions of any other law, every member of the board, engaged by a Pension Fund officer, employee, agent or any other person Administrator",
+      "replace": "(1) Notwithstanding the provisions of any other law, every member of the board, officer, employee, agent or any other person engaged by a Pension Fund Administrator",
+      "why": "p.52: label misread, and the right half of two lines was read as a separate row and placed first; read from the page image"
+    },
+    {
+      "find": "by - (I) a director",
+      "replace": "by -\n(i) a director",
+      "why": "p.46: label misread, so the paragraph ran into the one before; read from the page image"
+    },
+    {
+      "find": "Commission; undertake statistical analysis",
+      "replace": "Commission;\n(f) undertake statistical analysis",
+      "why": "p.31: the label \"(f)\" was not read, so the paragraph ran into the one before; read from the page image"
+    },
+    {
+      "find": "bank securities; investment certificates of closed-end",
+      "replace": "bank securities;\n(f) investment certificates of closed-end",
+      "why": "p.42: the label \"(f)\" was not read, so the paragraph ran into the one before; read from the page image"
+    },
+    {
+      "find": "exempted from the Contributory Pension Scheme\n(a) the categories",
+      "replace": "exempted from the Contributory Pension Scheme are -\n(a) the categories",
+      "why": "p.9: short last line not read, read from the page image"
+    },
+    {
+      "find": "performance of its functions under this\n",
+      "replace": "performance of its functions under this Act.\n",
+      "why": "p.25: short last line not read, read from the page image"
+    },
+    {
+      "find": "required by the Commission, from time to\n",
+      "replace": "required by the Commission, from time to time.\n",
+      "why": "p.27: short last line not read, read from the page image"
+    },
+    {
+      "find": "subject to the provisions of the Nigeria Social Insurance Trust Fund\n",
+      "replace": "subject to the provisions of the Nigeria Social Insurance Trust Fund Act.\n",
+      "why": "p.30: short last line not read, read from the page image"
+    },
+    {
+      "find": "mentioned in section 64 of this\n",
+      "replace": "mentioned in section 64 of this Act.\n",
+      "why": "p.33: short last line not read, read from the page image"
+    },
+    {
+      "find": "throughout the financial\n",
+      "replace": "throughout the financial year.\n",
+      "why": "p.35: short last line not read, read from the page image"
+    },
+    {
+      "find": "(1)The contribution",
+      "replace": "(1) The contribution",
+      "why": "p.8: printed closed up, space added"
+    },
+    {
+      "find": "(1)A holder of a retirement savings account",
+      "replace": "(1) A holder of a retirement savings account",
+      "why": "p.10: printed closed up, space added"
+    },
+    {
+      "find": "(1)Where an employee dies",
+      "replace": "(1) Where an employee dies",
+      "why": "p.10: printed closed up, space added"
+    },
+    {
+      "find": "(1)There shall be for the Commission, a Secretary",
+      "replace": "(1) There shall be for the Commission, a Secretary",
+      "why": "p.20: printed closed up, space added"
+    },
+    {
+      "find": "Retirement Savings Account, \"President\" means",
+      "replace": "Retirement Savings Account,\n\"President\" means",
+      "why": "p.56: the definition starts a new line in the print; it was joined to the one before, which ends with a comma"
+    },
+    {
+      "find": "his employment, shall be entitled to make withdrawals",
+      "replace": "his employment,\nshall be entitled to make withdrawals",
+      "why": "p.14: the closing words start a new line in the print"
+    },
+    {
+      "find": "deemed to be pension fund administrator, and all provisions",
+      "replace": "deemed to be pension fund administrator,\nand all provisions",
+      "why": "p.29: the closing words start a new line in the print"
+    },
+    {
+      "find": "Arrangement Directorate, for the purpose of determining",
+      "replace": "Arrangement Directorate,\nfor the purpose of determining",
+      "why": "p.44: the closing words start a new line in the print"
+    },
+    {
+      "find": "paragraph (a) of this section, who had knowledge",
+      "replace": "paragraph (a) of this section,\nwho had knowledge",
+      "why": "p.48: the closing words start a new line in the print"
+    },
+    {
+      "find": "gives any information or explanation, which is false or misleading",
+      "replace": "gives any information or explanation,\nwhich is false or misleading",
+      "why": "p.49: the closing words start a new line in the print"
+    },
+    {
+      "find": "truth or falsity, commits an offence",
+      "replace": "truth or falsity,\ncommits an offence",
+      "why": "p.49: the closing words start a new line in the print"
+    }
+  ]
+}

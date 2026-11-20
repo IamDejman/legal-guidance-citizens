@@ -4,7 +4,7 @@
 export const STRINGS = {
   en: {
     "name": "English",
-    "title": "Nigerian Law on Arrest and Police Custody",
+    "title": "Nigerian Law for Everyday Life",
     "hello": "What happened?",
     "language": "Language",
     "message": "Message",
@@ -32,9 +32,9 @@ export const STRINGS = {
     "bad": "Bad reply",
     "examples": [
       "Police arrested my brother last night. What are his rights?",
-      "How long can police hold someone without taking them to court?",
-      "Police dey ask for money before dem release am. Wetin I fit do?",
-      "I can't afford a lawyer. Who can help me for free?"
+      "My landlord wants me out by the end of the month. Can he do that?",
+      "My employer sacked me and has not paid my salary. What can I do?",
+      "My husband left and stopped supporting our children. What can I do?"
     ],
     "failed": {
       "too_many_requests": "Too many messages. Wait a minute and try again.",
@@ -46,7 +46,7 @@ export const STRINGS = {
   },
   pcm: {
     "name": "Pidgin",
-    "title": "Naija Law on Arrest and Police Custody",
+    "title": "Naija Law for Everyday Life",
     "hello": "Wetin happen?",
     "language": "Language",
     "message": "Message",
@@ -74,9 +74,9 @@ export const STRINGS = {
     "bad": "Bad reply",
     "examples": [
       "Police arrest my brother last night. Wetin be im rights?",
-      "How long police fit hold person before dem carry am go court?",
-      "Police dey ask for money before dem release am. Wetin I fit do?",
-      "I no get money for lawyer. Who fit help me free?"
+      "Landlord say make I comot before month end. E fit do am?",
+      "Oga sack me and e no pay my salary. Wetin I fit do?",
+      "My husband don waka comot, e no dey take care of our pikin dem again. Wetin I fit do?"
     ],
     "failed": {
       "too_many_requests": "Message don too much. Wait one minute, try again.",
@@ -88,7 +88,7 @@ export const STRINGS = {
   },
   yo: {
     "name": "Yorùbá",
-    "title": "Òfin Nàìjíríà lórí Ìmúni àti Àhámọ́ Ọlọ́pàá",
+    "title": "Òfin Nàìjíríà fún Ìgbésí Ayé Ojoojúmọ́",
     "hello": "Kí ló ṣẹlẹ̀?",
     "language": "Èdè",
     "message": "Ìránṣẹ́",
@@ -116,9 +116,9 @@ export const STRINGS = {
     "bad": "Èsì tí kò dára",
     "examples": [
       "Ọlọ́pàá mú ẹ̀gbọ́n mi lálẹ́ àná. Kí ni ẹ̀tọ́ rẹ̀?",
-      "Báwo ni ọlọ́pàá ṣe lè mú ẹnìkan pẹ́ tó kí wọ́n tó mú un lọ sí kóòtù?",
-      "Ọlọ́pàá ń bèèrè owó kí wọ́n tó tú u sílẹ̀. Kí ni mo lè ṣe?",
-      "Mi ò lágbára láti gba agbẹjọ́rò. Ta ni lè ràn mí lọ́wọ́ lọ́fẹ̀ẹ́?"
+      "Onílé mi ní kí n kúrò ní òpin oṣù yìí. Ṣé ó lè ṣe bẹ́ẹ̀?",
+      "Ọ̀gá mi lé mi kúrò níṣẹ́ láì san owó oṣù mi. Kí ni mo lè ṣe?",
+      "Ọkọ mi ti fi wá sílẹ̀, kò sì tọ́jú àwọn ọmọ wa mọ́. Kí ni mo lè ṣe?"
     ],
     "failed": {
       "too_many_requests": "Ìránṣẹ́ pọ̀ jù. Dúró ìṣẹ́jú kan kí o tún gbìyànjú.",
@@ -130,7 +130,7 @@ export const STRINGS = {
   },
   ig: {
     "name": "Igbo",
-    "title": "Iwu Naịjirịa gbasara Njide na Njigide Ndị Uwe Ojii",
+    "title": "Iwu Naịjirịa maka Ndụ Kwa Ụbọchị",
     "hello": "Gịnị mere?",
     "language": "Asụsụ",
     "message": "Ozi",
@@ -158,9 +158,9 @@ export const STRINGS = {
     "bad": "Azịza adịghị mma",
     "examples": [
       "Ndị uwe ojii jidere nwanne m nwoke n’abalị ụnyahụ. Gịnị bụ ikike ya?",
-      "Ogologo oge ole ka ndị uwe ojii nwere ike ijide mmadụ tupu ha kpọga ya n'ụlọ ikpe?",
-      "Ndị uwe ojii na-arịọ ego tupu ha hapụ ya. Gịnị ka m ga-eme?",
-      "Enweghị m ike ịkwụ onye ọka iwu ụgwọ. Onye ga-enyere m aka n'efu?"
+      "Onye nwe ụlọ m chọrọ ka m pụọ tupu ọnwa a agwụ. Ọ nwere ike ime nke ahụ?",
+      "Onye were m n’ọrụ chụrụ m n’ọrụ na-akwụghị m ụgwọ ọnwa m. Gịnị ka m ga-eme?",
+      "Di m hapụrụ anyị, ọ naghịzi elekọta ụmụ anyị. Gịnị ka m ga-eme?"
     ],
     "failed": {
       "too_many_requests": "Ozi gị dị ọtụtụ nke ukwuu. Chere nkeji, nwaa ọzọ.",
@@ -172,7 +172,7 @@ export const STRINGS = {
   },
   ha: {
     "name": "Hausa",
-    "title": "Dokar Nijeriya kan Kama da Tsarewar ʼYan Sanda",
+    "title": "Dokar Nijeriya a Rayuwar Yau da Kullum",
     "hello": "Me ya faru?",
     "language": "Harshe",
     "message": "Saƙo",
@@ -200,9 +200,9 @@ export const STRINGS = {
     "bad": "Amsa mara kyau",
     "examples": [
       "ʼYan sanda sun kama ɗanʼuwana jiya da dare. Mene ne haƙƙinsa?",
-      "Har tsawon wane lokaci ʼyan sanda za su iya tsare mutum ba tare da kai shi kotu ba?",
-      "ʼYan sanda suna neman kuɗi kafin su sake shi. Me zan yi?",
-      "Ba ni da kuɗin biyan lauya. Wa zai taimake ni kyauta?"
+      "Mai gidan da nake haya yana so in tashi kafin ƙarshen wata. Zai iya yin haka?",
+      "Maigidana a wurin aiki ya kore ni ba tare da ya biya ni albashi ba. Me zan yi?",
+      "Mijina ya bar mu, ba ya ƙara kula da yaranmu. Me zan yi?"
     ],
     "failed": {
       "too_many_requests": "Saƙonni sun yi yawa. Ka jira minti ɗaya, sai ka sake gwadawa.",

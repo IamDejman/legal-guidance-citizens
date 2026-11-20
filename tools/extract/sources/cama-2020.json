@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "slug": "ng-cama-2020",
+    "title": "Companies and Allied Matters Act, 2020",
+    "ref_prefix": "CAMA 2020",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Companies and Allied Matters Act, 2020",
+    "status": "in_force",
+    "effective_date": "2020-08-07",
+    "law_as_at": "2020-08-07",
+    "text_state": "as enacted, later amendments not applied",
+    "coverage": "sections 1 to 870, schedules omitted",
+    "source_url": "https://nipc.gov.ng/assets/resources/companies-and-allied-matters-act-2020/cama-2020-gazetted.pdf",
+    "source_sha256": "3723358a6a4d1c582921a5e626a5c215a0bf611efa997ec0fca53763b7887726",
+    "retrieved": "2026-11-20",
+    "extraction": "pdf text layer",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "NACTED by the National Assembly",
+  "end": "SCHEDULES",
+  "firstSection": 1,
+  "lastSection": 870,
+  "division": "^(PART [A-Z]|CHAPTER \\d+)\\s*[—–-]",
+  "geometry": {
+    "headerY": 145,
+    "rectoBodyX": 96,
+    "versoBodyX": 163.3,
+    "rectoMarginX": 436,
+    "versoMarginMaxX": 162,
+    "indentUnit": 6,
+    "mirrorMarginMaxX": 150
+  },
+  "dropMargin": [
+    "^Cap\\. ",
+    "^Act No\\. "
+  ],
+  "textFixes": [
+    {
+      "find": "(f )",
+      "replace": "(f)",
+      "why": "the italic f of the label (f) carries a gap in the PDF text layer (A 34); the page prints (f)"
+    }
+  ],
+  "fixes": [],
+  "mirroredPages": [
+    91
+  ],
+  "dropNotes": [
+    "^(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth|Twelveth|Thirteenth|Fourteenth|Fifteenth) Schedule\\.?$"
+  ],
+  "hyphenPrefixes": [
+    "re",
+    "non",
+    "sub",
+    "cross",
+    "quasi"
+  ]
+}

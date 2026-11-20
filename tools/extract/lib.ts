@@ -38,7 +38,8 @@ export interface BuildOptions {
 }
 
 // The full stop after a section number is sometimes missing in the source.
-const SECTION_START = /^(\d+)(\.|\s)\s*(.*)$/;
+// "60-(1)" is a gazette section whose full stop was not printed or not read.
+const SECTION_START = /^(\d+)(\.|\s|(?=[—–-]+\())\s*(.*)$/;
 const CROSS_REF_TAIL = /\b(sub-?sections?|sections?|sub-?paragraphs?|paragraphs?)$/i;
 const CROSS_REF_LIST_TAIL = /\bsub-?sections? \(\d+\)(, \(\d+\))* (and|or|to)$/i;
 const LABEL = /^\(([0-9]+[A-Z]?|[a-z]{1,2}|[ivxlc]+)\)/;
@@ -80,14 +81,17 @@ export function buildItems(lines: LayoutLine[], opts: BuildOptions, warn: (msg: 
     }
 
     const start = SECTION_START.exec(text);
-    if (start && Number(start[1]) === expected && line.indent <= 6) {
+    // "51 of this Act he shall" is a cross-reference carried onto a new line, not section 51.
+    const carried = start !== null && start[2] !== '.' && /^[a-z]/.test(start[3] ?? '');
+    if (start && !carried && Number(start[1]) === expected && line.indent <= 6) {
       if (start[2] !== '.') warn(`s.${expected}: no full stop after the section number in the source`);
       close();
       current = { number: expected, heading: '', lines: [] };
       expected += 1;
       labelIndent = -1;
       if (line.margin) margin.push(line.margin.trim());
-      const rest = (start[3] ?? '').trim();
+      // A gazette prints "9.—(1) The powers ...": the dash belongs to the section number.
+      const rest = (start[3] ?? '').replace(/^[—–-]+\s*(?=\()/, '').trim();
       if (opts.headingInline) {
         current.heading = rest.replace(/\.$/, '');
       } else if (rest) {
@@ -95,7 +99,7 @@ export function buildItems(lines: LayoutLine[], opts: BuildOptions, warn: (msg: 
       }
       continue;
     }
-    if (start && Math.abs(Number(start[1]) - expected) <= 3 && line.indent <= 6) {
+    if (start && !carried && Math.abs(Number(start[1]) - expected) <= 3 && line.indent <= 6) {
       warn(`possible section ${start[1]} where ${expected} was expected: "${text.slice(0, 60)}"`);
     }
 
@@ -111,8 +115,10 @@ export function buildItems(lines: LayoutLine[], opts: BuildOptions, warn: (msg: 
     const startsLabel = LABEL.test(text) && !crossRef;
     const dedent = labelIndent >= 0 && line.indent <= labelIndent - 3;
     const lettered = startsLabel && !/^\(\d/.test(text);
-    // Definitions in an interpretation section are unlabelled paragraphs that open with a quote mark.
-    const definition = /^[“"]/.test(text) && last !== undefined && /[;:]$/.test(last);
+    // Definitions in an interpretation section are unlabelled paragraphs that open with a quote mark
+    // ("“", '"', or two single quotes in OCR). The one before ends in punctuation, "; and" or "; or",
+    // or the lead-in "requires-"; a quoted term inside running text follows a word.
+    const definition = /^([“"]|‘‘|'')/.test(text) && last !== undefined && /([;:.\-—–]|; (and|or))$/.test(last);
     if (startsLabel || dedent || definition || last === undefined) {
       current.lines.push(text);
       // Only lettered paragraphs can be closed by a dedent; a numbered subsection wraps freely.

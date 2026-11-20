@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "slug": "ng-land-use-act",
+    "title": "Land Use Act",
+    "ref_prefix": "Land Use Act",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Land Use Act, Cap. L5 LFN 2004",
+    "status": "in_force",
+    "effective_date": "1978-03-29",
+    "law_as_at": "",
+    "text_state": "Laws of the Federation 2004 text",
+    "coverage": "sections 1 to 52",
+    "source_url": "https://faolex.fao.org/docs/pdf/nig67625.pdf",
+    "source_sha256": "f6c4941db41a264ba32f94acf693b4eefbbfb37a4467daa954e6b325aaa71553",
+    "retrieved": "2026-11-20",
+    "extraction": "pdf text layer",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "[Commencement.)",
+  "end": "SUBSIDIARY LEGISLATION",
+  "headingInline": true,
+  "sectionIndentMax": 90,
+  "partLine": "^PART [IVXLC]+$",
+  "division": "^PART [IVXLC]+ - ",
+  "drop": [
+    "^\\s*LAND USE ACT\\s*$"
+  ],
+  "normalizeHyphens": true,
+  "firstSection": 1,
+  "lastSection": 52,
+  "headingWrap": true,
+  "partContinue": "^\\s*and rights of occupiers\\s*$"
+}

@@ -1,0 +1,401 @@
+{
+  "meta": {
+    "slug": "ng-anti-torture-act-2017",
+    "title": "Anti-Torture Act, 2017",
+    "ref_prefix": "ATA 2017",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Anti-Torture Act, 2017 (Act No. 21 of 2017)",
+    "status": "in_force",
+    "effective_date": "2017-12-20",
+    "law_as_at": "2017-12-20",
+    "text_state": "as enacted, later amendments not applied",
+    "coverage": "sections 1 to 14",
+    "source_url": "https://upload.wikimedia.org/wikisource/en/9/90/Anti-Torture_Act%2C_2017.pdf",
+    "source_sha256": "aac8ea69f1fa31a9a12be9bbcccc6a6e8868b1f44a734148bc92334137f8a2ee",
+    "retrieved": "2026-11-20",
+    "extraction": "ocr of page scans (Vision revision 2)",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "ENACTED by the National Assembly of the Federal Republic of Nigeria—",
+  "end": "I certify. in accordance with Section 2 (I) of the Acts Authentication Act,",
+  "yMin": 0.0,
+  "yMax": 0.99,
+  "marginX": 0.6,
+  "romanX": 2,
+  "columns": 100,
+  "leftEdge": "commonest",
+  "headingInline": false,
+  "division": "^NO-PARTS-IN-THIS-ACT$",
+  "firstSection": 1,
+  "lastSection": 14,
+  "fixes": [
+    {
+      "find": "Duty of Gorernment. Act No. 23. 1999",
+      "replace": "Duty of Government",
+      "why": "page 5 (A 207): marginal note reads \"Duty of Government.\"; \"Act No. 23. 1999.\" is a separate note beside paragraph (b), not part of the heading"
+    },
+    {
+      "find": "The Govemment shall-",
+      "replace": "The Government shall—",
+      "why": "page 5 (A 207): section 1 opens \"The Government shall—\""
+    },
+    {
+      "find": "detainees\nand prisoners",
+      "replace": "detainees and prisoners",
+      "why": "page 5 (A 207): one paragraph, the line only wraps"
+    },
+    {
+      "find": "subjecred",
+      "replace": "subjected",
+      "why": "page 5 (A 207): printed \"subjected\""
+    },
+    {
+      "find": "inpairs",
+      "replace": "impairs",
+      "why": "page 5 (A 207): printed \"impairs\""
+    },
+    {
+      "find": "(6) fully adhere",
+      "replace": "(b) fully adhere",
+      "why": "page 5 (A 207): paragraph label is (b)"
+    },
+    {
+      "find": "on a person TO\n(a)",
+      "replace": "on a person to—\n(a)",
+      "why": "page 5 (A 207): printed \"to—\" in lower case"
+    },
+    {
+      "find": "physical or mental. is intentionally",
+      "replace": "physical or mental, is intentionally",
+      "why": "page 5 (A 207): comma, not full stop (tail of the mark visible, text layer agrees)"
+    },
+    {
+      "find": "suspected\nof having committed",
+      "replace": "suspected of having committed",
+      "why": "page 5 (A 207): paragraph (b) wraps onto a second line"
+    },
+    {
+      "find": "based on\ndiscrimination of any kind. when such",
+      "replace": "based on discrimination of any kind.\nwhen such",
+      "why": "page 5 (A 207): (c) wraps; the words \"when such pain\" start a new unindented paragraph"
+    },
+    {
+      "find": "physical torture. which refers to such cruel, inhuman or degrading\ntreatment which causes pain, exhaustion. disability",
+      "replace": "physical torture, which refers to such cruel, inhuman or degrading treatment which causes pain, exhaustion, disability",
+      "why": "page 5 (A 207): commas after \"torture\" and \"exhaustion\"; the paragraph only wraps"
+    },
+    {
+      "find": "parts of the body, such as--",
+      "replace": "parts of the body, such as—",
+      "why": "page 5 (A 207): printed as a dash"
+    },
+    {
+      "find": "ritle butts",
+      "replace": "rifle butts",
+      "why": "page 5 (A 207): printed \"rifle\""
+    },
+    {
+      "find": "stoniach, (/1) food",
+      "replace": "stomach,\n(ii) food",
+      "why": "page 5 (A 207): printed \"stomach\"; (ii) starts a new paragraph"
+    },
+    {
+      "find": "food noi normally",
+      "replace": "food not normally",
+      "why": "page 5 (A 207): printed \"not\""
+    },
+    {
+      "find": "(iii) electric shocks.",
+      "replace": "(iii) electric shocks,",
+      "why": "page 6 (A 208): comma, as every item in the list"
+    },
+    {
+      "find": "(nr) cigarette burning, buming",
+      "replace": "(iv) cigarette burning, burning",
+      "why": "page 6 (A 208): label (iv); printed \"burning\""
+    },
+    {
+      "find": "(w) being tied",
+      "replace": "(vi) being tied",
+      "why": "page 6 (A 208): label (vi)"
+    },
+    {
+      "find": "positions, (vir) rape",
+      "replace": "positions,\n(vii) rape",
+      "why": "page 6 (A 208): (vii) starts a new paragraph"
+    },
+    {
+      "find": "genitals, (wiif) other",
+      "replace": "genitals,\n(viii) other",
+      "why": "page 6 (A 208): (viii) starts a new paragraph"
+    },
+    {
+      "find": "(ir) mutilation. such",
+      "replace": "(ix) mutilation, such",
+      "why": "page 6 (A 208): label (ix); comma after \"mutilation\""
+    },
+    {
+      "find": "dental rorture",
+      "replace": "dental torture",
+      "why": "page 6 (A 208): printed \"torture\""
+    },
+    {
+      "find": "(rr) harmful exposure to the elements such as sunlight and extreme\ncold.. ‡",
+      "replace": "(xi) harmful exposure to the elements such as sunlight and extreme cold,",
+      "why": "page 6 (A 208): label (xi); the line ends in a comma followed by a speck of scan dirt"
+    },
+    {
+      "find": "(wl) the use of plastic",
+      "replace": "(xii) the use of plastic",
+      "why": "page 6 (A 208): label (xii)"
+    },
+    {
+      "find": "asphyxiation; (riif) the use",
+      "replace": "asphyxiation;\n(xiii) the use",
+      "why": "page 6 (A 208): label (xiii) starts a new paragraph"
+    },
+    {
+      "find": "memory, • alertness",
+      "replace": "memory, alertness",
+      "why": "page 6 (A 208): stray speck between \"memory,\" and \"alertness\""
+    },
+    {
+      "find": "(xn) other forms",
+      "replace": "(xiv) other forms",
+      "why": "page 6 (A 208): label (xiv)"
+    },
+    {
+      "find": "punislinent : ind",
+      "replace": "punishment : and",
+      "why": "page 6 (A 208): printed \"punishment : and\""
+    },
+    {
+      "find": "(6) mental or psychological torture, which is understood as referring to • such",
+      "replace": "(b) mental or psychological torture, which is understood as referring to such",
+      "why": "page 6 (A 208): label (b); stray speck removed"
+    },
+    {
+      "find": "dignity and morale. such as-(/) blindfolding. (!/) threatening",
+      "replace": "dignity and morale, such as—\n(i) blindfolding,\n(ii) threatening",
+      "why": "page 6 (A 208): comma after \"morale\"; dash; labels (i) and (ii) start new paragraphs"
+    },
+    {
+      "find": "bodily harm. execution or other wrongful acts. t. (II) confinement",
+      "replace": "bodily harm, execution or other wrongful acts,\n(iii) confinement",
+      "why": "page 6 (A 208): commas; label (iii) starts a new paragraph; stray mark removed"
+    },
+    {
+      "find": "public places, (/) confinement",
+      "replace": "public places,\n(iv) confinement",
+      "why": "page 6 (A 208): label (iv) starts a new paragraph"
+    },
+    {
+      "find": "security, (*) prolonged",
+      "replace": "security,\n(v) prolonged",
+      "why": "page 6 (A 208): label (v) starts a new paragraph"
+    },
+    {
+      "find": "(w) causing unscheduled transfer",
+      "replace": "(vi) causing unscheduled transfer",
+      "why": "page 6 (A 208): label (vi)"
+    },
+    {
+      "find": "from one place to another. creating",
+      "replace": "from one place to another, creating",
+      "why": "page 6 (A 208): comma after \"another\""
+    },
+    {
+      "find": "(wi) maltreating a member of the person's family, • :",
+      "replace": "(vii) maltreating a member of the person's family,",
+      "why": "page 6 (A 208): label (vii); stray marks removed"
+    },
+    {
+      "find": "(viil) causing",
+      "replace": "(viii) causing",
+      "why": "page 6 (A 208): label (viii)"
+    },
+    {
+      "find": "family. relatives",
+      "replace": "family, relatives",
+      "why": "page 6 (A 208): comma after \"family\""
+    },
+    {
+      "find": "cerrain sections",
+      "replace": "certain sections",
+      "why": "page 7 (A 209): printed \"certain\""
+    },
+    {
+      "find": "(x) denial of sleep or rest.",
+      "replace": "(x) denial of sleep or rest,",
+      "why": "page 7 (A 209): comma, the item is followed by (xi)"
+    },
+    {
+      "find": "whatsoever. whether",
+      "replace": "whatsoever, whether",
+      "why": "page 7 (A 209): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "threat of war. internal",
+      "replace": "threat of war, internal",
+      "why": "page 7 (A 209): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "public emergency. may",
+      "replace": "public emergency, may",
+      "why": "page 7 (A 209): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "inconimunicado",
+      "replace": "incommunicado",
+      "why": "page 7 (A 209): printed \"incommunicado\""
+    },
+    {
+      "find": "forms of detention. where",
+      "replace": "forms of detention, where",
+      "why": "page 7 (A 209): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "## 4. No- admissibilit of'evidence obrained as a resul of lorture",
+      "replace": "## 4. Non-admissibility of evidence obtained as a result of torture",
+      "why": "page 7 (A 209): marginal note reads \"Non-admissibility of evidence obtained as a result of torture.\""
+    },
+    {
+      "find": "confession. admission",
+      "replace": "confession, admission",
+      "why": "page 7 (A 209): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "was made. *",
+      "replace": "was made.",
+      "why": "page 7 (A 209): stray speck after the full stop"
+    },
+    {
+      "find": "Right 10 complain",
+      "replace": "Right to complain",
+      "why": "page 7 (A 209): marginal note reads \"Right to complain.\""
+    },
+    {
+      "find": "(1) A person who has sutlered or alleges that he has been subjected . to torture",
+      "replace": "(1) A person who has suffered or alleges that he has been subjected to torture",
+      "why": "page 7 (A 209): printed \"suffered\"; stray mark removed"
+    },
+    {
+      "find": "cruel. inhuman",
+      "replace": "cruel, inhuman",
+      "why": "page 7 (A 209): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "Commission. and",
+      "replace": "Commission, and",
+      "why": "page 7 (A 209): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "(T) A person arrested. detained",
+      "replace": "(1) A person arrested, detained",
+      "why": "page 7 (A 209): label (1); comma"
+    },
+    {
+      "find": "pliysical",
+      "replace": "physical",
+      "why": "page 7 (A 209): printed \"physical\""
+    },
+    {
+      "find": "interrogation. which",
+      "replace": "interrogation, which",
+      "why": "page 7 (A 209): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "report: otherwise. such",
+      "replace": "report; otherwise, such",
+      "why": "page 7 (A 209): semicolon and comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "shall. among others, include the--",
+      "replace": "shall, among others, include the—",
+      "why": "page 8 (A 210): comma; dash"
+    },
+    {
+      "find": "(a) name. age",
+      "replace": "(a) name, age",
+      "why": "page 8 (A 210): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "physical and psychological examination :",
+      "replace": "physical and psychological examination ;",
+      "why": "page 8 (A 210): semicolon, as the other items in the list"
+    },
+    {
+      "find": "patient's injuries and trauma :",
+      "replace": "patient's injuries and trauma ;",
+      "why": "page 8 (A 210): semicolon, as the other items in the list"
+    },
+    {
+      "find": "injury or trauma was sustained :\n(f)",
+      "replace": "injury or trauma was sustained ;\n(f)",
+      "why": "page 8 (A 210): semicolon, as the other items in the list"
+    },
+    {
+      "find": "(4) diagnosis",
+      "replace": "(h) diagnosis",
+      "why": "page 8 (A 210): paragraph label is (h)"
+    },
+    {
+      "find": "vołuntarily",
+      "replace": "voluntarily",
+      "why": "page 8 (A 210): printed \"voluntarily\""
+    },
+    {
+      "find": "military. police",
+      "replace": "military, police",
+      "why": "page 8 (A 210): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "senior • government",
+      "replace": "senior government",
+      "why": "page 8 (A 210): stray speck in the right margin"
+    },
+    {
+      "find": "laws. including",
+      "replace": "laws, including",
+      "why": "page 8 (A 210): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "Regulato agency",
+      "replace": "Regulatory agency",
+      "why": "page 8 (A 210): marginal note reads \"Regulatory agency.\""
+    },
+    {
+      "find": "enforcement • and investigative",
+      "replace": "enforcement and investigative",
+      "why": "page 8 (A 210): stray speck"
+    },
+    {
+      "find": "lav enforcement",
+      "replace": "law enforcement",
+      "why": "page 9 (A 211): printed \"law enforcement\""
+    },
+    {
+      "find": "offici ds",
+      "replace": "officials",
+      "why": "page 9 (A 211): printed \"officials\""
+    },
+    {
+      "find": "Repesal",
+      "replace": "Repeal",
+      "why": "page 9 (A 211): marginal note reads \"Repeal.\""
+    },
+    {
+      "find": "contrary to. or inconsistent",
+      "replace": "contrary to, or inconsistent",
+      "why": "page 9 (A 211): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    },
+    {
+      "find": "physical harm. force",
+      "replace": "physical harm, force",
+      "why": "page 5 (A 207): comma (the scan renders every comma as a dot; the text layer reads a comma and the sentence needs one)"
+    }
+  ]
+}

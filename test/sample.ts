@@ -30,3 +30,24 @@ A suspect shall be told the reason:
 
 A driver shall stop at a zebra crossing.
 `;
+
+/** A judgment in the corpus file format: selected paragraphs under their published numbers. */
+export const JUDGMENT = `---
+slug: ng-case-sample-v-state
+title: Sample v State
+ref_prefix: 2014 NGSC 15
+kind: judgment
+jurisdiction: ng
+citation: [2014] NGSC 15
+extracted_by: extraction-pipeline
+---
+
+## 37. Judge, JSC
+
+A confession must be made voluntarily before it can be admitted.
+
+## 38. Judge, JSC
+
+(1) The first condition is that the accused was cautioned.
+(2) The second is that the statement was read back.
+`;

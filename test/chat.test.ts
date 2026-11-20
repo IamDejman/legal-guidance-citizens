@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { after, before, test } from 'node:test';
 import type { AddressInfo } from 'node:net';
 import type Anthropic from '@anthropic-ai/sdk';
-import { MAX_TURNS, citationFilter, parseTurns, scrub } from '../src/chat.ts';
+import { MAX_TURNS, buildSystem, citationFilter, parseTurns, scrub } from '../src/chat.ts';
 import { readContacts, type Contact } from '../src/contacts.ts';
 import { migrate, openPglite, type Db } from '../src/db.ts';
 import { ingestCorpus } from '../src/ingest.ts';
@@ -73,6 +73,13 @@ test('the citation filter keeps the allowed part of a grouped citation', () => {
   const r = run(['A 1 s.1'], '[A 1 s.1, B 2 s.2]');
   assert.equal(r.out, '[A 1 s.1]');
   assert.equal(r.removed, 1);
+});
+
+test('the citation filter gives a ref without its act the act of the ref before it in the bracket', () => {
+  const r = run(['ACJA 2015 s.32(1)', 'ACJA 2015 s.32(2)'], 'Apply [ACJA 2015 s.32(1), s.32(2), s.99] or [s.32(2)].');
+  assert.equal(r.out, 'Apply [ACJA 2015 s.32(1)] [ACJA 2015 s.32(2)] or.');
+  assert.deepEqual(r.cited, ['ACJA 2015 s.32(1)', 'ACJA 2015 s.32(2)']);
+  assert.equal(r.removed, 2);
 });
 
 test('the citation filter cites the held provision for a paragraph inside it, once per bracket', () => {
@@ -226,10 +233,20 @@ test('the system prompt names the law held but not its text, and stays the same 
     assert.equal(a.system, b.system);
     assert.match(a.system, /the Administration of Criminal Justice Act 2015, cited ACJA 2015/);
     assert.doesNotMatch(a.system, /^\[CFRN 1999 s\.35\(4\)\]/m, 'the law comes from searches, not the prompt');
-    assert.doesNotMatch(a.system, /\{\{INSTRUMENTS\}\}/);
+    assert.doesNotMatch(a.system, /\{\{HELD\}\}/);
     assert.match(a.system, /^\[contact:lac-hq\] /m);
     assert.doesNotMatch(a.system.split('<notes>')[0] ?? '', /\u2014/, 'the rules never use the em dash');
   });
+});
+
+test('the system prompt says where a law applies, and adds the rule for judgments only when it holds one', () => {
+  const act = { title: 'Sample Law of Lagos State, 2011', prefix: 'SL 2011', applies: 'Lagos State', judgment: false, tier: 4 };
+  const statutes = buildSystem({ instruments: [act], guides: [], contacts: [] });
+  assert.match(statutes, /the Sample Law of Lagos State 2011, cited SL 2011 \(applies in Lagos State\)\./);
+  assert.doesNotMatch(statutes, /judgment passage|NGSC/);
+  const judgment = { title: 'Sample v State', prefix: '2014 NGSC 15', applies: null, judgment: true, tier: null };
+  const both = buildSystem({ instruments: [act, judgment], guides: [], contacts: [] });
+  assert.match(both, /court judgments: Sample v State, cited 2014 NGSC 15\. A judgment passage shows/);
 });
 
 test('a citation the searches did not give is removed, even one an earlier reply cited', async () => {
