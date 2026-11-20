@@ -596,7 +596,7 @@ async function run(ex) {
   try {
     if (ai) {
       remember(localStorage, AGREED, 'yes');
-      notice.textContent = noticeText();
+      showNotice();
       await chat(ex, controller.signal);
     } else {
       await search(ex, controller.signal);
@@ -713,10 +713,18 @@ function chosen() {
   return 'en';
 }
 
-// The notice under the message box, with the line on keeping chats only when the server keeps them.
-function noticeText() {
-  const first = !ai ? 'Legal information, not legal advice.' : recall(localStorage, AGREED) === 'yes' ? t.noticeAi : t.noticeFirst;
-  return kept ? `${first} ${ai ? t.kept : STRINGS.en.kept}` : first;
+// The notice under the message box. Before the first message it asks for agreement to the privacy page,
+// which says who writes the replies and what is kept. After that it only links to it.
+function showNotice() {
+  const page = (words) => Object.assign(document.createElement('a'), { className: 'link', href: '/privacy', target: '_blank', rel: 'noopener', textContent: words });
+  if (ai && recall(localStorage, AGREED) !== 'yes') {
+    const [before, after] = t.noticeFirst.split('{privacy}');
+    notice.replaceChildren(before, page(t.privacyNotice), after);
+  } else if (ai || kept) {
+    notice.replaceChildren(`${ai ? t.noticeAi : 'Legal information, not legal advice.'} `, page(ai ? t.privacy : STRINGS.en.privacy));
+  } else {
+    notice.textContent = 'Legal information, not legal advice.';
+  }
 }
 
 function speak(code) {
@@ -734,7 +742,7 @@ function speak(code) {
   langs.setAttribute('aria-label', t.language);
   for (const each of langs.querySelectorAll('button')) each.setAttribute('aria-pressed', String(each.value === code));
   if (ai) {
-    notice.textContent = noticeText();
+    showNotice();
     examples(t.examples);
   }
   empty();
@@ -758,7 +766,7 @@ function useSearch() {
   speak('en');
   input.maxLength = MAX_SEARCH;
   input.placeholder = 'Ask about arrest or bail…';
-  notice.textContent = noticeText();
+  showNotice();
   fetch('/api/guides')
     .then((res) => (res.ok ? res.json() : []))
     .then((guides) => {

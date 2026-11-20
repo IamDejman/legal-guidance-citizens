@@ -9,7 +9,7 @@ Early and unreviewed. Read this before using anything here.
 - **Corpus text is unreviewed.** It is machine-extracted and waiting for its second human check. See [corpus/README.md](corpus/README.md).
 - **Evaluation items are candidates.** All 105 carry `approved: false` until the founder has reviewed them. The Pidgin questions need a native-speaker pass, and the Hausa, Yoruba and Igbo ones were written by an AI from the English items.
 - **Written answers are unreviewed drafts.** All 19 guides in `guides/` were drafted by an AI from the corpus text and no lawyer has approved one. The review status is kept in the data and not shown on the page. See [guides/README.md](guides/README.md).
-- **The site informs, it does not advise.** With an Anthropic API key set, an AI searches the corpus and writes each reply from the provisions it finds, and code removes any citation its searches did not return. Without one it shows the matching guide and provisions. No accounts. When a chats database is set, every chat is saved for a year to improve answers, and the page says so.
+- **The site informs, it does not advise.** With an Anthropic API key set, an AI searches the corpus and writes each reply from the provisions it finds, and code removes any citation its searches did not return. Without one it shows the matching guide and provisions. No accounts. When a chats database is set, every chat is saved for a year to improve answers, and the privacy page says so.
 - **Page translations are unchecked.** The Hausa, Yoruba and Igbo words on the page were machine-translated and back-translated, and need a native speaker's review.
 - **Not yet in the corpus:** Employee's Compensation Act 2010, Pension Reform Act 2014, the minimum wage and consumer protection Acts, and court judgments, for the reasons given in the corpus README.
 
@@ -69,7 +69,7 @@ npm run eval -- --live
 
 ## Saved chats and analytics
 
-With a chats database set, the page tells people under the message box that chats are saved to improve answers, and saving starts. There is no opt-out. Rows older than 365 days are deleted once a day. Without a chats database nothing is saved and the page does not say it is.
+With a chats database set, the privacy page linked under the message box tells people that chats are saved for a year to improve the service, and where, and saving starts. There is no opt-out. Rows older than 365 days are deleted once a day. Without a chats database nothing is saved and the privacy page does not say it is.
 
 What is saved:
 
@@ -95,7 +95,7 @@ With AI off:
 2. When it is not clear, up to three guides are offered as choices.
 3. The closest provisions are always shown, with their source.
 
-Not built yet from the plan: question classification, self-grading and answer provenance records. Questions are sent to Anthropic, in the United States, to write replies. The page says so under the message box before the first message, and sending is taken as agreement. Without AI, no language model is involved, so an answer cannot contain law that is not in a guide a person can read and approve. The cost is that wording far from a guide's phrasings gets choices or provisions, not a written answer.
+Not built yet from the plan: question classification, self-grading and answer provenance records. Questions are sent to Anthropic, in the United States, to write replies. Before the first message, the line under the message box asks for agreement to the privacy page at `/privacy`, which says so, and sending is taken as agreement. Without AI, no language model is involved, so an answer cannot contain law that is not in a guide a person can read and approve. The cost is that wording far from a guide's phrasings gets choices or provisions, not a written answer.
 
 ## Baseline
 

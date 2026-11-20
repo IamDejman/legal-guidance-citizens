@@ -20,6 +20,8 @@ const FILES: Record<string, [file: string, type: string]> = {
   '/app.css': ['app.css', 'text/css'],
   '/app.js': ['app.js', 'text/javascript'],
   '/strings.js': ['strings.js', 'text/javascript'],
+  '/privacy': ['privacy.html', 'text/html'],
+  '/privacy.js': ['privacy.js', 'text/javascript'],
 };
 const MAX_BODY = 2048;
 const MAX_CHAT_BODY = 1024 * 1024;

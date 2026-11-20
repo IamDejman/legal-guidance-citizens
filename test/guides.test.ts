@@ -92,7 +92,7 @@ test('the site returns a written answer with its law, lists the guides and limit
     const page = await fetch(base);
     assert.doesNotMatch(page.headers.get('content-security-policy') ?? 'unsafe-inline', /unsafe-inline/);
     assert.doesNotMatch(await page.text(), /<style|style=|<script>/);
-    for (const [file, type] of [['/app.css', 'text/css'], ['/app.js', 'text/javascript'], ['/strings.js', 'text/javascript']]) {
+    for (const [file, type] of [['/app.css', 'text/css'], ['/app.js', 'text/javascript'], ['/strings.js', 'text/javascript'], ['/privacy', 'text/html'], ['/privacy.js', 'text/javascript']]) {
       const res = await fetch(base + file);
       assert.equal(res.status, 200);
       assert.ok(res.headers.get('content-type')?.startsWith(String(type)));

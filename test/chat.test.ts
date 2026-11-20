@@ -415,7 +415,7 @@ test('a failing tool gets an error result, and a reply cut off at the length lim
   assert.equal((used as Usage | null)?.input, 200, 'both rounds counted');
 });
 
-test('every page language has the same words, keeps {number}, and has no em dash', async () => {
+test('every page language has the same words, keeps {number} and {privacy}, and has no em dash', async () => {
   const file = new URL('../src/public/strings.js', import.meta.url).href;
   const mod: unknown = await import(file);
   const strings = (mod as { STRINGS: Record<string, Record<string, unknown>> }).STRINGS;
@@ -426,6 +426,7 @@ test('every page language has the same words, keeps {number}, and has no em dash
   for (const [code, words] of Object.entries(strings)) {
     assert.deepEqual(shape(words), shape(en), code);
     assert.match(String(words.call), /\{number\}/, code);
+    assert.match(String(words.noticeFirst), /\{privacy\}/, code);
     assert.equal((words.examples as unknown[]).length, 4, code);
     assert.doesNotMatch(JSON.stringify(words), /\u2014/, code);
   }
