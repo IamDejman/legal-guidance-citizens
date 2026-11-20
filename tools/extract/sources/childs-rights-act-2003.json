@@ -88,6 +88,71 @@
       "find": "maintenance \"voluntary home” has",
       "replace": "maintenance\n\"voluntary home” has",
       "why": "s.277 'voluntary home': page 184 of the source prints this as its own paragraph or heading line; the extractor joined it. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "and psycho tropic substances",
+      "replace": "and psychotropic substances",
+      "why": "s.25(1)(a), page 23: the source copy itself prints \"psycho tropic\", one word split in two. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "or psychotopic substances",
+      "replace": "or psychotropic substances",
+      "why": "s.25(1)(b), page 23: the source copy itself prints \"psychotopic\", with the r dropped; \"psychotropic\" is the only word it can be. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "[L.F.N. 20004 Cap. N30]",
+      "replace": "[L.F.N. 2004 Cap. N30]",
+      "why": "s.30(2)(f), page 25: the source copy itself prints the year as \"20004\"; s.29 just above cites \"L.F.N. 2004\". This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "to a child,it shall",
+      "replace": "to a child, it shall",
+      "why": "s.45(2), page 37: the source copy itself prints no space after the comma. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "the school or oilier institution",
+      "replace": "the school or other institution",
+      "why": "s.209(2)(b), page 142: the source copy itself prints \"oilier\"; \"other\" is the only word it can be. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "prosecutor or oilier person",
+      "replace": "prosecutor or other person",
+      "why": "s.209(2)(c), page 143: the source copy itself prints \"oilier\"; \"other\" is the only word it can be. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "authority or Stat Government",
+      "replace": "authority or State Government",
+      "why": "s.224(2), page 152: the source copy itself prints \"Stat Government\", with the e dropped. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "on the part of .other visitors",
+      "replace": "on the part of other visitors",
+      "why": "s.253(3), page 164: the source copy itself prints a stray full stop joined to the front of \"other\". This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "Act supercede the provisions",
+      "replace": "Act supersede the provisions",
+      "why": "s.274(1), page 175: the source copy itself prints \"supercede\", a misspelling of \"supersede\". This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "fails lo lake any step",
+      "replace": "fails to take any step",
+      "why": "s.66, page 60: the source copy itself prints \"lo lake\", with l for t twice; \"to take\" is the only reading. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "fostering, or (Iii) voluntarily presents",
+      "replace": "fostering, or\n(iii) voluntarily presents",
+      "why": "s.101, page 72: the source copy itself prints the sub-paragraph label as \"(Iii)\", on its own line after (ii); it is (iii), and the extractor did not know the label so joined the line to (ii). This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "of the child; (l ) is a child",
+      "replace": "of the child;\n(l) is a child",
+      "why": "s.50, page 43: the page prints paragraph (l) on its own line, with the label in italics and a gap before the bracket; the extractor did not know the label and joined the line to (k). Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "samples; . c) require",
+      "replace": "samples; .\n(c) require",
+      "why": "s.65, page 60: the source copy itself prints the paragraph label as \"c)\" with no opening bracket, on its own line after (b); it is (c), and the extractor did not know the label so joined the line to (b). The \"; .\" before it is printed and kept. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
     }
   ]
 }

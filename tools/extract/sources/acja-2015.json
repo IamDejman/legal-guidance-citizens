@@ -23,5 +23,37 @@
   "end": "FIRST SCHEDULE",
   "marginColumn": 94,
   "firstSection": 1,
-  "lastSection": 495
+  "lastSection": 495,
+  "fixes": [
+    {
+      "find": "and thesuspect arrested",
+      "replace": "and the suspect arrested",
+      "why": "s.39(3), page 39: the source copy itself prints \"thesuspect\", two words run together. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "FROM MAGISTRSTE COURTS",
+      "replace": "FROM MAGISTRATE COURTS",
+      "why": "Part 48 heading, page 220: the source copy itself prints \"MAGISTRSTE\"; \"MAGISTRATE\" is the only word it can be. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "fine. Cap. .L5 LFN 2004",
+      "replace": "fine. Cap. L5 LFN 2004",
+      "why": "s.326 marginal note, page 149: the source copy itself prints a stray full stop joined to the front of \"L5\". This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "commercial bank. .",
+      "replace": "commercial bank.",
+      "why": "s.345, page 158: a stray dot sits in the margin after the full stop and is not part of the sentence. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "## 412. Copy of order to be sent to Judge. Where pardon or reprieve is not granted",
+      "replace": "## 412. Copy of order to be sent to Judge",
+      "why": "ss.412 and 413, page 186: the marginal note of s.413, \"Where pardon or reprieve is not granted\", sits just above the first line of s.413 and the extractor attached it to s.412. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "## 413. . Fourth Schedule",
+      "replace": "## 413. Where pardon or reprieve is not granted. Fourth Schedule",
+      "why": "s.413, page 186: the marginal note of s.413 reads \"Where pardon or reprieve is not granted\" followed by the reference \"Fourth Schedule\"; the extractor had attached the first part to s.412. Layout only, no words changed. Checked against the page image"
+    }
+  ]
 }

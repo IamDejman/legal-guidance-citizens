@@ -30,7 +30,7 @@ review: unreviewed
 (i) orders with respect to the maintenance of wives or children or the custody of or access to children; or
 (ii) separation orders or other orders having the effect of relieving a party to a marriage from any obligation to cohabit with the other party, shall not be affected by this Act or any proceedings thereunder; and
 (b) proceedings for or in respect of such an order, or for its enforcement, may be continued or instituted as if this Act had not been made.
-(4) Where a marriage is dissolved or annulled by a decree of a court of cornpetent jurisdiction under this Act-
+(4) Where a marriage is dissolved or annulled by a decree of a court of competent jurisdiction under this Act-
 (a) any jurisdiction of such a court or of a court on appeal from such a court, to make orders of the kind specified in subsection (3) (a) of this section shall, by virtue of this subsection, cease to be applicable in relation to the parties to the marriage or the children of the marriage; and
 (b) any order of that kind (unless it is a maintenance order, when subsection (6) of this section will apply) made by such a court in relation to those parties or children shall cease to have effect.
 (5) A court in the exercise of its jurisdiction under this Act may at any time by order direct that an order of the kind specified in subsection (3) (a) of this section made by a court of summary jurisdiction, or by a court on appeal from such a court, shall cease to have effect; and that order shall cease to have effect accordingly.
@@ -47,7 +47,7 @@ and in any case where maintenance is ordered in proceedings in a High Court, a c
 (b) of nullity of a voidable marriage; or
 (c) of nullity of a void marriage; or
 (d) of judicial separation; or
-(e) ofrestitution of conjugal rights; or
+(e) of restitution of conjugal rights; or
 (f) of jactitation of marriage, may be instituted under this Act only by a person domiciled in Nigeria.
 (3) For the avoidance of doubt it is hereby declared that a person domiciled in any State of the Federation is domiciled in Nigeria for the purposes of this Act and may institute proceedings under this Act in the High Court of any State whether or not he is domiciled in that particular State.
 
@@ -67,7 +67,7 @@ and in any case where maintenance is ordered in proceedings in a High Court, a c
 
 ## 4. Marriage of persons within prohibited degrees of affinity
 
-(1) Where two persons who are within the prohibited degrees of affinity wish to marry each other, they may apply, in writing, to ajudge for permission to do so.
+(1) Where two persons who are within the prohibited degrees of affinity wish to marry each other, they may apply, in writing, to a judge for permission to do so.
 (2) If the judge is satisfied that the circumstances of the particular case are so exceptional as to justify the granting of the permission sought he may, by order, permit the applicants to marry one another.
 (3) Where persons marry in pursuance of permission granted under this section, the validity of their marriage shall not be affected by the fact that they are within the prohibited degrees of affinity.
 (4) The President may arrange with the Governor of a State for the performance by judges of the High Court of that State of functions under this section.
@@ -145,8 +145,8 @@ A marriage conciliator shall, before entering upon the performance of his functi
 (c) that since the marriage the respondent has behaved in such a way that the petitioner cannot reasonably be expected to live with the respondent;
 (d) that the respondent has deserted the petitioner for a continuous period of at least one year immediately preceding the presentation of the petition;
 (e) that the parties to the marriage have lived apart for a continuous period of at least two years immediately preceding the presentation of the petition and the respondent does not object to a decree being granted;
-(if) that the parties to the marriage have lived apart for a continuous period of a least three years immediately preceding the presentation of the petition;
-(g) that the other party to the marriage has, for a period of not less than one year, failed to comply with a decree or restitution of conjugal rights made under his Act;
+(f) that the parties to the marriage have lived apart for a continuous period of at least three years immediately preceding the presentation of the petition;
+(g) that the other party to the marriage has, for a period of not less than one year, failed to comply with a decree or restitution of conjugal rights made under this Act;
 (h) that the other party to the marriage has been absent from the petitioner for such time and in such circumstances as to provide reasonable grounds for presuming that he or she is dead.
 (3) For the purposes of subsection (2) (e) and (f) of this section the parties to a marriage shall be treated as living apart unless they are living with each other in the same household.
 
@@ -178,7 +178,7 @@ or has, for a part or parts of such a period, been a habitual drunkard and has, 
 ## 17. Additional provisions to encourage reconciliation
 
 (1) Where the petitioner alleges that the respondent has behaved in such a way that the petitioner cannot reasonably be expected to live with him but the parties to the marriage have lived with each other for a period or periods after the date of the occurrence of the final incident relied on by the petitioner and held by the court to support his allegation, that fact shall be disregarded in determining for the purposes of section 15 (2) (c) of this Act whether the petitioner cannot reasonably be expected to live with the respondent if the length of that period or of those periods together was six months or less.
-(2) In considering for the purposes of section 15 (2) of this Act whether the period for which the respondent has deserted the petitioner or the period for which the parties to a marriage have lived apart has been continuous, no account shall be taken of anyone period (not exceeding six months) or of any two or more periods (not exceeding six months in all) during which the parties resumed living with each other, but no period during which the parties lived with each other shall count as part of the period of desertion or of the period for which the parties to the marriage lived apart, as the case may be.
+(2) In considering for the purposes of section 15 (2) of this Act whether the period for which the respondent has deserted the petitioner or the period for which the parties to a marriage have lived apart has been continuous, no account shall be taken of any one period (not exceeding six months) or of any two or more periods (not exceeding six months in all) during which the parties resumed living with each other, but no period during which the parties lived with each other shall count as part of the period of desertion or of the period for which the parties to the marriage lived apart, as the case may be.
 (3) References in this section to the parties to a marriage living with each other shall be construed as references to their living with each other in the same household.
 
 ## 18. Constructive desertion
@@ -200,7 +200,7 @@ The court shall not find that a respondent has wilfully and persistently refused
 
 ## 22. Aggregation of concurrent sentences in reckoning imprisonment
 
-Whertr-
+Where-
 (a) a person has been sentenced to imprisonment in respect of each of two or more crimes that, in the opinion of the court hearing the petition, arose substantially out of the same acts or omissions; and
 (b) the sentences were ordered to be served, in whole or in part, concurrently,
 then in reckoning for the purposes of section 16 (1) (c) of this Act the period for which that person has been sentenced in the aggregate, any period during which two or more of those sentences were to be served concurrently shall be taken into account once only.
@@ -333,7 +333,7 @@ of marriage
 (2) Subject to the next succeeding subsection, the court may, in any proceedings for a decree of dissolution of marriage on the same, or substantially the same, facts as those on which a decree of judicial separation has been made, treat the decree of judicial separation as sufficient proof of the facts constituting the ground on which that decree was made.
 (3) The court shall not grant a decree of dissolution of marriage without receiving evidence by the petitioner in support of the petition.
 
-## 45. Discharge of decree of jndicial separation on resumption of cohabitation
+## 45. Discharge of decree of judicial separation on resumption of cohabitation
 
 Where, after the making of a decree of judicial separation the parties voluntarily resume cohabitation, either party may apply for an order discharging the decree, and the court shall, if both parties consent to the order, or if the court is otherwise satisfied that the parties have voluntarily resumed cohabitation, make an order discharging the decree accordingly.
 
@@ -379,7 +379,7 @@ A petition under this Act for a decree of jactitation of marriage may be based o
 (3) Proceedings of a kind referred to in paragraph (c) of the definition of "matrimonial cause" in section 114 (1) of this Act that are in relation to proceedings under this Act for a decree or declaration of a kind referred to in paragraph (a) or (b) of that definition--
 (a) may be instituted by the same petition as that by which the proceedings for that decree or declaration are instituted; and
 (b) except as permitted by the rules or by leave of the court, shall not be instituted in any other manner.
-(4) The court shall, so far as is practiceable, hear and determine at the same time all proceedings instituted by the one petition.
+(4) The court shall, so far as is practicable, hear and determine at the same time all proceedings instituted by the one petition.
 
 ## 55. Duty of court
 
@@ -529,7 +529,7 @@ so however that a child of the husband and wife (including a child born before t
 
 ## 74. Execution of deeds, etc., by order of court
 
-(1) Where a person who is directed by an order under this Part of this Act to execute a deed or instrument, refuses or neglects to .do so, the court may appoint an officer of the court or other person to execute the deed or instrument in his name and to do all acts and things necessary to give validity and operation to the deed or instrument.
+(1) Where a person who is directed by an order under this Part of this Act to execute a deed or instrument, refuses or neglects to do so, the court may appoint an officer of the court or other person to execute the deed or instrument in his name and to do all acts and things necessary to give validity and operation to the deed or instrument.
 (2) The execution of the deed or instrument by the person so appointed shall have the same force and validity as if it had been executed by the person directed by the order to execute it.
 (3) Where a deed or instrument is executed pursuant to this section, the court may make such order as it thinks just as to the payment of the costs and expenses of and incidental to the preparation and execution of the deed or instrument.
 
@@ -586,7 +586,7 @@ Where a decree is made under this Act it shall have effect in all States of the 
 ## 81. Recognition of other decrees
 
 (1) A decree of dissolution or nullity of marriage made before the commencement of this Act by a court in Nigeria or made after the commencement of this Act by such a court in accordance with the transitional provisions of this Act shall be recognised as valid in all States of the Federation.
-(2) A dissolution or annulment of a marriage effected in accordance with the law of a foreign country shall be recognised as valid in Nigeria where, at the date of the institution of the proceedings that resulted in the dissolution or annulment, the party at whose instance the dissolution or annulment was effected (or, if it was effected at the instance of both parties, either of those partiesr-
+(2) A dissolution or annulment of a marriage effected in accordance with the law of a foreign country shall be recognised as valid in Nigeria where, at the date of the institution of the proceedings that resulted in the dissolution or annulment, the party at whose instance the dissolution or annulment was effected (or, if it was effected at the instance of both parties, either of those parties-
 (a) in the case of the dissolution of a marriage or the annulment of a voidable marriage, was domiciled in that foreign country; or
 (b) in the case of the annulment of a void marriage, was domiciled or resident in that foreign country.
 (3) For the purposes of subsection (2) of this section--
@@ -704,9 +704,8 @@ separation
 "petition" includes a writ of summons, a cross-petition, a counter-petition, a counterclaim and an answer;
 "petitioner" includes a plaintiff, a cross-petitioner, a counter-petitioner, a defendant counter-claiming and a respondent seeking relief in an answer.
 
-## 99. Application of this Act to pending proceedings for dissolution or nullity of mar-
+## 99. Application of this Act to pending proceedings for dissolution or nullity of marriage, or judicial separation
 
-riage, or judicial separation
 (1) Subject to section 101 of this Act, the provisions of sections 1]' to 14, 18 to 20 (including in respect of sections 18 to 20 those sections as applying to proceedings for a decree of judicial separation by virtue of section 40), sections 33, 38, 41 to 45 and 53, sections 62 to 95, and sections 103 to 112 of this Act apply, so far as they are capable of application, to and in relation to pending proceedings, being proceedings for a decree of dissolution or nullity of marriage or judicial separation, as if those proceedings had been instituted under this Act and any decree made in the proceedings had been made in proceedings so instituted.
 (2) Subject to section 101 of this Act, the provisions of sections 56 to 61 of this Act shall apply to and in relation to pending proceedings, being proceeding for a decree of dissolution of marriage or nullity of a voidable marriage other than proceedings in which a decree nisi has been pronounced before the commencement of this Act, as if those pending proceedings had been instituted under this Act and any decree made in the proceedings had been made in proceedings so instituted.
 
@@ -773,7 +772,7 @@ A minister of religion shall not be bound to solemnise the marriage of a person 
 (5) The preceding provisions of this section shall not apply to or in relation to--
 (a) the printing of any pleading, transcript of evidence or other document for use in connection with proceedings in any court or the communication of any such document to persons concerned in the proceedings;
 (b) the printing or publishing of a notice or report in pursuance of the direction of a court;
-(c) the printing or publishing of any publication bona fide intended primarily for the use of members of the le-gal or medical profession, being--
+(c) the printing or publishing of any publication bona fide intended primarily for the use of members of the legal or medical profession, being--
 (i) a separate volume or part of a series of law reports; or
 (ii) any other publication of a technical character; or
 (d) the printing or publishing of a photograph of any person, not being a photograph forming part of the evidence in proceedings under this Act.
@@ -798,10 +797,10 @@ In proceedings under this Act the court may, subject to rules of court, make suc
 (a) prescribe matters relating to the costs of proceedings and the assessment or taxation of those costs;
 (b) prescribe the court fees to be charged in respect of proceedings under this Act or in relation to declarations, affidavits, instruments, documents, searches or extracts;
 (c) authorise a court to refer to an officer of the court for investigation, report and recommendation claims or applications for or relating to the custody of children or maintenance or any other matter before the court;
-(d) authorise an officer making an investigation referred to in paragraph (c) of this subsection to take evidence on oath or atfi.rmation and to obtain and receive in evidence a report from a welfare officer, and provide for the summoning of witnesses before an officer making such an investigation for the purpose of giving evidence or producing books and documents;
+(d) authorise an officer making an investigation referred to in paragraph (c) of this subsection to take evidence on oath or affirmation and to obtain and receive in evidence a report from a welfare officer, and provide for the summoning of witnesses before an officer making such an investigation for the purpose of giving evidence or producing books and documents;
 (e) regulate the procedure of a court upon receiving a report of an officer who has made an investigation referred to in paragraph (c) of this subsection;
 (f) authorise an officer of a court to perform and exercise on behalf of the court or otherwise, in relation to proceedings under this Act, functions and powers not involving the exercise of the judicial power of the Federation or of a State and enable the court to review the decision of that officer in relation to the performance or exercise of any function or power;
-(g) provide for proceedings in forma pauperis and the remission of court fees in the case of persons authorised to proceed informa pauperis; and
+(g) provide for proceedings in forma pauperis and the remission of court fees in the case of persons authorised to proceed in forma pauperis; and
 (h) prescribe matters incidental to the matters specified in the preceding paragraphs of this subsection.
 (2) Subject to subsection (3) of this section, the power of the appropriate authority under the law of a State to make rules of court in relation to the practice and procedure of courts of summary jurisdiction, the High Court of the State shall extend to the making for that State of rules of court for any maner in respect of which rules may be made under subsection (1) of this section.
 (3) Rules made under subsection (2) of this section shall be subject to rules made under subsection (1) of this section; and, if there is any inconsistency between rules made under those subsections, the rules made under subsection (1) of this section shall prevail and the rules made under subsection (2) of this section shall be void to the extent of the inconsistency.

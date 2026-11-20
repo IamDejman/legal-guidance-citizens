@@ -247,7 +247,7 @@ The Governor may accept on such terms and conditions as he may think proper the 
 (5) Where the land in respect of which a right of occupancy has been revoked forms part of a larger area, the compensation payable shall be computed as in subsection (4) (a) of this section less a proportionate amount calculated in relation to that part of the area not affected by the revocation, but of which the portion revoked forms a part and any interest payable shall be assessed and computed in the like manner.
 (6) Where there is any building, installation or improvement or crops on the land to which subsection (5) of this section applies, then compensation shall be computed as specified hereunder, that is as respects-
 (a) such land, on the basis specified in that subsection;
-(b) any building, installation or improvement or corps thereon (or any combination of two or all of those things) on the basis specified in that subsection and subsection (4) of this section, or so much of those provisions as are applicable, and any interest payable under those provisions shall be computed in the like manner.
+(b) any building, installation or improvement or crops thereon (or any combination of two or all of those things) on the basis specified in that subsection and subsection (4) of this section, or so much of those provisions as are applicable, and any interest payable under those provisions shall be computed in the like manner.
 (7) For the purposes of this section, "installation" means any mechanical apparatus set up or put in position for use or materials set up in or on land or other equipment, but excludes any fixture in or on any building.
 
 ## 30. Reference of dispute as to compensation

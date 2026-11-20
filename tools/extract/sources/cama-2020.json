@@ -44,7 +44,28 @@
       "why": "the italic f of the label (f) carries a gap in the PDF text layer (A 34); the page prints (f)"
     }
   ],
-  "fixes": [],
+  "fixes": [
+    {
+      "find": "any of them,the company",
+      "replace": "any of them, the company",
+      "why": "s.126(1)(b), page A 91: the source copy itself prints no space after the comma. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "or transaction,where found",
+      "replace": "or transaction,\nwhere found",
+      "why": "s.312(3), page 211: the page prints \"where found guilty...\" as closing words on a new line set out to the left of paragraph (c); the extractor joined it to (c) with no space. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "Twelveth Schedule",
+      "replace": "Twelfth Schedule",
+      "why": "s.653(2), page 381: the source copy itself prints \"Twelveth\", a misspelling of \"Twelfth\". This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "or other- wise with",
+      "replace": "or otherwise with",
+      "why": "s.595(1), page 361: the source copy itself prints \"other- wise\" in the middle of a line, a hyphen left from an earlier line break. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    }
+  ],
   "mirroredPages": [
     91
   ],
