@@ -1,9 +1,10 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { migrate, openDb, openPostgres, type Db } from './db.ts';
 import { openDataApi } from './dataapi.ts';
+import { FREE_REPLIES, SESSION_DAYS, dbAccounts, emailOf, googleSignIn, type Account, type GoogleSignIn, type Mailer } from './accounts.ts';
 import { dbRecorder, isLang, isUuid, type EventRecord, type Outcome, type Props, type Recorder } from './record.ts';
 import { RANGES, adminCss, chatPage, dashboard, exportRows } from './admin.ts';
 import { brokenCitations, indexGuides, readGuides, type Guide } from './guides.ts';
@@ -46,6 +47,8 @@ const PAGE_EVENTS: Record<string, Readonly<Record<string, PropType>>> = {
   retry: { seq: 'count' },
   stop: { seq: 'count' },
   new_chat: { exchanges: 'count' },
+  signin_asked: {},
+  signin: { way: 'text' },
   error: { kind: 'text' },
   leave: { seconds: 'count', exchanges: 'count' },
 };
@@ -75,17 +78,19 @@ export interface AppOptions {
   recorder?: Recorder;
   /** Opens the analytics page at /admin, behind HTTP Basic sign-in. Without it /admin does not exist. */
   adminPassword?: string;
+  /** Ways to sign in. With a recorder and at least one way, a visitor is asked to sign in after FREE_REPLIES replies. */
+  signIn?: { google?: GoogleSignIn; mail?: Mailer };
 }
 
 /** The system prompt and the contacts a reply may give, by citation. */
 interface Prompt { system: string; contacts: Map<string, Contact> }
 
-function send(res: ServerResponse, status: number, type: string, body: string, extra: Record<string, string> = {}): void {
+function send(res: ServerResponse, status: number, type: string, body: string, extra: Record<string, string | string[]> = {}): void {
   res.writeHead(status, { ...HEADERS, 'content-type': `${type}; charset=utf-8`, 'cache-control': 'no-store', ...extra });
   res.end(body);
 }
 
-const json = (res: ServerResponse, status: number, body: unknown, extra?: Record<string, string>): void =>
+const json = (res: ServerResponse, status: number, body: unknown, extra?: Record<string, string | string[]>): void =>
   send(res, status, 'application/json', JSON.stringify(body), extra);
 
 async function readBody(req: IncomingMessage, max = MAX_BODY): Promise<string> {
@@ -111,6 +116,13 @@ export async function loadGuides(db: Db): Promise<Guide[]> {
 const field = (body: unknown, key: string): unknown =>
   typeof body === 'object' && body !== null && !Array.isArray(body) && key in body ? (body as Record<string, unknown>)[key] : undefined;
 const uuidOrNull = (value: unknown): string | null => (isUuid(value) ? value : null);
+const cookie = (req: IncomingMessage, name: string): string | null => {
+  for (const part of (req.headers.cookie ?? '').split(';')) {
+    const at = part.indexOf('=');
+    if (at > 0 && part.slice(0, at).trim() === name) return part.slice(at + 1).trim();
+  }
+  return null;
+};
 
 /** Flat properties of the types `schema` gives, with short text. Null when any key or value is anything else. */
 function readProps(value: unknown, schema: Readonly<Record<string, PropType>>): Props | null {
@@ -202,6 +214,32 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
     if (!awayWait(`${caller(req)} ${event.props.route} ${event.props.kind}`)) note(event);
   };
 
+  // Sign-in needs somewhere to keep accounts and at least one way in. Without both, nobody is asked.
+  const ways = recorder ? opts.signIn ?? {} : {};
+  const accounts = recorder && (ways.google || ways.mail) ? dbAccounts(recorder) : null;
+  const signInWait = limiter(20, opts.windowMs ?? 60_000);
+  // Codes mailed to one address: three in ten minutes, so the form cannot be used to flood an inbox.
+  const mailWait = limiter(3, 10 * 60_000);
+  const who = async (req: IncomingMessage): Promise<Account | null> => {
+    const token = accounts && cookie(req, 'sid');
+    if (!accounts || !token) return null;
+    try {
+      return await accounts.who(token);
+    } catch (err: unknown) {
+      console.error(`reading a session failed: ${err instanceof Error ? err.name : 'unknown'}`);
+      return null;
+    }
+  };
+  const baked = (name: string, value: string, seconds: number): string =>
+    `${name}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${seconds}${opts.trustProxy ? '; Secure' : ''}`;
+  const signedInCookie = (token: string): string => baked('sid', token, SESSION_DAYS * 86_400);
+  const origin = (req: IncomingMessage): string =>
+    `${opts.trustProxy && String(req.headers['x-forwarded-proto']).split(',')[0]?.trim() === 'https' ? 'https' : 'http'}://${req.headers.host ?? 'localhost'}`;
+  const redirect = (res: ServerResponse, location: string, cookies: string[]): void => {
+    res.writeHead(302, { ...HEADERS, location, 'cache-control': 'no-store', 'set-cookie': cookies });
+    res.end();
+  };
+
   const contacts = opts.contacts ?? readContacts();
   // Built on the first chat and reused, so every conversation sends the same prompt and the provider can cache it.
   let prompt: Promise<Prompt> | null = null;
@@ -227,7 +265,63 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
     if (req.method === 'GET' && path === '/healthz') return json(res, 200, { ok: true });
     if (req.method === 'GET' && path === '/api/guides') return json(res, 200, guides.map((g) => ({ title: g.title, topic: g.topic })));
 
-    if (req.method === 'GET' && path === '/api/config') return json(res, 200, { ai: Boolean(opts.llm), kept: Boolean(recorder) });
+    if (req.method === 'GET' && path === '/api/config') {
+      const signIn = accounts ? [ways.google && 'google', ways.mail && 'email'].filter(Boolean) : [];
+      return json(res, 200, { ai: Boolean(opts.llm), kept: Boolean(recorder), signIn });
+    }
+
+    if (accounts && (path === '/api/me' || path === '/api/signout' || path.startsWith('/api/signin/'))) {
+      if (req.method === 'GET' && path === '/api/me') return json(res, 200, { email: (await who(req))?.email ?? null });
+      const seconds = signInWait(caller(req));
+      if (seconds) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(seconds) });
+      const token = cookie(req, 'sid');
+      if (req.method === 'POST' && path === '/api/signout') {
+        if (token) await accounts.signOut(token);
+        return json(res, 200, { ok: true }, { 'set-cookie': baked('sid', '', 0) });
+      }
+      if (req.method === 'DELETE' && path === '/api/me') {
+        const account = await who(req);
+        if (!account) return json(res, 401, { error: 'signin_required' });
+        await accounts.remove(account);
+        return json(res, 200, { ok: true }, { 'set-cookie': baked('sid', '', 0) });
+      }
+      if (req.method === 'POST' && path === '/api/signin/email' && ways.mail) {
+        const email = emailOf(field(JSON.parse(await readBody(req)), 'email'));
+        if (!email) return json(res, 400, { error: 'bad_email' });
+        const wait = mailWait(email);
+        if (wait) return json(res, 429, { error: 'too_many_requests' }, { 'retry-after': String(wait) });
+        await ways.mail(email, await accounts.code(email));
+        return json(res, 200, { ok: true });
+      }
+      if (req.method === 'POST' && path === '/api/signin/code' && ways.mail) {
+        const body: unknown = JSON.parse(await readBody(req));
+        const email = emailOf(field(body, 'email'));
+        const code = field(body, 'code');
+        if (!email || typeof code !== 'string' || !/^\d{6}$/.test(code) || !(await accounts.redeem(email, code))) return json(res, 400, { error: 'bad_code' });
+        return json(res, 200, { email }, { 'set-cookie': signedInCookie(await accounts.signIn(email)) });
+      }
+      if (req.method === 'GET' && path === '/api/signin/google' && ways.google) {
+        const state = randomBytes(16).toString('base64url');
+        return redirect(res, ways.google.url(state, `${origin(req)}/api/signin/google/back`), [baked('state', state, 600)]);
+      }
+      if (req.method === 'GET' && path === '/api/signin/google/back' && ways.google) {
+        const query = new URL(req.url ?? '/', 'http://localhost').searchParams;
+        const state = cookie(req, 'state');
+        const code = query.get('code');
+        const cookies = [baked('state', '', 0)];
+        // The state must be the one this browser was sent out with. Any failure lands back on the page, still signed out.
+        if (code && state && query.get('state') === state) {
+          try {
+            const email = await ways.google.email(code, `${origin(req)}/api/signin/google/back`);
+            if (email) cookies.push(signedInCookie(await accounts.signIn(email)));
+          } catch (err: unknown) {
+            console.error(`google sign-in failed: ${err instanceof Error ? err.name : 'unknown'}`);
+          }
+        }
+        return redirect(res, '/', cookies);
+      }
+      return json(res, 404, { error: 'not_found' });
+    }
 
     if (path === '/admin' || path === '/admin.css' || path.startsWith('/admin/')) {
       const password = opts.adminPassword;
@@ -368,6 +462,24 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
       const langField = field(body, 'lang');
       const lang = isLang(langField) ? langField : null;
 
+      // Without an account a visitor gets a few replies, then is asked to sign in. The page always sends its ids.
+      const account = await who(req);
+      let lastFree = false;
+      if (accounts && !account) {
+        let had = FREE_REPLIES;
+        if (visitor && chatId) {
+          had = await accounts.answered(visitor).catch((err: unknown) => {
+            console.error(`counting replies failed: ${err instanceof Error ? err.name : 'unknown'}`);
+            return 0;
+          });
+        }
+        if (had >= FREE_REPLIES) {
+          turnedAway(req, { name: 'limited', visitor, chat: chatId, lang, props: { route: 'chat', kind: 'signin' } });
+          return json(res, 401, { error: 'signin_required' });
+        }
+        lastFree = had + 1 >= FREE_REPLIES;
+      }
+
       const today = new Date().toISOString().slice(0, 10);
       if (daily.day !== today) {
         daily.day = today;
@@ -415,7 +527,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
         write(filter.flush());
         if (stop.signal.aborted) outcome = 'stopped';
         else {
-          emit({ type: 'done', removed: filter.removed() });
+          emit({ type: 'done', removed: filter.removed(), ...(lastFree && { signIn: true }) });
           outcome = 'done';
         }
         if (filter.removed()) console.log(`chat: removed ${filter.removed()} citations not in the sources`);
@@ -435,6 +547,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
           chat: chatId,
           seq: seq ?? turns.filter((turn) => turn.role === 'user').length - 1,
           visitor,
+          user: account?.id ?? null,
           lang,
           question: scrubbed[scrubbed.length - 1]?.content ?? '',
           reply: said,
@@ -449,7 +562,11 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
           totalMs: Math.round(performance.now() - began),
         };
         const key = `${chatId}:${record.seq}`;
-        const saved = keep('reply', (r) => r.reply(record));
+        // Replies the browser had before it signed in join the account with this one.
+        const saved = keep('reply', async (r) => {
+          await r.reply(record);
+          if (accounts && account && visitor) await accounts.claim(account, visitor);
+        });
         saving.set(key, saved);
         void saved.then(() => {
           if (saving.get(key) === saved) saving.delete(key);
@@ -483,6 +600,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const chatsDb = cluster && secret
     ? await openDataApi({ resourceArn: cluster, secretArn: secret, database: process.env.CHATS_DATABASE ?? 'chats' })
     : chatsUrl ? await openPostgres(chatsUrl) : undefined;
+  const { GOOGLE_CLIENT_ID: googleId, GOOGLE_CLIENT_SECRET: googleSecret } = process.env;
   const app = createApp(db, await loadGuides(db), {
     trustProxy: process.env.TRUST_PROXY === '1',
     llm,
@@ -490,6 +608,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     contacts: readContacts(),
     recorder: chatsDb && dbRecorder(chatsDb),
     adminPassword: process.env.ADMIN_PASSWORD || undefined,
+    signIn: { google: googleId && googleSecret ? googleSignIn(googleId, googleSecret) : undefined },
   });
   app.listen(port, () => console.log(`listening on http://localhost:${port}, AI chat ${llm ? 'on' : 'off'}, saving ${chatsDb ? 'on' : 'off'}`));
 }

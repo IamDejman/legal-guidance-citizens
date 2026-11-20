@@ -174,7 +174,7 @@ const citing = (): ReturnType<typeof fake> & { given: string[] } => {
 
 test('without a model the chat endpoint is off', async () => {
   await withApp({}, async (base) => {
-    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: false, kept: false });
+    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: false, kept: false, signIn: [] });
     const res = await post(base, { consent: true, messages: [{ role: 'user', content: 'hi' }] });
     assert.equal(res.status, 503);
     assert.deepEqual(await res.json(), { error: 'ai_off' });
@@ -183,7 +183,7 @@ test('without a model the chat endpoint is off', async () => {
 
 test('chat checks consent and the shape of the conversation', async () => {
   await withApp({ llm: citing() }, async (base) => {
-    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: true, kept: false });
+    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: true, kept: false, signIn: [] });
     assert.equal((await fetch(`${base}/api/chat`)).status, 405);
     const res = await post(base, { messages: [{ role: 'user', content: 'hi' }] });
     assert.equal(res.status, 400);

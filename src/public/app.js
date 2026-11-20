@@ -4,6 +4,8 @@ const $ = (id) => document.getElementById(id);
 const form = $('form'), input = $('q'), send = $('send'), log = $('log'), thread = $('thread');
 const reset = $('reset'), status = $('status'), notice = $('notice');
 const hello = $('hello'), langs = $('langs'), title = document.querySelector('h1');
+const signin = $('signin'), viaGoogle = $('signin-google'), emailForm = $('signin-email'), codeForm = $('signin-code');
+const emailBox = $('email'), codeBox = $('code'), otherEmail = $('signin-other'), signinError = $('signin-error');
 const sheet = $('sheet'), sheetTitle = $('sheet-title'), sheetAct = $('sheet-act'), sheetBody = $('sheet-body');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const fine = matchMedia('(pointer: fine)');
@@ -11,6 +13,7 @@ const fine = matchMedia('(pointer: fine)');
 // The server takes 40 turns: the last 19 exchanges and the new message.
 const KEEP = 19, MAX_USER = 2000, MAX_SEARCH = 300, MAX_REPLY = 8000, CLIP = 700;
 const SAVED = 'chat-2', AGREED = 'ai-consent-2', LANG = 'lang-1', VISITOR = 'visitor-1', SESSION = 'session-1', ENGAGED = 'engaged-1';
+const GATE = 'gate-1', PENDING = 'pending-1', SENT_TO = 'code-email-1', WAY = 'signin-way-1';
 const ACTS = {
   'ACJA 2015': 'Administration of Criminal Justice Act 2015',
   'CFRN 1999': 'Constitution of the Federal Republic of Nigeria 1999',
@@ -34,6 +37,10 @@ let t = STRINGS.en;
 let lang = 'en';
 let busy = null;
 let exchanges = [];
+// The ways to sign in that the server offers, the email signed in, and whether the next message needs an account.
+let ways = [];
+let me = null;
+let gate = false;
 const nodes = new WeakMap();
 
 const el = (tag, cls, text) => {
@@ -555,12 +562,16 @@ const fit = () => {
   ready();
 };
 
-// A message stopped before any reply is taken back, so it can be edited and sent again.
-function drop(ex) {
+function take(ex) {
   const parts = nodes.get(ex);
   parts?.you.remove();
   parts?.bot.remove();
   exchanges = exchanges.filter((each) => each !== ex);
+}
+
+// A message stopped before any reply is taken back, so it can be edited and sent again.
+function drop(ex) {
+  take(ex);
   input.value = ex.q;
   fit();
   empty();
@@ -589,7 +600,7 @@ async function run(ex) {
   paint(ex);
   setBusy();
   say(t.writing);
-  let off = false;
+  let off = false, turned = false;
   try {
     if (ai) {
       remember(localStorage, AGREED, 'yes');
@@ -603,6 +614,7 @@ async function run(ex) {
     const reason = err instanceof Error ? err.message : 'failed';
     if (controller.signal.aborted) say(t.stopped);
     else if (reason === 'ai_off') off = true;
+    else if (reason === 'signin_required') turned = true;
     else {
       ex.error = Object.hasOwn(t.failed, reason) ? reason : 'failed';
       // A refused reply is withdrawn, not left half written.
@@ -619,10 +631,96 @@ async function run(ex) {
     useSearch();
     return run(ex);
   }
+  // A message turned away for sign-in waits, and is sent once the person has signed in.
+  if (turned) {
+    take(ex);
+    save();
+    empty();
+    remember(sessionStorage, PENDING, ex.q);
+    say(t.signIn);
+    return wall(true);
+  }
   if (controller.signal.aborted && !ex.reply.trim()) return drop(ex);
   paint(ex);
   save();
+  if (gate) wall();
 }
+
+// The sign-in panel stands in for the message box when the next message needs an account.
+let asked = false;
+function wall(on = gate) {
+  gate = on;
+  remember(sessionStorage, GATE, on ? 'yes' : null);
+  const up = ai && on && !me && ways.length > 0;
+  form.hidden = up;
+  signin.hidden = !up;
+  if (!up) return;
+  const sentTo = recall(sessionStorage, SENT_TO);
+  viaGoogle.hidden = Boolean(sentTo) || !ways.includes('google');
+  emailForm.hidden = Boolean(sentTo) || !ways.includes('email');
+  codeForm.hidden = otherEmail.hidden = !sentTo;
+  if (!asked) track('signin_asked');
+  asked = true;
+}
+
+function signedIn(email, way) {
+  me = email;
+  if (way) track('signin', { way });
+  for (const key of [SENT_TO, WAY]) remember(sessionStorage, key, null);
+  wall(false);
+  showNotice();
+  const q = recall(sessionStorage, PENDING);
+  remember(sessionStorage, PENDING, null);
+  if (q) start(q);
+  else if (fine.matches) input.focus();
+}
+
+async function signOut() {
+  await fetch('/api/signout', { method: 'POST' }).catch(() => {});
+  me = null;
+  showNotice();
+}
+
+// One step of signing in by email. Says why when it fails.
+async function step(button, url, body) {
+  signinError.hidden = true;
+  button.disabled = true;
+  let reason = 'failed';
+  try {
+    const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok) return out;
+    if (typeof out.error === 'string' && Object.hasOwn(t.failed, out.error)) reason = out.error;
+  } catch {
+    // The network failed. The general message says so.
+  } finally {
+    button.disabled = false;
+  }
+  signinError.textContent = t.failed[reason];
+  signinError.hidden = false;
+  return null;
+}
+viaGoogle.addEventListener('click', () => remember(sessionStorage, WAY, 'google'));
+emailForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const email = emailBox.value.trim();
+  if (!(await step($('send-code'), '/api/signin/email', { email }))) return;
+  remember(sessionStorage, SENT_TO, email);
+  codeBox.value = '';
+  wall();
+  codeBox.focus();
+});
+codeForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const out = await step($('enter'), '/api/signin/code', { email: recall(sessionStorage, SENT_TO), code: codeBox.value.trim() });
+  if (out) signedIn(out.email, 'email');
+});
+otherEmail.addEventListener('click', () => {
+  remember(sessionStorage, SENT_TO, null);
+  signinError.hidden = true;
+  wall();
+  emailBox.focus();
+});
 
 const turns = (ex) => {
   const before = exchanges.slice(0, exchanges.indexOf(ex)).filter((e) => e.reply.trim() && !e.search && !e.error).slice(-KEEP);
@@ -651,7 +749,11 @@ async function chat(ex, signal) {
     else if (event.type === 'text') {
       ex.reply += event.text;
       later(ex);
-    } else if (event.type === 'done') finished = true;
+    } else if (event.type === 'done') {
+      finished = true;
+      // The reply just written was the last one before sign-in.
+      if (event.signIn) gate = true;
+    }
     else if (event.type === 'error') throw new Error(event.error === 'refusal' ? 'refusal' : 'failed');
   };
   for (;;) {
@@ -711,6 +813,7 @@ function showNotice() {
   } else {
     notice.textContent = 'Legal information, not legal advice.';
   }
+  if (me) notice.append(' ', button('link', t.signOut, signOut));
 }
 
 function speak(code) {
@@ -725,6 +828,14 @@ function speak(code) {
   name($('sheet-close'), t.close);
   log.setAttribute('aria-label', t.conversation);
   langs.setAttribute('aria-label', t.language);
+  $('signin-title').textContent = t.signIn;
+  $('google-label').textContent = t.withGoogle;
+  $('email-label').textContent = emailBox.placeholder = t.email;
+  $('send-code').textContent = t.sendCode;
+  $('code-label').textContent = codeBox.placeholder = t.code;
+  $('enter').textContent = t.enter;
+  otherEmail.textContent = t.otherEmail;
+  signinError.hidden = true;
   for (const each of langs.querySelectorAll('button')) each.setAttribute('aria-pressed', String(each.value === code));
   if (ai) showNotice();
   empty();
@@ -744,6 +855,7 @@ langs.append(...Object.entries(STRINGS).map(([code, words]) => {
 
 function useSearch() {
   ai = false;
+  wall();
   langs.hidden = true;
   speak('en');
   input.maxLength = MAX_SEARCH;
@@ -805,6 +917,17 @@ fetch('/api/config')
       input.maxLength = MAX_USER;
       langs.hidden = false;
       speak(chosen());
+      ways = Array.isArray(config.signIn) ? config.signIn : [];
+      // Someone back from signing in with Google is signed in by now, and a message that waited is sent.
+      if (ways.length) {
+        fetch('/api/me')
+          .then((res) => (res.ok ? res.json() : {}))
+          .then((who) => {
+            if (typeof who.email === 'string') signedIn(who.email, recall(sessionStorage, WAY));
+            else wall(recall(sessionStorage, GATE) === 'yes');
+          })
+          .catch(() => wall(recall(sessionStorage, GATE) === 'yes'));
+      }
     } else useSearch();
     viewed();
   })
