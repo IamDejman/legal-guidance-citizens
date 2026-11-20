@@ -19,7 +19,7 @@ Early and unreviewed. Read this before using anything here.
 | --- | --- | --- |
 | `corpus/` | Constitution 1999 (sections 1 to 320, without its Schedules or the Alteration Acts), Administration of Criminal Justice Act 2015, Police Act 2020, Anti-Torture Act 2017, Labour Act, Employees' Compensation Act 2010, Pension Reform Act 2014, Land Use Act, Tenancy Law 2011 (Lagos), Matrimonial Causes Act, Child's Rights Act 2003 and Companies and Allied Matters Act 2020, as diffable text | CC0 1.0 |
 | `guides/` | 19 written answers to common situations, each resting on cited corpus provisions | CC BY 4.0 |
-| `evals/` | 113 questions (49 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 73 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
+| `evals/` | 113 questions (49 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 95 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
 | `migrations/` | Postgres schema: jurisdictions, norm tiers, versioned instruments, provisions, conflicts, amendments, texts, retrieval chunks. `migrations/chats/` holds the separate schema for saved chats and analytics | Apache-2.0 |
 | `contacts/` | Legal Aid Council head office and state offices, police and human rights complaint lines, emergency number | CC0 1.0 |
 | `config/` | Which model writes replies | Apache-2.0 |
@@ -128,29 +128,29 @@ By area, the share of required citations that the recorded searches still find w
 | --- | --- |
 | Police | 0.91 |
 | Employment | 1.00 |
-| Tenancy | 0.75 |
+| Tenancy | 0.88 |
 | Family | 1.00 |
 | Business | 0.75 |
 
-The misses are sections whose headings share no words with the question: the offence of forcible ejection sits under "Offences and Penalties" in the Tenancy Law, and a company's separate personality under "Effect of registration" in the Companies and Allied Matters Act. The police miss is the English question on where to report an officer who slapped someone: the model searched for torture and humane treatment, not for complaints.
+Replayed by language, Hausa finds 0.89 (0.78 in the live run) and English 0.95, after the lexicon learned that a question asking why or for the reason means the cause of an arrest, and that eviction means ejection. The misses are sections whose headings share no words with the question: the offence of forcible ejection sits under "Offences and Penalties" in the Tenancy Law and is still missed in Pidgin, and a company's separate personality sits under "Effect of registration" in the Companies and Allied Matters Act. The police miss is the English question on where to report an officer who slapped someone: the model searched for torture and humane treatment, not for complaints.
 
 Lexical search: the share of each item's required citations found in the top 5 results of lexical search with the lexicon.
 
 | Language | recall@5 | Items with every citation retrieved |
 | --- | --- | --- |
-| English | 0.48 | 11 of 20 |
+| English | 0.56 | 11 of 20 |
 | Pidgin | 0.48 | 10 of 20 |
 
-English was 0.59 when the corpus held two instruments; with nine it was 0.52, as sections of the new acts took places in the top 5. With twelve it is 0.48. The Police Act 2020 restates the arrest, search and bail sections of the Administration of Criminal Justice Act almost word for word, so both copies now appear and fewer distinct sections fit in five results. Where the two Acts state the same rule, an item accepts either citation. Without the lexicon both were 0.22 on the two-instrument corpus. The lexicon was written after reading these same questions, so the lift on unseen questions will be smaller.
+English was 0.59 when the corpus held two instruments; with nine it was 0.52, as sections of the new acts took places in the top 5. With twelve it was 0.48, and 0.56 once the lexicon tied "why" and "reason" to the cause of an arrest. The Police Act 2020 restates the arrest, search and bail sections of the Administration of Criminal Justice Act almost word for word, so both copies now appear and fewer distinct sections fit in five results. Where the two Acts state the same rule, an item accepts either citation. Without the lexicon both were 0.22 on the two-instrument corpus. The lexicon was written after reading these same questions, so the lift on unseen questions will be smaller.
 
 Guide matching, from [evals/guide-matching.jsonl](evals/guide-matching.jsonl). "Right" means the correct guide for a question that has one, or no guide for a question that has none.
 
 | Split | Questions | Right | Wrong guide | Unanswered |
 | --- | --- | --- | --- | --- |
-| Tuned (matcher was adjusted on these) | 39 | 29 | 1 | 9 |
-| Held out | 34 | 17 | 0 | 17 |
+| Tuned (matcher was adjusted on these) | 73 | 63 | 1 | 9 |
+| Held out | 22 | 19 | 0 | 3 |
 
-On the held-out split, 7 of the 24 questions that have a guide matched it directly, and 12 more were offered the right guide among the choices. All 10 that have no guide got none. The held-out split was read once before a final change to the stop words, so it is close to held out, not untouched. Both sets are small, so differences of one or two items are noise.
+On the held-out split, 16 of the 19 questions that have a guide matched it directly, and 2 of the other 3 were offered the right guide among the choices. All 3 that have no guide got none. The 34 questions held out before were read while fixing the matcher, so they moved to the tuned split, and the 22 held out now were written before that tuning and not tuned on. Both sets are small, so differences of one or two items are noise.
 
 ## Design rules that are enforced in code
 

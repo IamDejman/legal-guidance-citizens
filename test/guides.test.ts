@@ -111,7 +111,7 @@ test('the site returns a written answer with its law, lists the guides and limit
 
     const unrelated = (await (await post('How do I register a company?')).json()) as { guide: unknown; suggestions: string[] };
     assert.deepEqual([unrelated.guide, unrelated.suggestions], [null, []]);
-    const unclear = (await (await post('The DPO is refusing bail for my friend')).json()) as { guide: unknown; suggestions: string[] };
+    const unclear = (await (await post('Police dey ask money for bail')).json()) as { guide: unknown; suggestions: string[] };
     assert.equal(unclear.guide, null);
     assert.ok(unclear.suggestions.includes('The police refuse to grant bail. What can be done?'));
     const limited = await post('bail');

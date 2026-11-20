@@ -4,7 +4,7 @@ title: What are my rights when I am arrested?
 topic: Arrest
 language: en
 cites: ACJA 2015 s.6(1) | ACJA 2015 s.6(2) | ACJA 2015 s.8(1) | ACJA 2015 s.14(2) | ACJA 2015 s.14(3) | CFRN 1999 s.35(2)
-asks: I have just been arrested | police just arrested me, what are my rights | what should I know if police arrest me | dem don arrest me, wetin be my right | my rights for police station
+asks: I have just been arrested | police just arrested me, what are my rights | what should I know if police arrest me | dem don arrest me, wetin be my right | my rights for police station | what happens after I am arrested | wetin I go do if police arrest me
 drafted_by: ai-draft
 ---
 

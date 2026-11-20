@@ -6,6 +6,10 @@
 const GROUPS: [from: string, to: string][] = [
   ['lawyer lawyers barrister solicitor counsel advocate', 'legal practitioner'],
   ['family relatives relation parents', 'kin relative notifying'],
+  ['wife husband mother father brother sister son daughter aunty uncle cousin', 'kin'],
+  ['reason reasons why grounds explain explained', 'cause'],
+  ['evict evicted eviction evicting', 'eject ejectment forcibly'],
+  ['personality entity', 'body corporate incorporation'],
   ['cell lock locked lockup keep kept keeping hold held holding', 'detained detention custody'],
   ['phone phones whatsapp messages chats laptop', 'telephone correspondence privacy property'],
   ['beat beating beaten flog flogged slap slapped brutality', 'torture inhuman degrading'],

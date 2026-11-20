@@ -4,7 +4,7 @@ title: Do I have the right to remain silent?
 topic: Arrest
 language: en
 cites: CFRN 1999 s.35(2) | ACJA 2015 s.6(2)
-asks: do I have to answer police questions | must I talk to the police after arrest | can I refuse to answer questions | I must answer police question | I fit keep quiet when police dey ask me question
+asks: do I have to answer police questions | must I talk to the police after arrest | can I refuse to answer questions | I must answer police question | I fit keep quiet when police dey ask me question | must I say anything to the police | police say I must talk
 drafted_by: ai-draft
 ---
 

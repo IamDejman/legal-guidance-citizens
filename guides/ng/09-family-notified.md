@@ -4,7 +4,7 @@ title: Will the police tell my family that I have been arrested?
 topic: At the Station
 language: en
 cites: ACJA 2015 s.6(2) | ACJA 2015 s.14(2) | ACJA 2015 s.14(3)
-asks: do police have to inform relatives of an arrest | can I call my family from the station | nobody knows I was arrested | police go tell my people say dem arrest me | I wan call my family from police station
+asks: do police have to inform relatives of an arrest | can I call my family from the station | nobody knows I was arrested | police go tell my people say dem arrest me | I wan call my family from police station | will anyone tell my mother where I am
 drafted_by: ai-draft
 ---
 

@@ -4,7 +4,7 @@ title: Must the police tell me why I am being arrested?
 topic: Arrest
 language: en
 cites: ACJA 2015 s.6(1) | CFRN 1999 s.35(3) | ACJA 2015 s.14(1)
-asks: police did not say why they arrested me | arrested without being told the reason | nobody explained the reason for my arrest | dem no tell me wetin I do | dem arrest me, dem no talk why
+asks: police did not say why they arrested me | arrested without being told the reason | nobody explained the reason for my arrest | dem no tell me wetin I do | dem arrest me, dem no talk why | do police need to explain the offence before taking me away | I was not told why they detained me
 drafted_by: ai-draft
 ---
 

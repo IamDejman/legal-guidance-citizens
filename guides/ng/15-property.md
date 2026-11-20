@@ -4,7 +4,7 @@ title: How do I get back property the police took when I was arrested?
 topic: Searches and Property
 language: en
 cites: ACJA 2015 s.10(1) | ACJA 2015 s.10(2) | ACJA 2015 s.10(3) | ACJA 2015 s.10(4) | ACJA 2015 s.10(5) | ACJA 2015 s.10(7)
-asks: police took my phone and money | return of seized items | police kept my car after arrest | police collect my phone | how I go take collect my things back from police
+asks: police took my phone and money | return of seized items | police kept my car after arrest | police collect my phone | how I go take collect my things back from police | police never returned my motorcycle
 drafted_by: ai-draft
 ---
 

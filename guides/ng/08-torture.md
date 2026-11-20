@@ -4,7 +4,7 @@ title: Can the police beat or torture a suspect?
 topic: At the Station
 language: en
 cites: ACJA 2015 s.8(1) | CFRN 1999 s.34(1) | CFRN 1999 s.46(1)
-asks: police are beating someone in custody | they tortured him to make him confess | police brutality in the cell | police dey beat my brother for cell | dem flog am make e confess
+asks: police are beating someone in custody | they tortured him to make him confess | police brutality in the cell | police dey beat my brother for cell | dem flog am make e confess | an officer slapped me during questioning
 drafted_by: ai-draft
 ---
 
