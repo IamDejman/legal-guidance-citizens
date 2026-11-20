@@ -60,6 +60,7 @@ Other environment variables:
 - `CHATS_DATABASE_URL` saves chats to any Postgres server instead.
 - `ADMIN_PASSWORD` turns on the analytics page at `/admin`. It needs a chats database.
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` turn on sign-in with Google. They need a chats database. The OAuth client's redirect URI is the site's address followed by `/api/signin/google/back`.
+- `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_APP_SECRET` and `WHATSAPP_VERIFY_TOKEN` turn on the WhatsApp channel. All four are needed, with the AI chat on.
 
 `npm run eval -- --gate` exits with an error when any number below falls under [evals/baseline.json](evals/baseline.json). CI runs it on every pull request. It replays the searches the model made in the last live run ([evals/searches.jsonl](evals/searches.jsonl)) against the current corpus, so a change to search is measured without calling the model. A question added since that run, such as the eight on citizenship, has no recorded searches and is not counted until the next live run.
 
@@ -92,6 +93,18 @@ With a chats database and a way to sign in set, a visitor gets two complete repl
 - **Email code:** a six-digit code, good for ten minutes and five tries, three codes to an address in ten minutes. It is built behind the `Mailer` type in [src/accounts.ts](src/accounts.ts), and no mail service is wired in yet, so it is off.
 
 An account is a verified email address. The browser holds a 90-day session cookie (`HttpOnly`, `SameSite=Lax`), and the database holds only its hash. The privacy page shows the address and deletes the account and its chats.
+
+## WhatsApp
+
+Built and off. It turns on when the four `WHATSAPP_*` variables are set, from a WhatsApp Business app in Meta's developer dashboard: the access token, the phone number id, the app secret, and a verify token of your choosing. The webhook address to give Meta is the site's address followed by `/api/whatsapp`, subscribed to `messages`.
+
+A question sent to the number gets the same reply as on the site, from the same prompt, search tool, citation filter and limits, sent as one message with the citations spelled out and each office's details taken from [contacts/ng.json](contacts/ng.json). The code is in [src/whatsapp.ts](src/whatsapp.ts).
+
+- Every webhook call must carry Meta's signature of the body under the app secret, or it is refused.
+- The first message is held and the person is sent the privacy notice. Nothing goes to the model until they reply 1.
+- A phone number is held in memory only, to keep a conversation together and to apply the limits. It is never logged or saved, and a saved reply carries a random id in its place. A conversation is forgotten after two hours of silence, and a restart forgets every conversation and who agreed.
+- Only text is answered. A voice note or picture gets a request to send text. The fixed messages are in English only.
+- Before it is switched on, the privacy page needs a paragraph on WhatsApp, in all five languages.
 
 ## How an answer is made
 
