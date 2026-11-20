@@ -41,6 +41,11 @@
       "find": "or to three\n(3) months imprisonment",
       "replace": "or to three (3) months imprisonment",
       "why": "s.4: the line wraps after \"three\" and the next line begins with the amount in brackets, not a subsection label; the extractor read it as a subsection. Layout only, no words changed. Checked against the text layer line breaks"
+    },
+    {
+      "find": "modifies a b4i1ding to which",
+      "replace": "modifies a building to which",
+      "why": "s.44(1)(a), page 10: the source copy itself prints \"b4i1ding\", with digits inside the word. Read as \"building\", the only word the sentence admits. This corrects the source copy, not an extraction error: the rendered page was read and prints the same as its text layer"
     }
   ]
 }

@@ -315,7 +315,7 @@ At the expiration of the time ordered by the Court, if an Order of possession of
 ## 44. Offences and Penalties
 
 (1) Subject to the provisions of any Law-
-(a) Any person who demolishes, alters or modifies a b4i1ding to which this law applies with a view to ejecting a tenant and without the approval of the Court; or
+(a) Any person who demolishes, alters or modifies a building to which this law applies with a view to ejecting a tenant and without the approval of the Court; or
 (b) any person who in respect of any premises-
 (i) attempts to forcibly eject or forcibly ejects a tenant;
 (ii) threatens or molests a tenant by action or words, with a view to ejecting such tenant; or

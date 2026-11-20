@@ -43,7 +43,7 @@ A court judgment uses the same file with `kind: judgment` and no `norm_tier`. Ea
 2. Section numbers must run in sequence to a known last section, or extraction fails.
 3. An OCR correction is made only after reading the page image, and only as an entry in the `fixes` list of the source config (`tools/extract/sources/`), with the page and the reason. The Constitution file carries 33 such corrections, the Labour Act 247 and the Anti-Torture Act 73.
 5. A source is used only where its site allows it. NigeriaLII marks its pages `ai-input=no`, and lawnigeria.com disallows AI crawlers, so neither is used. LawPavilion and NWLR are never used.
-4. Irregularities in the source are kept as printed and listed below.
+4. Irregularities in the source are kept as printed and listed below. A misprint that is corrected instead is listed there too, with its entry in the `fixes` list.
 
 ## Source irregularities kept as printed
 
@@ -66,7 +66,8 @@ Labour Act:
 
 Tenancy Law 2011 (Lagos):
 
-- Printed typos kept: "b4i1ding" (s.44(1)), "faci1ities", "mense profits", "efflux ion", "24 th" (s.49), and the heading of s.39.
+- Printed typos kept: "faci1ities", "mense profits", "efflux ion", "24 th" (s.49), and the heading of s.39.
+- Corrected, not kept: s.44(1)(a) prints "b4i1ding" in the source copy; the text reads "building". The entry is in the `fixes` list.
 - Section 30 prints subsection (5) after (3).
 - The forms in the schedule are not in the source copy.
 - Section 16 prints a line out of place ("cause the tenant to As soon as the term ..."). Section 25(1) prints "an .order". Section 47 prints "tules" and "lodgings. gaming".
