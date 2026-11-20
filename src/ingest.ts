@@ -12,6 +12,21 @@ export interface IngestResult {
 }
 
 /**
+ * Which provisions of a file its `always_retrievable` line covers: `true` is the whole file, and a range of sections
+ * such as `33-46` is those sections with their subsections, for a file that holds more than the part every reply may need.
+ */
+export function alwaysRetrievable(value: string | undefined): (ref: string) => boolean {
+  if (value === 'true') return () => true;
+  const range = /^(\d+)-(\d+)$/.exec(value ?? '');
+  if (!range) return () => false;
+  const [first, last] = [Number(range[1]), Number(range[2])];
+  return (ref) => {
+    const section = Number(/ s\.(\d+)/.exec(ref)?.[1]);
+    return section >= first && section <= last;
+  };
+}
+
+/**
  * Load one corpus file as a new immutable version of its instrument. A file whose checksum is
  * already stored is skipped. The version is published only when the file names a reviewer;
  * the database rejects a reviewer who is also the author.
@@ -64,6 +79,7 @@ export async function ingestFile(db: Db, file: CorpusFile): Promise<IngestResult
     );
     if (!version) throw new Error(`${file.file}: version was not stored`);
 
+    const always = alwaysRetrievable(m.always_retrievable);
     const rows = file.provisions.map((p, i) => ({
       level: p.level,
       num: p.number,
@@ -72,6 +88,7 @@ export async function ingestFile(db: Db, file: CorpusFile): Promise<IngestResult
       ref: p.ref,
       parent_ref: p.parentRef,
       pos: i + 1,
+      always: always(p.ref),
       // Only provisions that carry text are retrieved.
       heading_path: p.text ? p.headingPath : null,
       tokens: Math.ceil(p.text.split(/\s+/).length * 1.3),
@@ -80,10 +97,10 @@ export async function ingestFile(db: Db, file: CorpusFile): Promise<IngestResult
 
     await t.query(
       `insert into provisions (version_id, level, number, heading, text, ref, position, always_retrievable)
-       select $1::bigint, x.level, x.num, x.heading, x.body, x.ref, x.pos, $3::boolean
-       from jsonb_to_recordset($2::jsonb) as x (level text, num text, heading text, body text, ref text, pos int)
+       select $1::bigint, x.level, x.num, x.heading, x.body, x.ref, x.pos, x.always
+       from jsonb_to_recordset($2::jsonb) as x (level text, num text, heading text, body text, ref text, pos int, always boolean)
        order by x.pos`,
-      [version.id, json, m.always_retrievable === 'true'],
+      [version.id, json],
     );
     await t.query(
       `update provisions p set parent_id = q.id

@@ -17,9 +17,9 @@ Early and unreviewed. Read this before using anything here.
 
 | Path | What | Licence |
 | --- | --- | --- |
-| `corpus/` | Constitution 1999 Chapter IV, Administration of Criminal Justice Act 2015, Police Act 2020, Anti-Torture Act 2017, Labour Act, Employees' Compensation Act 2010, Pension Reform Act 2014, Land Use Act, Tenancy Law 2011 (Lagos), Matrimonial Causes Act, Child's Rights Act 2003 and Companies and Allied Matters Act 2020, as diffable text | CC0 1.0 |
+| `corpus/` | Constitution 1999 (sections 1 to 320, without its Schedules or the Alteration Acts), Administration of Criminal Justice Act 2015, Police Act 2020, Anti-Torture Act 2017, Labour Act, Employees' Compensation Act 2010, Pension Reform Act 2014, Land Use Act, Tenancy Law 2011 (Lagos), Matrimonial Causes Act, Child's Rights Act 2003 and Companies and Allied Matters Act 2020, as diffable text | CC0 1.0 |
 | `guides/` | 19 written answers to common situations, each resting on cited corpus provisions | CC BY 4.0 |
-| `evals/` | 105 questions (45 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 73 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
+| `evals/` | 113 questions (49 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 73 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
 | `migrations/` | Postgres schema: jurisdictions, norm tiers, versioned instruments, provisions, conflicts, amendments, texts, retrieval chunks. `migrations/chats/` holds the separate schema for saved chats and analytics | Apache-2.0 |
 | `contacts/` | Legal Aid Council head office and state offices, police and human rights complaint lines, emergency number | CC0 1.0 |
 | `config/` | Which model writes replies | Apache-2.0 |
@@ -60,7 +60,7 @@ Other environment variables:
 - `ADMIN_PASSWORD` turns on the analytics page at `/admin`. It needs a chats database.
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` turn on sign-in with Google. They need a chats database. The OAuth client's redirect URI is the site's address followed by `/api/signin/google/back`.
 
-`npm run eval -- --gate` exits with an error when any number below falls under [evals/baseline.json](evals/baseline.json). CI runs it on every pull request. It replays the searches the model made in the last live run ([evals/searches.jsonl](evals/searches.jsonl)) against the current corpus, so a change to search is measured without calling the model.
+`npm run eval -- --gate` exits with an error when any number below falls under [evals/baseline.json](evals/baseline.json). CI runs it on every pull request. It replays the searches the model made in the last live run ([evals/searches.jsonl](evals/searches.jsonl)) against the current corpus, so a change to search is measured without calling the model. A question added since that run, such as the eight on citizenship, has no recorded searches and is not counted until the next live run.
 
 ```bash
 npm run eval -- --live
@@ -95,7 +95,7 @@ An account is a verified email address. The browser holds a 90-day session cooki
 With AI on:
 
 1. The system prompt names the acts held, and holds the guides as notes and the help directory, but not the law itself. It is the same for every conversation, so it is cached for an hour. Personal numbers and emails are removed from the conversation first.
-2. Claude Haiku 5.5 searches the law with a `search_law` tool, in English statute words whatever the language of the question, up to twice per reply ([src/retrieve.ts](src/retrieve.ts)). Each search runs up to four queries. Results are merged by rank across the queries, and each act's best matches are ranked within that act too, so the long ACJA does not bury the Constitution. A section of up to 5,000 characters comes back whole, a longer one only for the provisions that matched.
+2. Claude Haiku 5.5 searches the law with a `search_law` tool, in English statute words whatever the language of the question, up to twice per reply ([src/retrieve.ts](src/retrieve.ts)). Each search runs up to four queries. Results are merged by rank across the queries, and the fundamental rights in Chapter IV of the Constitution are ranked among themselves too, so the long ACJA does not bury them. A section of up to 5,000 characters comes back whole, a longer one only for the provisions that matched.
 3. The model writes the reply in the language of the latest message, citing each legal statement as `[ACJA 2015 s.6(2)]`. Act names stay in English in every language.
 4. A filter in code drops any citation the searches in this reply did not return, and any contact marker that is not in the directory. A paragraph such as `s.35(1)(c)` cites the provision that holds it. Each cited provision and contact is sent to the page just before the text that cites it, so the citation opens the full provision and the contact shows as a card with its numbers.
 
@@ -109,7 +109,7 @@ Not built yet from the plan: question classification, self-grading and answer pr
 
 ## Baseline
 
-Live, from [evals/live-results.json](evals/live-results.json): Claude Haiku 5.5 at low effort on all 105 questions. "Found" is the share of required citations the model's searches returned, "cited" the share its reply cited.
+Live, from [evals/live-results.json](evals/live-results.json): Claude Haiku 5.5 at low effort on the 105 questions held at the time of the run. "Found" is the share of required citations the model's searches returned, "cited" the share its reply cited.
 
 | Language | Questions | Found | Cited | Cost per reply | First text, median |
 | --- | --- | --- | --- | --- | --- |

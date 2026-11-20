@@ -1,16 +1,16 @@
 import { renderLaw } from './chat.ts';
 import type { Db } from './db.ts';
 import type { Tool } from './models.ts';
-import { bySections, instruments, search, sectionOf, type Hit } from './search.ts';
+import { alwaysRetrievable, bySections, search, sectionOf, type Hit } from './search.ts';
 
 const MAX_QUERIES = 4;
 const MAX_QUERY = 200;
 const MAX_REFS = 6;
 /** Provisions each query ranks across all the law. */
 const PER_QUERY = 10;
-/** Provisions each query reads to find the Constitution's best sections. */
+/** Provisions each query reads to find the best of the Constitution's fundamental rights. */
 const DEPTH = 50;
-/** Sections of the Constitution that also rank within it, per query. */
+/** Fundamental rights sections that also rank among themselves, per query. */
 const ACT_BEST = 1;
 /** Sections one call returns. */
 const SECTIONS = 8;
@@ -47,8 +47,8 @@ export function lawSearch(db: Db): LawSearch {
   const queries: string[] = [];
   /** Sections sent whole in this reply. */
   const given = new Set<string>();
-  /** The Constitution, by title. */
-  let supreme: Promise<Set<string>> | null = null;
+  /** The sections marked always retrievable: Chapter IV of the Constitution. */
+  let rights: Promise<Set<string>> | null = null;
 
   const tool: Tool = {
     name: 'search_law',
@@ -86,19 +86,20 @@ export function lawSearch(db: Db): LawSearch {
       // Sections asked for by citation come first, then sections by fused rank across the queries.
       const score = new Map<string, number>(refs.map((r) => [sectionOf(r), Infinity]));
       const matched = new Set<string>(refs);
-      supreme ??= instruments(db).then((list) => new Set(list.filter((i) => i.tier === 1).map((i) => i.title)));
-      const constitution = await supreme;
+      rights ??= alwaysRetrievable(db);
+      const always = await rights;
       for (const q of asked) {
         // Sections are ranked by section, so one with several matching provisions does not push the next one down.
-        // The Constitution's best sections are also ranked within it, as its general words rarely match a question
-        // as closely as a long Act's do. Other Acts compete on rank alone: a bonus for each of many Acts would fill
-        // the reply with Acts the question is not about.
+        // The fundamental rights in Chapter IV of the Constitution are also ranked among themselves, as their general
+        // words rarely match a question as closely as a long Act's do. Everything else, the rest of the Constitution
+        // included, competes on rank alone: a bonus for each of many Acts would fill the reply with law the question
+        // is not about.
         const seen = new Map<string, boolean>();
         let own = 0;
         for (const [i, hit] of (await search(db, q, { limit: DEPTH })).entries()) {
           const s = sectionOf(hit.ref);
           if (!seen.has(s)) {
-            const best = constitution.has(hit.instrument) && own++ < ACT_BEST ? 1 / (RRF + own - 1) : 0;
+            const best = always.has(s) && own++ < ACT_BEST ? 1 / (RRF + own - 1) : 0;
             const add = (i < PER_QUERY ? 1 / (RRF + seen.size) : 0) + best;
             seen.set(s, add > 0);
             if (add) score.set(s, (score.get(s) ?? 0) + add);
