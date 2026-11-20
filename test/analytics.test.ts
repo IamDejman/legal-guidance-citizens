@@ -7,6 +7,7 @@ import { ingestCorpus } from '../src/ingest.ts';
 import { RefusalError, type Llm } from '../src/models.ts';
 import { dbRecorder, type Recorder } from '../src/record.ts';
 import { dashboard } from '../src/admin.ts';
+import { thumbsDown } from '../src/thumbs.ts';
 import { createApp, device, loadGuides, type AppOptions } from '../src/server.ts';
 import type { Guide } from '../src/guides.ts';
 
@@ -133,6 +134,9 @@ test('the recorder saves a reply, replaces it on retry, rates it and deletes row
     const [row] = await chats.query('select reply, rating, cost_usd, cited, lang from chat_replies');
     assert.deepEqual({ ...row, cited: row?.cited }, { reply: 'second', rating: null, cost_usd: 0.25, cited: ['ACJA 2015 s.6(2)'], lang: 'pcm' });
     assert.equal(await recorder.rate(CHAT, 0, -1), true);
+    const [down, ...rest] = await thumbsDown(chats);
+    assert.deepEqual([rest.length, down?.question, down?.cited, down?.lang, Object.keys(down ?? {}).sort()],
+      [0, 'Q', ['ACJA 2015 s.6(2)'], 'pcm', ['cited', 'found', 'lang', 'outcome', 'question', 'rated', 'reply', 'searches']]);
     assert.equal(await recorder.rate(CHAT, 0, null), true);
     assert.equal((await chats.query('select rating from chat_replies'))[0]?.rating, null);
 

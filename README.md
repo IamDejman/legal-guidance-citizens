@@ -82,6 +82,8 @@ What is saved:
 
 `/admin` signs in with HTTP Basic (any user name, `ADMIN_PASSWORD`). Ten wrong passwords a minute shut an address out for the rest of that minute. It shows usage, engagement, devices, sources, languages, reply quality and speed, cost, what the AI searched the law for, what people cite and contact, every chat with its events, and exports chats and events as JSON Lines. It is not indexed and cannot be framed.
 
+`npm run thumbs` prints the replies people marked thumbs down, one JSON object a line, without the chat, visitor or account. Read them, rewrite each real failure as a question in `evals/` in your own words, and do not commit the output: names and places can remain in it. `npm run thumbs -- 30` reads the last 30 days.
+
 ## Sign-in
 
 With a chats database and a way to sign in set, a visitor gets two complete replies and is then asked to sign in. Without both, nobody is asked. The chat on screen stays, a message that was turned away is sent again after sign-in, and the replies from before sign-in are linked to the account.

@@ -11,6 +11,7 @@
     "start": "node src/server.ts",
     "ingest": "node src/ingest.ts",
     "eval": "node src/eval.ts",
+    "thumbs": "node src/thumbs.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
