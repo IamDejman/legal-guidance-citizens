@@ -9,13 +9,14 @@ citation: Constitution of the Federal Republic of Nigeria 1999, Cap. C23 LFN 200
 status: in_force
 effective_date: 1999-05-29
 law_as_at: 
-text_state: Laws of the Federation 2004 text, Alteration Acts not applied
+text_state: Laws of the Federation 2004 text; Fifth Alteration Acts 2023 Nos. 6, 8 and 37 applied to sections 54, 96, 121, 291 and 311; no other Alteration Act applied
 coverage: Chapters I to VIII, sections 1 to 320; the Schedules are not included
 always_retrievable: 33-46
 source_url: https://placng.org/lawsofnigeria/laws/C23.pdf
 source_sha256: 3fc548030d7c3a272654085906251cf0885d44a12c3a1767e008802b9afbce7c
+alteration_sources: https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-6-Act-2023.pdf sha256 6214fb63150247b91004b7e19990586bf226a1e53c3943990b3661e1fddc9a87; https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-8-Act-2023.pdf sha256 da8278507176489c624da841591b329b8d6e29564150a63dafe7e2f2d002a1b2; https://placng.org/i/wp-content/uploads/2023/06/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-37-Act-2023-.pdf sha256 dc1d9ef508ba4d464c73f53ca0587937a9f3e4806f57830cb4976e66dc01529d
 retrieved: 2026-11-18
-extraction: ocr of page scans
+extraction: ocr of page scans; the alterations from the Gazette text layer (Nos. 6 and 8) and ocr of an enrolled copy (No. 37)
 extracted_by: extraction-pipeline
 review: unreviewed
 ---
@@ -570,6 +571,7 @@ There shall be a Clerk to the National Assembly and such other staff as may be p
 ## 54. Quorum
 
 (1) The quorum of the Senate or of the House of Representatives shall be one third of all the members of the legislative House concerned.
+(1A) For the purpose of the inaugural and first sitting of the Senate or the House of Representatives, the quorum shall be at least two-thirds of all the members-elect of either the Senate or the House of Representatives
 (2) The quorum of a joint sitting of both the Senate and the House of Representatives shall be one third of all the members of both Houses.
 (3) If objection is taken by any member of the Senate or of the House of Representatives present that there are present in the House of which he is a member (besides the person presiding) fewer than one third of all the members of that House and that it is not competent for the House to transact business, and after such interval as may be prescribed in the rules of procedure of the House, the person presiding ascertains that the number of members present is still less than one third of all the members of the House, he shall adjourn the House.
 (4) The foregoing provisions of this section shall apply in relation to a joint sitting of both Houses of the National Assembly as they apply in relation to a House of the National Assembly as if references to the Senate or the House of Representatives and to a member of either Houses are references to both Houses and to any member of the National Assembly, respectively.
@@ -858,6 +860,7 @@ Every person elected to a House of Assembly shall, before taking his seat in tha
 ## 96. Quorum
 
 (1) The quorum of a House of Assembly shall be one third of all the members of the House.
+(1A) For the purpose of the inaugural and first sitting of the House of Assembly of a State, the quorum shall be at least two-thirds of all the members-elect of the House of Assembly of the State
 (2) If objection is taken by any member of a House of Assembly present that there are present in that House (besides the person presiding) fewer than one third of all the members of that House and that it is not competent for the House to transact business, and after such interval as may be prescribed in the rules of procedure of the House, the person presiding ascertains that the number of members present is still less than one third of all the members of the House, he shall adjourn the House.
 
 ## 97. Languages
@@ -1022,7 +1025,30 @@ The National Assembly shall make provisions as respects.
 
 (1) The Governor shall cause to be prepared and laid before the House of Assembly at any time before the commencement of each financial year estimates of the revenues and expenditure of the State for the next following financial year.
 (2) The heads of expenditure contained in the estimates, other than expenditure charged upon the Consolidated Revenue Fund of the State by this Constitution, shall be included in a bill, to be known as an Appropriation Bill, providing for the issue from the Consolidated Revenue Fund of the State of the sums necessary to meet that expenditure and the appropriation of those sums for the purposes specified therein.
-(3) Any amount standing to the credit of the judiciary in the Consolidated Revenue Fund of the State shall be paid directly to the heads of the courts concerned.
+(3) Any amount standing to the credit of—
+(a) a House of Assembly of a State in the Consolidated Revenue Fund of the State shall be paid directly into the account of the Assembly; and
+(b) the Judiciary of a State in the Consolidated Revenue Fund of the State shall be paid directly to the heads of the courts concerned
+(3A) For the purpose of subsection (3), there is established for each State of the Federation a Disbursement Committee comprising—
+(a) the Commissioner of Finance of the State, as Chairman;
+(b) Accountant-General of the State;
+(c) a representative of the State Budget Office or Ministry;
+(d) Chief Registrar of the High Court of the State;
+(e) Chief Registrar of the Revenue Court of the State (where applicable);
+(f) Chief Registrar of Sharia Court of Appeal of the State (where applicable);
+(g) Chief Registrar of the Customary Court of Appeal of the State (where applicable);
+(h) the Clerk of the State House of Assembly;
+(i) Secretary of the State House of Assembly Service Commission;
+(j) the Secretary of the State Judicial Service Commission; and
+(k) the officer in charge of finance in the House of Assembly of the State.
+(3B) All moneys due to the House of Assembly of the State and the Judiciary of the State for capital and recurrent expenditures shall be paid by the State Accountant-General into the House of Assembly of the State and Judiciary of the State accounts in monthly installments respectively.
+(3C) The moneys due to the House of Assembly of a State and the Judiciary of a State shall be the amount appropriated in the Appropriation Law of the State for the year.
+(3D) The monthly installment shall be—
+(a) determined by apportioning the approved budget on figures by twelve equal installments; and
+(b) adjusted to reflect the ratio of the gross allocation from Federation Accounts Allocation Committee and internally generated revenue on the approved budget for the State.
+(3E) Where the gross allocation from Federation Accounts Allocation Committee and internally generated revenue in any month is lower than the budget amount for the month, the amount due to the House of Assembly of the State and Judiciary of the State shall be paid on a pro-rata basis.
+(3F) When there is an increase in the subsequent income of the State, any previous shortfall shall be paid in arrears to the House of Assembly of the State and the Judiciary of the State.
+(3G) The Accountant-General of the State shall furnish the Disbursement Committee with gross inflow from Federation Accounts Allocation Committee and internally generated revenue, not later than seven days after the Federation Accounts Allocation Committee meeting for the month.
+(3H) The Commissioner responsible for Finance and the Accountant-General of the State shall, pursuant to subsection (3B), make full disclosure of all revenues that accrue to the State and release the funds to the House of Assembly of the State and Judiciary of the State, not later than one week after the funds have become due.
 (4) If in respect of any financial year, it is found that—
 (a) the amount appropriated by the Appropriation Law for any purpose is insufficient; or
 (b) a need has arisen for expenditure for a purpose for which no amount has been appropriated by the Law,
@@ -2313,13 +2339,13 @@ No legal practitioner shall be qualified for appointment as a Justice of the Sup
 
 ## 291. Tenure of office and pension rights of judicial officers
 
-(1) A judicial officer appointed to the Supreme Court or the Court of Appeal may retire when he attains the age of sixty-five years and he shall cease to hold office when he attains the age of seventy years.
-(2) A judicial officer appointed to any other court, other than those specified in subsection (1) of this section, may retire when he attains the age of sixty years and he shall cease to hold office when he attains the age of sixty-five years.
-(3) Any person who has held office as a judicial officer—
-(a) for a period of not less than fifteen years shall, if he retires at or after the age of sixty-five years in the case of the Chief Justice of Nigeria, a Justice of the Supreme Court, the President of the Court of Appeal or a Justice of the Court of Appeal or at or after the age of sixty years in any other case, be entitled to pension for life at a rate equivalent to his last annual salary and all his allowances in addition to any other retirement benefits to which he may be entitled;
-(b) for a period of less than fifteen years shall, if he retires at or after the age of sixty-five years or sixty years, as the case may be, be entitled to pension for life at a rate as in paragraph (a) of this subsection pro rata the number of years he served as a judicial officer in relation to the period of fifteen years, and all his allowances in addition to other retirement benefits to which he may be entitled under his terms and conditions of service; and
-(c) in any other case, shall be entitled to such pension and other retirement benefits as may be regulated by an Act of the National Assembly or by a law of a House of Assembly of a State.
-(4) Nothing in this section or elsewhere in this Constitution shall preclude the application of the provisions of any other law that provides for pensions, gratuities and other retirement benefits for persons in the public service of the Federation or of a State.
+(1) A judicial officer appointed to any of the superior courts of record specified in section 6 (5) of this Constitution may retire when he attains the age of sixty-five years and he shall cease to hold office when he attains the age of seventy years.
+(2) Any person who has held office as a judicial officer of a superior court of record—
+(a) for a period of not less than ten years shall, if he retires at or after the age of sixty-five years, be entitled to pension for life at a rate equivalent to his last annual salary and all allowances in addition to any other retirement benefit to which he may be entitled;
+(b) for a period of less than ten years shall, if he retires at or after the age of sixty-five years, be entitled for pension for life at a rate as in paragraph (a) of this subsection pro-rata the number of years he served as a judicial officer in relation to the period of ten years, and all allowances in addition to other retirement benefits to which he may be entitled under his terms and conditions of service; and
+(c) in any other case, shall be entitled to such pension and other retirement benefits as may be regulated by an Act of the National Assembly.
+(3) All pensions, allowances and other retirement benefits to which a judicial officer may be entitled, shall be a charge upon the Consolidated Revenue Fund of the Federation and shall be paid directly by the National Judicial Council.
+(4) Subject to the provisions of this section of the Constitution, the provisions of any other law that provides for pensions, gratuities and other retirement benefits for persons in the Public Service of the Federation or of a State shall apply.
 
 ## 292. Removal of judicial officers from office
 
@@ -2457,11 +2483,10 @@ Notwithstanding the provisions of Chapter III of this Constitution, but subject 
 ## 311. Standing orders
 
 (1) The provisions of this section shall have effect until the National Assembly or a House of Assembly exercises the powers conferred upon it by section 60 or 101 of this Constitution as appropriate.
-(2) The Standing Orders of the Senate established under the former Constitution shall apply in relation to the proceedings in the Senate established under this Constitution.
-(3) The Standing Orders of the House of Representatives established under the former Constitution shall apply in relation to the proceedings in the House of Representatives established under this Constitution.
-(4) The Standing Orders of a House of Assembly established under the former Constitution shall apply in relation to a House of Assembly of a State established under this Constitution.
-(5) The Standing Orders of the former legislative Houses referred to in subsections (2), (3) and (4) of this section, shall apply in relation to a legislative House with such modifications as may be necessary to bring them into conformity with the provisions of this Constitution.
-(6) In this section, the "former Constitution" refers to the Constitution of the Federal Republic of Nigeria 1979.
+(2) The Standing Orders of the Senate in existence before its dissolution under section 64 of this Constitution shall apply in relation to the proceedings of the first session of the Senate convened by the President under section 64 of this Constitution.
+(3) The Standing Orders of the House of Representatives in existence before its dissolution under section 64 of this Constitution shall apply in relation to the proceedings of the first session of the House of Representatives convened by the President under section 64 of this Constitution.
+(4) The Standing Orders of the State House of Assembly in existence before its dissolution under section 105 of the Constitution shall apply in relation to the proceedings of the first session of the State House of Assembly convened by the Governor under section 105 of this Constitution.
+(5) The Standing Orders of a legislative house before its dissolution under section 64 or 105 of this Constitution may be modified within such a reasonable time after the inauguration and first session of the legislative house to bring them in conformity with the proceedings of the newly inaugurated legislative house
 
 ## 312. Special provisions in respect of first election
 
