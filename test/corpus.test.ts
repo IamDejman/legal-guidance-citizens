@@ -41,7 +41,7 @@ test('the published corpus parses and its sections run in sequence', async () =>
     'ng-cama-2020': [1, 870],
     'ng-childs-rights-act-2003': [1, 278],
     'ng-employees-compensation-act-2010': [1, 74],
-    'ng-constitution-1999': [33, 46],
+    'ng-constitution-1999': [1, 320],
     'ng-la-tenancy-law-2011': [1, 49],
     'ng-labour-act': [1, 92],
     'ng-land-use-act': [1, 52],

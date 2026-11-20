@@ -1,0 +1,1959 @@
+{
+  "meta": {
+    "slug": "ng-constitution-1999",
+    "title": "Constitution of the Federal Republic of Nigeria, 1999",
+    "ref_prefix": "CFRN 1999",
+    "kind": "constitution",
+    "jurisdiction": "ng",
+    "norm_tier": "1",
+    "citation": "Constitution of the Federal Republic of Nigeria 1999, Cap. C23 LFN 2004",
+    "status": "in_force",
+    "effective_date": "1999-05-29",
+    "law_as_at": "",
+    "text_state": "Laws of the Federation 2004 text, Alteration Acts not applied",
+    "coverage": "Chapters I to VIII, sections 1 to 320; the Schedules are not included",
+    "always_retrievable": "33-46",
+    "source_url": "https://placng.org/lawsofnigeria/laws/C23.pdf",
+    "source_sha256": "3fc548030d7c3a272654085906251cf0885d44a12c3a1767e008802b9afbce7c",
+    "retrieved": "2026-11-18",
+    "extraction": "ocr of page scans",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "DO HEREBY MAKE, ENACT AND GIVE TO OURSELVES the following Constitution:",
+  "end": "SCHEDULES",
+  "yMin": 0.085,
+  "yMax": 0.9,
+  "marginX": 2,
+  "romanX": 0.07,
+  "headingInline": true,
+  "headingWraps": true,
+  "division": "^(CHAPTER|PART) ?[IVX!1l]+$",
+  "divisionTitle": true,
+  "firstSection": 1,
+  "lastSection": 320,
+  "drop": [
+    "^\\[.*\\.[\\]}]$",
+    "^[A-L]\\. [A-Z]",
+    "^right of attendance$"
+  ],
+  "preFixes": [
+    {
+      "find": "\t• 123. Contingencies Fund",
+      "replace": "\t123. Contingencies Fund",
+      "why": "speck left of the section number read as a bullet (p.60)"
+    },
+    {
+      "find": "\t2.17. Establishment and composition",
+      "replace": "\t217. Establishment and composition",
+      "why": "full stop read inside the section number 217 (p.94)"
+    },
+    {
+      "find": "\t289: Disqualification of certain",
+      "replace": "\t289. Disqualification of certain",
+      "why": "full stop after the section number read as a colon (p.117)"
+    }
+  ],
+  "fixes": [
+    {
+      "find": "reasonably necessary-\n",
+      "replace": "reasonably necessary—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.29)"
+    },
+    {
+      "find": "and accordingly\n(a) no person",
+      "replace": "and accordingly—\n(a) no person",
+      "why": "dash at the line end read as a hyphen or dropped (p.30)"
+    },
+    {
+      "find": "this section, forced or compulsory labour\" does not include-\n",
+      "replace": "this section, \"forced or compulsory labour\" does not include—\n",
+      "why": "opening quote mark dropped, dash read as a hyphen (p.30)"
+    },
+    {
+      "find": "that forms part of\n(i) normal",
+      "replace": "that forms part of—\n(i) normal",
+      "why": "dash at the line end read as a hyphen or dropped (p.30)"
+    },
+    {
+      "find": "a procedure permitted by law\n",
+      "replace": "a procedure permitted by law—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.30)"
+    },
+    {
+      "find": "(a) in the case of a person who has not attained",
+      "replace": "(d) in the case of a person who has not attained",
+      "why": "label (d) read as (a) (p.30)"
+    },
+    {
+      "find": "protection of the community; or for the purpose of preventing",
+      "replace": "protection of the community; or\n(f) for the purpose of preventing",
+      "why": "label (f) dropped (p.31)"
+    },
+    {
+      "find": "within a period of—-\n",
+      "replace": "within a period of—\n",
+      "why": "dash read twice (p.31)"
+    },
+    {
+      "find": "\"a reasonable time\" means-\n",
+      "replace": "\"a reasonable time\" means—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.31)"
+    },
+    {
+      "find": "in this subsection,ithe appropriate authority or person\"",
+      "replace": "in this subsection, \"the appropriate authority or person\"",
+      "why": "opening quote mark read as a letter (p.31)"
+    },
+    {
+      "find": "(7) Nothing in this section shall be construed-\n",
+      "replace": "(7) Nothing in this section shall be construed—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.31)"
+    },
+    {
+      "find": "capital oftence",
+      "replace": "capital offence",
+      "why": "\"of-fence\" broken across lines, misread (p.31)"
+    },
+    {
+      "find": "any person if such law-\n",
+      "replace": "any person if such law—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.32)"
+    },
+    {
+      "find": "tribunal: Provided that-\n",
+      "replace": "tribunal: Provided that—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.32)"
+    },
+    {
+      "find": "the interests of justice; if in any proceedings",
+      "replace": "the interests of justice;\n(b) if in any proceedings",
+      "why": "label (b) dropped (p.32)"
+    },
+    {
+      "find": "offence shall be entitled to-\n",
+      "replace": "offence shall be entitled to—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.33)"
+    },
+    {
+      "find": "(a) examine, in person",
+      "replace": "(d) examine, in person",
+      "why": "label (d) read as (a) (p.33)"
+    },
+    {
+      "find": "called by the prosecu-\n",
+      "replace": "called by the prosecution; and\n",
+      "why": "last line of the paragraph, \"tion; and\", not recognised (p.33)"
+    },
+    {
+      "find": "democratic society-\n(a) for the purpose of preventing the disclosure",
+      "replace": "democratic society—\n(a) for the purpose of preventing the disclosure",
+      "why": "dash at the line end read as a hyphen or dropped (p.34)"
+    },
+    {
+      "find": "assemble frecly",
+      "replace": "assemble freely",
+      "why": "misread letter (p.34)"
+    },
+    {
+      "find": "democratic society-\n(a) imposing restrictions on the residence",
+      "replace": "democratic society—\n(a) imposing restrictions on the residence",
+      "why": "dash at the line end read as a hyphen or dropped (p.35)"
+    },
+    {
+      "find": "to any other country to-\n",
+      "replace": "to any other country to—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.35)"
+    },
+    {
+      "find": "he is such a person-\n",
+      "replace": "he is such a person—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.35)"
+    },
+    {
+      "find": "among other things-\n",
+      "replace": "among other things—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.36)"
+    },
+    {
+      "find": "affecting any general law-\n",
+      "replace": "affecting any general law—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.36)"
+    },
+    {
+      "find": "(Đ providing for the taking",
+      "replace": "(f) providing for the taking",
+      "why": "label (f) misread (p.36)"
+    },
+    {
+      "find": "\n￾ (k) relating to trusts and trustees; relating to limitation of actions; relating to property vested",
+      "replace": "\n(h) relating to trusts and trustees;\n(i) relating to limitation of actions;\n(j) relating to property vested",
+      "why": "labels (h), (i), (j) misread or dropped (p.36)"
+    },
+    {
+      "find": "investigation or enquiry; providing for the carrying out",
+      "replace": "investigation or enquiry;\n(l) providing for the carrying out",
+      "why": "label (l) dropped (p.36)"
+    },
+    {
+      "find": "democratic society-\n(a) in the interest of defence",
+      "replace": "democratic society—\n(a) in the interest of defence",
+      "why": "dash at the line end read as a hyphen or dropped (p.37)"
+    },
+    {
+      "find": "(4) The National Assembly\n",
+      "replace": "(4) The National Assembly—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.37)"
+    },
+    {
+      "find": "(b) shall make provisions-\n",
+      "replace": "(b) shall make provisions—\n",
+      "why": "dash at the line end read as a hyphen or dropped (p.38)"
+    },
+    {
+      "find": "prosecute his claim; and (її) for ensuring",
+      "replace": "prosecute his claim; and\n(ii) for ensuring",
+      "why": "label (ii) misread and merged into the line above (p.38)"
+    },
+    {
+      "find": "\n# PARTI - Federal Republic",
+      "replace": "\n# PART I - Federal Republic",
+      "why": "space dropped in the Part number (p.14)"
+    },
+    {
+      "find": "that is to say-\n(a) any matter in",
+      "replace": "that is to say—\n(a) any matter in",
+      "why": "dash at the line end read as a hyphen or dropped (p.15)"
+    },
+    {
+      "find": "to say-\n(a) any",
+      "replace": "to say—\n(a) any",
+      "why": "dash at the line end read as a hyphen or dropped (p.16)"
+    },
+    {
+      "find": "a State-\n(a) shall",
+      "replace": "a State—\n(a) shall",
+      "why": "dash at the line end read as a hyphen or dropped (p.16)"
+    },
+    {
+      "find": "State; and shall",
+      "replace": "State; and\n(b) shall",
+      "why": "label (b) dropped (p.17)"
+    },
+    {
+      "find": "not to--\n(a) impede",
+      "replace": "not to—\n(a) impede",
+      "why": "dash at the line end read as a hyphen or dropped (p.17)"
+    },
+    {
+      "find": "section (a) the",
+      "replace": "section—\n(a) the",
+      "why": "dash dropped and paragraph (a) run into the line above (p.17)"
+    },
+    {
+      "find": "re-lates, being",
+      "replace": "relates, being",
+      "why": "\"re-lates\" broken across lines, hyphen kept (p.17)"
+    },
+    {
+      "find": "Fedcration and",
+      "replace": "Federation and",
+      "why": "\"Fed-eration\" broken across lines, misread (p.17)"
+    },
+    {
+      "find": "precluding\n(a)",
+      "replace": "precluding—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.17)"
+    },
+    {
+      "find": "relates to-\n(a)",
+      "replace": "relates to—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.18)"
+    },
+    {
+      "find": "a State; the Sharia",
+      "replace": "a State;\n(f) the Sharia",
+      "why": "label (f) dropped (p.18)"
+    },
+    {
+      "find": "State;\n(J) such",
+      "replace": "State;\n(j) such",
+      "why": "label (j) read as a capital (p.18)"
+    },
+    {
+      "find": "this section-\n(a) shall",
+      "replace": "this section—\n(a) shall",
+      "why": "dash at the line end read as a hyphen or dropped (p.18)"
+    },
+    {
+      "find": "that person; shall",
+      "replace": "that person;\n(c) shall",
+      "why": "label (c) dropped (p.18)"
+    },
+    {
+      "find": "Constitution; and shall",
+      "replace": "Constitution; and\n(d) shall",
+      "why": "label (d) dropped (p.18)"
+    },
+    {
+      "find": "authority shall-\n(a)",
+      "replace": "authority shall—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.19)"
+    },
+    {
+      "find": "paid to-the common",
+      "replace": "paid to—\n(i) the common",
+      "why": "dash read as a hyphen and label (i) dropped (p.19)"
+    },
+    {
+      "find": "(i) traditional",
+      "replace": "(ii) traditional",
+      "why": "label (ii) read as (i) (p.19)"
+    },
+    {
+      "find": "of this Constitution-\n(a) the National",
+      "replace": "of this Constitution—\n(a) the National",
+      "why": "dash at the line end read as a hyphen or dropped (p.19)"
+    },
+    {
+      "find": "State) in each of the following, namely-\n(i) the Senate and the House",
+      "replace": "State) in each of the following, namely—\n(i) the Senate and the House",
+      "why": "dash at the line end read as a hyphen or dropped (p.19)"
+    },
+    {
+      "find": "Assembly;\n(0) a",
+      "replace": "Assembly;\n(b) a",
+      "why": "label (b) misread (p.19)"
+    },
+    {
+      "find": "therealter approved",
+      "replace": "thereafter approved",
+      "why": "misread letter (p.19)"
+    },
+    {
+      "find": "State shall only be passed if-\n(a) a request for the",
+      "replace": "State shall only be passed if—\n(a) a request for the",
+      "why": "dash at the line end read as a hyphen or dropped (p.20)"
+    },
+    {
+      "find": "the following, namely-\n(i) the Senate",
+      "replace": "the following, namely—\n(i) the Senate",
+      "why": "dash at the line end read as a hyphen or dropped (p.20)"
+    },
+    {
+      "find": "approved by-\n(i)",
+      "replace": "approved by—\n(i)",
+      "why": "dash at the line end read as a hyphen or dropped (p.20)"
+    },
+    {
+      "find": "government coun cils in",
+      "replace": "government councils in",
+      "why": "word split over a line end (p.20)"
+    },
+    {
+      "find": "passed if-\n(a)",
+      "replace": "passed if—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.20)"
+    },
+    {
+      "find": "following, namely-\n(i)",
+      "replace": "following, namely—\n(i)",
+      "why": "dash at the line end read as a hyphen or dropped (p.20)"
+    },
+    {
+      "find": "of cach House of",
+      "replace": "of each House of",
+      "why": "misread letter (p.21)"
+    },
+    {
+      "find": "part thereot with",
+      "replace": "part thereof with",
+      "why": "misread letter (p.21)"
+    },
+    {
+      "find": "essential supplics and",
+      "replace": "essential supplies and",
+      "why": "misread letter (p.21)"
+    },
+    {
+      "find": "a wrealy.\n(3) A",
+      "replace": "a treaty.\n(3) A",
+      "why": "misread letters (p.22)"
+    },
+    {
+      "find": "declared that-\n(a)",
+      "replace": "declared that—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.22)"
+    },
+    {
+      "find": "State tO-\n(a) provide",
+      "replace": "State to—\n(a) provide",
+      "why": "misread letter and dash (p.23)"
+    },
+    {
+      "find": "this Constitution-\n(a) harness",
+      "replace": "this Constitution—\n(a) harness",
+      "why": "dash at the line end read as a hyphen or dropped (p.23)"
+    },
+    {
+      "find": "economy;\n(a) without",
+      "replace": "economy;\n(d) without",
+      "why": "label (d) read as (a) (p.24)"
+    },
+    {
+      "find": "towards ensuring-\n(a)",
+      "replace": "towards ensuring—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.24)"
+    },
+    {
+      "find": "good;\n(C) that",
+      "replace": "good;\n(c) that",
+      "why": "label (c) read as a capital (p.24)"
+    },
+    {
+      "find": "shall have power-\n(a) to review,",
+      "replace": "shall have power—\n(a) to review,",
+      "why": "dash at the line end read as a hyphen or dropped (p.24)"
+    },
+    {
+      "find": "and\n(0) to administer",
+      "replace": "and\n(b) to administer",
+      "why": "label (b) misread (p.24)"
+    },
+    {
+      "find": "of this section-\n(a) the reference",
+      "replace": "of this section—\n(a) the reference",
+      "why": "dash at the line end read as a hyphen or dropped (p.24)"
+    },
+    {
+      "find": "social order-\n(a)",
+      "replace": "social order—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.24)"
+    },
+    {
+      "find": "(C) governmental",
+      "replace": "(c) governmental",
+      "why": "label (c) read as a capital (p.25)"
+    },
+    {
+      "find": "ensuring that-\n(a)",
+      "replace": "ensuring that—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.25)"
+    },
+    {
+      "find": "abused;\n(a) there",
+      "replace": "abused;\n(d) there",
+      "why": "label (d) read as (a) (p.25)"
+    },
+    {
+      "find": "whatsoever; children,",
+      "replace": "whatsoever;\n(f) children,",
+      "why": "label (f) dropped (p.25)"
+    },
+    {
+      "find": "neglect;\n(&) provision",
+      "replace": "neglect;\n(g) provision",
+      "why": "label (g) misread (p.25)"
+    },
+    {
+      "find": "practicable provide-\n(a)",
+      "replace": "practicable provide—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.25)"
+    },
+    {
+      "find": "tree, compulsory",
+      "replace": "free, compulsory",
+      "why": "misread letter (p.25)"
+    },
+    {
+      "find": "objectives The foreign policy objectives shall be-\n",
+      "replace": "objectives\n\nThe foreign policy objectives shall be—",
+      "why": "first line of the section read into the heading; dash misread (p.25)"
+    },
+    {
+      "find": "State shall-\n(a)",
+      "replace": "State shall—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.26)"
+    },
+    {
+      "find": "citizen to-\n(a)",
+      "replace": "citizen to—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.26)"
+    },
+    {
+      "find": "order; and declare",
+      "replace": "order; and\n(f) declare",
+      "why": "label (f) dropped (p.26)"
+    },
+    {
+      "find": "CHAPTER I - Citizenship",
+      "replace": "CHAPTER III - Citizenship",
+      "why": "Chapter number III misread (p.27)"
+    },
+    {
+      "find": "• provisions of",
+      "replace": "provisions of",
+      "why": "speck read as a bullet (p.27)"
+    },
+    {
+      "find": "• satisfied that-",
+      "replace": "satisfied that—",
+      "why": "speck read as a bullet; dash at the line end read as a hyphen (p.27)"
+    },
+    {
+      "find": "apply to-\n(a) any",
+      "replace": "apply to—\n(a) any",
+      "why": "dash at the line end read as a hyphen or dropped (p.27)"
+    },
+    {
+      "find": "President that-\n(a)",
+      "replace": "President that—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.27)"
+    },
+    {
+      "find": "Nigeria;\n(a) he",
+      "replace": "Nigeria;\n(d) he",
+      "why": "label (d) read as (a) (p.28)"
+    },
+    {
+      "find": "of Nigeria; he has",
+      "replace": "of Nigeria;\n(f) he has",
+      "why": "label (f) dropped (p.28)"
+    },
+    {
+      "find": "application, either-\n(i)",
+      "replace": "application, either—\n(i)",
+      "why": "dash at the line end read as a hyphen or dropped (p.28)"
+    },
+    {
+      "find": "section if-\n(a) the",
+      "replace": "section if—\n(a) the",
+      "why": "dash at the line end read as a hyphen or dropped (p.28)"
+    },
+    {
+      "find": "this section-\n(a) \"full",
+      "replace": "this section—\n(a) \"full",
+      "why": "dash at the line end read as a hyphen or dropped (p.28)"
+    },
+    {
+      "find": "him, that-\n(a)",
+      "replace": "him, that—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.29)"
+    },
+    {
+      "find": "Nigeria; or the",
+      "replace": "Nigeria; or\n(b) the",
+      "why": "label (b) dropped (p.29)"
+    },
+    {
+      "find": "# PARTI - National",
+      "replace": "# PART I - National",
+      "why": "space dropped in the Part number (p.38)"
+    },
+    {
+      "find": "and onc from the",
+      "replace": "and one from the",
+      "why": "misread letter (p.38)"
+    },
+    {
+      "find": "There shall be-\n(a) a President",
+      "replace": "There shall be—\n(a) a President",
+      "why": "dash at the line end read as a hyphen or dropped (p.38)"
+    },
+    {
+      "find": "themselves; and a",
+      "replace": "themselves; and\n(b) a",
+      "why": "label (b) dropped (p.38)"
+    },
+    {
+      "find": "his office-if he",
+      "replace": "his office—\n(a) if he",
+      "why": "dash misread and label (a) dropped (p.38)"
+    },
+    {
+      "find": "National Assembly-\n(a)",
+      "replace": "National Assembly—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.39)"
+    },
+    {
+      "find": "Representatives--",
+      "replace": "Representatives—",
+      "why": "dash at the line end read as a hyphen or dropped (p.39)"
+    },
+    {
+      "find": "other ease.\n(2)",
+      "replace": "other case.\n(2)",
+      "why": "damaged letter: \"case\" prints as \"ease\"; section 96(1) prints \"case\" (p.40)"
+    },
+    {
+      "find": "Representatives shall by its rules provide-\n(a) that a member of",
+      "replace": "Representatives shall by its rules provide—\n(a) that a member of",
+      "why": "dash at the line end read as a hyphen or dropped (p.40)"
+    },
+    {
+      "find": "apply to-\n(a) an",
+      "replace": "apply to—\n(a) an",
+      "why": "dash at the line end read as a hyphen or dropped (p.41)"
+    },
+    {
+      "find": "by cach House and",
+      "replace": "by each House and",
+      "why": "misread letter (p.42)"
+    },
+    {
+      "find": "member of-\n(a)",
+      "replace": "member of—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.43)"
+    },
+    {
+      "find": "section if-\n(a)",
+      "replace": "section if—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.43)"
+    },
+    {
+      "find": "Representatives if-\n(a)",
+      "replace": "Representatives if—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.43)"
+    },
+    {
+      "find": "unsound mind; he",
+      "replace": "unsound mind;\n(c) he",
+      "why": "label (c) dropped (p.43)"
+    },
+    {
+      "find": "a court; within",
+      "replace": "a court;\n(d) within",
+      "why": "label (d) dropped (p.43)"
+    },
+    {
+      "find": "Nigeria;\n(Đ) he",
+      "replace": "Nigeria;\n(f) he",
+      "why": "label (f) misread (p.43)"
+    },
+    {
+      "find": "(i) he has presented a forged certificate to the Independent National Electoral Commission.\n(2) Where in respect of any person who has been-\n(a) adjudged to be a lunatic;\n(b) declared to be of unsound mind;\n(c) sentenced to death or imprisonment; or\n(d) adjudged",
+      "replace": "(i) he has presented a forged certificate to the Independent National Electoral Commission.\n(2) Where in respect of any person who has been—\n(a) adjudged to be a lunatic;\n(b) declared to be of unsound mind;\n(c) sentenced to death or imprisonment; or\n(d) adjudged",
+      "why": "dash at the line end read as a hyphen or dropped (p.44)"
+    },
+    {
+      "find": "Nigeria, subsection (I) of this",
+      "replace": "Nigeria, subsection (1) of this",
+      "why": "\"(1)\" read as \"(I)\" (p.44)"
+    },
+    {
+      "find": "member if\n(a) he",
+      "replace": "member if—\n(a) he",
+      "why": "dash at the line end read as a hyphen or dropped (p.44)"
+    },
+    {
+      "find": "commission or other body established by this Constitution or by any other law; without just cause he is absent from meetings of the House of which",
+      "replace": "commission or other body established by this Constitution or by any other law;\n(f) without just cause he is absent from meetings of the House of which",
+      "why": "label (f) dropped (p.45)"
+    },
+    {
+      "find": "during which the House meets in any one year; being a person whose election to the House was",
+      "replace": "during which the House meets in any one year;\n(g) being a person whose election to the House was",
+      "why": "label (g) dropped (p.45)"
+    },
+    {
+      "find": "Representatives may be recalled as such a member if-\n(a) there is presented to the Chairman of",
+      "replace": "Representatives may be recalled as such a member if—\n(a) there is presented to the Chairman of",
+      "why": "dash at the line end read as a hyphen or dropped (p.45)"
+    },
+    {
+      "find": "one-half of the persons registered to vote in that member's constituency alleging their loss of confidence in that member; and\n(Б) the petition is thereafter, in a referendum conducted by the Independent National Electoral Commission within ninety days of the date",
+      "replace": "one-half of the persons registered to vote in that member's constituency alleging their loss of confidence in that member; and\n(b) the petition is thereafter, in a referendum conducted by the Independent National Electoral Commission within ninety days of the date",
+      "why": "label (b) misread (p.45)"
+    },
+    {
+      "find": "Commission shall-\n(a)",
+      "replace": "Commission shall—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.46)"
+    },
+    {
+      "find": "clections shall",
+      "replace": "elections shall",
+      "why": "misread letter (p.47)"
+    },
+    {
+      "find": "respects--\n(a)",
+      "replace": "respects—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.47)"
+    },
+    {
+      "find": "whether-any person",
+      "replace": "whether—\n(i) any person",
+      "why": "dash read as a hyphen and label (i) dropped (p.47)"
+    },
+    {
+      "find": "Representatives; the",
+      "replace": "Representatives;\n(ii) the",
+      "why": "label (ii) dropped (p.47)"
+    },
+    {
+      "find": "being reve-nues or",
+      "replace": "being revenues or",
+      "why": "word split over a line end (p.47)"
+    },
+    {
+      "find": "that-the amount appropriated by the Appropriation Act for any purpose is insufficient;",
+      "replace": "that—\n(a) the amount appropriated by the Appropriation Act for any purpose is insufficient; or",
+      "why": "dash misread, label (a) and the word \"or\" on its own line dropped (p.48)"
+    },
+    {
+      "find": "Service Committec of",
+      "replace": "Service Committee of",
+      "why": "misread letter (p.49)"
+    },
+    {
+      "find": "by virtuc of subsection",
+      "replace": "by virtue of subsection",
+      "why": "misread letter (p.49)"
+    },
+    {
+      "find": "the Auditor-General shall-\n(a) provide such",
+      "replace": "the Auditor-General shall—\n(a) provide such",
+      "why": "dash at the line end read as a hyphen or dropped (p.50)"
+    },
+    {
+      "find": "such bodies with\n(i) a",
+      "replace": "such bodies with—\n(i) a",
+      "why": "dash at the line end read as a hyphen or dropped (p.50)"
+    },
+    {
+      "find": "investigation into\n(a)",
+      "replace": "investigation into—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.51)"
+    },
+    {
+      "find": "for-executing or",
+      "replace": "for—\n(i) executing or",
+      "why": "dash read as a hyphen and label (i) dropped (p.51)"
+    },
+    {
+      "find": "and (її) disbursing",
+      "replace": "and\n(ii) disbursing",
+      "why": "label (ii) misread and merged into the line above (p.51)"
+    },
+    {
+      "find": "it to-\n(a) make",
+      "replace": "it to—\n(a) make",
+      "why": "dash at the line end read as a hyphen or dropped (p.51)"
+    },
+    {
+      "find": "power to\n(a) procure",
+      "replace": "power to—\n(a) procure",
+      "why": "dash at the line end read as a hyphen or dropped (p.51)"
+    },
+    {
+      "find": "oath;\n(с) summon",
+      "replace": "oath;\n(c) summon",
+      "why": "label (c) misread (p.51)"
+    },
+    {
+      "find": "his office-\n(a)",
+      "replace": "his office—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.52)"
+    },
+    {
+      "find": "rules provide-\n(a)",
+      "replace": "rules provide—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.53)"
+    },
+    {
+      "find": "matter;\n(C) the",
+      "replace": "matter;\n(c) the",
+      "why": "label (c) misread (p.53)"
+    },
+    {
+      "find": "and\n(a) for such",
+      "replace": "and\n(d) for such",
+      "why": "label (d) read as (a) (p.54)"
+    },
+    {
+      "find": "the Goveror of",
+      "replace": "the Governor of",
+      "why": "misread letters (p.55)"
+    },
+    {
+      "find": "Assembly if-\n(a) he",
+      "replace": "Assembly if—\n(a) he",
+      "why": "dash at the line end read as a hyphen or dropped (p.55)"
+    },
+    {
+      "find": "Assembly if-\n(a)",
+      "replace": "Assembly if—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.55)"
+    },
+    {
+      "find": "tribunal;\n(a) within",
+      "replace": "tribunal;\n(d) within",
+      "why": "label (d) read as (a) (p.56)"
+    },
+    {
+      "find": "dis-honesty or",
+      "replace": "dishonesty or",
+      "why": "\"dis-honesty\" broken across lines, hyphen kept (p.56)"
+    },
+    {
+      "find": "of Nigeria; he",
+      "replace": "of Nigeria;\n(f) he",
+      "why": "label (f) dropped (p.56)"
+    },
+    {
+      "find": "and State Government which indictment has been accepted by the Federal or State Government, respectively; or he has presented a forged certificate to the Independent National Electoral Commission.\n(2) Where in",
+      "replace": "and State Government which indictment has been accepted by the Federal or State Government, respectively; or\n(i) he has presented a forged certificate to the Independent National Electoral Commission.\n(2) Where in",
+      "why": "label (i) dropped (p.56)"
+    },
+    {
+      "find": "(i) he has presented a forged certificate to the Independent National Electoral Commission.\n(2) Where in respect of any person who has been-\n(a) adjudged to be a lunatic;\n(b) declared to be of unsound mind;\n(c) sentenced to death or imprisonment; or\n(d) adjudged",
+      "replace": "(i) he has presented a forged certificate to the Independent National Electoral Commission.\n(2) Where in respect of any person who has been—\n(a) adjudged to be a lunatic;\n(b) declared to be of unsound mind;\n(c) sentenced to death or imprisonment; or\n(d) adjudged",
+      "why": "dash at the line end read as a hyphen or dropped (p.56)"
+    },
+    {
+      "find": "a Housc of Assembly",
+      "replace": "a House of Assembly",
+      "why": "misread letter (p.56)"
+    },
+    {
+      "find": "(с) he ceases to be a citizen of Nigeria; (а)",
+      "replace": "(c) he ceases to be a citizen of Nigeria;\n(d)",
+      "why": "labels (c) and (d) misread, (d) merged into the line above (p.57)"
+    },
+    {
+      "find": "other law; without",
+      "replace": "other law;\n(f) without",
+      "why": "label (f) dropped (p.57)"
+    },
+    {
+      "find": "one year; being",
+      "replace": "one year;\n(g) being",
+      "why": "label (g) dropped (p.57)"
+    },
+    {
+      "find": "member if-\n(a)",
+      "replace": "member if—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.57)"
+    },
+    {
+      "find": "and\n(Б) the petition",
+      "replace": "and\n(b) the petition",
+      "why": "label (b) misread (p.57)"
+    },
+    {
+      "find": "the determination of any question as to whether-\n(i) any person has been validly elected as",
+      "replace": "the determination of any question as to whether—\n(i) any person has been validly elected as",
+      "why": "dash at the line end read as a hyphen or dropped (p.59)"
+    },
+    {
+      "find": "found that-\n(a)",
+      "replace": "found that—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.60)"
+    },
+    {
+      "find": "(1) ...A House",
+      "replace": "(1) A House",
+      "why": "specks read as full stops (p.60)"
+    },
+    {
+      "find": "Auditor-General shall-\n(a)",
+      "replace": "Auditor-General shall—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.61)"
+    },
+    {
+      "find": "provide-such-bodies",
+      "replace": "provide such bodies",
+      "why": "scan line through the words read as hyphens (p.61)"
+    },
+    {
+      "find": "bodies with\n(i)",
+      "replace": "bodies with—\n(i)",
+      "why": "dash at the line end read as a hyphen or dropped (p.61)"
+    },
+    {
+      "find": "the tunctions of his",
+      "replace": "the functions of his",
+      "why": "misread letter (p.62)"
+    },
+    {
+      "find": "investigation into-\n(a)",
+      "replace": "investigation into—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.62)"
+    },
+    {
+      "find": "responsibility for-\n(i)",
+      "replace": "responsibility for—\n(i)",
+      "why": "dash at the line end read as a hyphen or dropped (p.62)"
+    },
+    {
+      "find": "(it) disbursing",
+      "replace": "(ii) disbursing",
+      "why": "label (ii) misread (p.62)"
+    },
+    {
+      "find": "House to--\n(a)",
+      "replace": "House to—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.62)"
+    },
+    {
+      "find": "provisions thereot, a",
+      "replace": "provisions thereof, a",
+      "why": "misread letter (p.63)"
+    },
+    {
+      "find": "to-procure all",
+      "replace": "to—\n(a) procure all",
+      "why": "dash read as a hyphen and label (a) dropped (p.63)"
+    },
+    {
+      "find": "exceptions; and issue",
+      "replace": "exceptions; and\n(d) issue",
+      "why": "label (d) dropped (p.63)"
+    },
+    {
+      "find": "\n# PARTI - Federal executive",
+      "replace": "\n# PART I - Federal executive",
+      "why": "space dropped in the Part number (p.63)"
+    },
+    {
+      "find": "be qualitied for",
+      "replace": "be qualified for",
+      "why": "misread letter (p.63)"
+    },
+    {
+      "find": "President it-\n(a)",
+      "replace": "President if—\n(a)",
+      "why": "misread letter and dash (p.63)"
+    },
+    {
+      "find": "and\n(a) he has",
+      "replace": "and\n(d) he has",
+      "why": "label (d) read as (a) (p.63)"
+    },
+    {
+      "find": "election--\n(a)",
+      "replace": "election—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.64)"
+    },
+    {
+      "find": "candidate tails to",
+      "replace": "candidate fails to",
+      "why": "misread letter (p.64)"
+    },
+    {
+      "find": "two candidates for the election-\n(a) he has the majority",
+      "replace": "two candidates for the election—\n(a) he has the majority",
+      "why": "dash at the line end read as a hyphen or dropped (p.64)"
+    },
+    {
+      "find": "an clection to",
+      "replace": "an election to",
+      "why": "misread letter (p.64)"
+    },
+    {
+      "find": "candidates for the election-\n(a) he has",
+      "replace": "candidates for the election—\n(a) he has",
+      "why": "dash at the line end read as a hyphen or dropped (p.64)"
+    },
+    {
+      "find": "candidate shall be-\n(a) the",
+      "replace": "candidate shall be—\n(a) the",
+      "why": "dash at the line end read as a hyphen or dropped (p.64)"
+    },
+    {
+      "find": "President if-\n(a) he",
+      "replace": "President if—\n(a) he",
+      "why": "dash at the line end read as a hyphen or dropped (p.65)"
+    },
+    {
+      "find": "President until-\n(a)",
+      "replace": "President until—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.65)"
+    },
+    {
+      "find": "date, when-\n(a)",
+      "replace": "date, when—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.65)"
+    },
+    {
+      "find": "President if-\n(a)",
+      "replace": "President if—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.66)"
+    },
+    {
+      "find": "mind; or he is",
+      "replace": "mind; or\n(d) he is",
+      "why": "label (d) dropped (p.66)"
+    },
+    {
+      "find": "Conduct; or\n() he is",
+      "replace": "Conduct; or\n(f) he is",
+      "why": "label (f) misread (p.66)"
+    },
+    {
+      "find": "before the date of the election; or\n(h) he is a member of any secret society; or he has been indicted for embezzlement or fraud by a Judicial Commission of Inquiry or an",
+      "replace": "before the date of the election; or\n(h) he is a member of any secret society; or\n(i) he has been indicted for embezzlement or fraud by a Judicial Commission of Inquiry or an",
+      "why": "label (i) dropped (p.66)"
+    },
+    {
+      "find": "respectively; or he",
+      "replace": "respectively; or\n(j) he",
+      "why": "label (j) dropped (p.66)"
+    },
+    {
+      "find": "Independent National Electoral Commission.\n(2) Where in respect of any person who has been-\n(a) adjudged to be a lunatic;\n(b) declared to be of unsound mind;\n(C)",
+      "replace": "Independent National Electoral Commission.\n(2) Where in respect of any person who has been—\n(a) adjudged to be a lunatic;\n(b) declared to be of unsound mind;\n(C)",
+      "why": "dash at the line end read as a hyphen or dropped (p.67)"
+    },
+    {
+      "find": "(C) sentenced to death or imprisonment; or\n(a)",
+      "replace": "(c) sentenced to death or imprisonment; or\n(d)",
+      "why": "labels (c) and (d) misread (p.67)"
+    },
+    {
+      "find": "as respects-\n(a)",
+      "replace": "as respects—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.67)"
+    },
+    {
+      "find": "Appeal for the determination of any question as to whether-\n(i) any person has been validly elected to the",
+      "replace": "Appeal for the determination of any question as to whether—\n(i) any person has been validly elected to the",
+      "why": "dash at the line end read as a hyphen or dropped (p.67)"
+    },
+    {
+      "find": "Vice-President;",
+      "replace": "Vice-President;\n(ii)",
+      "why": "label (ii) dropped (p.67)"
+    },
+    {
+      "find": "made; and powers,",
+      "replace": "made; and\n(c) powers,",
+      "why": "label (c) dropped (p.67)"
+    },
+    {
+      "find": "be decmed to be",
+      "replace": "be deemed to be",
+      "why": "misread letter (p.67)"
+    },
+    {
+      "find": "National Assembly\n(a)",
+      "replace": "National Assembly—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.68)"
+    },
+    {
+      "find": "practitioners of his own choice.\n(7) A panel appointed under this section shall-\n(a) have such powers and exercise its functions in accordance with such",
+      "replace": "practitioners of his own choice.\n(7) A panel appointed under this section shall—\n(a) have such powers and exercise its functions in accordance with such",
+      "why": "dash at the line end read as a hyphen or dropped (p.68)"
+    },
+    {
+      "find": "thereto shall be entertained or questioned in any court.\n(11) In this section-\n\"gross misconduct\" means a grave violation or breach of the provisions of",
+      "replace": "thereto shall be entertained or questioned in any court.\n(11) In this section—\n\"gross misconduct\" means a grave violation or breach of the provisions of",
+      "why": "dash at the line end read as a hyphen or dropped (p.69)"
+    },
+    {
+      "find": "office, if\n(a)",
+      "replace": "office, if—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.69)"
+    },
+    {
+      "find": "Senate, and shall comprise five medical practitioners in Nigeria-\n(a) one of whom shall be the personal",
+      "replace": "Senate, and shall comprise five medical practitioners in Nigeria—\n(a) one of whom shall be the personal",
+      "why": "dash at the line end read as a hyphen or dropped (p.69)"
+    },
+    {
+      "find": "foregoing provi-\n(5)",
+      "replace": "foregoing provisions.\n(5)",
+      "why": "last line of the paragraph (\"sions.\") dropped (p.69)"
+    },
+    {
+      "find": "becomes vacant-\n(a)",
+      "replace": "becomes vacant—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.70)"
+    },
+    {
+      "find": "Federation for the purposes of-\n(a) determining the general",
+      "replace": "Federation for the purposes of—\n(a) determining the general",
+      "why": "dash at the line end read as a hyphen or dropped (p.71)"
+    },
+    {
+      "find": "Federation; co-ordinating",
+      "replace": "Federation;\n(b) co-ordinating",
+      "why": "label (b) dropped (p.71)"
+    },
+    {
+      "find": "responsibilities; and advising",
+      "replace": "responsibilities; and\n(c) advising",
+      "why": "label (c) dropped (p.71)"
+    },
+    {
+      "find": "porformance of",
+      "replace": "performance of",
+      "why": "misread letter (p.71)"
+    },
+    {
+      "find": "bodies, namely-\n(a) Code",
+      "replace": "bodies, namely—\n(a) Code",
+      "why": "dash at the line end read as a hyphen or dropped (p.72)"
+    },
+    {
+      "find": "Commission; Independent",
+      "replace": "Commission;\n(f) Independent",
+      "why": "label (f) dropped (p.72)"
+    },
+    {
+      "find": "Council; National",
+      "replace": "Council;\n(j) National",
+      "why": "label (j) dropped (p.72)"
+    },
+    {
+      "find": "Council; Nigeria",
+      "replace": "Council;\n(l) Nigeria",
+      "why": "label (l) dropped (p.72)"
+    },
+    {
+      "find": "thereof-in the",
+      "replace": "thereof—\n(a) in the",
+      "why": "dash misread and label (a) dropped (p.73)"
+    },
+    {
+      "find": "aforesaid if-\n(a)",
+      "replace": "aforesaid if—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.73)"
+    },
+    {
+      "find": "Representatives; within",
+      "replace": "Representatives;\n(b) within",
+      "why": "label (b) dropped (p.73)"
+    },
+    {
+      "find": "or person-\n(a)",
+      "replace": "or person—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.74)"
+    },
+    {
+      "find": "be donc in the",
+      "replace": "be done in the",
+      "why": "misread letter (p.74)"
+    },
+    {
+      "find": "requires-- any",
+      "replace": "requires—\n(a) any",
+      "why": "dash misread and label (a) dropped (p.75)"
+    },
+    {
+      "find": "\"The Federation",
+      "replace": "The Federation",
+      "why": "speck read as a quotation mark (p.75)"
+    },
+    {
+      "find": "and includes-\n(a)",
+      "replace": "and includes—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.76)"
+    },
+    {
+      "find": "according ywhere",
+      "replace": "accordingly—\n(a) where",
+      "why": "word split, dash misread and label (a) dropped (p.76)"
+    },
+    {
+      "find": "are, namely\n(a)",
+      "replace": "are, namely—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.77)"
+    },
+    {
+      "find": "not be taxed\n\n##",
+      "replace": "not be taxed.\n\n##",
+      "why": "full stop dropped (p.78)"
+    },
+    {
+      "find": "Federation shall have power-\n(a) to institute",
+      "replace": "Federation shall have power—\n(a) to institute",
+      "why": "dash at the line end read as a hyphen or dropped (p.78)"
+    },
+    {
+      "find": "President may-\n(a)",
+      "replace": "President may—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.79)"
+    },
+    {
+      "find": "a State if-\n(a) he is",
+      "replace": "a State if—\n(a) he is",
+      "why": "dash at the line end read as a hyphen or dropped (p.79)"
+    },
+    {
+      "find": "the election-\n(a)",
+      "replace": "the election—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.80)"
+    },
+    {
+      "find": "candidates-\n(a)",
+      "replace": "candidates—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.80)"
+    },
+    {
+      "find": "shall be-\n(a) the",
+      "replace": "shall be—\n(a) the",
+      "why": "dash at the line end read as a hyphen or dropped (p.80)"
+    },
+    {
+      "find": "State if-\n(a) he",
+      "replace": "State if—\n(a) he",
+      "why": "dash at the line end read as a hyphen or dropped (p.81)"
+    },
+    {
+      "find": "State until-\n(a)",
+      "replace": "State until—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.81)"
+    },
+    {
+      "find": "or\n(a) he otherwise",
+      "replace": "or\n(d) he otherwise",
+      "why": "label (d) read as (a) (p.81)"
+    },
+    {
+      "find": "date when-\n(a)",
+      "replace": "date when—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.81)"
+    },
+    {
+      "find": "State if-\n(a) subject",
+      "replace": "State if—\n(a) subject",
+      "why": "dash at the line end read as a hyphen or dropped (p.82)"
+    },
+    {
+      "find": "Conduct; or\n(D he is",
+      "replace": "Conduct; or\n(f) he is",
+      "why": "label (f) misread (p.82)"
+    },
+    {
+      "find": "has been-\n(a) adjudged",
+      "replace": "has been—\n(a) adjudged",
+      "why": "dash at the line end read as a hyphen or dropped (p.82)"
+    },
+    {
+      "find": "respect of\n(a)",
+      "replace": "respect of—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.83)"
+    },
+    {
+      "find": "of any question as to whether-\n(i) any person has been",
+      "replace": "of any question as to whether—\n(i) any person has been",
+      "why": "dash at the line end read as a hyphen or dropped (p.83)"
+    },
+    {
+      "find": "(0) circumstances",
+      "replace": "(b) circumstances",
+      "why": "label (b) misread (p.83)"
+    },
+    {
+      "find": "clection tribunal",
+      "replace": "election tribunal",
+      "why": "misread letter (p.83)"
+    },
+    {
+      "find": "for cach State",
+      "replace": "for each State",
+      "why": "misread letter (p.83)"
+    },
+    {
+      "find": "be decmed to have",
+      "replace": "be deemed to have",
+      "why": "misread letter (p.83)"
+    },
+    {
+      "find": "of Assembly\n(a)",
+      "replace": "of Assembly—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.84)"
+    },
+    {
+      "find": "section shall-\n(a)",
+      "replace": "section shall—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.84)"
+    },
+    {
+      "find": "such procedings or",
+      "replace": "such proceedings or",
+      "why": "misread letter (p.85)"
+    },
+    {
+      "find": "section-\n\"gross",
+      "replace": "section—\n\"gross",
+      "why": "dash at the line end read as a hyphen or dropped (p.85)"
+    },
+    {
+      "find": "office if-\n(a)",
+      "replace": "office if—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.85)"
+    },
+    {
+      "find": "in Nigeria-\n(a)",
+      "replace": "in Nigeria—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.85)"
+    },
+    {
+      "find": "vacant-by reason",
+      "replace": "vacant—\n(a) by reason",
+      "why": "dash misread and label (a) dropped (p.86)"
+    },
+    {
+      "find": "is contirmed by",
+      "replace": "is confirmed by",
+      "why": "misread letter (p.86)"
+    },
+    {
+      "find": "purposes of-\n(a)",
+      "replace": "purposes of—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.87)"
+    },
+    {
+      "find": "bodies, namely-\n(a)",
+      "replace": "bodies, namely—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.88)"
+    },
+    {
+      "find": "member thereof\n(a)",
+      "replace": "member thereof—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.88)"
+    },
+    {
+      "find": "(b) . in the case",
+      "replace": "(b) in the case",
+      "why": "speck read as a full stop (p.88)"
+    },
+    {
+      "find": "impose dutics on",
+      "replace": "impose duties on",
+      "why": "misread letter (p.89)"
+    },
+    {
+      "find": "lunctions.\n(2)",
+      "replace": "functions.\n(2)",
+      "why": "misread letter (p.89)"
+    },
+    {
+      "find": "otherwise requires-\n(a)",
+      "replace": "otherwise requires—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.90)"
+    },
+    {
+      "find": "are, namely--\n(a)",
+      "replace": "are, namely—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.90)"
+    },
+    {
+      "find": "and\n(a) any office",
+      "replace": "and\n(d) any office",
+      "why": "label (d) read as (a) (p.90)"
+    },
+    {
+      "find": "Secretarics or",
+      "replace": "Secretaries or",
+      "why": "misread letter (p.90)"
+    },
+    {
+      "find": "of ConducL.\n\n##",
+      "replace": "of Conduct.\n\n##",
+      "why": "misread letter (p.91)"
+    },
+    {
+      "find": "have power-\n(a)",
+      "replace": "have power—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.91)"
+    },
+    {
+      "find": "section, the Attorney-Gencral of a",
+      "replace": "section, the Attorney-General of a",
+      "why": "misread letter (p.91)"
+    },
+    {
+      "find": "Governor may-\n(a)",
+      "replace": "Governor may—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.91)"
+    },
+    {
+      "find": "the ground-\n(a)",
+      "replace": "the ground—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.92)"
+    },
+    {
+      "find": "this Constitution-\n(a) the",
+      "replace": "this Constitution—\n(a) the",
+      "why": "dash at the line end read as a hyphen or dropped (p.92)"
+    },
+    {
+      "find": "shall be-\n(a) an",
+      "replace": "shall be—\n(a) an",
+      "why": "dash at the line end read as a hyphen or dropped (p.93)"
+    },
+    {
+      "find": "that behalt by",
+      "replace": "that behalf by",
+      "why": "misread letter (p.93)"
+    },
+    {
+      "find": "purpose of-\n(a)",
+      "replace": "purpose of—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.94)"
+    },
+    {
+      "find": "(Б) maintaining",
+      "replace": "(b) maintaining",
+      "why": "label (b) misread (p.94)"
+    },
+    {
+      "find": "(a) performing",
+      "replace": "(d) performing",
+      "why": "label (d) read as (a) (p.94)"
+    },
+    {
+      "find": "regulation of-\n(a)",
+      "replace": "regulation of—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.94)"
+    },
+    {
+      "find": "Assembly shall-\n(a)",
+      "replace": "Assembly shall—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.94)"
+    },
+    {
+      "find": "and\n(Б) with respect",
+      "replace": "and\n(b) with respect",
+      "why": "label (b) misread (p.94)"
+    },
+    {
+      "find": "Commission;\n(0) the",
+      "replace": "Commission;\n(b) the",
+      "why": "label (b) misread (p.95)"
+    },
+    {
+      "find": "party shall-\n(a) provide",
+      "replace": "party shall—\n(a) provide",
+      "why": "dash at the line end read as a hyphen or dropped (p.95)"
+    },
+    {
+      "find": "of this section-\n(a) the election",
+      "replace": "of this section—\n(a) the election",
+      "why": "dash at the line end read as a hyphen or dropped (p.96)"
+    },
+    {
+      "find": "party shall-\n(a)",
+      "replace": "party shall—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.96)"
+    },
+    {
+      "find": "shall kcep and,",
+      "replace": "shall keep and,",
+      "why": "misread letter (p.96)"
+    },
+    {
+      "find": "agent shall-\n(a)",
+      "replace": "agent shall—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.97)"
+    },
+    {
+      "find": "law provide-\n(a)",
+      "replace": "law provide—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.97)"
+    },
+    {
+      "find": "etfectively to",
+      "replace": "effectively to",
+      "why": "misread letter (p.97)"
+    },
+    {
+      "find": "requires-\n\"association\"",
+      "replace": "requires—\n\"association\"",
+      "why": "dash at the line end read as a hyphen or dropped (p.97)"
+    },
+    {
+      "find": "\n# PARTI - Federal courts",
+      "replace": "\n# PART I - Federal courts",
+      "why": "space dropped in the Part number (p.98)"
+    },
+    {
+      "find": "consist of\n(a) the",
+      "replace": "consist of—\n(a) the",
+      "why": "dash at the line end read as a hyphen or dropped (p.98)"
+    },
+    {
+      "find": "following cases-\n(a) where",
+      "replace": "following cases—\n(a) where",
+      "why": "dash at the line end read as a hyphen or dropped (p.99)"
+    },
+    {
+      "find": "Constitution; decisions",
+      "replace": "Constitution;\n(c) decisions",
+      "why": "label (c) dropped (p.99)"
+    },
+    {
+      "find": "person; decisions",
+      "replace": "person;\n(d) decisions",
+      "why": "label (d) dropped (p.99)"
+    },
+    {
+      "find": "any question-\n(i)",
+      "replace": "any question—\n(i)",
+      "why": "dash at the line end read as a hyphen or dropped (p.99)"
+    },
+    {
+      "find": "Appeal shall consist of\n(a) a President",
+      "replace": "Appeal shall consist of—\n(a) a President",
+      "why": "dash at the line end read as a hyphen or dropped (p.100)"
+    },
+    {
+      "find": "question as to whether-\n(a) any person",
+      "replace": "question as to whether—\n(a) any person",
+      "why": "dash at the line end read as a hyphen or dropped (p.101)"
+    },
+    {
+      "find": "following cases-\n(a)",
+      "replace": "following cases—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.101)"
+    },
+    {
+      "find": "Constitution;\n(a) decisions",
+      "replace": "Constitution;\n(d) decisions",
+      "why": "label (d) read as (a) (p.101)"
+    },
+    {
+      "find": "death; decisions made or given by the Federal High Court or a High Court-where the liberty of a person or the custody of an infant is concerned; (ı1)",
+      "replace": "death;\n(f) decisions made or given by the Federal High Court or a High Court—\n(i) where the liberty of a person or the custody of an infant is concerned;\n(ii)",
+      "why": "dash misread, labels (f) and (i) dropped, label (ii) misread (p.102)"
+    },
+    {
+      "find": "of appeal-\n(a)",
+      "replace": "of appeal—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.102)"
+    },
+    {
+      "find": "decree nist; and",
+      "replace": "decree nisi; and",
+      "why": "misread letter (p.102)"
+    },
+    {
+      "find": "shall be-\n(a) exercisable",
+      "replace": "shall be—\n(a) exercisable",
+      "why": "dash at the line end read as a hyphen or dropped (p.102)"
+    },
+    {
+      "find": "Attorney-Gencral",
+      "replace": "Attorney-General",
+      "why": "misread letter (p.102)"
+    },
+    {
+      "find": "shall be\n(a) exercisable",
+      "replace": "shall be—\n(a) exercisable",
+      "why": "dash at the line end read as a hyphen or dropped (p.103)"
+    },
+    {
+      "find": "be-exercisable",
+      "replace": "be—\n(a) exercisable",
+      "why": "dash misread and label (a) dropped (p.103)"
+    },
+    {
+      "find": "to whether-\n(i)",
+      "replace": "to whether—\n(i)",
+      "why": "dash at the line end read as a hyphen or dropped (p.103)"
+    },
+    {
+      "find": "appeals from-\n(a)",
+      "replace": "appeals from—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.104)"
+    },
+    {
+      "find": "Court shall consist of-\n(a) a Chief",
+      "replace": "Court shall consist of—\n(a) a Chief",
+      "why": "dash at the line end read as a hyphen or dropped (p.104)"
+    },
+    {
+      "find": "and matters-\n(a)",
+      "replace": "and matters—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.105)"
+    },
+    {
+      "find": "taxation; connected",
+      "replace": "taxation;\n(c) connected",
+      "why": "label (c) dropped (p.105)"
+    },
+    {
+      "find": "forcign exchange,",
+      "replace": "foreign exchange,",
+      "why": "misread letter (p.105)"
+    },
+    {
+      "find": "Act;\n(V) any Federal",
+      "replace": "Act;\n(f) any Federal",
+      "why": "label (f) misread (p.105)"
+    },
+    {
+      "find": "representation;",
+      "replace": "representation;\n(i)",
+      "why": "label (i) dropped (p.106)"
+    },
+    {
+      "find": "visas; bankruptcy",
+      "replace": "visas;\n(j) bankruptcy",
+      "why": "label (j) dropped (p.106)"
+    },
+    {
+      "find": "aircraft; arms,",
+      "replace": "aircraft;\n(l) arms,",
+      "why": "label (l) dropped (p.106)"
+    },
+    {
+      "find": "natural (gas) ;\n(0)",
+      "replace": "natural gas);\n(0)",
+      "why": "bracket misplaced (p.106)"
+    },
+    {
+      "find": "(0) weights and measures; (₽)",
+      "replace": "(o) weights and measures;\n(p)",
+      "why": "labels (o) and (p) misread (p.106)"
+    },
+    {
+      "find": "agencies;\n(g) subject",
+      "replace": "agencies;\n(q) subject",
+      "why": "label (q) read as (g) (p.106)"
+    },
+    {
+      "find": "agencies; (ґ) any",
+      "replace": "agencies;\n(r) any",
+      "why": "label (r) misread (p.106)"
+    },
+    {
+      "find": "agencies; and (S) such",
+      "replace": "agencies; and\n(s) such",
+      "why": "label (s) misread (p.106)"
+    },
+    {
+      "find": "National Assembly: Provided that nothing",
+      "replace": "National Assembly:\nProvided that nothing",
+      "why": "proviso printed as its own paragraph (p.106)"
+    },
+    {
+      "find": "shall consist of-\n(a) a Chief",
+      "replace": "shall consist of—\n(a) a Chief",
+      "why": "dash at the line end read as a hyphen or dropped (p.107)"
+    },
+    {
+      "find": "proccedings involving",
+      "replace": "proceedings involving",
+      "why": "misread letter (p.107)"
+    },
+    {
+      "find": "Abuja shall consist of\n(a) a Grand",
+      "replace": "Abuja shall consist of—\n(a) a Grand",
+      "why": "dash at the line end read as a hyphen or dropped (p.108)"
+    },
+    {
+      "find": "Abuja unless-\n(a)",
+      "replace": "Abuja unless—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.108)"
+    },
+    {
+      "find": "to decide-\n(a)",
+      "replace": "to decide—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.109)"
+    },
+    {
+      "find": "an infant; where",
+      "replace": "an infant;\n(b) where",
+      "why": "label (b) dropped (p.109)"
+    },
+    {
+      "find": "of an\n(e) any question",
+      "replace": "of an infant;\n(c) any question",
+      "why": "last word of the line dropped and label (c) read as (e) (p.109)"
+    },
+    {
+      "find": "Mushim or the maintenance or the guardianship of a Mus-lim",
+      "replace": "Muslim or the maintenance or the guardianship of a Muslim",
+      "why": "misread letter; word split over a line end (p.109)"
+    },
+    {
+      "find": "consist of-\n(a)",
+      "replace": "consist of—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.110)"
+    },
+    {
+      "find": "Abuja, unless-\n(a)",
+      "replace": "Abuja, unless—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.110)"
+    },
+    {
+      "find": "shall consist of\n(a) a Grand",
+      "replace": "shall consist of—\n(a) a Grand",
+      "why": "dash at the line end read as a hyphen or dropped (p.112)"
+    },
+    {
+      "find": "State unless-\n(a)",
+      "replace": "State unless—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.112)"
+    },
+    {
+      "find": "to decide. any",
+      "replace": "to decide—\n(a) any",
+      "why": "dash read as a full stop and label (a) dropped (p.113)"
+    },
+    {
+      "find": "consist of\n(a)",
+      "replace": "consist of—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.114)"
+    },
+    {
+      "find": "State unless-he is",
+      "replace": "State unless—\n(a) he is",
+      "why": "dash misread and label (a) dropped (p.114)"
+    },
+    {
+      "find": "the tunctions of",
+      "replace": "the functions of",
+      "why": "misread letter (p.114)"
+    },
+    {
+      "find": "PART !!I - Election",
+      "replace": "PART III - Election",
+      "why": "Part number III misread (p.115)"
+    },
+    {
+      "find": "to whether-\n(a)",
+      "replace": "to whether—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.115)"
+    },
+    {
+      "find": "Constitution-\n(a)",
+      "replace": "Constitution—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.116)"
+    },
+    {
+      "find": "such causes; where",
+      "replace": "such causes;\n(b) where",
+      "why": "label (b) dropped (p.116)"
+    },
+    {
+      "find": "requires-\n\"cause\"",
+      "replace": "requires—\n\"cause\"",
+      "why": "dash at the line end read as a hyphen or dropped (p.116)"
+    },
+    {
+      "find": "this section-\n(a) a",
+      "replace": "this section—\n(a) a",
+      "why": "dash at the line end read as a hyphen or dropped (p.117)"
+    },
+    {
+      "find": "pension for lite at a",
+      "replace": "pension for life at a",
+      "why": "misread letter (p.118)"
+    },
+    {
+      "find": "be entitled; for",
+      "replace": "be entitled;\n(b) for",
+      "why": "label (b) dropped (p.118)"
+    },
+    {
+      "find": "sixtytive years",
+      "replace": "sixty-five years",
+      "why": "hyphen at the line end dropped and letter misread (p.118)"
+    },
+    {
+      "find": "circumstances-",
+      "replace": "circumstances—",
+      "why": "dash at the line end read as a hyphen or dropped (p.118)"
+    },
+    {
+      "find": "delivery thereot.\n(2)",
+      "replace": "delivery thereof.\n(2)",
+      "why": "misread letter (p.119)"
+    },
+    {
+      "find": "excrcising jurisdiction",
+      "replace": "exercising jurisdiction",
+      "why": "misread letter (p.119)"
+    },
+    {
+      "find": "subsection (I) of",
+      "replace": "subsection (1) of",
+      "why": "figure 1 read as a letter (p.119)"
+    },
+    {
+      "find": "Court shall-\n(a)",
+      "replace": "Court shall—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.120)"
+    },
+    {
+      "find": "# PARTI - Federal",
+      "replace": "# PART I - Federal",
+      "why": "space dropped in the Part number (p.120)"
+    },
+    {
+      "find": "accordingly\n(a)",
+      "replace": "accordingly—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.121)"
+    },
+    {
+      "find": "be construcd\n(a)",
+      "replace": "be construed as if—\n(a)",
+      "why": "misread letter; last line of the paragraph (\"as if—\") dropped (p.121)"
+    },
+    {
+      "find": "only when-\n(a)",
+      "replace": "only when—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.122)"
+    },
+    {
+      "find": "such danger; there",
+      "replace": "such danger;\n(e) there",
+      "why": "label (e) dropped (p.122)"
+    },
+    {
+      "find": "Federation; there",
+      "replace": "Federation;\n(f) there",
+      "why": "label (f) dropped (p.122)"
+    },
+    {
+      "find": "have effect--\n(a)",
+      "replace": "have effect—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.123)"
+    },
+    {
+      "find": "manner; or\n(a) at any",
+      "replace": "manner; or\n(d) at any",
+      "why": "label (d) read as (a) (p.123)"
+    },
+    {
+      "find": "this section-\n(a) no",
+      "replace": "this section—\n(a) no",
+      "why": "dash at the line end read as a hyphen or dropped (p.124)"
+    },
+    {
+      "find": "proccedings in",
+      "replace": "proceedings in",
+      "why": "misread letter (p.125)"
+    },
+    {
+      "find": "this Constitu-\n(5)",
+      "replace": "this Constitution.\n(5)",
+      "why": "last line of the subsection dropped (p.125)"
+    },
+    {
+      "find": "subsections (2),\n(3) and",
+      "replace": "subsections (2), (3) and",
+      "why": "line starting \"(3) and (4)\" read as a new subsection (p.125)"
+    },
+    {
+      "find": "modificatons as",
+      "replace": "modifications as",
+      "why": "misread at a line end (p.125)"
+    },
+    {
+      "find": "to bean Act of",
+      "replace": "to be—\n(a) an Act of",
+      "why": "dash and label (a) dropped (p.126)"
+    },
+    {
+      "find": "to say\n(a) any",
+      "replace": "to say—\n(a) any",
+      "why": "dash at the line end read as a hyphen or dropped (p.126)"
+    },
+    {
+      "find": "respectively-\n(a)",
+      "replace": "respectively—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.126)"
+    },
+    {
+      "find": "authority\" means-\n(i)",
+      "replace": "authority\" means—\n(i)",
+      "why": "dash at the line end read as a hyphen or dropped (p.126)"
+    },
+    {
+      "find": "cnactments, that",
+      "replace": "enactments, that",
+      "why": "misread letter (p.127)"
+    },
+    {
+      "find": "to say-\n(a) the",
+      "replace": "to say—\n(a) the",
+      "why": "dash at the line end read as a hyphen or dropped (p.127)"
+    },
+    {
+      "find": "hereafter continuc to",
+      "replace": "hereafter continue to",
+      "why": "misread letter (p.127)"
+    },
+    {
+      "find": "this section-\n(a)",
+      "replace": "this section—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.128)"
+    },
+    {
+      "find": "# PARTIV - Interpretation,",
+      "replace": "# PART IV - Interpretation,",
+      "why": "space dropped in the Part number (p.128)"
+    },
+    {
+      "find": "\"enactment means",
+      "replace": "\"enactment\" means",
+      "why": "closing quotation mark dropped (p.129)"
+    },
+    {
+      "find": "*federal character",
+      "replace": "\"federal character",
+      "why": "opening quotation mark misread (p.129)"
+    },
+    {
+      "find": "\"government' includes",
+      "replace": "\"government\" includes",
+      "why": "closing quotation mark misread (p.130)"
+    },
+    {
+      "find": "service as\n(a)",
+      "replace": "service as—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.131)"
+    },
+    {
+      "find": "Assembly;\n(a) staff",
+      "replace": "Assembly;\n(d) staff",
+      "why": "label (d) read as (a) (p.131)"
+    },
+    {
+      "find": "National Assembly; staff",
+      "replace": "National Assembly;\n(f) staff",
+      "why": "label (f) dropped (p.131)"
+    },
+    {
+      "find": "service as-\n(a)",
+      "replace": "service as—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.131)"
+    },
+    {
+      "find": "Assembly; staff",
+      "replace": "Assembly;\n(f) staff",
+      "why": "label (f) dropped (p.132)"
+    },
+    {
+      "find": "and\n(8) staff of",
+      "replace": "and\n(g) staff of",
+      "why": "label (g) misread (p.132)"
+    },
+    {
+      "find": "equivalent\" means-\n(a)",
+      "replace": "equivalent\" means—\n(a)",
+      "why": "dash at the line end read as a hyphen or dropped (p.132)"
+    },
+    {
+      "find": "and-service in",
+      "replace": "and—\n(i) service in",
+      "why": "dash misread and label (i) dropped (p.132)"
+    },
+    {
+      "find": "or not)-\n(a) that",
+      "replace": "or not)—\n(a) that",
+      "why": "dash at the line end read as a hyphen or dropped (p.132)"
+    },
+    {
+      "find": "not members; the",
+      "replace": "not members;\n(b) the",
+      "why": "label (b) dropped (p.132)"
+    }
+  ]
+}
