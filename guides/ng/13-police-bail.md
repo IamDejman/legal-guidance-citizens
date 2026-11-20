@@ -4,7 +4,7 @@ title: The police refuse to grant bail. What can be done?
 topic: Bail and Court
 language: en
 cites: ACJA 2015 s.30(1) | ACJA 2015 s.30(2) | ACJA 2015 s.30(3) | ACJA 2015 s.32(1) | ACJA 2015 s.32(2) | ACJA 2015 s.32(3)
-asks: when must a suspect be released on bail | police will not release my relative on bail | how to get someone out of police custody | he has been in the station for days without bail | dem no gree give am bail | how we go take bail person from police station
+asks: when must a suspect be released on bail | police will not release my relative on bail | how to get someone out of police custody | he has been in the station for days without bail | dem no gree give am bail | how we go take bail person from police station | the DPO is refusing bail | what do we need to bail someone at the police station
 drafted_by: ai-draft
 ---
 

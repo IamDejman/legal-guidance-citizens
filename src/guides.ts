@@ -100,7 +100,7 @@ const STOP = new Set(
     'did can cannot could will would shall should may must have has had to of in on at by for with from and or but if so that ' +
     'this what when who how where which there here not no yes very just also then than any some into out about over after ' +
     'before because since still even though too only again now please true want get got put someone anyone anybody ' +
-    'tell told talk said without never ' +
+    'tell told talk said without never anything something nothing away need happen know allowed ' +
     'dem dey wetin fit na e am abi sey say wey don go make una abeg o sha come wan').split(' '),
 );
 
@@ -114,8 +114,9 @@ function stem(word: string): string {
  * statute word it stands for, so "lawyer" and "barrister" count as the same word.
  */
 export function keywords(text: string): Set<string> {
-  const words = (text.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((w) => !STOP.has(w));
-  return new Set(words.map((w) => stem(standsFor(w) ?? w)));
+  const words = (text.toLowerCase().match(/[a-z0-9]+/g) ?? []).filter((w) => w.length > 1 && !STOP.has(w));
+  // "telling" and "needs" are dropped like "tell" and "need".
+  return new Set(words.map((w) => stem(standsFor(w) ?? w)).filter((w) => !STOP.has(w)));
 }
 
 export interface GuideIndex {
