@@ -2,10 +2,9 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { migrate, openDb, openPostgres, type Db } from './db.ts';
-import { openDataApi } from './dataapi.ts';
+import { migrate, openDb, type Db } from './db.ts';
 import { FREE_REPLIES, SESSION_DAYS, dbAccounts, emailOf, googleSignIn, type Account, type GoogleSignIn, type Mailer } from './accounts.ts';
-import { dbRecorder, isLang, isUuid, type EventRecord, type Outcome, type Props, type Recorder } from './record.ts';
+import { dbRecorder, openChats, isLang, isUuid, type EventRecord, type Outcome, type Props, type Recorder } from './record.ts';
 import { RANGES, adminCss, chatPage, dashboard, exportRows } from './admin.ts';
 import { brokenCitations, indexGuides, readGuides, type Guide } from './guides.ts';
 import { ingestCorpus } from './ingest.ts';
@@ -606,11 +605,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await ingestCorpus(db);
   const port = Number(process.env.PORT ?? 3000);
   const llm = process.env.ANTHROPIC_API_KEY && process.env.AI !== 'off' ? anthropicLlm(resolveModels()) : undefined;
-  // Chats and analytics go to Aurora through the Data API when it is configured, or to any Postgres by URL.
-  const { CHATS_CLUSTER_ARN: cluster, CHATS_SECRET_ARN: secret, CHATS_DATABASE_URL: chatsUrl } = process.env;
-  const chatsDb = cluster && secret
-    ? await openDataApi({ resourceArn: cluster, secretArn: secret, database: process.env.CHATS_DATABASE ?? 'chats' })
-    : chatsUrl ? await openPostgres(chatsUrl) : undefined;
+  const chatsDb = await openChats();
   const { GOOGLE_CLIENT_ID: googleId, GOOGLE_CLIENT_SECRET: googleSecret } = process.env;
   const app = createApp(db, await loadGuides(db), {
     trustProxy: process.env.TRUST_PROXY === '1',
