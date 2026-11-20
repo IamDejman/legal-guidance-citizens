@@ -2,7 +2,7 @@ import { STRINGS } from './strings.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('form'), input = $('q'), send = $('send'), log = $('log'), thread = $('thread');
-const reset = $('reset'), status = $('status'), notice = $('notice');
+const reset = $('reset'), past = $('past'), status = $('status'), notice = $('notice');
 const hello = $('hello'), langs = $('langs'), title = document.querySelector('h1');
 const signin = $('signin'), viaGoogle = $('signin-google'), emailForm = $('signin-email'), codeForm = $('signin-code');
 const emailBox = $('email'), codeBox = $('code'), otherEmail = $('signin-other'), signinError = $('signin-error');
@@ -217,6 +217,7 @@ function openLaw(ref, ex, from) {
   if (!law) return;
   track('cite', { ref, seq: ex.seq ?? 0 }, ex.chat);
   opener = { from, ex, at: chipsIn(ex).indexOf(from) };
+  sheetTitle.lang = 'en';
   sheetTitle.textContent = section(ref);
   sheetAct.textContent = actName(law.instrument);
   const body = [];
@@ -245,7 +246,6 @@ sheet.addEventListener('close', () => {
   back?.focus({ preventScroll: true });
   opener = null;
 });
-sheetTitle.lang = 'en';
 sheetAct.lang = 'en';
 
 // A span, not a button, so a long name wraps with the sentence instead of breaking out as a block.
@@ -548,6 +548,7 @@ function setBusy() {
   const on = Boolean(busy);
   send.classList.toggle('busy', on);
   name(send, on ? t.stop : t.send);
+  past.disabled = on;
   ready();
   retools();
 }
@@ -668,6 +669,7 @@ function wall(on = gate) {
 
 function signedIn(email, way) {
   me = email;
+  past.hidden = false;
   if (way) track('signin', { way });
   for (const key of [SENT_TO, WAY]) remember(sessionStorage, key, null);
   wall(false);
@@ -681,6 +683,7 @@ function signedIn(email, way) {
 async function signOut() {
   await fetch('/api/signout', { method: 'POST' }).catch(() => {});
   me = null;
+  past.hidden = true;
   showNotice();
 }
 
@@ -793,6 +796,54 @@ function clear() {
   input.focus();
 }
 
+// A chat saved to the account takes the place of the one on the page, and the next message carries it on.
+async function openChat(id) {
+  const res = await fetch(`/api/chats/${id}`);
+  if (!res.ok) throw new Error('failed');
+  const { exchanges: rows } = await res.json();
+  chatId = id;
+  exchanges = rows.map((ex) => ({ ...ex, chat: id }));
+  log.replaceChildren();
+  for (const ex of exchanges) log.append(...view(ex));
+  exchanges.forEach(paint);
+  save();
+  empty();
+  thread.scrollTop = thread.scrollHeight;
+}
+
+// The chats saved to the account, in the sheet, newest first.
+async function openPast() {
+  if (busy) return;
+  opener = { from: past };
+  sheetTitle.lang = lang;
+  sheetTitle.textContent = t.pastChats;
+  sheetAct.textContent = '';
+  const fail = () => sheetBody.replaceChildren(el('p', 'text', t.failed.failed));
+  try {
+    const res = await fetch('/api/chats');
+    if (!res.ok) throw new Error('failed');
+    const { chats } = await res.json();
+    const list = el('ul', 'past');
+    for (const each of chats) {
+      const item = el('li');
+      item.append(button('', each.title, () => {
+        openChat(each.id).then(() => {
+          opener = null;
+          sheet.close();
+          if (fine.matches) input.focus();
+        }, fail);
+      }));
+      list.append(item);
+    }
+    sheetBody.replaceChildren(chats.length ? list : el('p', 'text', t.noChats));
+  } catch {
+    fail();
+  }
+  sheet.showModal();
+  sheetBody.scrollTop = 0;
+}
+past.addEventListener('click', openPast);
+
 // The person's saved pick, else their device's language, else English.
 function chosen() {
   const saved = recall(localStorage, LANG);
@@ -828,6 +879,7 @@ function speak(code) {
   hello.textContent = t.hello;
   $('q-label').textContent = t.message;
   name(reset, t.newChat);
+  name(past, t.pastChats);
   name($('sheet-close'), t.close);
   log.setAttribute('aria-label', t.conversation);
   langs.setAttribute('aria-label', t.language);

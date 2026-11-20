@@ -10,6 +10,11 @@ const CODE_TRIES = 5;
 const CACHE_MS = 5 * 60_000;
 
 export type Account = { id: string; email: string };
+/** A saved chat, named by its first message. */
+export type PastChat = { id: string; title: string };
+export type PastReply = { seq: number; question: string; reply: string; cited: string[]; rating: 1 | -1 | null };
+/** How many of an account's chats the page lists, newest first. */
+export const PAST_CHATS = 30;
 
 /** Sends a sign-in code to an address. */
 export type Mailer = (to: string, code: string) => Promise<void>;
@@ -36,7 +41,18 @@ export interface Accounts {
   answered(visitor: string): Promise<number>;
   /** Gives the account the chats its browser had before it signed in. */
   claim(account: Account, visitor: string): Promise<void>;
+  /** The account's chats that have a reply, newest first, so they can be opened on another device. */
+  chats(account: Account): Promise<PastChat[]>;
+  /** The replies of one of the account's chats, in order. None when the chat is not theirs. */
+  chat(account: Account, id: string): Promise<PastReply[]>;
 }
+
+/** A reply the page showed: finished, or stopped part way with some text. */
+const SHOWN = "outcome in ('done', 'stopped') and reply <> ''";
+const refs = (json: string): string[] => {
+  const parsed: unknown = JSON.parse(json);
+  return Array.isArray(parsed) ? parsed.filter((ref): ref is string => typeof ref === 'string') : [];
+};
 
 const hash = (text: string): string => createHash('sha256').update(text).digest('hex');
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -127,6 +143,23 @@ export function dbAccounts(recorder: Recorder): Accounts {
       await db.query('update chat_replies set user_id = cast($1 as uuid) where visitor = cast($2 as uuid) and user_id is null', [account.id, visitor]);
       if (claimed.size > 10_000) claimed.clear();
       claimed.add(key);
+    },
+    async chats(account) {
+      await recorder.ready();
+      return db.query<PastChat>(
+        `select cast(chat_id as text) as id, left((array_agg(question order by seq))[1], 80) as title
+         from chat_replies where user_id = cast($1 as uuid) and ${SHOWN} group by chat_id order by max(created_at) desc limit ${PAST_CHATS}`,
+        [account.id],
+      );
+    },
+    async chat(account, id) {
+      await recorder.ready();
+      const rows = await db.query<{ seq: number; question: string; reply: string; cited: string; rating: number | null }>(
+        `select seq, question, reply, cast(cited as text) as cited, rating
+         from chat_replies where user_id = cast($1 as uuid) and chat_id = cast($2 as uuid) and ${SHOWN} order by seq`,
+        [account.id, id],
+      );
+      return rows.map((r) => ({ seq: r.seq, question: r.question, reply: r.reply, cited: refs(r.cited), rating: r.rating === 1 || r.rating === -1 ? r.rating : null }));
     },
   };
 }
