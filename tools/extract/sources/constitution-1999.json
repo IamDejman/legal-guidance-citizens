@@ -10,13 +10,14 @@
     "status": "in_force",
     "effective_date": "1999-05-29",
     "law_as_at": "",
-    "text_state": "Laws of the Federation 2004 text, Alteration Acts not applied",
+    "text_state": "Laws of the Federation 2004 text; Fifth Alteration Acts 2023 Nos. 6, 8 and 37 applied to sections 54, 96, 121, 291 and 311; no other Alteration Act applied",
     "coverage": "Chapters I to VIII, sections 1 to 320; the Schedules are not included",
     "always_retrievable": "33-46",
     "source_url": "https://placng.org/lawsofnigeria/laws/C23.pdf",
     "source_sha256": "3fc548030d7c3a272654085906251cf0885d44a12c3a1767e008802b9afbce7c",
+    "alteration_sources": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-6-Act-2023.pdf sha256 6214fb63150247b91004b7e19990586bf226a1e53c3943990b3661e1fddc9a87; https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-8-Act-2023.pdf sha256 da8278507176489c624da841591b329b8d6e29564150a63dafe7e2f2d002a1b2; https://placng.org/i/wp-content/uploads/2023/06/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-37-Act-2023-.pdf sha256 dc1d9ef508ba4d464c73f53ca0587937a9f3e4806f57830cb4976e66dc01529d",
     "retrieved": "2026-11-18",
-    "extraction": "ocr of page scans",
+    "extraction": "ocr of page scans; the alterations from the Gazette text layer (Nos. 6 and 8) and ocr of an enrolled copy (No. 37)",
     "extracted_by": "extraction-pipeline",
     "review": "unreviewed"
   },
@@ -1954,6 +1955,67 @@
       "find": "not members; the",
       "replace": "not members;\n(b) the",
       "why": "label (b) dropped (p.132)"
+    }
+  ],
+  "alterations": [
+    {
+      "act": "Constitution of the Federal Republic of Nigeria, 1999 (Fifth Alteration) (No. 6) Act, 2023",
+      "source_url": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-6-Act-2023.pdf",
+      "source_sha256": "6214fb63150247b91004b7e19990586bf226a1e53c3943990b3661e1fddc9a87",
+      "assent": "2023-03-03",
+      "changes": [
+        {
+          "find": "(3) Any amount standing to the credit of the judiciary in the Consolidated Revenue Fund of the State shall be paid directly to the heads of the courts concerned.\n",
+          "replace": "(3) Any amount standing to the credit of—\n(a) a House of Assembly of a State in the Consolidated Revenue Fund of the State shall be paid directly into the account of the Assembly; and\n(b) the Judiciary of a State in the Consolidated Revenue Fund of the State shall be paid directly to the heads of the courts concerned\n",
+          "why": "section 2(a) substitutes subsection (3) of section 121 (Gazette pp. A 323 to A 324); the \"; and\" after paragraph (b) joins the amending Act's own paragraphs (a) and (b), where the closing quotation mark is not printed, and no full stop is printed"
+        },
+        {
+          "find": "\n(4) If in respect of any financial year, it is found that—\n",
+          "replace": "\n(3A) For the purpose of subsection (3), there is established for each State of the Federation a Disbursement Committee comprising—\n(a) the Commissioner of Finance of the State, as Chairman;\n(b) Accountant-General of the State;\n(c) a representative of the State Budget Office or Ministry;\n(d) Chief Registrar of the High Court of the State;\n(e) Chief Registrar of the Revenue Court of the State (where applicable);\n(f) Chief Registrar of Sharia Court of Appeal of the State (where applicable);\n(g) Chief Registrar of the Customary Court of Appeal of the State (where applicable);\n(h) the Clerk of the State House of Assembly;\n(i) Secretary of the State House of Assembly Service Commission;\n(j) the Secretary of the State Judicial Service Commission; and\n(k) the officer in charge of finance in the House of Assembly of the State.\n(3B) All moneys due to the House of Assembly of the State and the Judiciary of the State for capital and recurrent expenditures shall be paid by the State Accountant-General into the House of Assembly of the State and Judiciary of the State accounts in monthly installments respectively.\n(3C) The moneys due to the House of Assembly of a State and the Judiciary of a State shall be the amount appropriated in the Appropriation Law of the State for the year.\n(3D) The monthly installment shall be—\n(a) determined by apportioning the approved budget on figures by twelve equal installments; and\n(b) adjusted to reflect the ratio of the gross allocation from Federation Accounts Allocation Committee and internally generated revenue on the approved budget for the State.\n(3E) Where the gross allocation from Federation Accounts Allocation Committee and internally generated revenue in any month is lower than the budget amount for the month, the amount due to the House of Assembly of the State and Judiciary of the State shall be paid on a pro-rata basis.\n(3F) When there is an increase in the subsequent income of the State, any previous shortfall shall be paid in arrears to the House of Assembly of the State and the Judiciary of the State.\n(3G) The Accountant-General of the State shall furnish the Disbursement Committee with gross inflow from Federation Accounts Allocation Committee and internally generated revenue, not later than seven days after the Federation Accounts Allocation Committee meeting for the month.\n(3H) The Commissioner responsible for Finance and the Accountant-General of the State shall, pursuant to subsection (3B), make full disclosure of all revenues that accrue to the State and release the funds to the House of Assembly of the State and Judiciary of the State, not later than one week after the funds have become due.\n(4) If in respect of any financial year, it is found that—\n",
+          "why": "section 2(b) inserts subsections (3A) to (3H) after subsection (3) of section 121 (Gazette p. A 324)"
+        }
+      ]
+    },
+    {
+      "act": "Constitution of the Federal Republic of Nigeria, 1999 (Fifth Alteration) (No. 8) Act, 2023",
+      "source_url": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-8-Act-2023.pdf",
+      "source_sha256": "da8278507176489c624da841591b329b8d6e29564150a63dafe7e2f2d002a1b2",
+      "assent": "2023-03-03",
+      "changes": [
+        {
+          "find": "\n(2) The quorum of a joint sitting of both the Senate and the House of Representatives shall be one third of all the members of both Houses.\n",
+          "replace": "\n(1A) For the purpose of the inaugural and first sitting of the Senate or the House of Representatives, the quorum shall be at least two-thirds of all the members-elect of either the Senate or the House of Representatives\n(2) The quorum of a joint sitting of both the Senate and the House of Representatives shall be one third of all the members of both Houses.\n",
+          "why": "section 2 inserts subsection (1A) after subsection (1) of section 54 (Gazette p. A 239); the full stop is printed after the closing quotation mark, so none is taken; the dash printed in \"members–elect\" is set as a hyphen"
+        },
+        {
+          "find": "\n(2) If objection is taken by any member of a House of Assembly present that there are present in that House (besides the person presiding) fewer than one third of all the members of that House and that it is not competent for the House to transact business, and after such interval as may be prescribed in the rules of procedure of the House, the person presiding ascertains that the number of members present is still less than one third of all the members of the House, he shall adjourn the House.\n",
+          "replace": "\n(1A) For the purpose of the inaugural and first sitting of the House of Assembly of a State, the quorum shall be at least two-thirds of all the members-elect of the House of Assembly of the State\n(2) If objection is taken by any member of a House of Assembly present that there are present in that House (besides the person presiding) fewer than one third of all the members of that House and that it is not competent for the House to transact business, and after such interval as may be prescribed in the rules of procedure of the House, the person presiding ascertains that the number of members present is still less than one third of all the members of the House, he shall adjourn the House.\n",
+          "why": "section 3 inserts subsection (1A) after subsection (1) of section 96 (Gazette p. A 239); the full stop is printed after the closing quotation mark, so none is taken; the dash printed in \"members–elect\" is set as a hyphen"
+        },
+        {
+          "find": "(2) The Standing Orders of the Senate established under the former Constitution shall apply in relation to the proceedings in the Senate established under this Constitution.\n(3) The Standing Orders of the House of Representatives established under the former Constitution shall apply in relation to the proceedings in the House of Representatives established under this Constitution.\n(4) The Standing Orders of a House of Assembly established under the former Constitution shall apply in relation to a House of Assembly of a State established under this Constitution.\n(5) The Standing Orders of the former legislative Houses referred to in subsections (2), (3) and (4) of this section, shall apply in relation to a legislative House with such modifications as may be necessary to bring them into conformity with the provisions of this Constitution.\n",
+          "replace": "(2) The Standing Orders of the Senate in existence before its dissolution under section 64 of this Constitution shall apply in relation to the proceedings of the first session of the Senate convened by the President under section 64 of this Constitution.\n(3) The Standing Orders of the House of Representatives in existence before its dissolution under section 64 of this Constitution shall apply in relation to the proceedings of the first session of the House of Representatives convened by the President under section 64 of this Constitution.\n(4) The Standing Orders of the State House of Assembly in existence before its dissolution under section 105 of the Constitution shall apply in relation to the proceedings of the first session of the State House of Assembly convened by the Governor under section 105 of this Constitution.\n(5) The Standing Orders of a legislative house before its dissolution under section 64 or 105 of this Constitution may be modified within such a reasonable time after the inauguration and first session of the legislative house to bring them in conformity with the proceedings of the newly inaugurated legislative house\n",
+          "why": "section 4(a) substitutes subsections (2) to (5) of section 311 (Gazette pp. A 239 to A 240); subsection (5) is printed without a full stop before the closing quotation mark"
+        },
+        {
+          "find": "\n(6) In this section, the \"former Constitution\" refers to the Constitution of the Federal Republic of Nigeria 1979.\n",
+          "replace": "\n",
+          "why": "section 4(b) deletes subsection (6) of section 311 (Gazette p. A 240)"
+        }
+      ]
+    },
+    {
+      "act": "Constitution of the Federal Republic of Nigeria, 1999 (Fifth Alteration) (No. 37) Act, 2023",
+      "source_url": "https://placng.org/i/wp-content/uploads/2023/06/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-37-Act-2023-.pdf",
+      "source_sha256": "dc1d9ef508ba4d464c73f53ca0587937a9f3e4806f57830cb4976e66dc01529d",
+      "assent": "2023-06-08",
+      "changes": [
+        {
+          "find": "(1) A judicial officer appointed to the Supreme Court or the Court of Appeal may retire when he attains the age of sixty-five years and he shall cease to hold office when he attains the age of seventy years.\n(2) A judicial officer appointed to any other court, other than those specified in subsection (1) of this section, may retire when he attains the age of sixty years and he shall cease to hold office when he attains the age of sixty-five years.\n(3) Any person who has held office as a judicial officer—\n(a) for a period of not less than fifteen years shall, if he retires at or after the age of sixty-five years in the case of the Chief Justice of Nigeria, a Justice of the Supreme Court, the President of the Court of Appeal or a Justice of the Court of Appeal or at or after the age of sixty years in any other case, be entitled to pension for life at a rate equivalent to his last annual salary and all his allowances in addition to any other retirement benefits to which he may be entitled;\n(b) for a period of less than fifteen years shall, if he retires at or after the age of sixty-five years or sixty years, as the case may be, be entitled to pension for life at a rate as in paragraph (a) of this subsection pro rata the number of years he served as a judicial officer in relation to the period of fifteen years, and all his allowances in addition to other retirement benefits to which he may be entitled under his terms and conditions of service; and\n(c) in any other case, shall be entitled to such pension and other retirement benefits as may be regulated by an Act of the National Assembly or by a law of a House of Assembly of a State.\n(4) Nothing in this section or elsewhere in this Constitution shall preclude the application of the provisions of any other law that provides for pensions, gratuities and other retirement benefits for persons in the public service of the Federation or of a State.\n",
+          "replace": "(1) A judicial officer appointed to any of the superior courts of record specified in section 6 (5) of this Constitution may retire when he attains the age of sixty-five years and he shall cease to hold office when he attains the age of seventy years.\n(2) Any person who has held office as a judicial officer of a superior court of record—\n(a) for a period of not less than ten years shall, if he retires at or after the age of sixty-five years, be entitled to pension for life at a rate equivalent to his last annual salary and all allowances in addition to any other retirement benefit to which he may be entitled;\n(b) for a period of less than ten years shall, if he retires at or after the age of sixty-five years, be entitled for pension for life at a rate as in paragraph (a) of this subsection pro-rata the number of years he served as a judicial officer in relation to the period of ten years, and all allowances in addition to other retirement benefits to which he may be entitled under his terms and conditions of service; and\n(c) in any other case, shall be entitled to such pension and other retirement benefits as may be regulated by an Act of the National Assembly.\n(3) All pensions, allowances and other retirement benefits to which a judicial officer may be entitled, shall be a charge upon the Consolidated Revenue Fund of the Federation and shall be paid directly by the National Judicial Council.\n(4) Subject to the provisions of this section of the Constitution, the provisions of any other law that provides for pensions, gratuities and other retirement benefits for persons in the Public Service of the Federation or of a State shall apply.\n",
+          "why": "section 2 substitutes section 291 (enrolled copy, pp. 3 to 4 of the scan, read by OCR and checked against the page images: \"section 6 (5)\" was read without its space and the dash after \"court of record\" as a hyphen); the new section prints no marginal note, so the heading stays"
+        }
+      ]
     }
   ]
 }
