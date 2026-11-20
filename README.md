@@ -54,6 +54,7 @@ Other environment variables:
 - `ANTHROPIC_API_KEY` turns the AI chat on.
 - `AI=off` forces it off.
 - `CHAT_DAILY_LIMIT` sets the replies the service writes per UTC day, default 500.
+- `CHAT_ADDRESS_DAILY_LIMIT` sets the replies one address may have in 24 hours, default 60. One address may also send 10 messages a minute.
 - `MODEL_GENERATE` is `provider:model` and replaces the default from `config/models.json`.
 - `CHATS_CLUSTER_ARN` and `CHATS_SECRET_ARN` save chats to Aurora through the RDS Data API, with `CHATS_DATABASE` (default `chats`), `AWS_REGION`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
 - `CHATS_DATABASE_URL` saves chats to any Postgres server instead.

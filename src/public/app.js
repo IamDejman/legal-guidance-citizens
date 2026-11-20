@@ -413,7 +413,7 @@ function found(slot, { guide, suggestions, hits }, q) {
   slot.replaceChildren(el('p', '', 'There is no written answer for this yet. These provisions are the closest.'), ...hits.map(provision));
 }
 
-const FINAL = ['refusal', 'too_large', 'daily_limit'];
+const FINAL = ['refusal', 'too_large', 'daily_limit', 'address_limit'];
 
 // Each exchange is the person's message and the reply, drawn from its state.
 function view(ex) {
