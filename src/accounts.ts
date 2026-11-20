@@ -32,7 +32,7 @@ export interface Accounts {
   signOut(token: string): Promise<void>;
   /** Deletes the account, its sessions and its chats. */
   remove(account: Account): Promise<void>;
-  /** Complete replies a visitor has had without an account. */
+  /** Complete replies a browser has had. Signing out does not start the count again. */
   answered(visitor: string): Promise<number>;
   /** Gives the account the chats its browser had before it signed in. */
   claim(account: Account, visitor: string): Promise<void>;
@@ -115,7 +115,7 @@ export function dbAccounts(recorder: Recorder): Accounts {
     async answered(visitor) {
       await recorder.ready();
       const [row] = await db.query<{ n: number }>(
-        `select cast(count(*) as int) as n from chat_replies where visitor = cast($1 as uuid) and user_id is null and outcome = 'done'`,
+        `select cast(count(*) as int) as n from chat_replies where visitor = cast($1 as uuid) and outcome = 'done'`,
         [visitor],
       );
       return row?.n ?? 0;

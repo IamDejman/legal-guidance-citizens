@@ -110,9 +110,10 @@ test('a visitor gets two replies, then must sign in, and the chat goes to the ac
     assert.equal(new Set(rows.map((r) => r.user_id)).size, 1);
     assert.ok(rows[0]?.user_id);
 
-    // Signed out, the browser is a visitor again. Deleting the account deletes its chats.
+    // Signed out, the browser is a visitor that has had its replies. Deleting the account deletes its chats.
     assert.equal((await post(base, '/api/signout', {}, cookie)).status, 200);
     assert.deepEqual(await (await fetch(`${base}/api/me`, { headers: { cookie } })).json(), { email: null });
+    assert.equal((await ask(base, FREE_REPLIES + 1, cookie)).status, 401);
     const again = await signInByEmail(base, sent);
     assert.equal((await fetch(`${base}/api/me`, { method: 'DELETE' })).status, 401);
     assert.equal((await fetch(`${base}/api/me`, { method: 'DELETE', headers: { cookie: again } })).status, 200);

@@ -58,6 +58,7 @@ Other environment variables:
 - `CHATS_CLUSTER_ARN` and `CHATS_SECRET_ARN` save chats to Aurora through the RDS Data API, with `CHATS_DATABASE` (default `chats`), `AWS_REGION`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
 - `CHATS_DATABASE_URL` saves chats to any Postgres server instead.
 - `ADMIN_PASSWORD` turns on the analytics page at `/admin`. It needs a chats database.
+- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` turn on sign-in with Google. They need a chats database. The OAuth client's redirect URI is the site's address followed by `/api/signin/google/back`.
 
 `npm run eval -- --gate` exits with an error when any number below falls under [evals/baseline.json](evals/baseline.json). CI runs it on every pull request. It replays the searches the model made in the last live run ([evals/searches.jsonl](evals/searches.jsonl)) against the current corpus, so a change to search is measured without calling the model.
 
@@ -74,11 +75,20 @@ With a chats database set, the privacy page linked under the message box tells p
 What is saved:
 
 - **Each reply:** the question with numbers and emails removed, the reply as shown, what the AI searched the law for (numbers and emails removed) and the provisions its searches returned, outcome (done, failed, refusal, stopped), citations removed by the filter, provisions and contacts cited, model, tokens and cost, time to first text and total time, language, and the thumbs up or down. A retry replaces the saved reply and clears its rating.
-- **Page events:** `view` (screen width band, touch, installed app, returning visitor, referring site, `utm_*` tags; operating system, browser family and crawler flag are read from the User-Agent on the server), `language`, `cite`, `source`, `contact`, `copy`, `retry`, `stop`, `new_chat`, `error`, `leave` (engaged seconds). The server accepts only these names and properties, each with its type (text, true or false, or a whole number).
-- Visitors and sessions are random ids made by the browser. No IP address, name or account is saved.
+- **Page events:** `view` (screen width band, touch, installed app, returning visitor, referring site, `utm_*` tags; operating system, browser family and crawler flag are read from the User-Agent on the server), `language`, `cite`, `source`, `contact`, `copy`, `retry`, `stop`, `new_chat`, `error`, `signin_asked`, `signin` (the way used), `leave` (engaged seconds). The server accepts only these names and properties, each with its type (text, true or false, or a whole number).
+- Visitors and sessions are random ids made by the browser. No IP address or name is saved, and no account unless the person signs in.
 - **Turned away:** a request refused by the rate limits or the daily cap is saved as a `limited` event, at most once a minute for each address, route and reason. The address itself is not saved.
 
 `/admin` signs in with HTTP Basic (any user name, `ADMIN_PASSWORD`). Ten wrong passwords a minute shut an address out for the rest of that minute. It shows usage, engagement, devices, sources, languages, reply quality and speed, cost, what the AI searched the law for, what people cite and contact, every chat with its events, and exports chats and events as JSON Lines. It is not indexed and cannot be framed.
+
+## Sign-in
+
+With a chats database and a way to sign in set, a visitor gets two complete replies and is then asked to sign in. Without both, nobody is asked. The chat on screen stays, a message that was turned away is sent again after sign-in, and the replies from before sign-in are linked to the account.
+
+- **Google:** the server sends the browser to Google and reads the verified email address when it comes back. No Google script runs on the page.
+- **Email code:** a six-digit code, good for ten minutes and five tries, three codes to an address in ten minutes. It is built behind the `Mailer` type in [src/accounts.ts](src/accounts.ts), and no mail service is wired in yet, so it is off.
+
+An account is a verified email address. The browser holds a 90-day session cookie (`HttpOnly`, `SameSite=Lax`), and the database holds only its hash. The privacy page shows the address and deletes the account and its chats.
 
 ## How an answer is made
 

@@ -490,7 +490,8 @@ function tools(ex) {
   }
   const last = ex === exchanges[exchanges.length - 1];
   const retryable = ex.error ? !FINAL.includes(ex.error) : Boolean(ex.reply || ex.search);
-  if (last && !busy && retryable) {
+  // A retry is a new reply, so it waits for sign-in like the next message does.
+  if (last && !busy && retryable && signin.hidden) {
     out.push(iconButton('retry', t.retry, () => {
       track('retry', { seq: ex.seq ?? 0 }, ex.chat);
       run(ex);
@@ -654,6 +655,8 @@ function wall(on = gate) {
   const up = ai && on && !me && ways.length > 0;
   form.hidden = up;
   signin.hidden = !up;
+  const last = exchanges[exchanges.length - 1];
+  if (last && !busy) paint(last);
   if (!up) return;
   const sentTo = recall(sessionStorage, SENT_TO);
   viaGoogle.hidden = Boolean(sentTo) || !ways.includes('google');
