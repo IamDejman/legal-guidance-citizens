@@ -35,6 +35,10 @@ export interface BuildOptions {
   headingInline?: boolean;
   /** Joins a word broken across lines; returns null to keep the hyphen. */
   dehyphenate?: (left: string, right: string) => string | null;
+  /** The title is printed on the line under "CHAPTER IV": that line joins the heading after " - ". */
+  divisionTitle?: boolean;
+  /** An inline heading that runs over a line continues at the left edge; the section's first paragraph is indented. */
+  headingWraps?: boolean;
 }
 
 // The full stop after a section number is sometimes missing in the source.
@@ -50,6 +54,7 @@ export function buildItems(lines: LayoutLine[], opts: BuildOptions, warn: (msg: 
   let margin: string[] = [];
   let labelIndent = -1;
   let expected = opts.firstSection;
+  let untitled = false;
 
   const close = () => {
     if (!current) return;
@@ -70,11 +75,17 @@ export function buildItems(lines: LayoutLine[], opts: BuildOptions, warn: (msg: 
       close();
       items.push({ kind: 'division', title: text.replace(/\s+/g, ' ') });
       labelIndent = -1;
+      untitled = opts.divisionTitle === true;
       continue;
     }
 
-    // An all-caps line straight after a division heading continues that heading.
     const prev = items.at(-1);
+    if (untitled && !current && prev?.kind === 'division' && !SECTION_START.test(text)) {
+      prev.title += ' - ' + text.replace(/\s+/g, ' ');
+      untitled = false;
+      continue;
+    }
+    // An all-caps line straight after a division heading continues that heading.
     if (!current && prev?.kind === 'division' && /^[A-Z][A-Z ,\-'()]+$/.test(text)) {
       prev.title += ' ' + text;
       continue;
@@ -105,6 +116,10 @@ export function buildItems(lines: LayoutLine[], opts: BuildOptions, warn: (msg: 
 
     if (!current) {
       warn(`text outside any section: "${text.slice(0, 60)}"`);
+      continue;
+    }
+    if (opts.headingWraps && current.lines.length === 0 && line.indent <= 1 && !LABEL.test(text)) {
+      current.heading = join(current.heading, text, opts.dehyphenate).replace(/\.$/, '');
       continue;
     }
     if (line.margin) margin.push(line.margin.trim());

@@ -10,7 +10,7 @@ Every file is machine-extracted and has **not** had its second check against the
 
 | File | Coverage | Text state | Source | Source sha256 |
 | --- | --- | --- | --- | --- |
-| `ng/constitution-1999-chapter-4.md` | Chapter IV, sections 33 to 46 | Laws of the Federation 2004 text, Alteration Acts not applied | [placng.org C23.pdf](https://placng.org/lawsofnigeria/laws/C23.pdf), page scans, OCR | `3fc548030d7c3a272654085906251cf0885d44a12c3a1767e008802b9afbce7c` |
+| `ng/constitution-1999.md` | Chapters I to VIII, sections 1 to 320, Schedules omitted | Laws of the Federation 2004 text, Alteration Acts not applied | [placng.org C23.pdf](https://placng.org/lawsofnigeria/laws/C23.pdf), page scans, OCR, 380 corrections read off the page images | `3fc548030d7c3a272654085906251cf0885d44a12c3a1767e008802b9afbce7c` |
 | `ng/acja-2015.md` | Sections 1 to 495, schedules omitted | As enacted, later amendments not applied | [policinglaw.info copy](https://www.policinglaw.info/assets/downloads/2015_Administration_of_Criminal_Justice_Act.pdf), PDF text layer | `acd895f94edc66df88563e89c8e1788c00f0dd674a75043e85e8c3fbd2ec4335` |
 | `ng/labour-act.md` | Sections 1 to 92, schedule omitted | Laws of the Federation 2004 text | [placng.org L1.pdf](https://placng.org/lawsofnigeria/laws/L1.pdf), the scan's embedded OCR text layer, 247 corrections read off the page images | `cc7a9a8835ca1decd02d79d318053e3eb6f09d535a5f29a9fd02d512b6056341` |
 | `ng/la-tenancy-law-2011.md` | Sections 1 to 49, forms schedule not in the source copy | As enacted in the Official Gazette, later amendments not applied | [faolex.fao.org nig120551.pdf](https://faolex.fao.org/docs/pdf/nig120551.pdf), PDF text layer | `feca8a8cb8fc01005dcffe69dce24c9d0ce593e0bd8d620ec4d4f903d405a6c6` |
@@ -23,7 +23,7 @@ Every file is machine-extracted and has **not** had its second check against the
 | `ng/employees-compensation-act-2010.md` | Sections 1 to 74, schedules omitted | Authenticated copy of the Bill as passed and assented to, not the Official Gazette print | [placng.org copy](https://placng.org/i/wp-content/uploads/2019/12/Employees-Compensation-Act-2010.pdf), page scans, OCR, 244 corrections read off the page images | `dac254308175b31fa6ea16d892fc58fc504f3933eb1e5b9dd8eb0f81a8784cbf` |
 | `ng/pension-reform-act-2014.md` | Sections 1 to 121, schedules omitted | Authenticated copy of the Bill as passed and assented to, not the Official Gazette print | [pencom.gov.ng copy](https://www.pencom.gov.ng/wp-content/uploads/2018/01/PRA_2014.pdf), page scans, OCR, 206 corrections read off the page images | `66c91953049132f1eb69f030282b8c0005ec89f31af8e1f87546a03f7f413889` |
 
-The ACJA source is a third-party copy, not the Official Gazette. The Constitution's `effective_date` (1999-05-29) has not been checked against a source.
+The ACJA source is a third-party copy, not the Official Gazette. The Constitution's `effective_date` (1999-05-29) has not been checked against a source. Only Chapter IV of the Constitution (sections 33 to 46, the fundamental rights) is marked `always_retrievable`: the line takes `true` for a whole file or a range of sections such as `33-46`.
 
 Where a law applies only in part of the country, its front matter says so in `applies`, in words taken from the law itself. The Tenancy Law binds Lagos State only, and not in the areas its section 1 excludes. The Child's Rights Act binds a state only once that state has adopted it; the Act itself does not say which states have, so its file has no `applies` line. The Matrimonial Causes Act covers marriages under the Marriage Act, not customary or Islamic marriages.
 
@@ -41,11 +41,21 @@ A court judgment uses the same file with `kind: judgment` and no `norm_tier`. Ea
 
 1. No text is written from memory. Everything comes from a source file named in the front matter.
 2. Section numbers must run in sequence to a known last section, or extraction fails.
-3. An OCR correction is made only after reading the page image, and only as an entry in the `fixes` list of the source config (`tools/extract/sources/`), with the page and the reason. The Constitution file carries 33 such corrections, the Labour Act 250 and the Anti-Torture Act 73.
+3. An OCR correction is made only after reading the page image, and only as an entry in the `fixes` list of the source config (`tools/extract/sources/`), with the page and the reason. The Constitution file carries 380 such corrections (and three more made to the OCR rows before layout, in its `preFixes` list), the Labour Act 250 and the Anti-Torture Act 73.
 5. A source is used only where its site allows it. NigeriaLII marks its pages `ai-input=no`, and lawnigeria.com disallows AI crawlers, so neither is used. LawPavilion and NWLR are never used.
 4. Irregularities in the source are kept as printed and listed below. A misprint that is corrected instead is listed there too, with its entry in the `fixes` list.
 
 ## Source irregularities kept as printed
+
+Constitution of the Federal Republic of Nigeria 1999:
+
+- The text is the Laws of the Federation 2004 print. No Alteration Act is applied: see "Not in this release". A section that an Alteration Act changed or added, such as those on the National Industrial Court, reads here as it did in 2004 or is absent.
+- The preamble and the seven Schedules are not in the file. Lettered cross-headings printed between sections, such as "A. Composition and staff of National Assembly", and lines printed in square brackets are not reproduced.
+- Parts are numbered afresh in each Chapter, so a repeated Part number is referenced as `CFRN 1999 Part I [2]`, `CFRN 1999 Part II [3]` and so on, in the order printed.
+- Part I of Chapter V is headed "National assembly", with a small "a".
+- Section 94 prints its first subsection without "(1)"; it is held as the opening text of the section, before subsection (2).
+- Section 146(2) prints "an election of new President", with no article.
+- Corrected, not kept: section 56(1) prints "in any other ease", the first letter damaged; the text reads "case", as section 96(1) prints the same sentence for a House of Assembly. It is in the `fixes` list.
 
 Administration of Criminal Justice Act 2015:
 
@@ -151,6 +161,8 @@ Pension Reform Act 2014:
 
 ## Not in this release
 
+- **The Schedules to the Constitution.** The First to Seventh Schedules (pages 133 to 164 of the same scan) are tables and lists, among them the Legislative Lists, the Code of Conduct and the oaths. They have not been extracted. A section that refers to a Schedule is held; the Schedule is not.
+- **The Alteration Acts of the Constitution.** None is applied, so the Constitution reads as it did in 2004. Copies of these were found on placng.org, a permitted site, and have not been downloaded or checked for the assent: the First, Second and Third Alteration Acts 2010, and the Fifth Alteration Acts 2023 numbered 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 17, 23, 32, 34 and 37. No copy of the Fourth Alteration Acts 2017 (Nos. 4, 9, 16, 21 and 27) was found on a site that allows this use. The consolidated "Updated" Constitution on placng.org and faolex.fao.org is an editor's compilation, not an assented copy, so it is not a source for applying an alteration.
 - **Violence Against Persons (Prohibition) Act 2015.** The copy found is headed "A Bill For". A Bill is never used; it needs a copy that shows the assent.
 - **Federal Competition and Consumer Protection Act 2018.** The only scan found is too blurred for OCR, and no second copy was found to check a reading against.
 - **National Minimum Wage Act 2019 and its 2024 amendment.** No copy was found on a site that allows this use, and no official copy of the 2024 amendment was found at all.
@@ -167,4 +179,4 @@ node tools/extract/text-layer.ts act.txt tools/extract/sources/acja-2015.json co
 
 Other layouts have their own copy of the extractor: `text-layer-parts.ts` (a Part heading on two lines), `text-layer-scan.ts` (a scan's embedded OCR text layer) and `gazette-bbox.ts` (a gazette whose marginal notes alternate sides, read from `pdftotext -bbox-layout`).
 
-Scanned sources go through `tools/extract/ocr.swift` (macOS Vision) and `tools/extract/ocr-layout.ts`. A gazette scan sets `columns` and `leftEdge` in its config; one that prints its marginal notes on alternating sides, a running header on every page and cross-headings between sections also sets `marginLeft`, `headerRow` and `drop`. Vision's default recognition model (revision 3) fails on some Macs with an `e5rtError`; `ocr --revision 2` uses the previous model, and the source config records which one was used. Run one OCR process at a time: parallel runs overload the Neural Engine compiler and hang.
+Scanned sources go through `tools/extract/ocr.swift` (macOS Vision) and `tools/extract/ocr-layout.ts`. A gazette scan sets `columns` and `leftEdge` in its config; one that prints its marginal notes on alternating sides, a running header on every page and cross-headings between sections also sets `marginLeft`, `headerRow` and `drop`. The Constitution's config sets `divisionTitle` (the title of a Chapter or Part is printed on the line under its number), `headingWraps` (a section heading that runs over a line) and `preFixes` (corrections to an OCR row that must be right before layout, such as a misread section number). Vision's default recognition model (revision 3) fails on some Macs with an `e5rtError`; `ocr --revision 2` uses the previous model, and the source config records which one was used. Run one OCR process at a time: parallel runs overload the Neural Engine compiler and hang.

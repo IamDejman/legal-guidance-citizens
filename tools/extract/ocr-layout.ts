@@ -22,6 +22,10 @@ interface Config {
   romanX: number;
   headingInline: boolean;
   division: string;
+  /** The line under a division heading is its title: "CHAPTER IV" over "Fundamental rights". */
+  divisionTitle?: boolean;
+  /** A section heading that runs over a line continues at the left edge, above an indented first paragraph. */
+  headingWraps?: boolean;
   firstSection: number;
   lastSection: number;
   /** Character columns per page width for indents. Default 150; a gazette whose first-line indent is just over 6 columns needs 100. */
@@ -34,6 +38,8 @@ interface Config {
   headerRow?: boolean;
   /** Body rows matching one of these are dropped: sub-headings printed between sections. */
   drop?: string[];
+  /** Corrections to the OCR rows themselves, for a misread section number that would stop the numbering check. */
+  preFixes?: { find: string; replace: string; why: string }[];
   fixes: { find: string; replace: string; why: string }[];
 }
 
@@ -50,8 +56,15 @@ const warn = (msg: string) => warnings.push(msg);
 const columns = config.columns ?? 150;
 const drop = (config.drop ?? []).map((d) => new RegExp(d));
 
+let tsv = await readFile(tsvPath, 'utf8');
+for (const fix of config.preFixes ?? []) {
+  const count = tsv.split(fix.find).length - 1;
+  if (count !== 1) throw new Error(`preFix must match exactly once, matched ${count}: "${fix.find}"`);
+  tsv = tsv.replace(fix.find, fix.replace);
+}
+
 const byPage = new Map<string, Fragment[]>();
-for (const row of (await readFile(tsvPath, 'utf8')).split('\n')) {
+for (const row of tsv.split('\n')) {
   const [page, x, y, w, , , text] = row.split('\t');
   if (!page || text === undefined) continue;
   const f = { page, x: Number(x), y: Number(y), w: Number(w), text };
@@ -136,6 +149,8 @@ const items = buildItems(
   {
     firstSection: config.firstSection,
     division: new RegExp(config.division),
+    divisionTitle: config.divisionTitle,
+    headingWraps: config.headingWraps,
     dedentBelow: 'text',
     headingInline: config.headingInline,
     dehyphenate: dictionaryJoiner(words),
