@@ -11,6 +11,7 @@ import { readContacts, type Contact } from '../src/contacts.ts';
 import { migrate, openPglite, type Db } from '../src/db.ts';
 import { ingestCorpus } from '../src/ingest.ts';
 import { RefusalError, TOOL_ROUNDS, anthropicLlm, resolveModels, type Llm, type Turn, type Usage } from '../src/models.ts';
+import type { Hit } from '../src/search.ts';
 import { createApp, loadGuides, type AppOptions } from '../src/server.ts';
 import type { Guide } from '../src/guides.ts';
 
@@ -46,63 +47,133 @@ const fake = (make: (system: string, turns: Turn[], search: Search) => string[] 
   };
 };
 
-const run = (allowed: string[], text: string, size = 1): { out: string; removed: number; cited: string[] } => {
+const run = async (allowed: string[], text: string, size = 1): Promise<{ out: string; removed: number; cited: string[] }> => {
   const filter = citationFilter(new Set(allowed));
   let out = '';
-  for (let i = 0; i < text.length; i += size) out += filter.push(text.slice(i, i + size));
+  for (let i = 0; i < text.length; i += size) out += await filter.push(text.slice(i, i + size));
   out += filter.flush();
   return { out, removed: filter.removed(), cited: filter.cited() };
 };
 
-test('the citation filter keeps an allowed citation split across any chunk boundary', () => {
+test('the citation filter keeps an allowed citation split across any chunk boundary', async () => {
   for (const size of [1, 2, 5, 100]) {
-    const r = run(['ACJA 2015 s.8(2)'], 'The law [ACJA 2015 s.8(2)] says.', size);
+    const r = await run(['ACJA 2015 s.8(2)'], 'The law [ACJA 2015 s.8(2)] says.', size);
     assert.equal(r.out, 'The law [ACJA 2015 s.8(2)] says.');
     assert.deepEqual(r.cited, ['ACJA 2015 s.8(2)']);
     assert.equal(r.removed, 0);
   }
 });
 
-test('the citation filter drops a citation that is not allowed, with its space', () => {
-  const r = run([], 'Yes [FAKE 1 s.1].');
+test('the citation filter drops a citation that is not allowed, with its space', async () => {
+  const r = await run([], 'Yes [FAKE 1 s.1].');
   assert.equal(r.out, 'Yes.');
   assert.equal(r.removed, 1);
 });
 
-test('the citation filter keeps the allowed part of a grouped citation', () => {
-  const r = run(['A 1 s.1'], '[A 1 s.1, B 2 s.2]');
+test('the citation filter keeps the allowed part of a grouped citation', async () => {
+  const r = await run(['A 1 s.1'], '[A 1 s.1, B 2 s.2]');
   assert.equal(r.out, '[A 1 s.1]');
   assert.equal(r.removed, 1);
 });
 
-test('the citation filter gives a ref without its act the act of the ref before it in the bracket', () => {
-  const r = run(['ACJA 2015 s.32(1)', 'ACJA 2015 s.32(2)'], 'Apply [ACJA 2015 s.32(1), s.32(2), s.99] or [s.32(2)].');
+test('the citation filter gives a ref without its act the act of the ref before it in the bracket', async () => {
+  const r = await run(['ACJA 2015 s.32(1)', 'ACJA 2015 s.32(2)'], 'Apply [ACJA 2015 s.32(1), s.32(2), s.99] or [s.32(2)].');
   assert.equal(r.out, 'Apply [ACJA 2015 s.32(1)] [ACJA 2015 s.32(2)] or.');
   assert.deepEqual(r.cited, ['ACJA 2015 s.32(1)', 'ACJA 2015 s.32(2)']);
   assert.equal(r.removed, 2);
 });
 
-test('the citation filter cites the held provision for a paragraph inside it, once per bracket', () => {
-  const r = run(['ACJA 2015 s.6(2)'], 'Told [ACJA 2015 s.6(2)(a); ACJA 2015 s.6(2)(b)] now [ACJA 2015 s.7(1)(a)].');
+test('the citation filter cites the held provision for a paragraph inside it, once per bracket', async () => {
+  const r = await run(['ACJA 2015 s.6(2)'], 'Told [ACJA 2015 s.6(2)(a); ACJA 2015 s.6(2)(b)] now [ACJA 2015 s.7(1)(a)].');
   assert.equal(r.out, 'Told [ACJA 2015 s.6(2)] now.');
   assert.deepEqual(r.cited, ['ACJA 2015 s.6(2)']);
   assert.equal(r.removed, 1);
 });
 
-test('the citation filter judges a bracket opened inside an unclosed one', () => {
-  const r = run(['ACJA 2015 s.6(2)'], 'See [note [FAKE 9 s.9(1)] and [note [ACJA 2015 s.6(2)].');
+test('the citation filter judges a bracket opened inside an unclosed one', async () => {
+  const r = await run(['ACJA 2015 s.6(2)'], 'See [note [FAKE 9 s.9(1)] and [note [ACJA 2015 s.6(2)].');
   assert.equal(r.out, 'See [note and [note [ACJA 2015 s.6(2)].');
   assert.equal(r.removed, 1);
 });
 
-test('the citation filter never closes a bracket it gave up on', () => {
-  assert.equal(run([], 'see [FAKE 9 s.99\n] then').out, 'see [FAKE 9 s.99\n then');
-  assert.equal(run([], `see [${'x'.repeat(90)} s.1] then`).out, `see [${'x'.repeat(90)} s.1 then`);
+test('the citation filter never closes a bracket it gave up on', async () => {
+  assert.equal((await run([], 'see [FAKE 9 s.99\n] then')).out, 'see [FAKE 9 s.99\n then');
+  assert.equal((await run([], `see [${'x'.repeat(90)} s.1] then`)).out, `see [${'x'.repeat(90)} s.1 then`);
 });
 
-test('the citation filter replaces the em dash and releases an unclosed bracket on flush', () => {
-  assert.equal(run([], 'a\u2014b').out, 'a - b');
-  assert.equal(run([], 'see [note').out, 'see [note');
+test('the citation filter replaces the em dash and releases an unclosed bracket on flush', async () => {
+  assert.equal((await run([], 'a\u2014b')).out, 'a - b');
+  assert.equal((await run([], 'see [note')).out, 'see [note');
+});
+
+const provision = (ref: string, heading: string, content: string, instrument = 'Administration of Criminal Justice Act 2015'): Hit => ({
+  ref,
+  heading: `${ref.replace(/ s\..*$/, '')} > ${heading}`,
+  content,
+  instrument,
+  sourceUrl: null,
+  reviewed: false,
+  rank: 0,
+});
+const RIGHTS = provision(
+  'ACJA 2015 s.6(2)',
+  '6. Notification of cause of arrest and rights of suspect',
+  'The police officer or the person making the arrest or the police officer in charge of a police station shall inform the suspect of his rights to: (a) remain silent or avoid answering any question until after consultation with a legal practitioner or any other person of his own choice; (b) consult a legal practitioner of his choice before making, endorsing or writing any statement; and (c) free legal representation by the Legal Aid Council of Nigeria where applicable.',
+);
+const SEARCH_TEXT =
+  'Where it is necessary to search a suspect, the search shall be made decently and by a person of the same sex unless the urgency of the situation or the interest of due administration of justice makes it impracticable for the search to be carried out by a person of the same sex.';
+const SEARCH = provision('ACJA 2015 s.9(3)', '9. Search of arrested suspect', SEARCH_TEXT);
+const SEARCHED = 'An officer may search you, but it must be decent and done by someone of the same sex, except where urgency makes that impracticable';
+
+/** Runs a reply through the filter with the law it was given, and what a search of all the law would return. */
+const check = async (given: Hit[], text: string, lookup: () => Promise<Hit[]>) => {
+  const found = new Map(given.map((h) => [h.ref, h]));
+  const filter = citationFilter(found, { found, lookup });
+  let out = '';
+  for (let i = 0; i < text.length; i += 3) out += await filter.push(text.slice(i, i + 3));
+  return { out: out + filter.flush(), cited: filter.cited(), corrected: filter.corrected(), found };
+};
+const unused = (): Promise<Hit[]> => Promise.reject(new Error('the law was searched'));
+
+test('the citation filter cites the provision that states the sentence in place of one that does not', async () => {
+  // The same rule in another Act is not taken: only the Act the reply cited is searched for the right section.
+  const other = provision('NPA 2020 s.52(3)', '52. Search of arrested suspect', SEARCH_TEXT, 'Nigeria Police Act 2020');
+  const r = await check([RIGHTS], `${SEARCHED} [ACJA 2015 s.6(2)]. Next.`, async () => [other, SEARCH]);
+  assert.equal(r.out, `${SEARCHED} [ACJA 2015 s.9(3)]. Next.`);
+  assert.deepEqual(r.cited, ['ACJA 2015 s.9(3)']);
+  assert.deepEqual(r.corrected, [{ from: 'ACJA 2015 s.6(2)', to: 'ACJA 2015 s.9(3)' }]);
+  assert.equal(r.found.get('ACJA 2015 s.9(3)'), SEARCH);
+});
+
+test('the citation filter takes the right provision from those the reply was given, without a search', async () => {
+  const r = await check([RIGHTS, SEARCH], `${SEARCHED}. [ACJA 2015 s.6(2)]`, unused);
+  assert.equal(r.out, `${SEARCHED}. [ACJA 2015 s.9(3)]`);
+});
+
+test('the citation filter leaves a citation whose provision states the sentence', async () => {
+  const told = 'The police must tell you of your right to remain silent and to consult a lawyer [ACJA 2015 s.6(2)].';
+  assert.equal((await check([RIGHTS, SEARCH], told, unused)).out, told);
+  const both = `${SEARCHED} [ACJA 2015 s.9(3)] [ACJA 2015 s.6(2)].`;
+  assert.deepEqual((await check([RIGHTS, SEARCH], both, unused)).cited, ['ACJA 2015 s.9(3)']);
+});
+
+test('the citation filter leaves a citation as written when nothing else states the sentence', async () => {
+  const text = `${SEARCHED} [ACJA 2015 s.6(2)].`;
+  assert.equal((await check([RIGHTS], text, async () => [])).out, text);
+  assert.equal((await check([RIGHTS], text, () => Promise.reject(new Error('down')))).out, text);
+  const vague = 'Bondsmen need a licence to trade [ACJA 2015 s.6(2)].';
+  const r = await check([RIGHTS], vague, async () => [SEARCH]);
+  assert.equal(r.out, vague);
+  assert.deepEqual(r.corrected, []);
+});
+
+test('the citation filter checks a sentence that only names the Act as the sentence it repeats', async () => {
+  const civil = provision('ACJA 2015 s.8(2)', '8. Humane treatment of arrested suspect', 'A suspect shall not be arrested merely on a civil wrong or breach of contract.');
+  const title = provision('ACJA 2015 s.495', '495. Citation', 'This Act may be cited as the Administration of Criminal Justice Act, 2015.');
+  const text = 'The police cannot arrest a man just because he owes money or broke a contract. The Administration of Criminal Justice Act 2015 says the same. [ACJA 2015 s.8(2)]';
+  const r = await check([civil], text, async () => [title]);
+  assert.equal(r.out, text);
+  assert.deepEqual(r.corrected, []);
 });
 
 test('scrub removes emails and long numbers but keeps short ones', () => {

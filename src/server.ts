@@ -499,7 +499,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
       if (stop.signal.aborted) return;
       // The model searches the law as it writes, and may cite only what its searches returned in this reply.
       const law = lawSearch(db);
-      const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) });
+      const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) }, law);
       res.writeHead(200, { ...HEADERS, 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
       const emit = (event: object): boolean => res.write(`${JSON.stringify(event)}\n`);
       // Each provision or contact goes out just before the first text that cites it, so the page can show it at once.
@@ -523,7 +523,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
         emit({ type: 'text', text });
       };
       try {
-        for await (const chunk of llm.stream(system, scrubbed, stop.signal, { tools: [law.tool], usage: (u) => (used = u) })) write(filter.push(chunk));
+        for await (const chunk of llm.stream(system, scrubbed, stop.signal, { tools: [law.tool], usage: (u) => (used = u) })) write(await filter.push(chunk));
         write(filter.flush());
         if (stop.signal.aborted) outcome = 'stopped';
         else {
@@ -531,6 +531,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
           outcome = 'done';
         }
         if (filter.removed()) console.log(`chat: removed ${filter.removed()} citations not in the sources`);
+        for (const c of filter.corrected()) console.log(`chat: cited ${c.to} in place of ${c.from}`);
       } catch (err: unknown) {
         if (stop.signal.aborted) outcome = 'stopped';
         else {

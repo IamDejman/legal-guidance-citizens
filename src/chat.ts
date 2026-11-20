@@ -2,12 +2,21 @@ import type { Contact } from './contacts.ts';
 import type { Guide } from './guides.ts';
 import type { Hit, Instrument } from './search.ts';
 import type { Turn } from './models.ts';
+import { lawWords, support, tellingWords, unnamed } from './support.ts';
 
 export const MAX_TURNS = 40;
 export const MAX_USER = 2000;
 export const MAX_ASSISTANT = 8000;
 
 const MAX_HELD = 80;
+/** The most of a sentence kept to compare with the provision it cites. */
+const MAX_SENTENCE = 600;
+/** A sentence with fewer telling words than this is judged together with the sentence before it. */
+const MIN_WORDS = 3;
+/** A cited provision that states this share of its sentence or less does not support it. */
+const UNSUPPORTED = 0.1;
+/** A provision must state this share of a sentence to be cited in place of one that does not support it. */
+const SUPPORTED = 0.6;
 const EM_DASH = '\u2014';
 
 /** Removes emails and numbers of 10 or more digits (phone and ID numbers) before text goes to the model. */
@@ -45,23 +54,93 @@ export function parseTurns(value: unknown): Turn[] | null {
 const splitRefs = (inner: string): string[] => inner.split(/\s*[;,]\s*/).map((part) => part.trim());
 const plain = (text: string): string => text.replaceAll(EM_DASH, ' - ');
 
+/** The law a reply's citations are checked against. */
+export interface CitedLaw {
+  /** The provisions the reply may cite, by ref. A provision cited in place of a wrong one is added. */
+  found: Map<string, Hit>;
+  /** Provisions anywhere in the law that may state a sentence. */
+  lookup(sentence: string): Promise<Hit[]>;
+}
+
 /**
  * Streams model text through and keeps only citations in `allowed`, which may grow while the reply is written. A
  * bracket is held until it closes, so a citation split across chunks is judged whole.
+ *
+ * With `law`, a citation is also compared with the sentence it follows. Where the cited provision shares almost no
+ * words with the sentence and another clearly states it, that one is cited instead: one the reply was given, or one
+ * from the same instrument found by `lookup`. A paraphrase that matches nothing else is left as written.
  */
-export function citationFilter(allowed: { has(ref: string): boolean }): {
-  push(chunk: string): string;
+export function citationFilter(
+  allowed: { has(ref: string): boolean },
+  law?: CitedLaw,
+): {
+  push(chunk: string): Promise<string>;
   flush(): string;
   removed(): number;
   /** The citations removed, as written. */
   dropped(): string[];
   cited(): string[];
+  /** The citations replaced by the provision that states their sentence. */
+  corrected(): { from: string; to: string }[];
 } {
   let held: string | null = null;
   // A space seen directly before a possible bracket, not yet written.
   let space = false;
   const dropped: string[] = [];
   const cited: string[] = [];
+  const corrected: { from: string; to: string }[] = [];
+  // The sentence being written, without its citations, and the one before it.
+  let sentence = '';
+  let before = '';
+  const words = new Map<string, Set<string>>();
+
+  const track = (text: string): void => {
+    for (const ch of text) {
+      if (ch === '\n' || (ch === ' ' && /[.?!:]$/.test(sentence))) {
+        if (tellingWords(sentence) >= MIN_WORDS) before = sentence;
+        sentence = '';
+      } else sentence = (sentence + ch).slice(-MAX_SENTENCE);
+    }
+  };
+  const wordsOf = (hit: Hit): Set<string> => {
+    let w = words.get(hit.ref);
+    if (!w) words.set(hit.ref, (w = lawWords(`${hit.heading.split(' > ').pop() ?? ''} ${hit.content}`)));
+    return w;
+  };
+  /** The ref to cite for the sentence being written: `ref`, unless it does not support the sentence and another does. */
+  const supported = async (ref: string): Promise<string> => {
+    const mine = law?.found.get(ref);
+    if (!law || !mine) return ref;
+    // "The Police Act says the same" is checked as the sentence it repeats.
+    const said = unnamed(sentence, mine.instrument);
+    const claim = tellingWords(said) >= MIN_WORDS ? said : unnamed(`${before} ${said}`, mine.instrument);
+    if (tellingWords(claim) < MIN_WORDS) return ref;
+    const best = (pool: Hit[], among: Hit[]): Hit | null => {
+      const scores = support(claim, new Map(pool.map((h) => [h.ref, wordsOf(h)])));
+      if ((scores.get(ref) ?? 0) > UNSUPPORTED) return mine;
+      // The provision that states most of the sentence; of two that state it equally, the one in the Act cited.
+      const [top] = among
+        .filter((h) => h.ref !== ref && (scores.get(h.ref) ?? 0) >= SUPPORTED)
+        .sort((a, b) => (scores.get(b.ref) ?? 0) - (scores.get(a.ref) ?? 0) || Number(b.instrument === mine.instrument) - Number(a.instrument === mine.instrument));
+      return top ?? null;
+    };
+    const given = [...law.found.values()];
+    let better = best(given, given);
+    if (better === mine) return ref;
+    if (!better) {
+      try {
+        const same = (await law.lookup(claim)).filter((h) => h.instrument === mine.instrument && !law.found.has(h.ref));
+        better = best([...given, ...same], same);
+      } catch {
+        // The citation stays as written when the law cannot be searched.
+        return ref;
+      }
+      if (!better || better === mine) return ref;
+      law.found.set(better.ref, better);
+    }
+    corrected.push({ from: ref, to: better.ref });
+    return better.ref;
+  };
 
   // A paragraph inside a provision that is allowed, such as s.35(1)(c) inside s.35(1), cites that provision.
   const nearest = (ref: string): string | null => {
@@ -73,7 +152,7 @@ export function citationFilter(allowed: { has(ref: string): boolean }): {
     }
     return r;
   };
-  const close = (inner: string): string => {
+  const close = async (inner: string): Promise<string> => {
     const kept: string[] = [];
     let act = '';
     for (const written of splitRefs(inner)) {
@@ -81,9 +160,13 @@ export function citationFilter(allowed: { has(ref: string): boolean }): {
       const part = act && /^s\.\d/.test(written) ? act + written : written;
       const at = part.search(/s\.\d/);
       if (at > 0) act = part.slice(0, at);
-      const ref = nearest(part);
-      if (ref === null) dropped.push(written);
-      else if (!kept.includes(`[${ref}]`)) {
+      const near = nearest(part);
+      if (near === null) {
+        dropped.push(written);
+        continue;
+      }
+      const ref = await supported(near);
+      if (!kept.includes(`[${ref}]`)) {
         kept.push(`[${ref}]`);
         if (!cited.includes(ref)) cited.push(ref);
       }
@@ -94,11 +177,12 @@ export function citationFilter(allowed: { has(ref: string): boolean }): {
     const out = (space ? ' ' : '') + plain(text);
     held = null;
     space = false;
+    track(out);
     return out;
   };
 
   return {
-    push(chunk) {
+    async push(chunk) {
       let out = '';
       for (const ch of chunk) {
         if (held !== null) {
@@ -109,7 +193,7 @@ export function citationFilter(allowed: { has(ref: string): boolean }): {
             held = '';
             space = trail;
           } else if (ch === ']') {
-            out += close(held);
+            out += await close(held);
             held = null;
             space = false;
           } else if (ch === '\n') out += giveUp(`[${held}${ch}`);
@@ -128,10 +212,14 @@ export function citationFilter(allowed: { has(ref: string): boolean }): {
         if (ch === ']') continue;
         if (space) {
           out += ' ';
+          track(' ');
           space = false;
         }
         if (ch === ' ') space = true;
-        else out += plain(ch);
+        else {
+          out += plain(ch);
+          track(ch);
+        }
       }
       return out;
     },
@@ -141,6 +229,7 @@ export function citationFilter(allowed: { has(ref: string): boolean }): {
     removed: () => dropped.length,
     dropped: () => [...dropped],
     cited: () => [...cited],
+    corrected: () => [...corrected],
   };
 }
 

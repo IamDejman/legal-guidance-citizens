@@ -184,7 +184,7 @@ export async function runLive(db: Db, llm: Llm, items: EvalItem[], workers = 4):
         return law.tool.run(input);
       },
     };
-    const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) });
+    const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) }, law);
     let usage: Usage | null = null;
     let reply = '';
     let firstTextMs: number | null = null;
@@ -194,7 +194,7 @@ export async function runLive(db: Db, llm: Llm, items: EvalItem[], workers = 4):
       const turns = [{ role: 'user' as const, content: scrub(item.question) }];
       for await (const chunk of llm.stream(system, turns, AbortSignal.timeout(120_000), { tools: [tool], usage: (u) => (usage = u) })) {
         firstTextMs ??= Math.round(performance.now() - start);
-        reply += filter.push(chunk);
+        reply += await filter.push(chunk);
       }
     } catch (err) {
       outcome = err instanceof RefusalError ? 'refusal' : 'failed';
