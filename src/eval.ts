@@ -27,7 +27,10 @@ export interface EvalItem {
   language: Lang;
   question: string;
   expected_action: string;
-  /** Corpus refs the answer must rest on. A section ref also accepts any of its subsections. */
+  /**
+   * Corpus refs the answer must rest on. A section ref also accepts any of its subsections, and `A | B` accepts
+   * either ref, for a rule two Acts state in the same words.
+   */
   required_citations: string[];
   reference_answer: string;
   notes: string;
@@ -48,7 +51,8 @@ export async function readItems(file: string = EVAL_FILE): Promise<EvalItem[]> {
   return raw.split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l) as EvalItem);
 }
 
-export const cites = (ref: string, citation: string): boolean => ref === citation || ref.startsWith(`${citation}(`);
+export const cites = (ref: string, citation: string): boolean =>
+  citation.split(' | ').some((c) => ref === c || ref.startsWith(`${c}(`));
 
 /** Retrieval only: how many of each item's required citations appear in the top `k` results. */
 export async function runRetrieval(db: Db, items: EvalItem[], k = 5): Promise<ItemResult[]> {

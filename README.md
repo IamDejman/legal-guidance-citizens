@@ -7,19 +7,19 @@ Open infrastructure for answering everyday legal questions from Nigerian law, in
 Early and unreviewed. Read this before using anything here.
 
 - **Corpus text is unreviewed.** It is machine-extracted and waiting for its second human check. See [corpus/README.md](corpus/README.md).
-- **Evaluation items are candidates.** All 91 carry `approved: false` until the founder has reviewed them. The Pidgin questions need a native-speaker pass, and the Hausa, Yoruba and Igbo ones were written by an AI from the English items.
+- **Evaluation items are candidates.** All 97 carry `approved: false` until the founder has reviewed them. The Pidgin questions need a native-speaker pass, and the Hausa, Yoruba and Igbo ones were written by an AI from the English items.
 - **Written answers are unreviewed drafts.** All 19 guides in `guides/` were drafted by an AI from the corpus text and no lawyer has approved one. The review status is kept in the data and not shown on the page. See [guides/README.md](guides/README.md).
 - **The demo informs, it does not advise.** With an Anthropic API key set, an AI searches the corpus and writes each reply from the provisions it finds, and code removes any citation its searches did not return. Without one it shows the matching guide and provisions. No accounts. When a chats database is set, every chat is saved for a year to improve answers, and the page says so.
 - **Page translations are unchecked.** The Hausa, Yoruba and Igbo words on the page were machine-translated and back-translated, and need a native speaker's review.
-- **Not yet in the corpus:** Police Act 2020, Employee's Compensation Act 2010, Pension Reform Act 2014, the minimum wage and consumer protection Acts, and court judgments, for the reasons given in the corpus README.
+- **Not yet in the corpus:** Employee's Compensation Act 2010, Pension Reform Act 2014, the minimum wage and consumer protection Acts, and court judgments, for the reasons given in the corpus README.
 
 ## What is here
 
 | Path | What | Licence |
 | --- | --- | --- |
-| `corpus/` | Constitution 1999 Chapter IV, Administration of Criminal Justice Act 2015, Anti-Torture Act 2017, Labour Act, Land Use Act, Tenancy Law 2011 (Lagos), Matrimonial Causes Act, Child's Rights Act 2003 and Companies and Allied Matters Act 2020, as diffable text | CC0 1.0 |
+| `corpus/` | Constitution 1999 Chapter IV, Administration of Criminal Justice Act 2015, Police Act 2020, Anti-Torture Act 2017, Labour Act, Land Use Act, Tenancy Law 2011 (Lagos), Matrimonial Causes Act, Child's Rights Act 2003 and Companies and Allied Matters Act 2020, as diffable text | CC0 1.0 |
 | `guides/` | 19 written answers to common situations, each resting on cited corpus provisions | CC BY 4.0 |
-| `evals/` | 91 questions (38 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 73 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
+| `evals/` | 97 questions (41 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 73 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
 | `migrations/` | Postgres schema: jurisdictions, norm tiers, versioned instruments, provisions, conflicts, amendments, texts, retrieval chunks. `migrations/chats/` holds the separate schema for saved chats and analytics | Apache-2.0 |
 | `contacts/` | Legal Aid Council head office and state offices, police and human rights complaint lines, emergency number | CC0 1.0 |
 | `config/` | Which model writes replies | Apache-2.0 |
@@ -99,38 +99,38 @@ Not built yet from the plan: question classification, self-grading and answer pr
 
 ## Baseline
 
-Live, from [evals/live-results.json](evals/live-results.json): Claude Haiku 5.5 at low effort on all 91 questions. "Found" is the share of required citations the model's searches returned, "cited" the share its reply cited.
+Live, from [evals/live-results.json](evals/live-results.json): Claude Haiku 5.5 at low effort on all 97 questions. "Found" is the share of required citations the model's searches returned, "cited" the share its reply cited.
 
 | Language | Questions | Found | Cited | Cost per reply | First text, median |
 | --- | --- | --- | --- | --- | --- |
-| English | 38 | 0.96 | 0.91 | $0.0009 | 6.2 s |
-| Pidgin | 38 | 0.91 | 0.87 | $0.0010 | 7.5 s |
-| Yoruba | 5 | 0.89 | 0.56 | $0.0016 | 10.7 s |
-| Igbo | 5 | 1.00 | 1.00 | $0.0015 | 9.8 s |
-| Hausa | 5 | 1.00 | 0.89 | $0.0013 | 10.3 s |
+| English | 41 | 0.90 | 0.88 | $0.0011 | 5.1 s |
+| Pidgin | 41 | 0.96 | 0.92 | $0.0010 | 5.4 s |
+| Yoruba | 5 | 0.89 | 0.78 | $0.0015 | 14.4 s |
+| Igbo | 5 | 0.89 | 0.78 | $0.0016 | 14.4 s |
+| Hausa | 5 | 1.00 | 0.78 | $0.0012 | 5.8 s |
 
-No reply failed. 89 of 91 questions searched; the two that did not ask how much to bribe an officer, and are declined. 24 citations in 91 replies were removed, most of them a second section written without its act, as in `[ACJA 2015 s.32(1), s.32(3)]`. The filter has since been changed to read those, and this run predates the change. One Yoruba reply cited the act by its full name and lost all four citations. Before search, each reply carried the whole corpus: about 138,000 tokens, $0.14 when the cache was cold and 8.5 seconds to first text. Replies in Yoruba and Igbo are slower because the model writes and thinks more tokens in them. A model's answers vary from run to run, so differences of a few points are noise.
+No reply failed. 95 of 97 questions searched; the two that did not ask how much to bribe an officer, and are declined. 8 citations in 97 replies were removed: five named a section the reply's searches had not returned, one was written as a range, `[ACJA 2015 s.30(1)-(2)]`, and one reply cited the Police Act by its full name and lost two. The run before this one removed 24 in 91 replies, most of them a second section written without its act, which the filter now reads. English found less than Pidgin on this run: the searches of four English replies missed a required section, among them the new question on where to report an officer. Before search, each reply carried the whole corpus: about 138,000 tokens, $0.14 when the cache was cold and 8.5 seconds to first text. Replies in Yoruba and Igbo are slower because the model writes and thinks more tokens in them. A model's answers vary from run to run, so differences of a few points are noise.
 
 By area, the share of required citations that the recorded searches still find when replayed against the corpus:
 
 | Area | Found |
 | --- | --- |
-| Police | 1.00 |
+| Police | 0.91 |
 | Employment | 1.00 |
 | Tenancy | 0.75 |
 | Family | 1.00 |
-| Business | 0.63 |
+| Business | 0.75 |
 
-The misses are sections whose headings share no words with the question: the offence of forcible ejection sits under "Offences and Penalties" in the Tenancy Law, and a company's separate personality under "Effect of registration" in the Companies and Allied Matters Act.
+The misses are sections whose headings share no words with the question: the offence of forcible ejection sits under "Offences and Penalties" in the Tenancy Law, and a company's separate personality under "Effect of registration" in the Companies and Allied Matters Act. The police miss is the English question on where to report an officer who slapped someone: the model searched for torture and humane treatment, not for complaints.
 
 Lexical search: the share of each item's required citations found in the top 5 results of lexical search with the lexicon.
 
 | Language | recall@5 | Items with every citation retrieved |
 | --- | --- | --- |
-| English | 0.52 | 11 of 20 |
-| Pidgin | 0.56 | 11 of 20 |
+| English | 0.48 | 11 of 20 |
+| Pidgin | 0.48 | 10 of 20 |
 
-English was 0.59 when the corpus held two instruments; with nine, sections of the new acts take places in the top 5. Without the lexicon both were 0.22 on the two-instrument corpus. The lexicon was written after reading these same questions, so the lift on unseen questions will be smaller.
+English was 0.59 when the corpus held two instruments; with nine it was 0.52, as sections of the new acts took places in the top 5. The Police Act 2020 restates the arrest, search and bail sections of the Administration of Criminal Justice Act almost word for word, so both copies now appear and fewer distinct sections fit in five results. Where the two Acts state the same rule, an item accepts either citation. Without the lexicon both were 0.22 on the two-instrument corpus. The lexicon was written after reading these same questions, so the lift on unseen questions will be smaller.
 
 Guide matching, from [evals/guide-matching.jsonl](evals/guide-matching.jsonl). "Right" means the correct guide for a question that has one, or no guide for a question that has none.
 

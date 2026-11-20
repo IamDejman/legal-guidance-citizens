@@ -1,0 +1,3246 @@
+{
+  "meta": {
+    "slug": "ng-police-act-2020",
+    "title": "Nigeria Police Act, 2020",
+    "ref_prefix": "NPA 2020",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Nigeria Police Act, 2020 (Act No. 2 of 2020)",
+    "status": "in_force",
+    "effective_date": "2020-09-15",
+    "law_as_at": "2020-09-15",
+    "text_state": "as enacted, later amendments not applied",
+    "coverage": "sections 1 to 142, schedule omitted",
+    "source_url": "https://upload.wikimedia.org/wikisource/en/4/4f/Nigeria_Police_Act%2C_2020.pdf",
+    "source_sha256": "df156bafc42f79b15b27f83d7afeefeb160221171e85751eb33e11bb69d766ef",
+    "retrieved": "2026-11-20",
+    "extraction": "ocr of page scans (Vision revision 2)",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "ENACTED by the National Assembly ofthe Federal Republic of Nigeria-",
+  "end": "SCHEDULE Section 3 (3)",
+  "yMin": 0.0,
+  "yMax": 0.99,
+  "marginX": 0.6,
+  "romanX": 2,
+  "columns": 100,
+  "leftEdge": "commonest",
+  "marginLeft": true,
+  "headerRow": true,
+  "drop": [
+    "^[A-E]\\. (Investigation and Arrest|Search|Statements|Release of arrested suspect|Miscellaneous)$"
+  ],
+  "headingInline": false,
+  "division": "^PART [IVXL]+\\s?[-—–. ]",
+  "firstSection": 1,
+  "lastSection": 142,
+  "fixes": [
+    {
+      "find": "The objective o fthis A ct is to provide for a more efficient and effective",
+      "replace": "The objective of this Act is to provide for a more efficient and effective",
+      "why": "p.8: word spacing"
+    },
+    {
+      "find": "Force byensuring that its functions are performed in a manner sensitive to",
+      "replace": "Force by ensuring that its functions are performed in a manner sensitive to",
+      "why": "p.8: word spacing"
+    },
+    {
+      "find": "(1) There isestablished for Nigeria the Nigeria Police Force (in this",
+      "replace": "(1) There is established for Nigeria the Nigeria Police Force (in this",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "(a) all persons who, immediatel y before the commencement ofthisAct,",
+      "replace": "(a) all persons who, immediately before the commencement of this Act,",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "were members ofthe Police Force ;",
+      "replace": "were members of the Police Force ;",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "(d) Special Constables appointed un der this Act ; and",
+      "replace": "(d) Special Constables appointed under this Act ; and",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "(e) such other persons that may be appointed un der this Act.",
+      "replace": "(e) such other persons that may be appointed under this Act.",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "(3) The hierarchy of the Police Force is as specified in the Sche dule to",
+      "replace": "(3) The hierarchy of the Police Force is as specified in the Schedule to",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "(6) maintain public safety, law and order;",
+      "replace": "(b) maintain public safety, law and order;",
+      "why": "p.9: misread, read from the page image"
+    },
+    {
+      "find": "(d) enforce all lawsand regul ations without an y prejudi ce to the enabling",
+      "replace": "(d) enforce all laws and regulations without any prejudice to the enabling",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "(e) discharge such duties within and outsi de Nigeria as may be re qui red",
+      "replace": "(e) discharge such duties within and outside Nigeria as may be required",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "of it under this A ct or any other law ;",
+      "replace": "of it under this Act or any other law ;",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "un der this Act or under any other law ; and",
+      "replace": "under this Act or under any other law ; and",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "(i) vet and approve the registration of private detecti ve schools and private",
+      "replace": "(i) vet and approve the registration of private detective schools and private",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "in vestigati ve outfits.",
+      "replace": "investigative outfits.",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "police custody in need oflegal services to ensure that they have full access to",
+      "replace": "police custody in need of legal services to ensure that they have full access to",
+      "why": "p.10: word spacing"
+    },
+    {
+      "find": "international legal instruments on humanrights to which Nigeria is a signatory.",
+      "replace": "international legal instruments on human rights to which Nigeria is a signatory.",
+      "why": "p.10: word spacing"
+    },
+    {
+      "find": "() The functions of the Police Council include-",
+      "replace": "(3) The functions of the Police Council include-",
+      "why": "p.10: misread, read from the page image"
+    },
+    {
+      "find": "(c) advising the President on the appointment of the Inspector-Genéral",
+      "replace": "(c) advising the President on the appointment of the Inspector-General",
+      "why": "p.10: misread, read from the page image"
+    },
+    {
+      "find": "(a) receiving and deliberating on reports and advising the President or",
+      "replace": "(d) receiving and deliberating on reports and advising the President or",
+      "why": "p.10: misread, read from the page image"
+    },
+    {
+      "find": "Federal Capital Territory, Abuja, and taking suchaction as it may consider",
+      "replace": "Federal Capital Territory, Abuja, and taking such action as it may consider",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "(5) The Permanent Secre tary, Ministry of Police Affairs, shall serve as",
+      "replace": "(5) The Permanent Secretary, Ministry of Police Affairs, shall serve as",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "se cretarial support for the work of the Police Council.",
+      "replace": "secretarial support for the work of the Police Council.",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "(6) Subject to the provision ofthis section, the Police Council shall re gulate",
+      "replace": "(6) Subject to the provision of this section, the Police Council shall regulate",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "its own procee dings.",
+      "replace": "its own proceedings.",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "(1) Tl.e Inspector-Gencral of Police is the head of the Nigeria Police",
+      "replace": "(1) The Inspector-General of Police is the head of the Nigeria Police",
+      "why": "p.11: misread, read from the page image"
+    },
+    {
+      "find": "and allits de partments and units.",
+      "replace": "and all its departments and units.",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "senior police officer not below the rank of an A ssistant Inspector-General of",
+      "replace": "senior police officer not below the rank of an Assistant Inspector-General of",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "Police with the re quisite acade mic qualifications of not less than a first de gree",
+      "replace": "Police with the requisite academic qualifications of not less than a first degree",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "except tor gross misconduct, gross vio lation of the Constitution of the Federal",
+      "replace": "except for gross misconduct, gross violation of the Constitution of the Federal",
+      "why": "p.11: misread, read from the page image"
+    },
+    {
+      "find": "provisions of section 4 ofthis Act, such duties entailing service with the Armed",
+      "replace": "provisions of section 4 of this Act, such duties entailing service with the Armed",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "the officer in ccanmand of the Armed Forces in Nigeria, but for the purposes",
+      "replace": "the officer in command of the Armed Forces in Nigeria, but for the purposes",
+      "why": "p.11: misread, read from the page image"
+    },
+    {
+      "find": "ofinternal security shall remain under the control of a senior police officer.",
+      "replace": "of internal security shall remain under the control of a senior police officer.",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "nationwide before the end ofeach financial year, settingout the priorities,",
+      "replace": "nationwide before the end of each financial year, setting out the priorities,",
+      "why": "p.12: word spacing"
+    },
+    {
+      "find": "objectives, cost implications and expected outcomes of policingforthe next",
+      "replace": "objectives, cost implications and expected outcomes of policing for the next",
+      "why": "p.12: word spacing"
+    },
+    {
+      "find": "its population, determine the manpower distribution ofthe Police based on",
+      "replace": "its population, determine the manpower distribution of the Police based on",
+      "why": "p.12: word spacing"
+    },
+    {
+      "find": "(d) ensuringregular training and re-training of police officers and other",
+      "replace": "(d) ensuring regular training and re-training of police officers and other",
+      "why": "p.12: word spacing"
+    },
+    {
+      "find": "(e) ensuring the physical,mental and psychological wellbeing ofall Police",
+      "replace": "(e) ensuring the physical, mental and psychological wellbeing of all Police",
+      "why": "p.12: word spacing"
+    },
+    {
+      "find": "(f) seeingtothe welfare and conditions of service of Police personnel; and",
+      "replace": "(f) seeing to the welfare and conditions of service of Police personnel; and",
+      "why": "p.12: word spacing"
+    },
+    {
+      "find": "responsibilities referred to under section 5 ofthis Act, and forthis purpose, the",
+      "replace": "responsibilities referred to under section 5 of this Act, and for this purpose, the",
+      "why": "p.12: word spacing"
+    },
+    {
+      "find": "(b) ensure that police officers assigned to work under therelevant scheme",
+      "replace": "(b) ensure that police officers assigned to work under the relevant scheme",
+      "why": "p.12: word spacing"
+    },
+    {
+      "find": "(c) for the purposes of performing the functions underthis section, submit",
+      "replace": "(c) for the purposes of performing the functions under this section, submit",
+      "why": "p.12: word spacing"
+    },
+    {
+      "find": "report on how those responsibilities referred to under section 5 (2) ofthis",
+      "replace": "report on how those responsibilities referred to under section 5 (2) of this",
+      "why": "p.12: word spacing"
+    },
+    {
+      "find": "annual report received, send his fimdings and recommendationstothe President",
+      "replace": "annual report received, send his findings and recommendations to the President",
+      "why": "p.12: misread, read from the page image"
+    },
+    {
+      "find": "(4) The In spector-General of Police shall by order published in the Federal",
+      "replace": "(4) The Inspector-General of Police shall by order published in the Federal",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "establishment and proper working of the schemes or mechanisms under se ction",
+      "replace": "establishment and proper working of the schemes or mechanisms under section",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "succeeding finan cial year.",
+      "replace": "succeeding financial year.",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "(6) The In spector-General of Police may-",
+      "replace": "(6) The Inspector-General of Police may-",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "(b) upon applicationby the retired police officer, re-engage him for an other",
+      "replace": "(b) upon application by the retired police officer, re-engage him for another",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "(1) The Inspector-General of Police may delegate an y of his powers",
+      "replace": "(1) The Inspector-General of Police may delegate any of his powers",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "under this A ct to an y police officer, as may be appropriate, and such powers",
+      "replace": "under this Act to any police officer, as may be appropriate, and such powers",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "(2) Guided by the principle of efficiency and effectiveness, and forease",
+      "replace": "(2) Guided by the principle of efficiency and effectiveness, and for ease",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "of dele gation of powers, the In spector-General of Police shall devolve powers",
+      "replace": "of delegation of powers, the Inspector-General of Police shall devolve powers",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "the Inspector-General of Police shall appoint forthe Police Force such numbers",
+      "replace": "the Inspector-General of Police shall appoint for the Police Force such numbers",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "In spectors-General of Police as are required for the efficient performance of",
+      "replace": "Inspectors-General of Police as are required for the efficient performance of",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "(2) A person appointed under subsecti on (1) shall-",
+      "replace": "(2) A person appointed under subsection (1) shall-",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "Commisgion on account of gross misconduct or incapacity to perform the",
+      "replace": "Commission on account of gross misconduct or incapacity to perform the",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": "functions ofhis office after following due process ; and",
+      "replace": "functions of his office after following due process ; and",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "as are assigned to him by the Inspector-Generai of Police.",
+      "replace": "as are assigned to him by the Inspector-General of Police.",
+      "why": "p.13: misread, read from the page image"
+    },
+    {
+      "find": "absence from office of the In spector-General of Police, act on behalf of the",
+      "replace": "absence from office of the Inspector-General of Police, act on behalf of the",
+      "why": "p.14: word spacing"
+    },
+    {
+      "find": "In spector-General of Police.",
+      "replace": "Inspector-General of Police.",
+      "why": "p.14: word spacing"
+    },
+    {
+      "find": "Deputy Inspector-General of Police shall furnishreports, in such form or details",
+      "replace": "Deputy Inspector-General of Police shall furnish reports, in such form or details",
+      "why": "p.14: word spacing"
+    },
+    {
+      "find": "the Deputy Inspector-General of Police in the absence of theInspector-General",
+      "replace": "the Deputy Inspector-General of Police in the absence of the Inspector-General",
+      "why": "p.14: word spacing"
+    },
+    {
+      "find": "(1) The Police Service Commi ssion shall appoint such numbers of",
+      "replace": "(1) The Police Service Commission shall appoint such numbers of",
+      "why": "p.14: word spacing"
+    },
+    {
+      "find": "Commissioners of Police as are required for the efficien t performan ce of the",
+      "replace": "Commissioners of Police as are required for the efficient performance of the",
+      "why": "p.14: word spacing"
+    },
+    {
+      "find": "(2) The Police Service Commi ssi on shall, from amon gthe Comnissi oners",
+      "replace": "(2) The Police Service Commission shall, from among the Commissioners",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "of Police appointed un der subsection (1), assi gn a C ommi ssioner of Police to",
+      "replace": "of Police appointed under subsection (1), assign a Commissioner of Police to",
+      "why": "p.14: word spacing"
+    },
+    {
+      "find": "(5) The Commissioners of Police not assi gned under subsection (2) may",
+      "replace": "(3) The Commissioners of Police not assigned under subsection (2) may",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "(4) The Police Service Commission or Inspector-General of. Police, in",
+      "replace": "(4) The Police Service Commission or Inspector-General of Police, in",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "assigning or deploying, as thecasemay be, Commissi oners of Police under this",
+      "replace": "assigning or deploying, as the case may be, Commissioners of Police under this",
+      "why": "p.14: word spacing"
+    },
+    {
+      "find": "section to State conunands, departments or unit, shall reflect the principle of",
+      "replace": "section to State commands, departments or unit, shall reflect the principle of",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "functions of his office as the case maybe.",
+      "replace": "functions of his office as the case may be.",
+      "why": "p.14: word spacing"
+    },
+    {
+      "find": "; e\n(b)",
+      "replace": "; \n(b)",
+      "why": "p.14: misread, read from the page image"
+    },
+    {
+      "find": "(b) exercise powers and perform the functions necessary to gi ve effect",
+      "replace": "(b) exercise powers and perform the functions necessary to give effect",
+      "why": "p.14: word spacing"
+    },
+    {
+      "find": "performnance of the functions of the Police Force on such terms and conditions",
+      "replace": "performance of the functions of the Police Force on such terms and conditions",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "pensions, gratuities and other retirement benefits as are prescribed under the.",
+      "replace": "pensions, gratuities and other retirement benefits as are prescribed under the",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "office on ters which preclude the grant of a pension, gratuity or other",
+      "replace": "office on terms which preclude the grant of a pension, gratuity or other",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "relatingto operational control ofthe Police.",
+      "replace": "relating to operational control of the Police.",
+      "why": "p.15: word spacing"
+    },
+    {
+      "find": "published in the Federal Govermment Gazette and in one national daily.",
+      "replace": "published in the Federal Government Gazette and in one national daily.",
+      "why": "p.15: misread, read from the page image"
+    },
+    {
+      "find": "personsappointed by the Police Service Commission and shall be published in",
+      "replace": "persons appointed by the Police Service Commission and shall be published in",
+      "why": "p.15: word spacing"
+    },
+    {
+      "find": "(3) The Police Recruitment Committee isresponsible for the recruitment",
+      "replace": "(3) The Police Recruitment Committee is responsible for the recruitment",
+      "why": "p.15: word spacing"
+    },
+    {
+      "find": "(6) The members ofthe Police Recruitment Committee shall have power",
+      "replace": "(6) The members of the Police Recruitment Committee shall have power",
+      "why": "p.16: word spacing"
+    },
+    {
+      "find": "matter concerning the recruitment of recruit constables intothe Nigeria Police",
+      "replace": "matter concerning the recruitment of recruit constables into the Nigeria Police",
+      "why": "p.16: word spacing"
+    },
+    {
+      "find": "(9) Profess iona ls from the relevant fields, including engineering, medicine,",
+      "replace": "(9) Professionals from the relevant fields, including engineering, medicine,",
+      "why": "p.16: word spacing"
+    },
+    {
+      "find": "pathology, avia tion, law, psy chology, accountancy and forensic science, shall-",
+      "replace": "pathology, aviation, law, psychology, accountancy and forensic science, shall-",
+      "why": "p.16: word spacing"
+    },
+    {
+      "find": "may be required as part of the recruitment or appoin tment process to ascertain",
+      "replace": "may be required as part of the recruitment or appointment process to ascertain",
+      "why": "p.16: word spacing"
+    },
+    {
+      "find": "(I1) Within the period of recruitment or appointment, every police officer",
+      "replace": "(11) Within the period of recruitment or appointment, every police officer",
+      "why": "p.16: misread, read from the page image"
+    },
+    {
+      "find": "shall undergo specialisedtraining in any professional field relevant to policing",
+      "replace": "shall undergo specialised training in any professional field relevant to policing",
+      "why": "p.16: word spacing"
+    },
+    {
+      "find": "officers undergo periodic trainingand re-training in-",
+      "replace": "officers undergo periodic training and re-training in-",
+      "why": "p.16: word spacing"
+    },
+    {
+      "find": "(e) human rights, gender issues, public relations and otheremerging issues ;",
+      "replace": "(e) human rights, gender issues, public relations and other emerging issues ;",
+      "why": "p.17: word spacing"
+    },
+    {
+      "find": "(3) Every.supernumerary police officer appointed under this section and",
+      "replace": "(3) Every supernumerary police officer appointed under this section and",
+      "why": "p.17: misread, read from the page image"
+    },
+    {
+      "find": "(b) is employed ex clusively on duties connected with the protection,",
+      "replace": "(b) is employed exclusively on duties connected with the protection,",
+      "why": "p.18: word spacing"
+    },
+    {
+      "find": "adminis tration and maintenance of that property or premises;",
+      "replace": "administration and maintenance of that property or premises;",
+      "why": "p.18: word spacing"
+    },
+    {
+      "find": "(c) shall, in the police area inrespect of which he is appointed and in any",
+      "replace": "(c) shall, in the police area in respect of which he is appointed and in any",
+      "why": "p.18: word spacing"
+    },
+    {
+      "find": "goverment department availing itself of the services ofthat officer s ha ll pay—",
+      "replace": "government department availing itself of the services of that officer shall pay—",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "(ii) shallbe paid tothe Police in a designated account approved by the",
+      "replace": "(ii) shall be paid to the Police in a designated account approved by the",
+      "why": "p.18: word spacing"
+    },
+    {
+      "find": "(5) Where the pri vate or government department availing itself of the",
+      "replace": "(5) Where the private or government department availing itself of the",
+      "why": "p.18: word spacing"
+    },
+    {
+      "find": "who shall give approval to such req uestfor implementation, and allbenetits of",
+      "replace": "who shall give approval to such request for implementation, and all benefits of",
+      "why": "p.18: misread, read from the page image"
+    },
+    {
+      "find": "The appropriate authority may, at the request of any seni or police",
+      "replace": "The appropriate authority may, at the request of any senior police",
+      "why": "p.18: word spacing"
+    },
+    {
+      "find": "officer, appoint any person as a supern umerary police officeratan appropriate",
+      "replace": "officer, appoint any person as a supernumerary police officer at an appropriate",
+      "why": "p.18: word spacing"
+    },
+    {
+      "find": ".—(1) If, at any time, the Inspector-General of Police, with the consent",
+      "replace": "(1) If, at any time, the Inspector-General of Police, with the consent",
+      "why": "p.19: misread, read from the page image"
+    },
+    {
+      "find": "of the Police Service Commission, is satisfied; as regards any police area, that",
+      "replace": "of the Police Service Commission, is satisfied, as regards any police area, that",
+      "why": "p.19: misread, read from the page image"
+    },
+    {
+      "find": "(c) may be trained to bear fire arms with the approval of the Inspector",
+      "replace": "(c) may be trained to bear firearms with the approval of the Inspector",
+      "why": "p.19: word spacing"
+    },
+    {
+      "find": "(d) subjectto the restriction imposed by paragraph (a) and section 20 of",
+      "replace": "(d) subject to the restriction imposed by paragraph (a) and section 20 of",
+      "why": "p.19: word spacing"
+    },
+    {
+      "find": "in that behalfto his employer and senior police officer in charge of the police",
+      "replace": "in that behalf to his employer and senior police officer in charge of the police",
+      "why": "p.19: word spacing"
+    },
+    {
+      "find": "area in respect of which he is appointed, and his appointmment may be determined",
+      "replace": "area in respect of which he is appointed, and his appointment may be determined",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "shall be prescribed by the Inspector-Generalof Police with the consent of the",
+      "replace": "shall be prescribed by the Inspector-General of Police with the consent of the",
+      "why": "p.20: word spacing"
+    },
+    {
+      "find": "Police Service Commission, but shall not exceed the rank ofConmissioner of",
+      "replace": "Police Service Commission, but shall not exceed the rank of Commissioner of",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "Police throughout his lite time.",
+      "replace": "Police throughout his life time.",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "underthis Act and theotherstaffofthe Police Force, as may be appropriated",
+      "replace": "under this Act and the other staff of the Police Force, as may be appropriated",
+      "why": "p.20: word spacing"
+    },
+    {
+      "find": "the purposes ofthis Act, by the State Govemments and the Federal Capital",
+      "replace": "the purposes of this Act, by the State Governments and the Federal Capital",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "confilict with the objectives ofthis Act ;",
+      "replace": "conflict with the objectives of this Act;",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "(e) all money generated by the Police Force in the course of its oparations,",
+      "replace": "(e) all money generated by the Police Force in the course of its operations,",
+      "why": "p.20: misread, read from the page image"
+    },
+    {
+      "find": "(I) (b).",
+      "replace": "(1) (b).",
+      "why": "p.21: misread, read from the page image"
+    },
+    {
+      "find": "(f) the investments, maintenance ofutilities, training, research and similar",
+      "replace": "(f) the investments, maintenance of utilities, training, research and similar",
+      "why": "p.21: word spacing"
+    },
+    {
+      "find": "may, where necessary dueto unforeseen circumstances, submit supplementary",
+      "replace": "may, where necessary due to unforeseen circumstances, submit supplementary",
+      "why": "p.21: word spacing"
+    },
+    {
+      "find": "for submission to the Nati onal A ssembly.",
+      "replace": "for submission to the National Assembly.",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "(3) The Police Force shall, in preparing itsestimates under this section,",
+      "replace": "(3) The Police Force shall, in preparing its estimates under this section,",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "needs based on the annual policing plans forthe various policing formati ons to",
+      "replace": "needs based on the annual policing plans for the various policing formations to",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "be included in the overall estimates forthe Police Force forthe next succeeding",
+      "replace": "be included in the overall estimates for the Police Force for the next succeeding",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "(b) pre pare a statement of account in respect of each financial year.",
+      "replace": "(b) prepare a statement of account in respect of each financial year.",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "year, submit for auditing, the accounts of the Police Forceto auditors appointed",
+      "replace": "year, submit for auditing, the accounts of the Police Force to auditors appointed",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "by the Police Force from the list and in accordance with gui delines approved",
+      "replace": "by the Police Force from the list and in accordance with guidelines approved",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "by the A uditor- General for the Federation.",
+      "replace": "by the Auditor-General for the Federation.",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "(3) The audited accounts of the Police Force and the A uditor-General's.",
+      "replace": "(3) The audited accounts of the Police Force and the Auditor-General's",
+      "why": "p.22: misread, read from the page image"
+    },
+    {
+      "find": "Auditor-Ge neral annually.",
+      "replace": "Auditor-General annually.",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "(1) T he Police Force shall, not later than 30th June ofeach financial",
+      "replace": "(1) The Police Force shall, not later than 30th June of each financial",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "annual re port on the activities of the Police Force in such formas the Minister",
+      "replace": "annual report on the activities of the Police Force in such form as the Minister",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "(a) detailed information with regards tothe activities and expenditures",
+      "replace": "(a) detailed information with regards to the activities and expenditures",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "toge ther with the Auditor-General's re port on the accounts ;",
+      "replace": "together with the Auditor-General's report on the accounts ;",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "(c) information and description of all contributions ma de to the Police",
+      "replace": "(c) information and description of all contributions made to the Police",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "Force under section 26 (1) (b), including contributions otherthancash ; and",
+      "replace": "Force under section 26 (1) (b), including contributions other than cash; and",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "(3) The Police Force shall, from ti me to time, provi de thePolice Counci l,",
+      "replace": "(3) The Police Force shall, from time to time, provide the Police Council,",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "Police Service Commissionand Minis ter with such information re lating to the",
+      "replace": "Police Service Commission and Minister with such information relating to the",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "detendant ; or",
+      "replace": "defendant ; or",
+      "why": "p.23: misread, read from the page image"
+    },
+    {
+      "find": "in charge of a police station shall inform the suspect of his rights to-(à)",
+      "replace": "in charge of a police station shall inform the suspect of his rights to—\n(a)",
+      "why": "p.23: misread, read from the page image"
+    },
+    {
+      "find": "remain silent oravoid answering any question until after consultation",
+      "replace": "remain silent or avoid answering any question until after consultation",
+      "why": "p.23: word spacing"
+    },
+    {
+      "find": ". (e) whom he suspects on reasonable grounds of being a deserter from",
+      "replace": "\n(e) whom he suspects on reasonable grounds of being a deserter from",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "F22",
+      "replace": "",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "in force in Nigeria, liableto be apprehended and detained in Nigeria ;",
+      "replace": "in force in Nigeria, liable to be apprehended and detained in Nigeria ;",
+      "why": "p.24: word spacing"
+    },
+    {
+      "find": "w (g) having in his possession without lawful excuse, the burden of proof",
+      "replace": "\n(g) having in his possession without lawful excuse, the burden of proof",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "which excuse shall lie on the person, any implement ofh usebreaking, car",
+      "replace": "which excuse shall lie on the person, any implement of housebreaking, car",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "()) whom he is directed to arrest by a judge or magistrate ;",
+      "replace": "(j) whom he is directed to arrest by a judge or magistrate ;",
+      "why": "p.24: misread, read from the page image"
+    },
+    {
+      "find": "(/) required to appear by a public summons issued under this Act or any",
+      "replace": "(l) required to appear by a public summons issued under this Act or any",
+      "why": "p.25: misread, read from the page image"
+    },
+    {
+      "find": "(») to prevent the suspect in question from-",
+      "replace": "(n) to prevent the suspect in question from-",
+      "why": "p.25: misread, read from the page image"
+    },
+    {
+      "find": "(3) The authority given to a police officer to arrest a suspect who cominits",
+      "replace": "(3) The authority given to a police officer to arrest a suspect who commits",
+      "why": "p.25: misread, read from the page image"
+    },
+    {
+      "find": "(4) Where a suspect so arrested by a private person is handed overto a",
+      "replace": "(4) Where a suspect so arrested by a private person is handed over to a",
+      "why": "p.26: word spacing"
+    },
+    {
+      "find": "taken to the police station orto the agency, the officer shall make the entries",
+      "replace": "taken to the police station or to the agency, the officer shall make the entries",
+      "why": "p.26: word spacing"
+    },
+    {
+      "find": "arrest a tormal witness statement setting out the facts and circunstances of",
+      "replace": "arrest a formal witness statement setting out the facts and circumstances of",
+      "why": "p.26: misread, read from the page image"
+    },
+    {
+      "find": "shall betaken immediately to a police station, or other place for the reception",
+      "replace": "shall be taken immediately to a police station, or other place for the reception",
+      "why": "p.26: word spacing"
+    },
+    {
+      "find": "suspect reasonable facilities for obtaining legal advice, accessto communication",
+      "replace": "suspect reasonable facilities for obtaining legal advice, access to communication",
+      "why": "p.26: word spacing"
+    },
+    {
+      "find": "(3) Notwithstanding the provision of subsection (2), an y communication",
+      "replace": "(3) Notwithstanding the provision of subsection (2), any communication",
+      "why": "p.26: word spacing"
+    },
+    {
+      "find": "or legal advice shall be done or given in the présence of an officer who has",
+      "replace": "or legal advice shall be done or given in the presence of an officer who has",
+      "why": "p.26: misread, read from the page image"
+    },
+    {
+      "find": "(c) his full naine, occupation and residential address ; and",
+      "replace": "(c) his full name, occupation and residential address ; and",
+      "why": "p.27: misread, read from the page image"
+    },
+    {
+      "find": "(3) Any further action in respect ofthe suspect arrested under subsection",
+      "replace": "(3) Any further action in respect of the suspect arrested under subsection",
+      "why": "p.27: word spacing"
+    },
+    {
+      "find": "hands over the suspect, shall iminediately record information about the arrested",
+      "replace": "hands over the suspect, shall immediately record information about the arrested",
+      "why": "p.27: misread, read from the page image"
+    },
+    {
+      "find": "taken from thearrested suspect and the particulars of the property.",
+      "replace": "taken from the arrested suspect and the particulars of the property.",
+      "why": "p.28: word spacing"
+    },
+    {
+      "find": "interest ofjustice tothe safe custody of the owner or person having interest in",
+      "replace": "interest of justice to the safe custody of the owner or person having interest in",
+      "why": "p.28: word spacing"
+    },
+    {
+      "find": "owner or to swch person having interest in the property.",
+      "replace": "owner or to such person having interest in the property.",
+      "why": "p.28: misread, read from the page image"
+    },
+    {
+      "find": "that there is no sufficient reason to believe that he has committed an oftence,",
+      "replace": "that there is no sufficient reason to believe that he has committed an offence,",
+      "why": "p.28: misread, read from the page image"
+    },
+    {
+      "find": "(2) The Commissioner of Police of a State and the head ofevery agency",
+      "replace": "(2) The Commissioner of Police of a State and the head of every agency",
+      "why": "p.28: word spacing"
+    },
+    {
+      "find": "entered accordingly by the officer in charge ofthe police station or officer",
+      "replace": "entered accordingly by the officer in charge of the police station or officer",
+      "why": "p.28: word spacing"
+    },
+    {
+      "find": "(2) A Police officer may detain and searchany person or vehicle where-",
+      "replace": "(2) A Police officer may detain and search any person or vehicle where-",
+      "why": "p.29: word spacing"
+    },
+    {
+      "find": "(b) reasonable grounds for suspicion exist that such p rson or vehicle is",
+      "replace": "(b) reasonable grounds for suspicion exist that such person or vehicle is",
+      "why": "p.29: misread, read from the page image"
+    },
+    {
+      "find": "(1) Reasonableeffort shall be taken to minimise the embarrassment",
+      "replace": "(1) Reasonable effort shall be taken to minimise the embarrassment",
+      "why": "p.30: word spacing"
+    },
+    {
+      "find": "established that the person being searched is un willing to co-operate or resists.",
+      "replace": "established that the person being searched is unwilling to co-operate or resists.",
+      "why": "p.31: word spacing"
+    },
+    {
+      "find": "(2) A pölice officer shall also have the power in any such case to search",
+      "replace": "(2) A police officer shall also have the power in any such case to search",
+      "why": "p.31: misread, read from the page image"
+    },
+    {
+      "find": "(3) Where an arrested suspect is admitted to bail and bail is furnished;",
+      "replace": "(3) Where an arrested suspect is admitted to bail and bail is furnished,",
+      "why": "p.31: misread, read from the page image"
+    },
+    {
+      "find": "that he has on his person any-(•)",
+      "replace": "that he has on his person any—\n(a)",
+      "why": "p.31: misread, read from the page image"
+    },
+    {
+      "find": "V 9 R",
+      "replace": "",
+      "why": "p.31: misread, read from the page image"
+    },
+    {
+      "find": "(6) instrument of violence or poisonous substance",
+      "replace": "(b) instrument of violence or poisonous substance",
+      "why": "p.31: misread, read from the page image"
+    },
+    {
+      "find": "(4) The powerto search conferred under subsection (2) is only a power",
+      "replace": "(4) The power to search conferred under subsection (2) is only a power",
+      "why": "p.31: word spacing"
+    },
+    {
+      "find": "to search to the extent that is reasonably required forthe purpose of discovering",
+      "replace": "to search to the extent that is reasonably required for the purpose of discovering",
+      "why": "p.31: word spacing"
+    },
+    {
+      "find": "0278072",
+      "replace": "",
+      "why": "p.31: misread, read from the page image"
+    },
+    {
+      "find": "() A police officer carrying out the intimate search shall inform the",
+      "replace": "(3) A police officer carrying out the intimate search shall inform the",
+      "why": "p.32: misread, read from the page image"
+    },
+    {
+      "find": "person who is to be sub jected to the search of the—",
+      "replace": "person who is to be subjected to the search of the—",
+      "why": "p.32: word spacing"
+    },
+    {
+      "find": "(c) at some öther place used for medical purposes.",
+      "replace": "(c) at some other place used for medical purposes.",
+      "why": "p.32: misread, read from the page image"
+    },
+    {
+      "find": "(I1) Where anything is seized under this section, the suspect from whom",
+      "replace": "(11) Where anything is seized under this section, the suspect from whom",
+      "why": "p.33: misread, read from the page image"
+    },
+    {
+      "find": "it is seized shail be told the reason for the seizure unless he is-",
+      "replace": "it is seized shall be told the reason for the seizure unless he is-",
+      "why": "p.33: misread, read from the page image"
+    },
+    {
+      "find": "searched or the driver of the vehicle searched, ofthe police station the person",
+      "replace": "searched or the driver of the vehicle searched, of the police station the person",
+      "why": "p.35: word spacing"
+    },
+    {
+      "find": "(1) A searchrecord shall be prepared in the prescribed Form to be",
+      "replace": "(1) A search record shall be prepared in the prescribed Form to be",
+      "why": "p.35: word spacing"
+    },
+    {
+      "find": "(d) when a vehicle is searched, a description ofthe vehicle, including the",
+      "replace": "(d) when a vehicle is searched, a description of the vehicle, including the",
+      "why": "p.35: word spacing"
+    },
+    {
+      "find": "() a note of any injury or damage to property resulting from the",
+      "replace": "(j) a note of any injury or damage to property resulting from the",
+      "why": "p.35: misread, read from the page image"
+    },
+    {
+      "find": "A search warrant is unlawful unless itcomplies with this section. Search",
+      "replace": "A search warrant is unlawful unless it complies with this section.",
+      "why": "p.36: misread, read from the page image"
+    },
+    {
+      "find": "(2) Where a police officer applics for any scarch watrant, it shall be his saleguarads.",
+      "replace": "(2) Where a police officer applies for any search warrant, it shall be his",
+      "why": "p.36: misread, read from the page image"
+    },
+    {
+      "find": "(3) An application for a warrant shall be made in writingunder oath and",
+      "replace": "(3) An application for a warrant shall be made in writing under oath and",
+      "why": "p.36: word spacing"
+    },
+    {
+      "find": "(1) A warrant to enter and search premises may be executed by Execution of",
+      "replace": "(1) A warrant to enter and search premises may be executed by",
+      "why": "p.36: misread, read from the page image"
+    },
+    {
+      "find": "of ficer who is executing it.",
+      "replace": "officer who is executing it.",
+      "why": "p.36: word spacing"
+    },
+    {
+      "find": "(4) Wbere the occupier of premises which is to be searched is present at",
+      "replace": "(4) Where the occupier of premises which is to be searched is present at",
+      "why": "p.36: misread, read from the page image"
+    },
+    {
+      "find": "(a) identify himself to the occupier and, if not in uniform, shall produceto",
+      "replace": "(a) identify himself to the occupier and, if not in uniform, shall produce to",
+      "why": "p.36: word spacing"
+    },
+    {
+      "find": "(5) Where the occupier is not present, but some other person whoappears",
+      "replace": "(5) Where the occupier is not present, but some other person who appears",
+      "why": "p.36: word spacing"
+    },
+    {
+      "find": "(b) any other articles were seized, other than articles which were sought:",
+      "replace": "(b) any other articles were seized, other than articles which were sought.",
+      "why": "p.37: misread, read from the page image"
+    },
+    {
+      "find": "of his choice, or where he has no legal practitioner of his choice, inthe presence",
+      "replace": "of his choice, or where he has no legal practitioner of his choice, in the presence",
+      "why": "p.37: word spacing"
+    },
+    {
+      "find": "organization or a justice of the peace or any other person ofhis choice, provided",
+      "replace": "organization or a justice of the peace or any other person of his choice, provided",
+      "why": "p.37: word spacing"
+    },
+    {
+      "find": "language, an interpreter shall record and read overthe statement to the suspect",
+      "replace": "language, an interpreter shall record and read over the statement to the suspect",
+      "why": "p.37: word spacing"
+    },
+    {
+      "find": "(3) Wherethe true name and address ofthe suspect cannot be ascertained",
+      "replace": "(3) Where the true name and address of the suspect cannot be ascertained",
+      "why": "p.37: word spacing"
+    },
+    {
+      "find": "within 48 hours from the time ofarrest, or if he fails to execute a recognizance,",
+      "replace": "within 48 hours from the time of arrest, or if he fails to execute a recognizance,",
+      "why": "p.37: word spacing"
+    },
+    {
+      "find": "(1) Where a suspecthas been taken into police custody without a",
+      "replace": "(1) Where a suspect has been taken into police custody without a",
+      "why": "p.38: word spacing"
+    },
+    {
+      "find": "may, for legal advice and causethe suspect to be taken before a courthaving",
+      "replace": "may, for legal advice and cause the suspect to be taken before a court having",
+      "why": "p.38: word spacing"
+    },
+    {
+      "find": "jurisdiction with respectto the offence within a reasonable time.",
+      "replace": "jurisdiction with respect to the offence within a reasonable time.",
+      "why": "p.38: word spacing"
+    },
+    {
+      "find": "notice in writing from the police officer in charge of that police station thathis",
+      "replace": "notice in writing from the police officer in charge of that police station that his",
+      "why": "p.38: word spacing"
+    },
+    {
+      "find": "writing-",
+      "replace": "writing.",
+      "why": "p.39: misread, read from the page image"
+    },
+    {
+      "find": "tо6pm.",
+      "replace": "to 6pm.",
+      "why": "p.39: misread, read from the page image"
+    },
+    {
+      "find": "a Sinte to institute, take over and continue or discontinue criminal proceedings",
+      "replace": "a State to institute, take over and continue or discontinue criminal proceedings",
+      "why": "p.39: misread, read from the page image"
+    },
+    {
+      "find": "against any person before any court oflaw in Nigeria, a police officer who is",
+      "replace": "against any person before any court of law in Nigeria, a police officer who is",
+      "why": "p.39: word spacing"
+    },
+    {
+      "find": "(2) A police officer may, subjectto the provisions of the relevant criminal",
+      "replace": "(2) A police officer may, subject to the provisions of the relevant criminal",
+      "why": "p.39: word spacing"
+    },
+    {
+      "find": "officer-(•)",
+      "replace": "officer—\n(a)",
+      "why": "p.39: misread, read from the page image"
+    },
+    {
+      "find": "persons who may be in lawfil custody.",
+      "replace": "persons who may be in lawful custody.",
+      "why": "p.39: misread, read from the page image"
+    },
+    {
+      "find": "custody, who refuses to submittothe taking and recording of his measurements,",
+      "replace": "custody, who refuses to submit to the taking and recording of his measurements,",
+      "why": "p.40: word spacing"
+    },
+    {
+      "find": "(4) Sub ject to subsection (3), the court inay authorise a police officer to",
+      "replace": "(4) Subject to subsection (3), the court may authorise a police officer to",
+      "why": "p.40: misread, read from the page image"
+    },
+    {
+      "find": "without warrant within the limits oftheir respective stations or agency whether",
+      "replace": "without warrant within the limits of their respective stations or agency whether",
+      "why": "p.40: word spacing"
+    },
+    {
+      "find": "that purpose, shall, at leastevery month, conduct an inspection of police stations",
+      "replace": "that purpose, shall, at least every month, conduct an inspection of police stations",
+      "why": "p.40: word spacing"
+    },
+    {
+      "find": "(•) call for, and inspect, the record of arrests ;",
+      "replace": "(a) call for, and inspect, the record of arrests ;",
+      "why": "p.41: misread, read from the page image"
+    },
+    {
+      "find": "(•) the full record of arrest and record of bail ;",
+      "replace": "(a) the full record of arrest and record of bail ;",
+      "why": "p.41: misread, read from the page image"
+    },
+    {
+      "find": "(•) bear the date of issue ;",
+      "replace": "(a) bear the date of issue ;",
+      "why": "p.41: misread, read from the page image"
+    },
+    {
+      "find": "'(c) be signed by the issuing judge or magistrate.",
+      "replace": "(c) be signed by the issuing judge or magistrate.",
+      "why": "p.41: misread, read from the page image"
+    },
+    {
+      "find": "(I) A warrant of arrest may be executed on any day, including a",
+      "replace": "(1) A warrant of arrest may be executed on any day, including a",
+      "why": "p.42: misread, read from the page image"
+    },
+    {
+      "find": "(4) Asuspect arrested on a warrant of arrest shall, subjectto the provisions",
+      "replace": "(4) A suspect arrested on a warrant of arrest shall, subject to the provisions",
+      "why": "p.42: word spacing"
+    },
+    {
+      "find": "ofthe Constitution, sections 80 and 81 of this Act, be brought before the court",
+      "replace": "of the Constitution, sections 80 and 81 of this Act, be brought before the court",
+      "why": "p.42: word spacing"
+    },
+    {
+      "find": "(a) uphold the provisions ofthe Constitution and other laws ;",
+      "replace": "(a) uphold the provisions of the Constitution and other laws ;",
+      "why": "p.44: word spacing"
+    },
+    {
+      "find": "(c) be fair to all persons in Nigeria notwithstan ding their economic status",
+      "replace": "(c) be fair to all persons in Nigeria notwithstanding their economic status",
+      "why": "p.44: word spacing"
+    },
+    {
+      "find": "meetings in a place wherethe public has accessto, the police officer responsible",
+      "replace": "meetings in a place where the public has access to, the police officer responsible",
+      "why": "p.44: word spacing"
+    },
+    {
+      "find": "(2) A police officer may of his authority intervene to prevent an in jury",
+      "replace": "(2) A police officer may of his authority intervene to prevent an injury",
+      "why": "p.44: word spacing"
+    },
+    {
+      "find": "cognizance of the commission ofthe offence.",
+      "replace": "cognizance of the commission of the offence.",
+      "why": "p.44: word spacing"
+    },
+    {
+      "find": "the suspect where it appears to the officer that the commission ofthe offence",
+      "replace": "the suspect where it appears to the officer that the commission of the offence",
+      "why": "p.45: word spacing"
+    },
+    {
+      "find": "(2) A police officer on duty shall collectthe property which was found",
+      "replace": "(2) A police officer on duty shall collect the property which was found",
+      "why": "p.45: word spacing"
+    },
+    {
+      "find": "(3) A register shall be keptat a police station forthe purpose of making",
+      "replace": "(3) A register shall be kept at a police station for the purpose of making",
+      "why": "p.45: word spacing"
+    },
+    {
+      "find": "state and condition ofthe property when it was brought to the police station",
+      "replace": "state and condition of the property when it was brought to the police station",
+      "why": "p.45: word spacing"
+    },
+    {
+      "find": ",(c) the date and time it was found and brought ;",
+      "replace": "(c) the date and time it was found and brought ;",
+      "why": "p.45: misread, read from the page image"
+    },
+    {
+      "find": "(e) the name and rank ofthe police officer whocollected the property; and",
+      "replace": "(e) the name and rank of the police officer who collected the property; and",
+      "why": "p.45: word spacing"
+    },
+    {
+      "find": "property found shall make a public announcementat leaston three consecutive",
+      "replace": "property found shall make a public announcement at least on three consecutive",
+      "why": "p.46: word spacing"
+    },
+    {
+      "find": "times in the print and electronic media about the property in the custody ofthe",
+      "replace": "times in the print and electronic media about the property in the custody of the",
+      "why": "p.46: word spacing"
+    },
+    {
+      "find": "policestation forthe rightfil owner to claim the property with authentic proof",
+      "replace": "police station for the rightful owner to claim the property with authentic proof",
+      "why": "p.46: misread, read from the page image"
+    },
+    {
+      "find": "Police Reward Fund established under section 91of this Act.",
+      "replace": "Police Reward Fund established under section 91 of this Act.",
+      "why": "p.46: word spacing"
+    },
+    {
+      "find": "(7) and (8), before being paid intothe Police Reward Fund the cost, if any, ofthe",
+      "replace": "(7) and (8), before being paid into the Police Reward Fund the cost, if any, of the",
+      "why": "p.46: word spacing"
+    },
+    {
+      "find": "(3) Where, in the discharge ofthe police duty, a person is shot, wounded",
+      "replace": "(3) Where, in the discharge of the police duty, a person is shot, wounded",
+      "why": "p.47: word spacing"
+    },
+    {
+      "find": "Police Service Commission itemisingthenumber and identity of persons who-",
+      "replace": "Police Service Commission itemising the number and identity of persons who-",
+      "why": "p.47: word spacing"
+    },
+    {
+      "find": "control is missing shall, within 24 hours reportto the police-",
+      "replace": "control is missing shall, within 24 hours report to the police-",
+      "why": "p.47: word spacing"
+    },
+    {
+      "find": "Police officers who have distinguished themselves with their Recognition",
+      "replace": "Police officers who have distinguished themselves with their",
+      "why": "p.48: misread, read from the page image"
+    },
+    {
+      "find": "outstanding performance in the discharge oftheir duties shall be duly honoured",
+      "replace": "outstanding performance in the discharge of their duties shall be duly honoured",
+      "why": "p.48: word spacing"
+    },
+    {
+      "find": "remuneration an amount not exceeding one-third ofhis monthly remuneration",
+      "replace": "remuneration an amount not exceeding one-third of his monthly remuneration",
+      "why": "p.48: word spacing"
+    },
+    {
+      "find": "charge ofthe command to which the indebted officer belongs, and the amount",
+      "replace": "charge of the command to which the indebted officer belongs, and the amount",
+      "why": "p.48: word spacing"
+    },
+    {
+      "find": "(c) being at an assembly tendingto riot, does not use his utmost endeavour",
+      "replace": "(c) being at an assembly tending to riot, does not use his utmost endeavour",
+      "why": "p.49: word spacing"
+    },
+    {
+      "find": "(d) coming to theknowledge of any mutiny, or intended mutiny does not",
+      "replace": "(d) coming to the knowledge of any mutiny, or intended mutiny does not",
+      "why": "p.49: word spacing"
+    },
+    {
+      "find": "(i) shali be sub ject to appropriate disciplinary proceedings in accordance",
+      "replace": "(i) shall be subject to appropriate disciplinary proceedings in accordance",
+      "why": "p.49: misread, read from the page image"
+    },
+    {
+      "find": "(ii) if found liable, shall be recommended for dismnissal and charged",
+      "replace": "(ii) if found liable, shall be recommended for dismissal and charged",
+      "why": "p.49: misread, read from the page image"
+    },
+    {
+      "find": "(v) any formn of disability, and",
+      "replace": "(v) any form of disability, and",
+      "why": "p.49: misread, read from the page image"
+    },
+    {
+      "find": "tound guilty, either of desertion or of absence without leave.",
+      "replace": "found guilty, either of desertion or of absence without leave.",
+      "why": "p.49: misread, read from the page image"
+    },
+    {
+      "find": "to desergnless the court is satisfied that there was an intention on the part of",
+      "replace": "to desert unless the court is satisfied that there was an intention on the part of",
+      "why": "p.50: misread, read from the page image"
+    },
+    {
+      "find": "fine ofN500,000 or imprisonment for a term of six months or both.",
+      "replace": "fine of N500,000 or imprisonment for a term of six months or both.",
+      "why": "p.50: word spacing"
+    },
+    {
+      "find": "is, while in the discharge of his duty, assaulted or resisted or in danger ofbeing",
+      "replace": "is, while in the discharge of his duty, assaulted or resisted or in danger of being",
+      "why": "p.50: word spacing"
+    },
+    {
+      "find": "assaulted or resisted, and the person refuses or negiects to aid and assist, the",
+      "replace": "assaulted or resisted, and the person refuses or neglects to aid and assist, the",
+      "why": "p.50: misread, read from the page image"
+    },
+    {
+      "find": "person commits an offence and is liable on convictionto a fine of N1 00,000 or",
+      "replace": "person commits an offence and is liable on conviction to a fine of N100,000 or",
+      "why": "p.50: word spacing"
+    },
+    {
+      "find": "N 50,000.",
+      "replace": "N50,000.",
+      "why": "p.50: word spacing"
+    },
+    {
+      "find": "offence and is liable, on summary convictionto a fine of at least N100,000",
+      "replace": "offence and is liable, on summary conviction to a fine of at least N100,000",
+      "why": "p.51: word spacing"
+    },
+    {
+      "find": "character, letter, or any other document for the purpose of obtainingadmission",
+      "replace": "character, letter, or any other document for the purpose of obtaining admission",
+      "why": "p.51: word spacing"
+    },
+    {
+      "find": "(b) on applying for enlistment, makesany false answer to any statement",
+      "replace": "(b) on applying for enlistment, makes any false answer to any statement",
+      "why": "p.51: word spacing"
+    },
+    {
+      "find": "put to him by any appropriate authority, commits an offence and, on suminary",
+      "replace": "put to him by any appropriate authority, commits an offence and, on summary",
+      "why": "p.51: misread, read from the page image"
+    },
+    {
+      "find": "(2) The Special Constabulary is deemed part ofthe Nigeria Police Force,",
+      "replace": "(2) The Special Constabulary is deemed part of the Nigeria Police Force,",
+      "why": "p.51: word spacing"
+    },
+    {
+      "find": "he is appointed is situated, butnot elsewhere, havethe powers, privileges",
+      "replace": "he is appointed is situated, but not elsewhere, have the powers, privileges",
+      "why": "p.52: word spacing"
+    },
+    {
+      "find": "and immunities of a special constable; and sub ject to the provisions ofthis",
+      "replace": "and immunities of a special constable; and subject to the provisions of this",
+      "why": "p.52: word spacing"
+    },
+    {
+      "find": "Act, shall be a member of the special constable for all purposes-Provided",
+      "replace": "Act, shall be a member of the special constable for all purposes—\nProvided",
+      "why": "p.52: misread, read from the page image"
+    },
+    {
+      "find": "thata special constable appointed in respect of a police area within the",
+      "replace": "that a special constable appointed in respect of a police area within the",
+      "why": "p.52: word spacing"
+    },
+    {
+      "find": "Federal Capital Territory, Abu ja shall have the powers, privileges and immunities",
+      "replace": "Federal Capital Territory, Abuja shall have the powers, privileges and immunities",
+      "why": "p.52: word spacing"
+    },
+    {
+      "find": "by the competent authority, andthe assigning authority shall cause notice of it",
+      "replace": "by the competent authority, and the assigning authority shall cause notice of it",
+      "why": "p.53: word spacing"
+    },
+    {
+      "find": "the competent authority, re-engaged to serve for a fuurther period of one year",
+      "replace": "the competent authority, re-engaged to serve for a further period of one year",
+      "why": "p.53: misread, read from the page image"
+    },
+    {
+      "find": "appointmentas such under this section.",
+      "replace": "appointment as such under this section.",
+      "why": "p.53: word spacing"
+    },
+    {
+      "find": "certificate of appointment in the prescribed form, and, on the deterinination of",
+      "replace": "certificate of appointment in the prescribed form, and, on the determination of",
+      "why": "p.53: misread, read from the page image"
+    },
+    {
+      "find": "(Act) shall be issued with a certificate of discharge in the prescribed form.",
+      "replace": "Act) shall be issued with a certificate of discharge in the prescribed form.",
+      "why": "p.53: misread, read from the page image"
+    },
+    {
+      "find": "in question shall refer ittothecompetent authority, and if the competent authority",
+      "replace": "in question shall refer it to the competent authority, and if the competent authority",
+      "why": "p.53: word spacing"
+    },
+    {
+      "find": "his action, but shall inevery case immediately report its action and the reasons",
+      "replace": "his action, but shall in every case immediately report its action and the reasons",
+      "why": "p.53: word spacing"
+    },
+    {
+      "find": "subsection (4) is a police officerof higher rank than the police officer against",
+      "replace": "subsection (4) is a police officer of higher rank than the police officer against",
+      "why": "p.54: word spacing"
+    },
+    {
+      "find": "(1) Ifatany timethe Commissioner of Police for a State or Federal",
+      "replace": "(1) If at any time the Commissioner of Police for a State or Federal",
+      "why": "p.54: word spacing"
+    },
+    {
+      "find": "Capital Territory is satisfied, as police in that State, that an unlaw ful assembly",
+      "replace": "Capital Territory is satisfied, as police in that State, that an unlawful assembly",
+      "why": "p.54: word spacing"
+    },
+    {
+      "find": "or riot or breach of the has taken may reasonably be expected totake place in",
+      "replace": "or riot or breach of the has taken may reasonably be expected to take place in",
+      "why": "p.54: word spacing"
+    },
+    {
+      "find": "that area, orthatby reason of other special circumstance it in necessary in the",
+      "replace": "that area, or that by reason of other special circumstance it in necessary in the",
+      "why": "p.54: word spacing"
+    },
+    {
+      "find": "public interest for eniergency special constables to be appointed in respect of",
+      "replace": "public interest for emergency special constables to be appointed in respect of",
+      "why": "p.54: misread, read from the page image"
+    },
+    {
+      "find": "that area, he may authorisc the senior police officer in charge of that area or",
+      "replace": "that area, he may authorise the senior police officer in charge of that area or",
+      "why": "p.54: misread, read from the page image"
+    },
+    {
+      "find": "any Chief Superintendent of Policeto appoint person resident or employed in",
+      "replace": "any Chief Superintendent of Police to appoint person resident or employed in",
+      "why": "p.54: word spacing"
+    },
+    {
+      "find": "(4) Every person on .hom a notice is served under subsection (3) shall",
+      "replace": "(4) Every person on whom a notice is served under subsection (3) shall",
+      "why": "p.54: misread, read from the page image"
+    },
+    {
+      "find": "present himselfat the time and place specified in the notice and shall, on being",
+      "replace": "present himself at the time and place specified in the notice and shall, on being",
+      "why": "p.54: word spacing"
+    },
+    {
+      "find": "required to do so by the senior police officer proposingto appoint him, make",
+      "replace": "required to do so by the senior police officer proposing to appoint him, make",
+      "why": "p.54: word spacing"
+    },
+    {
+      "find": "officer shall handto him a d'ocument in the prescribed form appointing him as",
+      "replace": "officer shall hand to him a document in the prescribed form appointing him as",
+      "why": "p.54: misread, read from the page image"
+    },
+    {
+      "find": "(b) sub ject to the provisions of this Act, shall be a member of the special",
+      "replace": "(b) subject to the provisions of this Act, shall be a member of the special",
+      "why": "p.54: word spacing"
+    },
+    {
+      "find": "(6) The senic: police officer in charge of the police area in respect of",
+      "replace": "(6) The senior police officer in charge of the police area in respect of",
+      "why": "p.54: misread, read from the page image"
+    },
+    {
+      "find": "which an emergenny special constable is appointed may at any time, and shall,",
+      "replace": "which an emergency special constable is appointed may at any time, and shall,",
+      "why": "p.54: misread, read from the page image"
+    },
+    {
+      "find": "if so directed by the Commi sioner of Police for the State in which that police",
+      "replace": "if so directed by the Commissioner of Police for the State in which that police",
+      "why": "p.54: misread, read from the page image"
+    },
+    {
+      "find": "an emergency special constable shall be issued with acertificate of discharge",
+      "replace": "an emergency special constable shall be issued with a certificate of discharge",
+      "why": "p.55: word spacing"
+    },
+    {
+      "find": "N 10,000.",
+      "replace": "N10,000.",
+      "why": "p.55: word spacing"
+    },
+    {
+      "find": "Capital Territory, Abuja as they apply in relation to a State, sub ject to the",
+      "replace": "Capital Territory, Abuja as they apply in relation to a State, subject to the",
+      "why": "p.55: word spacing"
+    },
+    {
+      "find": "modification that, in relation to the Federal Capital Territory, Abu ja any referenc~",
+      "replace": "modification that, in relation to the Federal Capital Territory, Abuja any reference",
+      "why": "p.55: misread, read from the page image"
+    },
+    {
+      "find": "(9) The provisions ofthis section shall have effect subject to section 106",
+      "replace": "(9) The provisions of this section shall have effect subject to section 106",
+      "why": "p.55: word spacing"
+    },
+    {
+      "find": "(1) The Commissioner of Police for a State or Federal Caphal",
+      "replace": "(1) The Commissioner of Police for a State or Federal Capital",
+      "why": "p.55: misread, read from the page image"
+    },
+    {
+      "find": "(a) on givingan authorisation undersection 108 ofthis Act, shall forthwith",
+      "replace": "(a) on giving an authorisation under section 108 of this Act, shall forthwith",
+      "why": "p.55: word spacing"
+    },
+    {
+      "find": "specified in the orderto be exempted from appointment as emergency special",
+      "replace": "specified in the order to be exempted from appointment as emergency special",
+      "why": "p.55: word spacing"
+    },
+    {
+      "find": "constables under section 108 of this Act, and the powerto appoint persons as",
+      "replace": "constables under section 108 of this Act, and the power to appoint persons as",
+      "why": "p.55: word spacing"
+    },
+    {
+      "find": "rank of Inspector of their own vehicles while on full-time duty, butshall not",
+      "replace": "rank of Inspector of their own vehicles while on full-time duty, but shall not",
+      "why": "p.56: word spacing"
+    },
+    {
+      "find": "deemed to form part ofhis duty as the holder of that other office, and subsections",
+      "replace": "deemed to form part of his duty as the holder of that other office, and subsections",
+      "why": "p.57: word spacing"
+    },
+    {
+      "find": "establish Community Policing Committee (inthisActreferredto as \"the Policing",
+      "replace": "establish Community Policing Committee (in this Act referred to as \"the Policing",
+      "why": "p.57: word spacing"
+    },
+    {
+      "find": "and meinbers designated by him from time to time for the purpose, shall be",
+      "replace": "and members designated by him from time to time for the purpose, shall be",
+      "why": "p.57: misread, read from the page image"
+    },
+    {
+      "find": "(3) Subjectto section 116(1) (b) ofthisAct, the Divisional Police Officer",
+      "replace": "(3) Subject to section 116(1) (b) of this Act, the Divisional Police Officer",
+      "why": "p.58: word spacing"
+    },
+    {
+      "find": "(2) A State Community Policing Committee shall, sub jectto subsection",
+      "replace": "(2) A State Community Policing Committee shall, subject to subsection",
+      "why": "p.58: word spacing"
+    },
+    {
+      "find": "(3) , consist of representatives of Divisional Community Policing Committees",
+      "replace": "(3), consist of representatives of Divisional Community Policing Committees",
+      "why": "p.58: word spacing"
+    },
+    {
+      "find": "(1) The objectives of the Committees are to--",
+      "replace": "(1) The objectives of the Committees are to—",
+      "why": "p.58: misread, read from the page image"
+    },
+    {
+      "find": "fulfilling the needs ofthe community regarding policing ;",
+      "replace": "fulfilling the needs of the community regarding policing ;",
+      "why": "p.58: word spacing"
+    },
+    {
+      "find": "(g) dealing with minor offences and sdcial vices ;",
+      "replace": "(g) dealing with minor offences and social vices ;",
+      "why": "p.59: misread, read from the page image"
+    },
+    {
+      "find": "(h) working with the community, schaols, and young people, business",
+      "replace": "(h) working with the community, schools, and young people, business",
+      "why": "p.59: misread, read from the page image"
+    },
+    {
+      "find": "communities, religious bodies, culțural groups, community›based",
+      "replace": "communities, religious bodies, cultural groups, community-based",
+      "why": "p.59: misread, read from the page image"
+    },
+    {
+      "find": "(3) The ma jority of the members of a Committee, Sub-Committee or",
+      "replace": "(3) The majority of the members of a Committee, Sub-Committee or",
+      "why": "p.60: word spacing"
+    },
+    {
+      "find": "(3) The Warden Service shall bea partof the Police Forceandaccordingly,",
+      "replace": "(3) The Warden Service shall be a part of the Police Force and accordingly,",
+      "why": "p.60: word spacing"
+    },
+    {
+      "find": "general terms to require police officers to dischargethose duties, that Act shal!",
+      "replace": "general terms to require police officers to discharge those duties, that Act shall",
+      "why": "p.60: misread, read from the page image"
+    },
+    {
+      "find": "not, in the absence of express provision tothe contrary, extend to traffic wardens.",
+      "replace": "not, in the absence of express provision to the contrary, extend to traffic wardens.",
+      "why": "p.60: word spacing"
+    },
+    {
+      "find": "connection, act under the direction ofthe Police Force.",
+      "replace": "connection, act under the direction of the Police Force.",
+      "why": "p.60: word spacing"
+    },
+    {
+      "find": "(a) the general control and direction of motor traific on the highway ;",
+      "replace": "(a) the general control and direction of motor traffic on the highway ;",
+      "why": "p.60: misread, read from the page image"
+    },
+    {
+      "find": "(c) controlling vehicles stoppingorparking in unauthorised places.",
+      "replace": "(c) controlling vehicles stopping or parking in unauthorised places.",
+      "why": "p.60: word spacing"
+    },
+    {
+      "find": "(6) is in possession of a minimum educational qualification of Senior",
+      "replace": "(b) is in possession of a minimum educational qualification of Senior",
+      "why": "p.61: misread, read from the page image"
+    },
+    {
+      "find": "Federal Goverment Gazette, fix the maximum number of persons who may",
+      "replace": "Federal Government Gazette, fix the maximum number of persons who may",
+      "why": "p.61: misread, read from the page image"
+    },
+    {
+      "find": "(a) from timetotimewith the approval of the Police Service Commission,",
+      "replace": "(a) from time to time with the approval of the Police Service Commission,",
+      "why": "p.61: word spacing"
+    },
+    {
+      "find": "(ø) at his own discretion, fix the maximum number of traffic wardens",
+      "replace": "(b) at his own discretion, fix the maximum number of traffic wardens",
+      "why": "p.61: misread, read from the page image"
+    },
+    {
+      "find": "who may, at anytime, hold any particular rank in the Warden Service in any",
+      "replace": "who may, at any time, hold any particular rank in the Warden Service in any",
+      "why": "p.61: word spacing"
+    },
+    {
+      "find": "furtherterm, shall make and subscribe to the police declaration prescribed by",
+      "replace": "further term, shall make and subscribe to the police declaration prescribed by",
+      "why": "p.61: word spacing"
+    },
+    {
+      "find": "words, \"to discharge all duties of my office according to law\"",
+      "replace": "words, \"to discharge all duties of my office according to law\".",
+      "why": "p.61: misread, read from the page image"
+    },
+    {
+      "find": "A traffic warden appointed under this Act shail, when on duty-",
+      "replace": "A traffic warden appointed under this Act shall, when on duty-",
+      "why": "p.62: misread, read from the page image"
+    },
+    {
+      "find": "(a) on first appointment, shall be issued with a certificate ofappointnent",
+      "replace": "(a) on first appointment, shall be issued with a certificate of appointment",
+      "why": "p.62: misread, read from the page image"
+    },
+    {
+      "find": "by effluxion of time or under section 120 of this Act, shall in like manwer be",
+      "replace": "by effluxion of time or under section 120 of this Act, shall in like manner be",
+      "why": "p.62: misread, read from the page image"
+    },
+    {
+      "find": "by the Inspector-General of Police beyond the following grades",
+      "replace": "by the Inspector-General of Police beyond the following grades—",
+      "why": "p.62: misread, read from the page image"
+    },
+    {
+      "find": "(•) Traffic Warden Grade III ;",
+      "replace": "(a) Traffic Warden Grade III ;",
+      "why": "p.62: misread, read from the page image"
+    },
+    {
+      "find": "(c) Traffic Warden Grade 1 ;",
+      "replace": "(c) Traffic Warden Grade I ;",
+      "why": "p.62: misread, read from the page image"
+    },
+    {
+      "find": "(g) Assistant Superintendent of Traffic 1 ; and",
+      "replace": "(g) Assistant Superintendent of Traffic I ; and",
+      "why": "p.62: misread, read from the page image"
+    },
+    {
+      "find": "such notice to the Commissioner having controfover him and the traffic warden",
+      "replace": "such notice to the Commissioner having control over him and the traffic warden",
+      "why": "p.63: misread, read from the page image"
+    },
+    {
+      "find": "and ifthe Commissioner consents to the notice having effect, the appointment",
+      "replace": "and if the Commissioner consents to the notice having effect, the appointment",
+      "why": "p.63: word spacing"
+    },
+    {
+      "find": "(1) In so far asthe context so admits, but subjectto the provisions",
+      "replace": "(1) In so far as the context so admits, but subject to the provisions",
+      "why": "p.63: word spacing"
+    },
+    {
+      "find": "of this Act, a traffic warden shall be sub ject to the provisions of the Police",
+      "replace": "of this Act, a traffic warden shall be subject to the provisions of the Police",
+      "why": "p.63: word spacing"
+    },
+    {
+      "find": "Regalafions subsidiaryto this Act, for purposes of discipline.",
+      "replace": "Regulations subsidiary to this Act, for purposes of discipline.",
+      "why": "p.63: misread, read from the page image"
+    },
+    {
+      "find": "(2) In the application to Trathc Wardens of the Second Schedule to the",
+      "replace": "(2) In the application to Traffic Wardens of the Second Schedule to the",
+      "why": "p.63: misread, read from the page image"
+    },
+    {
+      "find": "Superintendents of Tratic respectively.",
+      "replace": "Superintendents of Traffic respectively.",
+      "why": "p.63: misread, read from the page image"
+    },
+    {
+      "find": "ander this Act shall appear on the register kept for that purpose by the Inspector-General",
+      "replace": "under this Act shall appear on the register kept for that purpose by the Inspector-General",
+      "why": "p.63: misread, read from the page image"
+    },
+    {
+      "find": "Complaints Response Unit (inthis Actreferred toas \"the Unit\") in the Force",
+      "replace": "Complaints Response Unit (in this Act referred to as \"the Unit\") in the Force",
+      "why": "p.63: word spacing"
+    },
+    {
+      "find": "Federabon and the Federal Capital Territory.",
+      "replace": "Federation and the Federal Capital Territory.",
+      "why": "p.63: misread, read from the page image"
+    },
+    {
+      "find": "State Intelligence Bureau, Police Provost Marshal and any other unit of the of the Unit.",
+      "replace": "State Intelligence Bureau, Police Provost Marshal and any other unit of the",
+      "why": "p.64: misread, read from the page image"
+    },
+    {
+      "find": "(a) any complaint alleging that the conduct complained ofresulted in the",
+      "replace": "(a) any complaint alleging that the conduct complained of resulted in the",
+      "why": "p.64: word spacing"
+    },
+    {
+      "find": "constitutin g professional misconduct.",
+      "replace": "constituting professional misconduct.",
+      "why": "p.64: word spacing"
+    },
+    {
+      "find": "(4) While conducting investigation intoany complaint by any member of",
+      "replace": "(4) While conducting investigation into any complaint by any member of",
+      "why": "p.64: word spacing"
+    },
+    {
+      "find": "person against whomthe complaint hasbeen made opportunity to defend himself.",
+      "replace": "person against whom the complaint has been made opportunity to defend himself.",
+      "why": "p.64: word spacing"
+    },
+    {
+      "find": "Relations Officer or Public Relations Officer of a State orthe Federal Capital",
+      "replace": "Relations Officer or Public Relations Officer of a State or the Federal Capital",
+      "why": "p.64: word spacing"
+    },
+    {
+      "find": "tried according to relevant laws for thetime being in force.",
+      "replace": "tried according to relevant laws for the time being in force.",
+      "why": "p.64: word spacing"
+    },
+    {
+      "find": "under section 42 ofthe Constitution of the Federal Republic of Nigeria, 1999.",
+      "replace": "under section 42 of the Constitution of the Federal Republic of Nigeria, 1999.",
+      "why": "p.65: word spacing"
+    },
+    {
+      "find": "(b) unlawful, take appropriate disciplinary actionagainst the senior police",
+      "replace": "(b) unlawful, take appropriate disciplinary action against the senior police",
+      "why": "p.65: word spacing"
+    },
+    {
+      "find": "and financial matters, otherthan pensions within the meaning of the Pensions",
+      "replace": "and financial matters, other than pensions within the meaning of the Pensions",
+      "why": "p.65: word spacing"
+    },
+    {
+      "find": "existing immediately bef ore the commencement of this Act under any contract",
+      "replace": "existing immediately before the commencement of this Act under any contract",
+      "why": "p.66: word spacing"
+    },
+    {
+      "find": "and shall be enforced as fully and effectively as if, instead ofthe Police Force",
+      "replace": "and shall be enforced as fully and effectively as if, instead of the Police Force",
+      "why": "p.66: word spacing"
+    },
+    {
+      "find": "or liability ofthe Police Force existing immediately before the commencement",
+      "replace": "or liability of the Police Force existing immediately before the commencement",
+      "why": "p.66: word spacing"
+    },
+    {
+      "find": "comencement of this Act is deem to be service in the Police Force established",
+      "replace": "commencement of this Act is deem to be service in the Police Force established",
+      "why": "p.66: misread, read from the page image"
+    },
+    {
+      "find": "the purposes of the•Police Force established under this Act and shall continue in",
+      "replace": "the purposes of the Police Force established under this Act and shall continue in",
+      "why": "p.66: misread, read from the page image"
+    },
+    {
+      "find": "force until revoked or amended, subjectto such modifications as may, from time",
+      "replace": "force until revoked or amended, subject to such modifications as may, from time",
+      "why": "p.66: word spacing"
+    },
+    {
+      "find": "the ob jectives of this section.",
+      "replace": "the objectives of this section.",
+      "why": "p.67: word spacing"
+    },
+    {
+      "find": "\"Constitution\" meansthe Constitution of the Federal Republic of Nigeria,",
+      "replace": "\"Constitution\" means the Constitution of the Federal Republic of Nigeria,",
+      "why": "p.67: word spacing"
+    },
+    {
+      "find": "tMinistry\" shall be construed accordingly ;",
+      "replace": "\"Ministry\" shall be construed accordingly ;",
+      "why": "p.67: misread, read from the page image"
+    },
+    {
+      "find": "This Act may be cited as the Nigeria Police Act, 2020",
+      "replace": "This Act may be cited as the Nigeria Police Act, 2020.",
+      "why": "p.67: misread, read from the page image"
+    },
+    {
+      "find": "## 3. Establishment. composition and duties ofthe Nigeria Police Force",
+      "replace": "## 3. Establishment, composition and duties of the Nigeria Police Force",
+      "why": "s.3: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 5. Duty of Police Force to enforce certain constitutional provisions: etc. Cap. A19: LFN. 2004",
+      "replace": "## 5. Duty of Police Force to enforce certain constitutional provisions, etc",
+      "why": "s.5: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 7. Appointment ten ure and removal of Inspector- General of Police",
+      "replace": "## 7. Appointment tenure and removal of Inspector-General of Police",
+      "why": "s.7: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 9. Functions and powers of the Inspector- General of Police",
+      "replace": "## 9. Functions and powers of the Inspector-General of Police",
+      "why": "s.9: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 10. Delegation of povers",
+      "replace": "## 10. Delegation of powers",
+      "why": "s.10: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 11. Appointment and duties of the Deputy Inspector- General of Police and Assistant Inspector- General of Police. А 37",
+      "replace": "## 11. Appointment and duties of the Deputy Inspector-General of Police and Assistant Inspector-General of Police",
+      "why": "s.11: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 15. Pensions and gratuities. Act No. 4. 2014",
+      "replace": "## 15. Pensions and gratuities",
+      "why": "s.15: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 17. Oath to be taken by officers on appoin ment. Cap. O1. LFN. 2004",
+      "replace": "## 17. Oath to be taken by officers on appointment",
+      "why": "s.17: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 18. Recruitment. and Police Recruitment Committee",
+      "replace": "## 18. Recruitment, and Police Recruitment Committee",
+      "why": "s.18: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 21. Appointment of supemumerary police officers to protect property",
+      "replace": "## 21. Appointment of supernumerary police officers to protect property",
+      "why": "s.21: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 22. Appointment of supemumerary police officers for employment on administrative duties on police premises",
+      "replace": "## 22. Appointment of supernumerary police officers for employment on administrative duties on police premises",
+      "why": "s.22: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 23. Appointment of supemumeran police officers where necessary in the public interest",
+      "replace": "## 23. Appointment of supernumerary police officers where necessary in the public interest",
+      "why": "s.23: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 24. Appointment of supemumerary police officers for attachment as orderlies",
+      "replace": "## 24. Appointment of supernumerary police officers for attachment as orderlies",
+      "why": "s.24: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 25. Provisions supplementary to sections 21 to 23. Act No. 13. 2010 Act No. 4. 2014",
+      "replace": "## 25. Provisions supplementary to sections 21 to 23",
+      "why": "s.25: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 28. Estimates. L",
+      "replace": "## 28. Estimates",
+      "why": "s.28: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 32. Arrest generaliy",
+      "replace": "## 32. Arrest generally",
+      "why": "s.32: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 33. Mode of afrest",
+      "replace": "## 33. Mode of arrest",
+      "why": "s.33: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 34. No unneressan restainl",
+      "replace": "## 34. No unnecessary restraint",
+      "why": "s.34: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 38. Arrest by police officer without warrant. 2 7",
+      "replace": "## 38. Arrest by police officer without warrant",
+      "why": "s.38: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 42. .When public is bound to assist in arrest",
+      "replace": "## 42. When public is bound to assist in arrest",
+      "why": "s.42: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 45. Povser to break out of a house or place for the purpose of liberation",
+      "replace": "## 45. Power to break out of a house or place for the purpose of liberation",
+      "why": "s.45: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 47. Quarterly report of arrests to the Attorney- General",
+      "replace": "## 47. Quarterly report of arrests to the Attorney-General",
+      "why": "s.47: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 48. Povser to search",
+      "replace": "## 48. Power to search",
+      "why": "s.48: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 49. Porrer to stop and search",
+      "replace": "## 49. Power to stop and search",
+      "why": "s.49: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 50. Action bef ore a search takes place",
+      "replace": "## 50. Action before a search takes place",
+      "why": "s.50: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 53. Examination of arrested su›pect",
+      "replace": "## 53. Examination of arrested suspect",
+      "why": "s.53: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 54. Where reason able suspicion never exist",
+      "replace": "## 54. Where reasonable suspicion never exist",
+      "why": "s.54: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 58. ",
+      "replace": "## 58. Search warrant safeguards",
+      "why": "s.58: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 59. scarch marrant",
+      "replace": "## 59. Execution of search warrant",
+      "why": "s.59: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 61. Refisal to give name and residence",
+      "replace": "## 61. Refusal to give name and residence",
+      "why": "s.61: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 62. Release on bail of a suspect arrested without warrant. В",
+      "replace": "## 62. Release on bail of a suspect arrested without warrant",
+      "why": "s.62: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 63. Povser to release on bail bef ore chargeis accepted",
+      "replace": "## 63. Power to release on bail before charge is accepted",
+      "why": "s.63: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 65. Summnons",
+      "replace": "## 65. Summons",
+      "why": "s.65: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 66. Povrers to prosecute. Cap_ C23. LFN. 2004. Act No. 13. 2015_",
+      "replace": "## 66. Powers to prosecute",
+      "why": "s.66: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 67. Central Crimninal Records Registn",
+      "replace": "## 67. Central Criminal Records Registry",
+      "why": "s.67: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 68. Pover to take fingerprints",
+      "replace": "## 68. Power to take fingerprints",
+      "why": "s.68: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 74. Warrant mav be issued on any day:",
+      "replace": "## 74. Warrant may be issued on any day",
+      "why": "s.74: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 75. Warrant. to whom directed and duration",
+      "replace": "## 75. Warrant, to whom directed and duration",
+      "why": "s.75: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 78. Pover to arrest without warrant in possession",
+      "replace": "## 78. Power to arrest without warrant in possession",
+      "why": "s.78: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 85. Inf ornation of plan to commit offence",
+      "replace": "## 85. Information of plan to commit offence",
+      "why": "s.85: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 87. Prevention by other public officers of offences and injury to public property:",
+      "replace": "## 87. Prevention by other public officers of offences and injury to public property",
+      "why": "s.87: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 89. Documenta- tion of arrest. witnesses and death in police station",
+      "replace": "## 89. Documentation of arrest, witnesses and death in police station",
+      "why": "s.89: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 91. Establishment of the Police Reward Fund. Cap. F26. LFN, 2004",
+      "replace": "## 91. Establishment of the Police Reward Fund",
+      "why": "s.91: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 92. and commendation for gallantry and exemplary service",
+      "replace": "## 92. Recognition and commendation for gallantry and exemplary service",
+      "why": "s.92: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 96. Offences by a police ofticer",
+      "replace": "## 96. Offences by a police officer",
+      "why": "s.96: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 100. Drinking of alcohol or use of psychotropic substances and stimulants while on duty:",
+      "replace": "## 100. Drinking of alcohol or use of psychotropic substances and stimulants while on duty",
+      "why": "s.100: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 101. Impersona- tion of police officer",
+      "replace": "## 101. Impersonation of police officer",
+      "why": "s.101: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 105. The Special Constabulary:",
+      "replace": "## 105. The Special Constabulary",
+      "why": "s.105: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 107. Resignation. suspension and dismissal of special constables appointed under section 106",
+      "replace": "## 107. Resignation, suspension and dismissal of special constables appointed under section 106",
+      "why": "s.107: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 109. Provisions supplemen- tary' to section 108",
+      "replace": "## 109. Provisions supplementary to section 108",
+      "why": "s.109: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 112. Allowances, pensions. etc. Act No. 4. 2014. Act No. 4. 2014",
+      "replace": "## 112. Allowances, pensions, etc",
+      "why": "s.112: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 113. Establishment of Community Policing Committee. А 81",
+      "replace": "## 113. Establishment of Community Policing Committee",
+      "why": "s.113: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 114. Establishment ofDivisional Community Policing Committee",
+      "replace": "## 114. Establishment of Divisional Community Policing Committee",
+      "why": "s.114: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 120. Establistament of Trafffic Waardkem Servicz",
+      "replace": "## 120. Establishment of Traffic Warden Service",
+      "why": "s.120: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 121. Recruitment of taffic wardens",
+      "replace": "## 121. Recruitment of traffic wardens",
+      "why": "s.121: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 122. Declarations by eraftic wrardeas. Cap. Ol. LFN. 200F",
+      "replace": "## 122. Declarations by traffic wardens",
+      "why": "s.122: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 123. Tenure of office of traffic mardens",
+      "replace": "## 123. Tenure of office of traffic wardens",
+      "why": "s.123: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 124. Powers of trafhic 1rardens",
+      "replace": "## 124. Powers of traffic wardens",
+      "why": "s.124: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 125. Certificate of appoin ment and discharge",
+      "replace": "## 125. Certificate of appointment and discharge",
+      "why": "s.125: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 127. Resigation",
+      "replace": "## 127. Resignation",
+      "why": "s.127: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 129. Provision of equipament",
+      "replace": "## 129. Provision of equipment",
+      "why": "s.129: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 130. Instruction of tratific Wardem",
+      "replace": "## 130. Instruction of traffic warden",
+      "why": "s.130: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 131. Establishment of l'olice Complaints Response Vait",
+      "replace": "## 131. Establishment of Police Complaints Response Unit",
+      "why": "s.131: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 132. ",
+      "replace": "## 132. Composition of the Unit",
+      "why": "s.132: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 135. Prohibition against gender discrimination. Cap. C23. LFN. 2004",
+      "replace": "## 135. Prohibition against gender discrimination",
+      "why": "s.135: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "## 138. Povver to make regulations. Act No. 4. 2014",
+      "replace": "## 138. Power to make regulations",
+      "why": "s.138: marginal note read from the page image; statute references beside it are separate notes"
+    },
+    {
+      "find": "over the. Police in the State",
+      "replace": "over the Police in the State",
+      "why": "p.14: a speck read as a full stop"
+    },
+    {
+      "find": "# PART I-",
+      "replace": "# PART I—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART II-",
+      "replace": "# PART II—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART III-",
+      "replace": "# PART III—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART VI-",
+      "replace": "# PART VI—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART VII-",
+      "replace": "# PART VII—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART IX-",
+      "replace": "# PART IX—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART X-",
+      "replace": "# PART X—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART XI-",
+      "replace": "# PART XI—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "\n# PART XII-OFFENCES",
+      "replace": "\n# PART XII—OFFENCES",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART XII-",
+      "replace": "# PART XII—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART XIV-",
+      "replace": "# PART XIV—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART XV-",
+      "replace": "# PART XV—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "# PART XVII-",
+      "replace": "# PART XVII—",
+      "why": "Part heading: the dash after the Part number is printed as a long dash"
+    },
+    {
+      "find": "principles of-\n(a)",
+      "replace": "principles of—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "are to-\n(a)",
+      "replace": "are to—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "Force shall-\n(a) prevent",
+      "replace": "Force shall—\n(a) prevent",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "consist of-\n(a) the",
+      "replace": "consist of—\n(a) the",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "include-\n(a)",
+      "replace": "include—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "taken-",
+      "replace": "taken—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "shall include--\n(a) the",
+      "replace": "shall include—\n(a) the",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "Police shall-\n(a)",
+      "replace": "Police shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "Police may-\n(a) re-engage",
+      "replace": "Police may—\n(a) re-engage",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "(1) shall-\n(a)",
+      "replace": "(1) shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "Territory shall-\n(a)",
+      "replace": "Territory shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "to--",
+      "replace": "to—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "ist of-\n(a) the",
+      "replace": "ist of—\n(a) the",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "science, shall-\n(a)",
+      "replace": "science, shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "re-training in-\n(a)",
+      "replace": "re-training in—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "Police-",
+      "replace": "Police—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "be-\n(i)",
+      "replace": "be—\n(i)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "dresses, which-\n(i)",
+      "replace": "dresses, which—\n(i)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "not-",
+      "replace": "not—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "orderly to-\n(a)",
+      "replace": "orderly to—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "section, shall-\n(a)",
+      "replace": "section, shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "authority on-\n(a)",
+      "replace": "authority on—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "paid-\n(i)",
+      "replace": "paid—\n(i)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "be, shall-\n(a)",
+      "replace": "be, shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "to-\n(a)",
+      "replace": "to—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "Force shall-\n(a)",
+      "replace": "Force shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "include--",
+      "replace": "include—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "restraint except-\n(a)",
+      "replace": "restraint except—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "suspect shall-\n(a)",
+      "replace": "suspect shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "suspect-",
+      "replace": "suspect—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "from-",
+      "replace": "from—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "arrested-",
+      "replace": "arrested—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "identification-",
+      "replace": "identification—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "where-",
+      "replace": "where—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "it is-\n(a)",
+      "replace": "it is—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "article--",
+      "replace": "article—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "are-",
+      "replace": "are—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "article-",
+      "replace": "article—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "vehicle-",
+      "replace": "vehicle—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "it-",
+      "replace": "it—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "anything-",
+      "replace": "anything—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "which-",
+      "replace": "which—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "except-",
+      "replace": "except—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "shall state-\n(a)",
+      "replace": "shall state—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "if he-\n(a) believes",
+      "replace": "if he—\n(a) believes",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "to-",
+      "replace": "to—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "is-",
+      "replace": "is—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "registered-",
+      "replace": "registered—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "suspicions-",
+      "replace": "suspicions—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "arrest shall-\n(a)",
+      "replace": "arrest shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "Form-",
+      "replace": "Form—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "state-",
+      "replace": "state—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "warrant shall-\n(a) specify",
+      "replace": "warrant shall—\n(a) specify",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "the-",
+      "replace": "the—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "officer shall-\n(a)",
+      "replace": "officer shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "whether-",
+      "replace": "whether—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "warrant shall-\n(a)",
+      "replace": "warrant shall—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "specify-",
+      "replace": "specify—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "(1)-\n(a)",
+      "replace": "(1)—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "contain-",
+      "replace": "contain—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "book-",
+      "replace": "book—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "record-",
+      "replace": "record—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "persons who-\n(a)",
+      "replace": "persons who—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "police-\n(a)",
+      "replace": "police—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "paid-",
+      "replace": "paid—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "Commission-",
+      "replace": "Commission—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "officer who-\n(a) begins,",
+      "replace": "officer who—\n(a) begins,",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "distress-",
+      "replace": "distress—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "his duty-\n(a)",
+      "replace": "his duty—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "person's-",
+      "replace": "person's—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "A person who-\n(a) knowingly harbours",
+      "replace": "A person who—\n(a) knowingly harbours",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "officer who-\n(a)",
+      "replace": "officer who—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "who-\n(a)",
+      "replace": "who—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "consist of-\n(a)",
+      "replace": "consist of—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "who--",
+      "replace": "who—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "constable--",
+      "replace": "constable—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "shall-",
+      "replace": "shall—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "constables-",
+      "replace": "constables—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "with-",
+      "replace": "with—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "if he-\n(a)",
+      "replace": "if he—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "may-",
+      "replace": "may—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "words-",
+      "replace": "words—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "be-",
+      "replace": "be—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "duty-",
+      "replace": "duty—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "warden-",
+      "replace": "warden—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "receive-",
+      "replace": "receive—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "he-",
+      "replace": "he—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "was-",
+      "replace": "was—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "of-\n(a)",
+      "replace": "of—\n(a)",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "Act-",
+      "replace": "Act—",
+      "why": "dash at the line end read as a hyphen"
+    },
+    {
+      "find": "INSPECTOR- GENERAL",
+      "replace": "INSPECTOR-GENERAL",
+      "why": "Part IV heading: a space read after the hyphen"
+    },
+    {
+      "find": "# PART V GENERAL",
+      "replace": "# PART V—GENERAL",
+      "why": "Part V heading: the dash was not read"
+    },
+    {
+      "find": "PART XII—SPECIAL",
+      "replace": "PART XIII—SPECIAL",
+      "why": "Part XIII heading: numeral misread, read from the page image"
+    },
+    {
+      "find": "take an y necessary",
+      "replace": "take any necessary",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "di stress",
+      "replace": "distress",
+      "why": "p.9: word spacing"
+    },
+    {
+      "find": "re moved",
+      "replace": "removed",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "Re public of Nigeria or demonstrated",
+      "replace": "Republic of Nigeria or demonstrated",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "effective ly",
+      "replace": "effectively",
+      "why": "p.11: word spacing"
+    },
+    {
+      "find": "de fined in the instrument",
+      "replace": "defined in the instrument",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "en sure quick",
+      "replace": "ensure quick",
+      "why": "p.13: word spacing"
+    },
+    {
+      "find": "s hall cons ist",
+      "replace": "shall consist",
+      "why": "p.16: word spacing"
+    },
+    {
+      "find": "in-chai ge",
+      "replace": "in-charge",
+      "why": "p.16: misread, read from the page image"
+    },
+    {
+      "find": "uniforms s hall",
+      "replace": "uniforms shall",
+      "why": "p.18: word spacing"
+    },
+    {
+      "find": "us ed for the purposes",
+      "replace": "used for the purposes",
+      "why": "p.18: word spacing"
+    },
+    {
+      "find": "Di visional Commands on",
+      "replace": "Divisional Commands on",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "T he Police Force shall, within",
+      "replace": "The Police Force shall, within",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "re port under subsection",
+      "replace": "report under subsection",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "ma y re quest",
+      "replace": "may request",
+      "why": "p.22: word spacing"
+    },
+    {
+      "find": "causing physical in jury",
+      "replace": "causing physical injury",
+      "why": "p.25: word spacing"
+    },
+    {
+      "find": "causing in jury to persons",
+      "replace": "causing injury to persons",
+      "why": "p.30: word spacing"
+    },
+    {
+      "find": "physical in jury to himself or others",
+      "replace": "physical injury to himself or others",
+      "why": "p.32: word spacing"
+    },
+    {
+      "find": "cause physical in jury",
+      "replace": "cause physical injury",
+      "why": "p.33: word spacing"
+    },
+    {
+      "find": "serious in jury",
+      "replace": "serious injury",
+      "why": "p.64: word spacing"
+    },
+    {
+      "find": "unlaw fully",
+      "replace": "unlawfully",
+      "why": "p.29: word spacing"
+    },
+    {
+      "find": "property in Nigeria ; e",
+      "replace": "property in Nigeria ;",
+      "why": "p.8: a speck read as a letter"
+    },
+    {
+      "find": "relates. . (5) Every",
+      "replace": "relates.\n(5) Every",
+      "why": "p.54: a speck read as a full stop; subsection (5) starts a new line"
+    },
+    {
+      "find": "constable ; and•",
+      "replace": "constable ; and",
+      "why": "p.54: a speck read as a mark"
+    },
+    {
+      "find": "(2) . The Minister",
+      "replace": "(2) The Minister",
+      "why": "p.65: a speck read as a full stop"
+    },
+    {
+      "find": "Police ; *Constable\"",
+      "replace": "Police ;\n\"Constable\"",
+      "why": "p.67: opening quotation mark misread; the definition starts a new line"
+    },
+    {
+      "find": "matters ; \"Ministry\" shall",
+      "replace": "matters ;\n\"Ministry\" shall",
+      "why": "p.67: the definition starts a new line"
+    },
+    {
+      "find": "; and t Superintendent of Police, includes",
+      "replace": "; and\n\"Superintendent of Police, includes",
+      "why": "p.67: opening quotation mark misread; the definition starts a new line (no closing mark is printed)"
+    },
+    {
+      "find": "(a) crime detection and prevention",
+      "replace": "(a) crime detection and prevention ;",
+      "why": "p.59: the semicolon was not read"
+    },
+    {
+      "find": "poisonous substance",
+      "replace": "poisonous substance ;",
+      "why": "p.31: the semicolon was not read"
+    },
+    {
+      "find": "Police. (3) The functions",
+      "replace": "Police.\n(3) The functions",
+      "why": "p.10: subsection (3) starts a new line"
+    },
+    {
+      "find": "job. (11) Within",
+      "replace": "job.\n(11) Within",
+      "why": "p.16: subsection (11) starts a new line"
+    },
+    {
+      "find": "prevented ; or (l) required",
+      "replace": "prevented ; or\n(l) required",
+      "why": "p.25: paragraph (l) starts a new line"
+    },
+    {
+      "find": "committing an offence (j) whom",
+      "replace": "committing an offence ;\n(j) whom",
+      "why": "p.24: the semicolon was not read; paragraph (j) starts a new line"
+    },
+    {
+      "find": "question ; and (n) to prevent",
+      "replace": "question ; and\n(n) to prevent",
+      "why": "p.25: paragraph (n) starts a new line"
+    },
+    {
+      "find": "(6) other place to which",
+      "replace": "(b) other place to which",
+      "why": "p.29: label misread, read from the page image"
+    },
+    {
+      "find": "intimate search. (3) A police officer carrying",
+      "replace": "intimate search.\n(3) A police officer carrying",
+      "why": "p.32: subsection (3) starts a new line"
+    },
+    {
+      "find": "offence. (11) Where anything",
+      "replace": "offence.\n(11) Where anything",
+      "why": "p.33: subsection (11) starts a new line"
+    },
+    {
+      "find": "search ; (j) a note",
+      "replace": "search ;\n(j) a note",
+      "why": "p.35: paragraph (j) starts a new line"
+    },
+    {
+      "find": "search' ; and",
+      "replace": "search ; and",
+      "why": "p.35: a speck read as a mark"
+    },
+    {
+      "find": "may— (a) call for",
+      "replace": "may—\n(a) call for",
+      "why": "p.41: paragraph (a) starts a new line"
+    },
+    {
+      "find": "(1)- (a) the full record",
+      "replace": "(1)—\n(a) the full record",
+      "why": "p.41: dash read as a hyphen; paragraph (a) starts a new line"
+    },
+    {
+      "find": "shall— (a) bear",
+      "replace": "shall—\n(a) bear",
+      "why": "p.41: paragraph (a) starts a new line"
+    },
+    {
+      "find": "particulars ; and (c) be signed",
+      "replace": "particulars ; and\n(c) be signed",
+      "why": "p.41: paragraph (c) starts a new line"
+    },
+    {
+      "find": "property ; (c) the date and time",
+      "replace": "property ;\n(c) the date and time",
+      "why": "p.45: paragraph (c) starts a new line"
+    },
+    {
+      "find": "(6) such emergency special",
+      "replace": "(b) such emergency special",
+      "why": "p.51: label misread, read from the page image"
+    },
+    {
+      "find": "State ; (b) at his own discretion",
+      "replace": "State ;\n(b) at his own discretion",
+      "why": "p.61: paragraph (b) starts a new line"
+    },
+    {
+      "find": "grades— (a) Traffic Warden Grade III",
+      "replace": "grades—\n(a) Traffic Warden Grade III",
+      "why": "p.62: paragraph (a) starts a new line"
+    },
+    {
+      "find": "qualified person,\nbut conducted",
+      "replace": "qualified person, but conducted",
+      "why": "p.34: the paragraph runs on at the left margin"
+    },
+    {
+      "find": "section 106\n(2) and (3) of this Act.",
+      "replace": "section 106 (2) and (3) of this Act.",
+      "why": "p.54: the sentence runs on; \"(2)\" is a reference, not a label"
+    },
+    {
+      "find": "within 2 1 days",
+      "replace": "within 21 days",
+      "why": "p.64: word spacing"
+    },
+    {
+      "find": "other\n",
+      "replace": "other ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "Inspector-General\n",
+      "replace": "Inspector-General ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "or\nInspector-General",
+      "replace": "or Inspector-General",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "the\nFederal",
+      "replace": "the Federal",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "the\nfunctions",
+      "replace": "the functions",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "is\n",
+      "replace": "is ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "for\n",
+      "replace": "for ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "police\n",
+      "replace": "police ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "officers\nwho",
+      "replace": "officers who",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "of\nthe",
+      "replace": "of the",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "year\n",
+      "replace": "year ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "degrading\n",
+      "replace": "degrading ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "in\nan",
+      "replace": "in an",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "in\n",
+      "replace": "in ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "whom\n",
+      "replace": "whom ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "or\nmanner",
+      "replace": "or manner",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "be\n",
+      "replace": "be ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "she\n",
+      "replace": "she ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "the\n",
+      "replace": "the ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "powers\nunder",
+      "replace": "powers under",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "and\nbring",
+      "replace": "and bring",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "before which\nhe",
+      "replace": "before which he",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "everyday\n",
+      "replace": "everyday ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "to\n",
+      "replace": "to ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "exemplary\n",
+      "replace": "exemplary ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "celebrate\n",
+      "replace": "celebrate ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "of\n",
+      "replace": "of ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "charged\n",
+      "replace": "charged ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "psychotropic\n",
+      "replace": "psychotropic ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "such\n",
+      "replace": "such ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "50\n",
+      "replace": "50 ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "appointments\n",
+      "replace": "appointments ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "section\n",
+      "replace": "section ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "or\nsuch",
+      "replace": "or such",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "where\n",
+      "replace": "where ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "which\n",
+      "replace": "which ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "exceeding\n",
+      "replace": "exceeding ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "him\n",
+      "replace": "him ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "that\n",
+      "replace": "that ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "or\ncommunity",
+      "replace": "or community",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "60\n",
+      "replace": "60 ",
+      "why": "the paragraph runs on at the left margin"
+    },
+    {
+      "find": "to ; \n(b)",
+      "replace": "to ;\n(b)",
+      "why": "a speck read as a mark at the line end"
+    },
+    {
+      "find": "; \n(e)",
+      "replace": ";\n(e)",
+      "why": "a speck read as a mark at the line end"
+    },
+    {
+      "find": "; \n(f)",
+      "replace": ";\n(f)",
+      "why": "a speck read as a mark at the line end"
+    },
+    {
+      "find": "; \n(g)",
+      "replace": ";\n(g)",
+      "why": "a speck read as a mark at the line end"
+    },
+    {
+      "find": "; \n(b)",
+      "replace": ";\n(b)",
+      "why": "a speck read as a mark at the line end"
+    },
+    {
+      "find": "evidence. ",
+      "replace": "evidence.",
+      "why": "a speck read as a mark at the line end"
+    },
+    {
+      "find": "Constitution of the Federal Republic of Nigeria\n(a) be organised",
+      "replace": "Constitution of the Federal Republic of Nigeria—\n(a) be organised",
+      "why": "the page prints a dash before the paragraphs"
+    },
+    {
+      "find": "by the Inspector-General of Police. Nigeria Police Act, 2020 2020 No. 2",
+      "replace": "by the Inspector-General of Police.",
+      "why": "running header of the next page"
+    },
+    {
+      "find": "this section and sections 22 and 23-",
+      "replace": "this section and sections 22 and 23—",
+      "why": "the page prints a long dash"
+    },
+    {
+      "find": "relating to an offence 25",
+      "replace": "relating to an offence.",
+      "why": "the page prints a full stop; 25 is scan noise"
+    },
+    {
+      "find": "under subsection 13 shall include\n",
+      "replace": "under subsection 13 shall include—\n",
+      "why": "the page prints a dash before the paragraphs"
+    },
+    {
+      "find": "(i) name of the person who applies for it\n",
+      "replace": "(i) name of the person who applies for it,\n",
+      "why": "the page prints a comma"
+    },
+    {
+      "find": "residential address may be ascertained\n",
+      "replace": "residential address may be ascertained.\n",
+      "why": "the page prints a full stop"
+    },
+    {
+      "find": "at various police formations. Nigeria Police Act, 2020 2020 No. 2",
+      "replace": "at various police formations.",
+      "why": "running header of the next page"
+    },
+    {
+      "find": "the Federal or Composition State Intelligence Bureau",
+      "replace": "the Federal or State Intelligence Bureau",
+      "why": "margin note read into the line"
+    },
+    {
+      "find": "obtain in puts from",
+      "replace": "obtain inputs from",
+      "why": "the scan spaces letters unevenly; one word on the page"
+    },
+    {
+      "find": "Regulation 24 (I) and (2)",
+      "replace": "Regulation 24 (1) and (2)",
+      "why": "the page prints the figure 1"
+    }
+  ]
+}

@@ -32,15 +32,15 @@ test('search_law gives whole sections under their citations and remembers what i
   assert.equal(out.error, undefined);
   assert.match(out.text, /^<act name="/);
   const given = refs(out.text);
-  assert.ok(given.includes('CFRN 1999 s.35(2)') && given.includes('ACJA 2015 s.6(2)'));
+  assert.ok(given.includes('CFRN 1999 s.35(2)') && given.includes('NPA 2020 s.35(2)'));
   assert.deepEqual([...law.found.keys()].sort(), [...given].sort(), 'every provision sent is allowed');
   assert.deepEqual(law.queries, ['right to remain silent', 'arrest without warrant']);
   const sections = [...new Set(given.map(sectionOf))];
   assert.ok(sections.length <= 8);
   // A short section comes whole, with the subsections around the one that matched.
-  const s6 = await bySections(db, ['ACJA 2015 s.6']);
-  assert.ok(s6.length > 1 && s6.reduce((n, h) => n + h.content.length, 0) <= 5000);
-  assert.deepEqual(given.filter((r) => sectionOf(r) === 'ACJA 2015 s.6'), s6.map((h) => h.ref));
+  const s35 = await bySections(db, ['NPA 2020 s.35']);
+  assert.ok(s35.length > 1 && s35.reduce((n, h) => n + h.content.length, 0) <= 5000);
+  assert.deepEqual(given.filter((r) => sectionOf(r) === 'NPA 2020 s.35'), s35.map((h) => h.ref));
 
   const again = await law.tool.run({ queries: ['right to remain silent'] });
   assert.doesNotMatch(again.text, /^\[CFRN 1999 s\.35\(2\)\]/m, 'a section is not sent twice in one reply');
@@ -81,7 +81,7 @@ test('search_law gives the Constitution its best match, so a long Act does not b
   const out = await law.tool.run({ queries: ['time limit to bring arrested person before court', 'bail at police station'] });
   const given = refs(out.text);
   assert.ok(given.includes('CFRN 1999 s.35(4)') && given.includes('CFRN 1999 s.35(5)'), 'the Constitution');
-  assert.ok(given.some((r) => sectionOf(r) === 'ACJA 2015 s.30'), 'and the ACJA');
+  assert.ok(given.some((r) => sectionOf(r) === 'ACJA 2015 s.34'), 'and the ACJA');
 });
 
 test('search_law searches the first four queries and says it dropped the rest', async () => {

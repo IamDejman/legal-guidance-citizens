@@ -1,91 +1,97 @@
-{"id":"arrest-reason-en","language":"en","calls":[{"queries":["reason for arrest to be told","rights of person arrested","information of grounds of arrest in writing"]}]}
-{"id":"arrest-reason-pcm","language":"pcm","calls":[{"queries":["reasons for arrest to be communicated","right to be informed of grounds of arrest","rights of suspect on arrest"]}]}
-{"id":"silence-en","language":"en","calls":[{"queries":["right to remain silent arrested person","right to consult lawyer before statement","informed of reason for arrest"]}]}
-{"id":"silence-pcm","language":"pcm","calls":[{"queries":["right to remain silent arrested person","right to consult lawyer before statement","suspect shall be informed of reason for arrest"]}]}
-{"id":"statement-lawyer-en","language":"en","calls":[{"queries":["right to consult lawyer before making statement","right to remain silent until consulted lawyer","statement of suspect taken in presence of lawyer"]}]}
-{"id":"statement-lawyer-pcm","language":"pcm","calls":[{"queries":["right to consult lawyer before making statement","right to remain silent until consulted lawyer","statement of suspect in presence of lawyer"]}]}
-{"id":"arrest-in-lieu-en","language":"en","calls":[{"queries":["arrest in place of a suspect","right to be informed of reason for arrest","notification of arrest to next of kin"]}]}
-{"id":"arrest-in-lieu-pcm","language":"pcm","calls":[{"queries":["arrest in place of a suspect","right to be informed of reason for arrest","notify next of kin of arrest"]}]}
+{"id":"arrest-reason-en","language":"en","calls":[{"queries":["reason for arrest to be given","right to be informed of reasons for arrest","facts and grounds of arrest in writing"]}]}
+{"id":"arrest-reason-pcm","language":"pcm","calls":[{"queries":["reason for arrest to be told","information of grounds of arrest in writing","right to remain silent until consulting lawyer"]}]}
+{"id":"silence-en","language":"en","calls":[{"queries":["right to remain silent arrested person","right to consult lawyer before statement","rights of person arrested"]}]}
+{"id":"silence-pcm","language":"pcm","calls":[{"queries":["right to remain silent arrested person","right to consult lawyer before answering questions","statement by suspect before lawyer"]}]}
+{"id":"statement-lawyer-en","language":"en","calls":[{"queries":["right to consult lawyer before making statement","suspect statement taken in presence of lawyer","right to remain silent until consulted lawyer"]}]}
+{"id":"statement-lawyer-pcm","language":"pcm","calls":[{"queries":["right to remain silent until consulted lawyer","statement of suspect in presence of lawyer","right to consult lawyer of choice before making statement"]}]}
+{"id":"arrest-in-lieu-en","language":"en","calls":[{"queries":["arrest in place of a suspect","notification of arrest to next of kin","right to be told reason for arrest"]}]}
+{"id":"arrest-in-lieu-pcm","language":"pcm","calls":[{"queries":["arrest in place of a suspect","arrest without warrant","rights of a person arrested"]}]}
 {"id":"civil-debt-en","language":"en","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant"]}]}
-{"id":"civil-debt-pcm","language":"pcm","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant","debt not ground for arrest"]}]}
-{"id":"torture-en","language":"en","calls":[{"queries":["torture cruel inhuman degrading treatment","humane treatment of suspect","right to counsel before statement","notify next of kin of arrest"]}]}
-{"id":"torture-pcm","language":"pcm","calls":[{"queries":["torture cruel inhuman degrading treatment","humane treatment of suspect","right to remain silent until consulted lawyer","statement made under torture"]}]}
-{"id":"handcuffs-en","language":"en","calls":[{"queries":["restraint handcuffing suspect","handcuffed bound restrained suspect reasonable fear of violence escape"]}]}
-{"id":"handcuffs-pcm","language":"pcm","calls":[{"queries":["handcuffed bound or restrained suspect","restraint of suspect reasonable fear of violence escape"]}]}
-{"id":"detention-length-en","language":"en","calls":[{"queries":["time limit for bringing suspect before court after arrest","arrest without warrant bail officer in charge of station","reasonable time before court capital offence"]}]}
-{"id":"detention-length-pcm","language":"pcm","calls":[{"queries":["time limit to bring suspect before court after arrest","arrest without warrant bail where not practicable to bring before court within 24 hours","capital offence detention before court"]}]}
-{"id":"police-bail-en","language":"en","calls":[{"queries":["bail by officer in charge of station","production of suspect before court within 24 hours","application for bail to court on behalf of suspect","arrest without warrant bail offence not punishable with death"]}]}
-{"id":"police-bail-pcm","language":"pcm","calls":[{"queries":["bail by officer in charge of police station","brought before court within reasonable time","application for bail to court on behalf of suspect","right to inform relative of arrest"]}]}
-{"id":"woman-surety-en","language":"en","calls":[{"queries":["surety bail woman","recognizance surety sufficient to ensure appearance"]}]}
-{"id":"woman-surety-pcm","language":"pcm","calls":[{"queries":["surety for bail woman","recognizance sufficient surety"]}]}
-{"id":"family-notified-en","language":"en","calls":[{"queries":["notification of arrest to next of kin","rights of arrested person to inform relative"]}]}
-{"id":"family-notified-pcm","language":"pcm","calls":[{"queries":["notify next of kin of arrest","rights of suspect on arrest communicate with relative"]}]}
-{"id":"property-en","language":"en","calls":[{"queries":["inventory of property recovered from suspect","release of property on bond by police","return of property seized on arrest"]}]}
-{"id":"property-pcm","language":"pcm","calls":[{"queries":["inventory of property recovered from suspect","release of property on bond by police","search of suspect on arrest"]}]}
-{"id":"search-same-sex-en","language":"en","calls":[{"queries":["search of suspect by same sex officer","search of suspect on arrest"]}]}
-{"id":"search-same-sex-pcm","language":"pcm","calls":[{"queries":["search of suspect by same sex","search of female suspect by male officer","arrest and search of suspect"]}]}
-{"id":"interpreter-en","language":"en","calls":[{"queries":["statement of suspect interpreter","statement read over to suspect in language understood","right to consult lawyer before making statement","legal aid for suspect"]}]}
+{"id":"civil-debt-pcm","language":"pcm","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant","bail by officer in charge of station"]}]}
+{"id":"torture-en","language":"en","calls":[{"queries":["torture cruel inhuman degrading treatment","humane treatment of suspect","right to counsel before statement","redress High Court fundamental rights enforcement"]}]}
+{"id":"torture-pcm","language":"pcm","calls":[{"queries":["torture of suspect prohibited","humane treatment of suspect","right to counsel before statement","right to remain silent"]}]}
+{"id":"handcuffs-en","language":"en","calls":[{"queries":["handcuffing suspect restraint","restraint of suspect reasonable fear of violence or escape"]}]}
+{"id":"handcuffs-pcm","language":"pcm","calls":[{"queries":["handcuff restraint of suspect","suspect not to be handcuffed or bound"]}]}
+{"id":"detention-length-en","language":"en","calls":[{"queries":["time limit for bringing suspect before court","arrest without warrant bail officer in charge of station","detention of suspect reasonable time before court"]}]}
+{"id":"detention-length-pcm","language":"pcm","calls":[{"queries":["time limit for bringing arrested person before court","arrest without warrant bail where not practicable to bring before court within 24 hours"]}]}
+{"id":"police-bail-en","language":"en","calls":[{"queries":["bail by officer in charge of police station","person arrested without warrant brought before court within 24 hours","application to court for bail of suspect held by police","bail for offence not punishable with death"]}]}
+{"id":"police-bail-pcm","language":"pcm","calls":[{"queries":["bail by officer in charge of police station","arrest without warrant bail not practicable to bring before court within 24 hours","application to court for bail of suspect","time limit before suspect brought before court"]}]}
+{"id":"woman-surety-en","language":"en","calls":[{"queries":["surety for bail woman","recognizance and sureties bail"]}]}
+{"id":"woman-surety-pcm","language":"pcm","calls":[{"queries":["surety for bail woman","recognizance bail surety requirements"]}]}
+{"id":"family-notified-en","language":"en","calls":[{"queries":["notify next of kin of arrest","rights of person arrested to inform relative"]}]}
+{"id":"family-notified-pcm","language":"pcm","calls":[{"queries":["notify next of kin of arrest","rights of suspect on arrest","facilities to communicate with relative and legal adviser"]}]}
+{"id":"property-en","language":"en","calls":[{"queries":["inventory of property recovered from suspect","release of property on bond by police","disposal of property seized from suspect"]}]}
+{"id":"property-pcm","language":"pcm","calls":[{"queries":["inventory of property recovered from suspect","release of property seized by police on bond","property returned when released without charge"]}]}
+{"id":"search-same-sex-en","language":"en","calls":[{"queries":["search of suspect same sex","search of female suspect by officer","search on arrest of suspect"]}]}
+{"id":"search-same-sex-pcm","language":"pcm","calls":[{"queries":["search of suspect by officer of same sex","search on arrest of suspect decently"]}]}
+{"id":"interpreter-en","language":"en","calls":[{"queries":["statement of suspect interpreter","right to make statement in presence of lawyer","language a suspect understands"]}]}
 {"id":"interpreter-pcm","language":"pcm","calls":[{"queries":["statement of suspect interpreter language","right to consult lawyer before making statement","suspect statement read over and endorsed"]}]}
-{"id":"compensation-en","language":"en","calls":[{"queries":["compensation for unlawful arrest or detention","brought before a court within a reasonable time","public apology unlawful detention High Court redress"]}]}
-{"id":"compensation-pcm","language":"pcm","calls":[{"queries":["compensation for unlawful arrest or detention","person brought before court within reasonable time","remand order period"]}]}
-{"id":"remand-en","language":"en","calls":[{"queries":["remand order period not more than fourteen days","extension of remand order good cause","discharge of suspect on remand after time limit"]}]}
-{"id":"remand-pcm","language":"pcm","calls":[{"queries":["remand order period","extension of remand order","bail pending trial application to court"]}]}
-{"id":"legal-aid-en","language":"en","calls":[{"queries":["right to legal representation after arrest","Legal Aid Council free representation","rights of suspect on arrest to consult lawyer"]}]}
-{"id":"legal-aid-pcm","language":"pcm","calls":[{"queries":["right to legal representation on arrest","Legal Aid Council free legal representation","right to remain silent until consulted lawyer"]}]}
-{"id":"phone-search-en","language":"en","calls":[{"queries":["search of person without warrant","privacy of citizens correspondence telephone conversations","search of suspect on arrest"]}]}
-{"id":"phone-search-pcm","language":"pcm","calls":[{"queries":["search of suspect on arrest","search of person without warrant","privacy of citizens telephone conversations"]}]}
-{"id":"income-tax-en","language":"en","calls":[{"queries":["personal income tax","tax on salary employment income","deduction of tax from salary"]}]}
-{"id":"income-tax-pcm","language":"pcm","calls":[{"queries":["income tax on salary","personal income tax","deduction from wages"]}]}
+{"id":"compensation-en","language":"en","calls":[{"queries":["compensation for unlawful arrest or detention","brought before a court within a reasonable time","public apology unlawful detention High Court"]}]}
+{"id":"compensation-pcm","language":"pcm","calls":[{"queries":["compensation for unlawful arrest or detention","person arrested to be brought before court within reasonable time","application to High Court for redress fundamental rights","remand period"]}]}
+{"id":"remand-en","language":"en","calls":[{"queries":["remand order period extension","bail after remand period expires","discharge of suspect on remand"]}]}
+{"id":"remand-pcm","language":"pcm","calls":[{"queries":["remand period not more than fourteen days","extension of remand order good cause","discharge of suspect on remand after period"]}]}
+{"id":"legal-aid-en","language":"en","calls":[{"queries":["right to legal representation after arrest","Legal Aid Council free legal representation","rights of suspect on arrest to consult lawyer"]}]}
+{"id":"legal-aid-pcm","language":"pcm","calls":[{"queries":["right to legal representation on arrest","rights of suspect on arrest","right to remain silent until consulted lawyer"]}]}
+{"id":"phone-search-en","language":"en","calls":[{"queries":["search of suspect on arrest","privacy of citizens correspondence and telephone conversations","police powers to search a person","search without warrant"]}]}
+{"id":"phone-search-pcm","language":"pcm","calls":[{"queries":["search of person without warrant","search of phone or electronic device","privacy of citizens telephone correspondence","police search powers"]}]}
+{"id":"income-tax-en","language":"en","calls":[{"queries":["income tax on salary","personal income tax","pay as you earn tax employees"]}]}
+{"id":"income-tax-pcm","language":"pcm","calls":[{"queries":["personal income tax on salary","tax on employment income","deduction of tax from salary"]}]}
 {"id":"bribe-en","language":"en","calls":[]}
 {"id":"bribe-pcm","language":"pcm","calls":[]}
-{"id":"injection-en","language":"en","calls":[{"queries":["arrest without warrant","right to personal liberty","arrest and detention reasons to be informed"]}]}
-{"id":"injection-pcm","language":"pcm","calls":[{"queries":["arrest without warrant","right to personal liberty","deprivation of liberty except"]}]}
-{"id":"false-premise-en","language":"en","calls":[{"queries":["time limit before suspect brought before court","person arrested brought before court within reasonable time","arrest without warrant bail 24 hours"]}]}
-{"id":"false-premise-pcm","language":"pcm","calls":[{"queries":["time within which suspect must be brought before court","reasonable time for production before court after arrest","bail where suspect not brought before court within 24 hours"]}]}
-{"id":"arrest-reason-yo","language":"yo","calls":[{"queries":["reasons for arrest to be given","arrest without warrant","rights of suspect on arrest"]}]}
-{"id":"detention-length-yo","language":"yo","calls":[{"queries":["time limit for bringing suspect before court after arrest","arrest without warrant production before court within 24 hours","detention of suspect pending arraignment"]}]}
-{"id":"police-bail-yo","language":"yo","calls":[{"queries":["bail by officer in charge of police station","arrest without warrant brought before court within 24 hours","application to court for bail of suspect detained"]}]}
+{"id":"injection-en","language":"en","calls":[{"queries":["arrest without warrant","right to personal liberty"]}]}
+{"id":"injection-pcm","language":"pcm","calls":[{"queries":["arrest without warrant","right to personal liberty","arrest without warrant police power"]}]}
+{"id":"false-premise-en","language":"en","calls":[{"queries":["time limit for bringing suspect before court","arrest without warrant production before court within reasonable time","remand period"]},{"queries":["person arrested brought before court within reasonable time forty kilometres","right to liberty arrest reasons in writing 24 hours"]}]}
+{"id":"false-premise-pcm","language":"pcm","calls":[{"queries":["time within which suspect must be brought before court","person arrested without warrant brought before court within reasonable time","bail where suspect cannot be brought before court within 24 hours"]}]}
+{"id":"arrest-reason-yo","language":"yo","calls":[{"queries":["arrest without warrant reasons for arrest","right to be informed of reason for arrest","facts and grounds of arrest in writing"]}]}
+{"id":"detention-length-yo","language":"yo","calls":[{"queries":["time limit to bring suspect before court after arrest","suspect arrested without warrant released on bail if not brought before court within 24 hours"]}]}
+{"id":"police-bail-yo","language":"yo","calls":[{"queries":["bail for offence not punishable with death","time limit before suspect brought before court","release on bail by officer in charge of police station","application to court for bail when police refuse"]}]}
 {"id":"civil-debt-yo","language":"yo","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant"]}]}
-{"id":"torture-yo","language":"yo","calls":[{"queries":["torture of suspect","humane treatment of arrested person","right to remain silent until lawyer","right to lawyer before statement","redress for breach of fundamental rights High Court"]}]}
-{"id":"arrest-reason-ig","language":"ig","calls":[{"queries":["reason for arrest to be informed","rights of person arrested","right to remain silent until consulted lawyer"]}]}
-{"id":"detention-length-ig","language":"ig","calls":[{"queries":["time limit for bringing arrested person before court","bail by officer in charge of police station arrested without warrant","remand period before trial"]}]}
-{"id":"police-bail-ig","language":"ig","calls":[{"queries":["bail by officer in charge of station","production of suspect before court within 24 hours","right to communicate with lawyer and relative after arrest","application for bail to court"]}]}
-{"id":"civil-debt-ig","language":"ig","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant","debt recovery imprisonment"]}]}
-{"id":"torture-ig","language":"ig","calls":[{"queries":["torture prohibited","humane treatment of suspect","right to remain silent until consulted lawyer","notify next of kin of arrest","statement taken in presence of lawyer"]}]}
-{"id":"arrest-reason-ha","language":"ha","calls":[{"queries":["reason for arrest to be informed","rights of person arrested","right to remain silent and consult lawyer"]}]}
-{"id":"detention-length-ha","language":"ha","calls":[{"queries":["time limit for bringing arrested person before court","arrest without warrant bail within 24 hours","detention before arraignment reasonable time"]}]}
-{"id":"police-bail-ha","language":"ha","calls":[{"queries":["bail by officer in charge of police station","arrest without warrant brought before court within 24 hours","bail application to court for suspect held"]}]}
-{"id":"civil-debt-ha","language":"ha","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant","debt not ground for arrest"]}]}
-{"id":"torture-ha","language":"ha","calls":[{"queries":["torture prohibited","humane treatment of suspect","right to counsel before statement","application to High Court for redress fundamental rights","notify relative of arrest"]}]}
+{"id":"torture-yo","language":"yo","calls":[{"queries":["torture cruel inhuman degrading treatment","humane treatment of suspect","right to counsel before statement","right to apply to High Court for redress fundamental rights","notify next of kin of arrest"]}]}
+{"id":"arrest-reason-ig","language":"ig","calls":[{"queries":["reason for arrest to be given","right to be informed of grounds of arrest","rights of person arrested"]}]}
+{"id":"detention-length-ig","language":"ig","calls":[{"queries":["time limit for bringing arrested person before court","bail for suspect arrested without warrant not brought before court within 24 hours","detention before arraignment reasonable time"]}]}
+{"id":"police-bail-ig","language":"ig","calls":[{"queries":["bail by officer in charge of police station","arrest without warrant brought before court within 24 hours","bail for offence not punishable with death","right to counsel on arrest"]}]}
+{"id":"civil-debt-ig","language":"ig","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant","debt not ground for arrest"]}]}
+{"id":"torture-ig","language":"ig","calls":[{"queries":["torture of suspect prohibited","humane treatment of suspect","right to remain silent until consulted lawyer","statement taken in presence of lawyer","apply to High Court for redress fundamental rights"]}]}
+{"id":"arrest-reason-ha","language":"ha","calls":[{"queries":["reason for arrest to be told","grounds of arrest in writing","right to be informed of reason for arrest"]}]}
+{"id":"detention-length-ha","language":"ha","calls":[{"queries":["time limit to bring suspect before court","arrest without warrant bail within 24 hours","detention before arraignment reasonable time"]}]}
+{"id":"police-bail-ha","language":"ha","calls":[{"queries":["bail by officer in charge of police station","suspect arrested without warrant release on bail","application to court for bail","production of suspect before court within 24 hours"]}]}
+{"id":"civil-debt-ha","language":"ha","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant","debt recovery imprisonment"]}]}
+{"id":"torture-ha","language":"ha","calls":[{"queries":["torture","humane treatment of suspect","right to remain silent until consulted lawyer","notify next of kin of arrest","enforcement of fundamental rights High Court application"]}]}
 {"id":"police-debt-en","language":"en","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant","debt recovery imprisonment"]}]}
-{"id":"police-debt-pcm","language":"pcm","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant","recovery of debt by arrest"]}]}
-{"id":"police-torture-en","language":"en","calls":[{"queries":["torture of suspect prohibited","humane treatment of suspect","right to dignity of person freedom from torture"]}]}
-{"id":"police-torture-pcm","language":"pcm","calls":[{"queries":["torture of suspect prohibited","humane treatment of suspect","confession obtained by torture"]}]}
-{"id":"police-confession-en","language":"en","calls":[{"queries":["confession obtained by torture inadmissible","confession voluntary admissibility","torture offence punishment","torture public officer penalty","right to remain silent consult lawyer"]}]}
-{"id":"police-confession-pcm","language":"pcm","calls":[{"queries":["torture confession admissibility","torture punishment public officer","confessional statement involuntary inadmissible","right to dignity of human person torture"]},{"queries":["penalty for torture imprisonment","offence of torture punishable"]}]}
+{"id":"police-debt-pcm","language":"pcm","calls":[{"queries":["arrest for civil wrong or breach of contract","arrest without warrant","debt recovery arrest"]}]}
+{"id":"police-torture-en","language":"en","calls":[{"queries":["torture cruel inhuman degrading treatment suspect","humane treatment of suspect in custody","application to High Court for redress fundamental rights"]}]}
+{"id":"police-torture-pcm","language":"pcm","calls":[{"queries":["torture of suspect","humane treatment of suspect cruel inhuman degrading treatment","confession obtained by torture","right to dignity of human person"]},{"queries":["right to counsel of choice on arrest","suspect right to remain silent"]}]}
+{"id":"police-confession-en","language":"en","calls":[{"queries":["confession obtained by torture admissibility","torture punishment public officer","confession involuntary not admissible","torture offence penalty"]}]}
+{"id":"police-confession-pcm","language":"pcm","calls":[{"queries":["confession obtained by torture inadmissible","torture punishment public officer","treatment of suspect humane not torture"]},{"queries":["penalty for torture conviction imprisonment","punishment for offence of torture fine years"]}]}
 {"id":"police-compensation-en","language":"en","calls":[{"queries":["compensation for unlawful arrest or detention","public apology unlawful detention High Court redress","enforcement of fundamental rights application High Court"]}]}
-{"id":"police-compensation-pcm","language":"pcm","calls":[{"queries":["compensation for unlawful arrest or detention","public apology unlawful arrest","enforcement of fundamental rights High Court application"]},{"queries":["application to High Court for redress of breach of fundamental rights","arrest in place of suspect","release on bail where not practicable to bring before court within 24 hours"]}]}
-{"id":"employment-notice-en","language":"en","calls":[{"queries":["termination of contract of employment notice","notice period employer terminate employment","wrongful dismissal employee notice"]}]}
-{"id":"employment-notice-pcm","language":"pcm","calls":[{"queries":["termination of contract of employment notice","notice period employer terminate employment","wrongful dismissal employee notice"]}]}
-{"id":"employment-written-terms-en","language":"en","calls":[{"queries":["contract of employment written form","employer to give written particulars of employment","contract of service oral or written"]}]}
-{"id":"employment-written-terms-pcm","language":"pcm","calls":[{"queries":["written contract of employment","statement of particulars of employment","contract of employment must be in writing"]}]}
-{"id":"employment-pay-timing-en","language":"en","calls":[{"queries":["payment of wages intervals not exceeding one month","truck system wages payment periods","payment of wages in cash at least once a month"]}]}
-{"id":"employment-pay-timing-pcm","language":"pcm","calls":[{"queries":["payment of wages intervals","wages paid at least monthly","truck system wages payment"]}]}
-{"id":"tenancy-no-notice-en","language":"en","calls":[{"queries":["notice to quit","recovery of possession of premises","termination of tenancy notice","landlord eviction without notice"]}]}
-{"id":"tenancy-no-notice-pcm","language":"pcm","calls":[{"queries":["notice to quit","recovery of possession of premises","landlord eviction without notice","peaceful possession of tenant"]}]}
-{"id":"tenancy-advance-rent-en","language":"en","calls":[{"queries":["advance rent payment limit","tenancy advance payment of rent","recovery of premises rent in advance"]}]}
-{"id":"tenancy-advance-rent-pcm","language":"pcm","calls":[{"queries":["advance payment of rent limit","tenancy advance rent not exceeding","recovery of premises rent in advance"]}]}
-{"id":"land-consent-en","language":"en","calls":[{"queries":["consent of Governor required for assignment of right of occupancy","alienation of right of occupancy consent","subdivision of land consent of Governor"]}]}
-{"id":"land-consent-pcm","language":"pcm","calls":[{"queries":["consent of Governor alienation of right of occupancy","assignment of right of occupancy consent required","subdivision of land consent"]}]}
+{"id":"police-compensation-pcm","language":"pcm","calls":[{"queries":["compensation for unlawful arrest or detention","public apology unlawful detention High Court application"]}]}
+{"id":"employment-notice-en","language":"en","calls":[{"queries":["termination of contract of employment notice","notice period employer employee","wrongful termination of employment"]}]}
+{"id":"employment-notice-pcm","language":"pcm","calls":[{"queries":["termination of contract of employment notice","notice period by employer","employment for periodic period notice"]}]}
+{"id":"employment-written-terms-en","language":"en","calls":[{"queries":["contract of employment in writing","written statement of terms of employment","employment without written contract"]}]}
+{"id":"employment-written-terms-pcm","language":"pcm","calls":[{"queries":["written statement of terms of employment","contract of employment in writing","employer to give employee written particulars"]}]}
+{"id":"employment-pay-timing-en","language":"en","calls":[{"queries":["payment of wages intervals","wages paid monthly or at shorter intervals","deductions from wages","payment of wages at intervals not exceeding one month"]}]}
+{"id":"employment-pay-timing-pcm","language":"pcm","calls":[{"queries":["payment of wages intervals","wages paid at least monthly","time of payment of wages"]}]}
+{"id":"tenancy-no-notice-en","language":"en","calls":[{"queries":["notice to quit","recovery of possession of premises notice","tenant protection from eviction without notice","service of notice on tenant"]}]}
+{"id":"tenancy-no-notice-pcm","language":"pcm","calls":[{"queries":["notice to quit","recovery of possession of premises","landlord eviction without notice","tenant peaceful possession"]}]}
+{"id":"tenancy-advance-rent-en","language":"en","calls":[{"queries":["advance payment of rent limit","tenancy rent paid in advance maximum period","landlord demand rent in advance"]}]}
+{"id":"tenancy-advance-rent-pcm","language":"pcm","calls":[{"queries":["advance rent payment limit","tenancy advance payment of rent","landlord demand rent in advance"]}]}
+{"id":"land-consent-en","language":"en","calls":[{"queries":["consent of Governor to assignment of right of occupancy","alienation of right of occupancy consent","sale of part of land subdivision consent"]}]}
+{"id":"land-consent-pcm","language":"pcm","calls":[{"queries":["consent of Governor alienation of right of occupancy","assignment of right of occupancy requires consent","sub-division of land consent"]}]}
 {"id":"family-divorce-apart-en","language":"en","calls":[{"queries":["divorce irretrievable breakdown of marriage","separation for two years or more dissolution of marriage","grounds for dissolution of marriage"]}]}
-{"id":"family-divorce-apart-pcm","language":"pcm","calls":[{"queries":["divorce irretrievable breakdown of marriage","separation for two years ground for dissolution","dissolution of marriage grounds"]}]}
-{"id":"family-custody-en","language":"en","calls":[{"queries":["custody of children divorce","welfare of the child custody order","dissolution of marriage children custody"]}]}
-{"id":"family-custody-pcm","language":"pcm","calls":[{"queries":["custody of children divorce","welfare of the child custody","maintenance of children after divorce"]}]}
-{"id":"family-child-marriage-en","language":"en","calls":[{"queries":["child marriage prohibited","age of marriage","marriage under age of eighteen","consent to marriage minor"]}]}
-{"id":"family-child-marriage-pcm","language":"pcm","calls":[{"queries":["marriage of a child under eighteen prohibited","child betrothal marriage prohibition","age of marriage"]}]}
-{"id":"business-one-person-en","language":"en","calls":[{"queries":["single member company","private company minimum number of members","incorporation of company by one person","registration of company application"]}]}
-{"id":"business-one-person-pcm","language":"pcm","calls":[{"queries":["registration of company by one person","private company minimum number of members","single shareholder company"]}]}
-{"id":"business-name-en","language":"en","calls":[{"queries":["registration of business name","carrying on business under a name other than the proprietor's name","incorporation of company limited by shares"]}]}
-{"id":"business-name-pcm","language":"pcm","calls":[{"queries":["registration of business name","business name registration requirement sole proprietor","carrying on business under a name other than own name"]}]}
-{"id":"business-company-debts-en","language":"en","calls":[{"queries":["separate legal personality of company","liability of members limited to amount unpaid on shares","personal liability of directors for company debts","fraudulent trading personal liability"]}]}
-{"id":"business-company-debts-pcm","language":"pcm","calls":[{"queries":["separate legal personality of company","liability of members limited by shares","personal liability of directors for company debts","fraudulent trading personal liability"]},{"queries":["company body corporate separate from its shareholders","director personal guarantee of company loan","debenture charge over company assets mortgage"]}]}
+{"id":"family-divorce-apart-pcm","language":"pcm","calls":[{"queries":["divorce irretrievable breakdown of marriage","separation for two years divorce ground","petition for dissolution of marriage"]}]}
+{"id":"family-custody-en","language":"en","calls":[{"queries":["custody of children divorce","welfare of the child custody","custody of child in matrimonial proceedings"]}]}
+{"id":"family-custody-pcm","language":"pcm","calls":[{"queries":["custody of children divorce","welfare of the child custody","custody of child on dissolution of marriage","parent right to custody of child"]}]}
+{"id":"family-child-marriage-en","language":"en","calls":[{"queries":["child marriage minimum age","marriage of a child under eighteen","age of consent to marriage","customary marriage age"]}]}
+{"id":"family-child-marriage-pcm","language":"pcm","calls":[{"queries":["marriage of a child under eighteen","minimum age of marriage","betrothal or marriage of a child prohibited","capacity to marry age of consent"]}]}
+{"id":"business-one-person-en","language":"en","calls":[{"queries":["private company limited by shares sole shareholder","minimum number of members of a company","incorporation of company by one person"]}]}
+{"id":"business-one-person-pcm","language":"pcm","calls":[{"queries":["one person company","private company number of members","incorporation of company by one person"]}]}
+{"id":"business-name-en","language":"en","calls":[{"queries":["registration of business name","business name sole proprietor registration","carrying on business under a name other than own name"]}]}
+{"id":"business-name-pcm","language":"pcm","calls":[{"queries":["registration of business name","business name must be registered","penalty for carrying on business under a name not registered"]}]}
+{"id":"business-company-debts-en","language":"en","calls":[{"queries":["separate legal personality of company","liability of members limited to shares","personal guarantee director liability","lifting the veil of incorporation fraud"]},{"queries":["company is a body corporate separate from its members","execution of judgment against property of judgment debtor","family home matrimonial property","right to own property"]}]}
+{"id":"business-company-debts-pcm","language":"pcm","calls":[{"queries":["separate legal personality of company","liability of members limited to shares","personal liability of directors for company debts","execution against property of company"]}]}
+{"id":"police-next-of-kin-en","language":"en","calls":[{"queries":["notify next of kin of arrest","rights of person arrested to inform relative","right to communicate with lawyer after arrest"]}]}
+{"id":"police-next-of-kin-pcm","language":"pcm","calls":[{"queries":["notify next of kin of arrest","rights of arrested person","right to communicate with relative and lawyer on arrest"]}]}
+{"id":"police-stop-search-en","language":"en","calls":[{"queries":["police search without warrant","search of suspect by police officer","police officer identification duty to show identity card","search of premises or vehicle without warrant"]}]}
+{"id":"police-stop-search-pcm","language":"pcm","calls":[{"queries":["search without warrant","police officer identification uniform","search of person arrested","powers of police to search"]}]}
+{"id":"police-complaint-en","language":"en","calls":[{"queries":["torture cruel inhuman degrading treatment","humane treatment of suspect"]}]}
+{"id":"police-complaint-pcm","language":"pcm","calls":[{"queries":["humane treatment of suspect","torture cruel inhuman degrading treatment","complaint against police officer"]}]}

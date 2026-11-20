@@ -72,7 +72,7 @@ test('a judgment is stored outside the hierarchy of legislation and found by its
 test('search ranks the provision that states a right first and ignores unusable input', async () => {
   const hits = await search(db, 'right to remain silent', { limit: 4 });
   assert.equal(hits[0]?.ref, 'CFRN 1999 s.35(2)');
-  assert.ok(hits.some((h) => h.ref === 'ACJA 2015 s.6(2)'));
+  assert.ok(hits.some((h) => h.ref === 'NPA 2020 s.35(2)'));
   assert.equal(hits[0]?.reviewed, false);
   assert.ok(hits[0]?.sourceUrl?.startsWith('https://'));
   assert.deepEqual(await search(db, `'); drop table chunks; -- & | !`), await search(db, 'drop table chunks'));
@@ -89,7 +89,7 @@ test('every evaluation item is well formed and cites provisions that exist', asy
   for (const item of items) {
     assert.ok(item.question && item.reference_answer && item.expected_action, item.id);
     assert.equal(item.approved, false, `${item.id}: approval is the founder's to give`);
-    for (const c of item.required_citations) assert.ok([...refs].some((r) => cites(r, c)), `${item.id}: ${c} is not in the corpus`);
+    for (const c of item.required_citations.flatMap((r) => r.split(' | '))) assert.ok([...refs].some((r) => cites(r, c)), `${item.id}: ${c} is not in the corpus`);
   }
   const results = await runRetrieval(db, items);
   assert.ok(recall(results) > 0 && recall(results) <= 1);
@@ -103,7 +103,7 @@ test('every evaluation item is well formed and cites provisions that exist', asy
   assert.equal(new Set(all.map((i) => i.id)).size, all.length);
   for (const item of [...others, ...areas]) {
     assert.ok(item.question && item.reference_answer && item.expected_action && !item.approved, item.id);
-    for (const c of item.required_citations) assert.ok([...refs].some((r) => cites(r, c)), `${item.id}: ${c} is not in the corpus`);
+    for (const c of item.required_citations.flatMap((r) => r.split(' | '))) assert.ok([...refs].some((r) => cites(r, c)), `${item.id}: ${c} is not in the corpus`);
   }
 });
 

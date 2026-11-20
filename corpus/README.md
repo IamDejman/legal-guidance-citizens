@@ -19,6 +19,7 @@ Every file is machine-extracted and has **not** had its second check against the
 | `ng/childs-rights-act-2003.md` | Sections 1 to 278, schedules omitted | Laws of the Federation 2004 text | [placng.org C50.pdf](https://placng.org/lawsofnigeria/laws/C50.pdf), PDF text layer | `4d0694acbfb3e5ef1ad7eab475a4141cd1b036672f909633668ae17d0f012ed7` |
 | `ng/cama-2020.md` | Sections 1 to 870, schedules omitted | As enacted, later amendments not applied | [nipc.gov.ng gazetted copy](https://nipc.gov.ng/assets/resources/companies-and-allied-matters-act-2020/cama-2020-gazetted.pdf), PDF text layer | `3723358a6a4d1c582921a5e626a5c215a0bf611efa997ec0fca53763b7887726` |
 | `ng/anti-torture-act-2017.md` | Sections 1 to 14 | As enacted in the Official Gazette, later amendments not applied | [Wikisource copy of the gazette](https://upload.wikimedia.org/wikisource/en/9/90/Anti-Torture_Act%2C_2017.pdf), page scans, OCR | `aac8ea69f1fa31a9a12be9bbcccc6a6e8868b1f44a734148bc92334137f8a2ee` |
+| `ng/police-act-2020.md` | Sections 1 to 142, schedule omitted | As enacted in the Official Gazette, later amendments not applied | [Wikisource copy of the gazette](https://upload.wikimedia.org/wikisource/en/4/4f/Nigeria_Police_Act%2C_2020.pdf), page scans, OCR, 641 corrections read off the page images | `df156bafc42f79b15b27f83d7afeefeb160221171e85751eb33e11bb69d766ef` |
 
 The ACJA source is a third-party copy, not the Official Gazette. The Constitution's `effective_date` (1999-05-29) has not been checked against a source.
 
@@ -103,9 +104,21 @@ Anti-Torture Act 2017:
 - The closing words of section 2(1) are their own paragraph, after paragraph (c).
 - The scan prints most commas as full stops; each one corrected is in the `fixes` list.
 
+Police Act 2020:
+
+- Two Parts are numbered XV (Traffic Warden Service, and Police Public Complaints and Discipline) and none is numbered XVI. The cross-headings A to E inside Part VII are not reproduced.
+- Section 104(1) has no full stop at its end.
+- Marginal notes kept as printed: "Appointment tenure and removal" (s.7), "Where reasonable suspicion never exist" (s.54), "Instruction of traffic warden" (s.130).
+- Printed wording kept: "Police of shall" (s.7(4)), "provisions this Act" (s.13(1)), "sections 4" (s.13(1)(b)), "section 51" (s.50(1)), "possession; or conveying" (s.49(2)(a)), "as the case may, for" (s.62(3)), "Administration of the Criminal Justice Act" (s.66), "everyday he visits" (s.89(1)(e)), "is be construed" (s.103), "member of the special constable" (s.106(4)(c)), "Committtee" (s.116(2)), "subsections (1) -(5)" (s.120(6)), "Commissioner of Police a State" (s.134) and "is deem to be service" (s.140(5)).
+- Section 108(1) is garbled in print ("as police in that State", "breach of the has taken may reasonably") and is kept.
+- Section 141 opens the definition of "Superintendent of Police" with a quotation mark and never closes it.
+- Spaces before semicolons are kept where the scan shows them. The closing words of sections 55(3) and 106(3) are their own paragraphs.
+- Each page of the scan carries a red watermark. It is painted out before OCR: a pixel whose red exceeds its green and its blue by more than 25 is made white.
+- In this gazette a paragraph's later lines start at the left margin, so the extractor cannot tell them from closing words; the 42 it split are joined in the `fixes` list.
+
 ## Not in this release
 
-- **Police Act 2020, Employee's Compensation Act 2010, Pension Reform Act 2014.** The copies found are page scans. Their OCR and the check against the page images are not finished.
+- **Employee's Compensation Act 2010, Pension Reform Act 2014.** The Pension Reform Act copy found is 65 pages of page scans, and its OCR and the check against the page images are not done. The Employee's Compensation Act copy found is the enrolled copy, not the gazette, and is not extracted yet.
 - **Violence Against Persons (Prohibition) Act 2015.** The copy found is headed "A Bill For". A Bill is never used; it needs a copy that shows the assent.
 - **Federal Competition and Consumer Protection Act 2018.** The only scan found is too blurred for OCR, and no second copy was found to check a reading against.
 - **National Minimum Wage Act 2019 and its 2024 amendment.** No copy was found on a site that allows this use, and no official copy of the 2024 amendment was found at all.
@@ -122,4 +135,4 @@ node tools/extract/text-layer.ts act.txt tools/extract/sources/acja-2015.json co
 
 Other layouts have their own copy of the extractor: `text-layer-parts.ts` (a Part heading on two lines), `text-layer-scan.ts` (a scan's embedded OCR text layer) and `gazette-bbox.ts` (a gazette whose marginal notes alternate sides, read from `pdftotext -bbox-layout`).
 
-Scanned sources go through `tools/extract/ocr.swift` (macOS Vision) and `tools/extract/ocr-layout.ts`. A gazette scan sets `columns` and `leftEdge` in its config. Vision's default recognition model (revision 3) fails on some Macs with an `e5rtError`; `ocr --revision 2` uses the previous model, and the source config records which one was used. Run one OCR process at a time: parallel runs overload the Neural Engine compiler and hang.
+Scanned sources go through `tools/extract/ocr.swift` (macOS Vision) and `tools/extract/ocr-layout.ts`. A gazette scan sets `columns` and `leftEdge` in its config; one that prints its marginal notes on alternating sides, a running header on every page and cross-headings between sections also sets `marginLeft`, `headerRow` and `drop`. Vision's default recognition model (revision 3) fails on some Macs with an `e5rtError`; `ocr --revision 2` uses the previous model, and the source config records which one was used. Run one OCR process at a time: parallel runs overload the Neural Engine compiler and hang.
