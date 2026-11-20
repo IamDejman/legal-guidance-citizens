@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "slug": "ng-nigeria-tax-act-2025",
+    "title": "Nigeria Tax Act, 2025",
+    "ref_prefix": "NTA 2025",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Nigeria Tax Act, 2025 (Act No. 7 of 2025)",
+    "status": "in_force",
+    "effective_date": "2026-01-01",
+    "law_as_at": "2026-01-01",
+    "text_state": "as enacted in the Official Gazette, later amendments not applied",
+    "coverage": "sections 1 to 202 and the Fourth Schedule, other schedules omitted",
+    "source_url": "https://media.premiumtimesng.com/wp-content/files/2026/01/Final-Approved-Copy-for-Print-NIGERIA-TAX-ACT-2025.pdf",
+    "source_sha256": "41abf6887bc58a3c97116fd9a048aa91ad49c1cab156f39065a58401c0fce94f",
+    "retrieved": "2026-11-20",
+    "extraction": "pdf text layer",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "Nigeria –",
+  "end": "SCHEDULES",
+  "firstSection": 1,
+  "lastSection": 202,
+  "division": "^(PART [0-9IVX]+|CHAPTER [A-Z]+)\\b",
+  "geometry": {
+    "headerY": 135,
+    "rectoBodyX": 97.2,
+    "versoBodyX": 163.2,
+    "rectoMarginX": 440,
+    "versoMarginMaxX": 160,
+    "indentUnit": 6,
+    "noteGap": 13.2
+  },
+  "fixes": [
+    {
+      "find": "TAX PUR- POSES",
+      "replace": "TAX PURPOSES",
+      "why": "word broken across two lines of the title of Part I of Chapter Three, joined"
+    },
+    {
+      "find": "ASCERTAIN- MENT OF ASSESSABLE",
+      "replace": "ASCERTAINMENT OF ASSESSABLE",
+      "why": "word broken across two lines of the title of Part II of Chapter Three, joined"
+    },
+    {
+      "find": "author-ised to conduct",
+      "replace": "authorised to conduct",
+      "why": "word broken across two lines on page A 406, joined"
+    },
+    {
+      "find": "special-ised industrial",
+      "replace": "specialised industrial",
+      "why": "word broken across two lines on page A 496, joined"
+    },
+    {
+      "find": "facili tating",
+      "replace": "facilitating",
+      "why": "page A 458 breaks the word across two lines without a hyphen"
+    },
+    {
+      "find": "liquids pr duced",
+      "replace": "liquids produced",
+      "why": "page A 459 prints \"pr\" at the line end and \"duced\" on the next line"
+    },
+    {
+      "find": "inrespect of the qualifying",
+      "replace": "in respect of the qualifying",
+      "why": "page A 414 prints the two words run together"
+    },
+    {
+      "find": "with rspect to",
+      "replace": "with respect to",
+      "why": "page A 428 prints \"rspect\""
+    },
+    {
+      "find": "section 91of this Act",
+      "replace": "section 91 of this Act",
+      "why": "page A 451 prints \"91of\" run together"
+    },
+    {
+      "find": ") o f this section",
+      "replace": ") of this section",
+      "why": "page A 453 prints \"o f\" with a space inside the word"
+    },
+    {
+      "find": "in collobration with",
+      "replace": "in collaboration with",
+      "why": "page A 458 prints \"collobration\""
+    },
+    {
+      "find": "and collabrotion with",
+      "replace": "and collaboration with",
+      "why": "page A 458 prints \"collabrotion\""
+    },
+    {
+      "find": "in chaerge of",
+      "replace": "in charge of",
+      "why": "page A 459 prints \"chaerge\""
+    },
+    {
+      "find": "with advalorem duties",
+      "replace": "with ad valorem duties",
+      "why": "page A 473 prints \"advalorem\" run together"
+    },
+    {
+      "find": "(c)of this Act",
+      "replace": "(c) of this Act",
+      "why": "page A 480 prints \"(c)of\" run together"
+    },
+    {
+      "find": "within 5 yeras",
+      "replace": "within 5 years",
+      "why": "page A 490 prints \"yeras\""
+    },
+    {
+      "find": "this Act, shall be apportioned between the disposed part",
+      "replace": "this Act,\nshall be apportioned between the disposed part",
+      "why": "page 37 (A 421): the closing words of section 41(1) open a new line set in from the wrapped lines of paragraph (b), which ends in a comma"
+    }
+  ],
+  "divisionWraps": true,
+  "dropMargin": [
+    "^(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth|Thirteenth|Fourteenth)( Schedule\\.?)?$",
+    "^Act,? No\\.",
+    "^Cap\\.? ",
+    "^Schedule\\.?$"
+  ],
+  "hyphenPrefixes": [
+    "non",
+    "paid",
+    "pre",
+    "set"
+  ],
+  "textFixes": [
+    {
+      "find": " O F ",
+      "replace": " OF ",
+      "why": "small capitals in a Chapter or Part title come out of the text layer with a stray space"
+    },
+    {
+      "find": " , ",
+      "replace": ", ",
+      "why": "small capitals in a Chapter or Part title come out of the text layer with a stray space"
+    },
+    {
+      "find": "NON -R ESIDENT",
+      "replace": "NON-RESIDENT",
+      "why": "small capitals in a Chapter or Part title come out of the text layer with a stray space"
+    },
+    {
+      "find": "PUR -",
+      "replace": "PUR-",
+      "why": "small capitals in a Chapter or Part title come out of the text layer with a stray space"
+    },
+    {
+      "find": "ASCERTAIN -",
+      "replace": "ASCERTAIN-",
+      "why": "small capitals in a Chapter or Part title come out of the text layer with a stray space"
+    },
+    {
+      "find": "CHARGEABLE TAX ,",
+      "replace": "CHARGEABLE TAX,",
+      "why": "small capitals in a Chapter or Part title come out of the text layer with a stray space"
+    }
+  ],
+  "joinBrokenWords": true,
+  "dedentAfterStop": true,
+  "letteredWraps": true,
+  "nairaSign": true,
+  "keepSchedules": [
+    {
+      "name": "FOURTH SCHEDULE",
+      "next": "FIFTH SCHEDULE"
+    }
+  ]
+}

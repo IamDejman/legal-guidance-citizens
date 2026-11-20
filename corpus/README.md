@@ -22,8 +22,10 @@ Every file is machine-extracted and has **not** had its second check against the
 | `ng/police-act-2020.md` | Sections 1 to 142, schedule omitted | As enacted in the Official Gazette, later amendments not applied | [Wikisource copy of the gazette](https://upload.wikimedia.org/wikisource/en/4/4f/Nigeria_Police_Act%2C_2020.pdf), page scans, OCR, 641 corrections read off the page images | `df156bafc42f79b15b27f83d7afeefeb160221171e85751eb33e11bb69d766ef` |
 | `ng/employees-compensation-act-2010.md` | Sections 1 to 74, schedules omitted | Authenticated copy of the Bill as passed and assented to, not the Official Gazette print | [placng.org copy](https://placng.org/i/wp-content/uploads/2019/12/Employees-Compensation-Act-2010.pdf), page scans, OCR, 244 corrections read off the page images | `dac254308175b31fa6ea16d892fc58fc504f3933eb1e5b9dd8eb0f81a8784cbf` |
 | `ng/pension-reform-act-2014.md` | Sections 1 to 121, schedules omitted | Authenticated copy of the Bill as passed and assented to, not the Official Gazette print | [pencom.gov.ng copy](https://www.pencom.gov.ng/wp-content/uploads/2018/01/PRA_2014.pdf), page scans, OCR, 206 corrections read off the page images | `66c91953049132f1eb69f030282b8c0005ec89f31af8e1f87546a03f7f413889` |
+| `ng/nigeria-tax-act-2025.md` | Sections 1 to 202 and the Fourth Schedule (income tax rates for individuals), other schedules omitted | As enacted in the Official Gazette, later amendments not applied | [Premium Times copy](https://media.premiumtimesng.com/wp-content/files/2026/01/Final-Approved-Copy-for-Print-NIGERIA-TAX-ACT-2025.pdf) of the certified true copy the National Assembly released on 3 January 2026, PDF text layer | `41abf6887bc58a3c97116fd9a048aa91ad49c1cab156f39065a58401c0fce94f` |
+| `ng/nigeria-tax-administration-act-2025.md` | Sections 1 to 148, schedules omitted | As enacted in the Official Gazette, later amendments not applied | [Premium Times copy](https://media.premiumtimesng.com/wp-content/files/2026/01/Approved-Copy-to-Print-NIGERIA-TAX-ADMINISTRATION-ACT-2025.pdf.pdf) of the certified true copy the National Assembly released on 3 January 2026, a re-export of the gazette pages, PDF text layer | `3c07ddde3bc6e9b717792084d9d37499d62d753ac9e9960f8d421bf7c3dc8b33` |
 
-The ACJA source is a third-party copy, not the Official Gazette. The Constitution's `effective_date` (1999-05-29) has not been checked against a source. Only Chapter IV of the Constitution (sections 33 to 46, the fundamental rights) is marked `always_retrievable`: the line takes `true` for a whole file or a range of sections such as `33-46`.
+The ACJA source is a third-party copy, not the Official Gazette. The Constitution's `effective_date` (1999-05-29) has not been checked against a source. The two tax Acts come from a newspaper's site, not a government one: Premium Times hosts the files with [its report](https://www.premiumtimesng.com/news/top-news/847380-download-certified-true-copies-of-nigerias-new-tax-laws.html) that the National Assembly released them as certified true copies. The Nigeria Revenue Service's own copies sit behind a CAPTCHA and are not used. No Act the two repeal is in the corpus. Only Chapter IV of the Constitution (sections 33 to 46, the fundamental rights) is marked `always_retrievable`: the line takes `true` for a whole file or a range of sections such as `33-46`.
 
 Where a law applies only in part of the country, its front matter says so in `applies`, in words taken from the law itself. The Tenancy Law binds Lagos State only, and not in the areas its section 1 excludes. The Child's Rights Act binds a state only once that state has adopted it; the Act itself does not say which states have, so its file has no `applies` line. The Matrimonial Causes Act covers marriages under the Marriage Act, not customary or Islamic marriages.
 
@@ -34,6 +36,7 @@ Where a law applies only in part of the country, its front matter says so in `ap
 - `## 6. Heading` opens a section. The heading is the marginal note.
 - One paragraph per line. A line opening `(2)` starts subsection 2. Lettered paragraphs `(a)`, `(i)` stay inside their provision.
 - References: `ACJA 2015 s.6(2)`, `CFRN 1999 s.35(2)`.
+- `## FOURTH SCHEDULE. Title` opens a schedule kept with its Act. Its lines are never split into subsections, and its reference is the Act's prefix and its name: `NTA 2025 Fourth Schedule`.
 
 A court judgment uses the same file with `kind: judgment` and no `norm_tier`. Each `## 37. Speaker` holds paragraph 37 as the judgment numbers it, and lines inside a paragraph never become subsections. The reference is the case's neutral citation and the paragraph, such as `2014 NGSC 15 para 37`. No judgment is in this release: see below.
 
@@ -159,6 +162,30 @@ Pension Reform Act 2014:
 - Statute references printed beside the marginal notes ("Cap. N88 LFN, 2004", "First Schedule") are not reproduced.
 - Vision skipped six short last lines (in sections 5(1), 43(1), 45(f), 53(4), 63(c) and 66(c)) and two "(f)" labels (sections 57 and 86). Each was found by counting the lines of ink on every page against the OCR rows, and is restored in the `fixes` list.
 
+Nigeria Tax Act 2025:
+
+- The source is the Official Gazette print (No. 117 of 26 June 2025, Vol. 112, pages A 385 to A 599), set in PageMaker with a clean text layer. Its commencement note prints 1st January, 2026, and `effective_date` takes it from there.
+- The Fourth Schedule (income tax rates for individuals, which section 58 applies) is kept. The First to Third and Fifth to Fourteenth Schedules are not extracted: a section that refers to one is held, the Schedule is not. "Section 58", printed under the Fourth Schedule's name, is not reproduced.
+- The enacting words print "ENECTED"; they are outside the extracted text.
+- The first Part of Chapter Two is numbered "PART 1" and the others in roman numerals. Chapters One and Two print a dash before their titles and Chapters Three to Nine do not. Sections 148 and 154 have no full stop after the section number.
+- Printed wording kept: "deductable" (s.27(6)), "subsection 91 (1) (j) of section 91" (s.94), "subsection( 4 )" (s.97), "section(5) (2)(c)" (s.162), "user-data" (s.17), "field(s)" (s.85), "the rate under shall be reduced" with no full stop at its end (s.56), and "subsection of (1) of section 30" in the Fourth Schedule. Spaces before semicolons are kept as printed.
+- The closing words of section 55 run on in the last paragraph's line and stay with it.
+- The naira sign is printed as a struck N, which the text layer gives as a plain N. It is written ₦ before a figure: 16 amounts in the sections and 6 in the Fourth Schedule.
+- Statute references printed beside the marginal notes ("First Schedule", "Cap. C21, LFN, 2004", "Act No. 32, 2022") are not reproduced.
+- Corrected, not kept, each in the `fixes` list: "facili tating", "pr duced", "inrespect", "rspect", "91of", "o f", "collobration", "collabrotion", "chaerge", "advalorem", "(c)of" and "yeras"; "author-ised" and "special-ised", broken across two lines; and "PUR- POSES" and "ASCERTAIN- MENT" in two Part titles. The closing words of section 41(1), printed on a line of their own, are split from paragraph (b) there too.
+
+Nigeria Tax Administration Act 2025:
+
+- The file released is not the gazette's own print file. Its metadata names Canva as the program that made it: the gazette pages (A 257 to A 349) were re-exported with the text reset in another typeface and a diagonal watermark across each page. The page image and the text layer are the same text, so a slip in the re-export cannot be told from a slip in the gazette without the printed gazette, and none was found on a site that allows this use. A reviewer should check this file against the printed gazette first.
+- The commencement note prints 26th June, 2025, and `effective_date` takes it from there. Press reports of the release give 1 January 2026 as the date the Act took effect. The file follows the copy.
+- The Schedules are not extracted.
+- Marginal notes kept as printed: "Issuance of Taxpayer Identification" (s.7) and "Use of Taxpayer Identification" (s.8), which end there; "tax Identification" (s.10); "Value Added Tax fiscalisation System" (s.23); "Making of assessments of TAX in upstream petroleum operations" (s.37); "Power to assess lands, buildings, books and documents" (s.58), where the arrangement of sections prints "access"; "Rejection of application for advance rulings" (s.74), where the arrangement prints "of advanced rulings"; "transaction or assets" (s.79); "Defaults in payments of mineral royalties" (s.123); "Official secrecy and confidentiality" (s.143), where the arrangement prints "Official secret". Section 145 is headed "Supremacy of this Act"; the arrangement calls it "Conflict with other laws".
+- Printed wording kept: "shall under to the First Schedule" (s.3(2)), "a tax ID precondition" and "an exiting account" (s.8(2)), "made under to the Act" (s.13(2)(b)). Section 25(2) letters its paragraphs (a) to (e) and then (g), and its paragraph (d) has no closing stop. Sections 10(5), 13(2)(e), 21(4), 22(11) and 136(1) end without a stop.
+- The closing words of the lists in sections 108, 114, 125, 130, 131, 132 and 133 run on in the last paragraph's line and stay with it. Those of sections 113 and 126 open a line of their own at the left edge and are split from the last paragraph in the `fixes` list.
+- The naira sign is printed as a struck N in some amounts and a plain N in others. Both are written ₦ before a figure.
+- Statute references printed beside the marginal notes ("First Schedule", "Cap. C23 LFN, 2004") are not reproduced.
+- Corrected, not kept, each in the `fixes` list: in marginal notes, "Artifical" (s.46), "unathorised" (s.114), "Supemacy" (s.145), "companie s" (s.12), "Genera l" (s.127), and "Establish- ment" (s.87) and "Accountant- General" (s.80) broken across two lines; in the text, "₦1,000,000 .00or", "ofcrude", "designatedaccording", "beadded", "orany" and "asmay".
+
 ## Not in this release
 
 - **The Schedules to the Constitution.** The First to Seventh Schedules (pages 133 to 164 of the same scan) are tables and lists, among them the Legislative Lists, the Code of Conduct and the oaths. They have not been extracted. A section that refers to a Schedule is held; the Schedule is not.
@@ -178,5 +205,14 @@ node tools/extract/text-layer.ts act.txt tools/extract/sources/acja-2015.json co
 ```
 
 Other layouts have their own copy of the extractor: `text-layer-parts.ts` (a Part heading on two lines), `text-layer-scan.ts` (a scan's embedded OCR text layer) and `gazette-bbox.ts` (a gazette whose marginal notes alternate sides, read from `pdftotext -bbox-layout`).
+
+`gazette-bbox.ts` reads the page geometry, not the text file:
+
+```bash
+pdftotext -bbox-layout act.pdf act.html
+node tools/extract/gazette-bbox.ts act.html tools/extract/sources/nigeria-tax-act-2025.json corpus/ng/nigeria-tax-act-2025.md
+```
+
+Each of its options is off unless a config sets it, so a config written earlier gives the same file. `nairaSign` writes ₦ for the N printed straight before a figure. `keepSchedules` keeps a named schedule after the sections. `divisionWraps` joins a Chapter or Part title that runs over a line, `joinBrokenWords` joins a word broken with a hyphen where the dictionary knows the whole word, and `letteredWraps` and `wrapsRunOn` tell a cross-reference carried onto a new line ("(j) of this Act") from a new paragraph. `dedentAfterStop` is for a copy whose paragraphs wrap back to the left edge: a line there closes a lettered paragraph only where the text has reached a stop. `noteGap` sets the largest gap between two lines of one marginal note, `noteLinesAcross` reads the pieces of one note line from left to right where a body line has taken the first of them, and `splitRows` splits a row that runs the end of one section into the start of the next. `fixes` are applied after the naira sign is written, so an entry writes ₦.
 
 Scanned sources go through `tools/extract/ocr.swift` (macOS Vision) and `tools/extract/ocr-layout.ts`. A gazette scan sets `columns` and `leftEdge` in its config; one that prints its marginal notes on alternating sides, a running header on every page and cross-headings between sections also sets `marginLeft`, `headerRow` and `drop`. The Constitution's config sets `divisionTitle` (the title of a Chapter or Part is printed on the line under its number), `headingWraps` (a section heading that runs over a line) and `preFixes` (corrections to an OCR row that must be right before layout, such as a misread section number). Vision's default recognition model (revision 3) fails on some Macs with an `e5rtError`; `ocr --revision 2` uses the previous model, and the source config records which one was used. Run one OCR process at a time: parallel runs overload the Neural Engine compiler and hang.

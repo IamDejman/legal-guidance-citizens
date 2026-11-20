@@ -33,6 +33,15 @@ test('a judgment holds paragraphs under their published numbers and never splits
   assert.throws(() => parseCorpus(JUDGMENT.replace('kind: judgment', 'kind: statute'), 'case.md'), /missing "norm_tier"/);
 });
 
+test('a schedule kept with its Act is cited by name and never split into subsections', () => {
+  const file = parseCorpus(`${SAMPLE}\n## FOURTH SCHEDULE. RATES OF TAX\n\nIncome is taxed at these rates:\n(1) First 100 at 0%.\n(2) The rest at 10%.\n`, 'sample.md');
+  const schedule = file.provisions.at(-1);
+  assert.deepEqual([schedule?.ref, schedule?.level, schedule?.number, schedule?.parentRef, schedule?.heading], ['SA 2020 Fourth Schedule', 'part', null, null, 'RATES OF TAX']);
+  assert.equal(schedule?.headingPath, 'SA 2020 > Fourth Schedule RATES OF TAX');
+  assert.equal(schedule?.text, 'Income is taxed at these rates:\n(1) First 100 at 0%.\n(2) The rest at 10%.');
+  assert.ok(!file.provisions.some((p) => p.ref.startsWith('SA 2020 Fourth Schedule(')));
+});
+
 test('the published corpus parses and its sections run in sequence', async () => {
   const files = await readCorpus();
   const expected: Record<string, [number, number]> = {
@@ -46,6 +55,8 @@ test('the published corpus parses and its sections run in sequence', async () =>
     'ng-labour-act': [1, 92],
     'ng-land-use-act': [1, 52],
     'ng-matrimonial-causes-act': [1, 115],
+    'ng-nigeria-tax-act-2025': [1, 202],
+    'ng-nigeria-tax-administration-act-2025': [1, 148],
     'ng-pension-reform-act-2014': [1, 121],
     'ng-police-act-2020': [1, 142],
   };
