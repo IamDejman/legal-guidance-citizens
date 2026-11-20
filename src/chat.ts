@@ -2,7 +2,7 @@ import type { Contact } from './contacts.ts';
 import type { Guide } from './guides.ts';
 import type { Hit, Instrument } from './search.ts';
 import type { Turn } from './models.ts';
-import { lawWords, support, tellingWords } from './support.ts';
+import { lawWords, support, tellingWords, unnamed } from './support.ts';
 
 export const MAX_TURNS = 40;
 export const MAX_USER = 2000;
@@ -111,7 +111,9 @@ export function citationFilter(
   const supported = async (ref: string): Promise<string> => {
     const mine = law?.found.get(ref);
     if (!law || !mine) return ref;
-    const claim = tellingWords(sentence) >= MIN_WORDS ? sentence : `${before} ${sentence}`;
+    // "The Police Act says the same" is checked as the sentence it repeats.
+    const said = unnamed(sentence, mine.instrument);
+    const claim = tellingWords(said) >= MIN_WORDS ? said : unnamed(`${before} ${said}`, mine.instrument);
     if (tellingWords(claim) < MIN_WORDS) return ref;
     const best = (pool: Hit[], among: Hit[]): Hit | null => {
       const scores = support(claim, new Map(pool.map((h) => [h.ref, wordsOf(h)])));

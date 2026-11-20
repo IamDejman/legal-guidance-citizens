@@ -43,6 +43,12 @@ const telling = (text: string): string[] => [...new Set((text.toLowerCase().matc
 /** How many words of a sentence can show which provision states it. */
 export const tellingWords = (sentence: string): number => telling(sentence).length;
 
+/** A sentence without the words of an Act's name: naming the Act says nothing of what one of its provisions states. */
+export function unnamed(sentence: string, title: string): string {
+  const name = new Set((title.toLowerCase().match(/[a-z]+/g) ?? []).map(stem));
+  return sentence.replace(/[A-Za-z]+/g, (word) => (name.has(stem(word.toLowerCase())) ? '' : word));
+}
+
 /** The words of a provision, as a sentence is compared with them. */
 export const lawWords = (text: string): Set<string> => new Set(telling(text).map(stem));
 

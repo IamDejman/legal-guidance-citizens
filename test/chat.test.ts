@@ -167,6 +167,15 @@ test('the citation filter leaves a citation as written when nothing else states 
   assert.deepEqual(r.corrected, []);
 });
 
+test('the citation filter checks a sentence that only names the Act as the sentence it repeats', async () => {
+  const civil = provision('ACJA 2015 s.8(2)', '8. Humane treatment of arrested suspect', 'A suspect shall not be arrested merely on a civil wrong or breach of contract.');
+  const title = provision('ACJA 2015 s.495', '495. Citation', 'This Act may be cited as the Administration of Criminal Justice Act, 2015.');
+  const text = 'The police cannot arrest a man just because he owes money or broke a contract. The Administration of Criminal Justice Act 2015 says the same. [ACJA 2015 s.8(2)]';
+  const r = await check([civil], text, async () => [title]);
+  assert.equal(r.out, text);
+  assert.deepEqual(r.corrected, []);
+});
+
 test('scrub removes emails and long numbers but keeps short ones', () => {
   const out = scrub('call 0803 123 4567 or me@x.com, held 48 hours since 2015');
   assert.ok(!out.includes('0803') && !out.includes('me@x.com'));
