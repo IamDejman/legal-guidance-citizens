@@ -1306,6 +1306,21 @@
       "find": "This Act may be cited as the Labour Act",
       "replace": "This Act may be cited as the Labour Act.",
       "why": "s.92: the scan's text layer misreads this; the page image (PDF page 54) shows the printed text"
+    },
+    {
+      "find": "(2) Subjection (1) of this section",
+      "replace": "(2) Subsection (1) of this section",
+      "why": "s.56(2), page 32: the scan itself prints \"Subjection\"; \"Subsection\" is the only word it can be. This corrects the printed copy, not a reading error: checked against the page image"
+    },
+    {
+      "find": "regard to the exiting medical",
+      "replace": "regard to the existing medical",
+      "why": "s.66, page 36: the scan itself prints \"exiting\"; \"existing\" is the only word the sentence admits. This corrects the printed copy, not a reading error: checked against the page image"
+    },
+    {
+      "find": "as the case maybe, if",
+      "replace": "as the case may be, if",
+      "why": "s.68(2)(d), page 38: the scan itself prints \"maybe\", two words run together. This corrects the printed copy, not a reading error: checked against the page image"
     }
   ]
 }

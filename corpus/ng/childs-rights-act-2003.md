@@ -193,8 +193,8 @@ commits an offence and is liable on conviction to a fine of N500,000; or impriso
 ## 25. Exposure to use, production and trafficking of narcotic drugs, etc
 
 (1) No person shall-
-(a) expose or involve a child in the use of narcotic drugs and psycho tropic substances; or
-(b) expose or involve a child in the production or trafficking of narcotic drugs or psychotopic substances; or
+(a) expose or involve a child in the use of narcotic drugs and psychotropic substances; or
+(b) expose or involve a child in the production or trafficking of narcotic drugs or psychotropic substances; or
 (2) A person who contravenes the provisions of subsection (1) or (2) of this section commits an offence and is liable on conviction to imprisonment for life.
 
 ## 26. Use of children in other criminal activities
@@ -236,7 +236,7 @@ The provisions relating to young persons in sections 58, 59, 60, 61, 62 and 63 o
 (c) for hawking of goods or services on main city streets, brothels or highways;
 (d) for any purpose that deprives the child of the opportunity to attend and remain in school as provided for under the Compulsory, Free Universal Basic Education Act ;
 (e) procured or offered for prostitution or for the production of pornography or for any pornographic performance; and
-(f) procured or offered for any activity in the production or trafficking of illegal drugs and any other activity relating to illicit drugs as specified in the National Drug Law Enforcement Agency Act. [L.F.N. 20004 Cap. N30]
+(f) procured or offered for any activity in the production or trafficking of illegal drugs and any other activity relating to illicit drugs as specified in the National Drug Law Enforcement Agency Act. [L.F.N. 2004 Cap. N30]
 (3) A person who contravenes the provisions of subsection (1) of this section commits an offence and is liable on conviction to imprisonment for a term of ten years.
 
 ## 31. Unlawful sexual intercourse with a child, etc
@@ -468,7 +468,7 @@ the reasons for taking those steps and the further steps that may be taken with 
 (ii) has been taken into police protection; or
 (b) has reasonable cause to suspect that a child who lives, or is found, in the State,
 is suffering, or is likely to suffer, significant harm, the State Government shall make, or cause to be made, such enquiries as it considers necessary to enable it to decide whether it should take any action to safeguard or promote the welfare of the child.
-(2) Where a State Government has obtained an emergency protection order with respect to a child,it shall make, or cause to be made, such enquiries as it considers necessary to enable it to decide what action it should take to safeguard or promote the welfare of the child.
+(2) Where a State Government has obtained an emergency protection order with respect to a child, it shall make, or cause to be made, such enquiries as it considers necessary to enable it to decide what action it should take to safeguard or promote the welfare of the child.
 (3) The enquiries made under subsection (2) of this section shall, in particular, be directed towards establishing-
 (a) whether the State Government should make an applicant to the Court, or exercise any of its other powers under this Act, with respect to the child;
 (b) whether, in the case of a child-
@@ -565,7 +565,8 @@ certain cases
 (h) is found begging or receiving alms, whether or not there is any pretence of singing, playing, performing, offering anything for sale or otherwise or is found in any street, premises or place for the purpose of so beginning or receiving alms;
 (i) accompanies any person when that person is begging or receiving alms, whether or not there is any pretence of singing, playing, performing, offering anything for sale, or otherwise;
 (j) frequents the company of a reputed thief or common or reputed prostitute;
-(k) is lodging or residing in a house or the part of a house used by a prostitute for the purpose of prostitution, or is otherwise living in circumstances calculated to cause, encourage of favour the seduction or prostitution of the child; (l ) is a child in relation to whom an offence against morality has been committed or attempted;
+(k) is lodging or residing in a house or the part of a house used by a prostitute for the purpose of prostitution, or is otherwise living in circumstances calculated to cause, encourage of favour the seduction or prostitution of the child;
+(l) is a child in relation to whom an offence against morality has been committed or attempted;
 (m) is otherwise exposed to moral or physical danger;
 (n) is otherwise in need of care, protection or control; or
 (o) is beyond the control of his parents or guardians.
@@ -872,7 +873,8 @@ the appellate Court may extend the period for which the order in question is to 
 
 The Minister may by regulations make provisions as to the manner of giving effect to directions given under section 63 of this Act and, in particular, the regulations may-
 (a) provide that scientific samples shall not be taken except by such medical practitioners as may be appointed by the Minister;
-(b) regulate the taking, identification and transporting of the scientific samples; . c) require the production, at the time when a scientific sample is to be taken, of such evidence as to the identity of the person from whom it is to be taken as may be prescribed by the regulations;
+(b) regulate the taking, identification and transporting of the scientific samples; .
+(c) require the production, at the time when a scientific sample is to be taken, of such evidence as to the identity of the person from whom it is to be taken as may be prescribed by the regulations;
 (d) require any person from whom a scientific sample is to be taken, or, in such cases as may be prescribed by the regulations, such other person as may be so prescribed, to state in writing whether he or the person from whom the sample is to be taken, as the case may be, has during such period as may be specified in the regulations, suffered from any such illness as may be so specified or received a transfusion of blood;
 (e) provide that scientific tests shall not be carried out except by such persons, and at such places, as may be appointed by the Minister;
 (f) prescribe the scientific test to be carried out and the manner in which they are to be carried out;
@@ -885,7 +887,7 @@ The Minister may by regulations make provisions as to the manner of giving effec
 (1) Where the Court gives a direction under section 63 of this Act and a person fails to take any step required of him for the purpose of giving effect to the direction, the Court may draw such inferences, if any, from that facts as appear proper in the circumstances.
 (2) Where, in any proceedings in which the paternity or maternity of a child falls lo be determined by the Court hearing the proceedings, there is a presumption of law that the person is legitimate then if-
 (a) a direction is given under section 63 or this Act in those proceedings; and
-(b) a party who is claiming any relief in the proceedings and who for the purpose of obtaining that relief is entitled to rely on the presumption fails lo lake any step required of him for the purpose of giving effect to the direction, the Court may adjourn the hearing for such period as it thinks fit to enable that party to take the step required.
+(b) a party who is claiming any relief in the proceedings and who for the purpose of obtaining that relief is entitled to rely on the presumption fails to take any step required of him for the purpose of giving effect to the direction, the Court may adjourn the hearing for such period as it thinks fit to enable that party to take the step required.
 (3) If at the end of the period referred to in subsection (2) of this section, the person fails without reasonable cause to take the step required, the Court may, without prejudice to subsection (1) of this section, dismiss his claim for relief notwithstanding the absence of evidence to rebut the presumption.
 (4) Where a person named in a direction under section 63 of this Act fails to consent to the taking of scientific sample from himself or from a child named in the direction of whom he has the care and control, the person shall be deemed for the purposes of this section to have failed to take a step required of him for the purpose of giving effect to the direction.
 
@@ -1145,7 +1147,8 @@ A child who may be fostered under this Act includes a child who-
 (a) is abandoned by this parents; or
 (b) is an orphan and is-
 (i) deserted by his relatives, or
-(ii) voluntarily presented by his relatives for fostering, or (Iii) voluntarily presents himself for fostering, where no relatives of his can be found; or
+(ii) voluntarily presented by his relatives for fostering, or
+(iii) voluntarily presents himself for fostering, where no relatives of his can be found; or
 (c) has been abused, neglected or ill-treated by the person having care and custody of him ; or
 (d) has a parent or guardian who does not or cannot exercise proper guidance over him ; or
 (e) is found destitute; or
@@ -2548,8 +2551,8 @@ No child shall be subjected to the criminal justice process or to criminal sanct
 (b) encourage the parties involved in the case to settle the case, as provided in paragraph (a) of this section.
 (2) The police, prosecutor or other person referred to in subsection (1) of this section may exercise the power conferred under that Subsection if the offence involved is of a non-serious nature and-
 (a) there is need for reconciliation; or -
-(b) the family, the school or oilier institution involved has reacted or is likely to react in an appropriate or constructive manner; or
-(c) where, in any other circumstance, the police, prosecutor or oilier person deems it necessary or appropriate in the interest of the child offender and parties involved to exercise the power.
+(b) the family, the school or other institution involved has reacted or is likely to react in an appropriate or constructive manner; or
+(c) where, in any other circumstance, the police, prosecutor or other person deems it necessary or appropriate in the interest of the child offender and parties involved to exercise the power.
 (3) Police investigation and adjudication before the court shall be used only as measures of last resort.
 
 ## 210. Report of the legal status and rights of the child
@@ -2735,7 +2738,7 @@ brought before the court which passed the original sentence to review the case a
 ## 224. Government to provide accommodation
 
 (1) Every State Government shall secure that it is in a position to comply with any security requirement which may be imposed on it under this Act.
-(2) A State Government may discharge its duty under subsection (1) of this section by providing secure accommodation itself or making arrangements with any other authority or Stat Government for the provision of the accommodation.
+(2) A State Government may discharge its duty under subsection (1) of this section by providing secure accommodation itself or making arrangements with any other authority or State Government for the provision of the accommodation.
 (3) The Minister may by regulations make provision as to the co-operation required of State Governments in the provision of secure accommodation.
 
 ## 225. Procedure on failure to observe condition of recognisance
@@ -2981,7 +2984,7 @@ Approved Institutions consist of approved children institutions and Special Moth
 (b) the Chief Judge of the State or of the Federal Capital Territory, Abuja, as the case may be;
 (c) Judges of the Court at the High Court level; and
 (d) members of the Court at the Magisterial level.
-(3) The Minister may, where necessary, by notice in the Gazette, appoint such number of visitors to constitute a visiting committee in relation to such approved institutions as may be specified in the notice without prejudice to the general right of visitation on the part of .other visitors.
+(3) The Minister may, where necessary, by notice in the Gazette, appoint such number of visitors to constitute a visiting committee in relation to such approved institutions as may be specified in the notice without prejudice to the general right of visitation on the part of other visitors.
 (4) Visitors and visiting committees shall perform such functions and duties in relation to approved institutions as may be prescribed.
 (5) The Minister may, by notice in the Gazette, delegate the powers conferred by this section to appoint visitors, and visiting committees in respect of Federal approved institutions in a State to the appropriate Commissioner of State.
 (6) The provisions of this section which give the Minister power to appoint persons as visitors shall not come into operation in respect of a State until the Minister has signified in the Gazette the consent of the Governor of the State to the appointment.
@@ -3215,7 +3218,7 @@ If an offence under this Act is proved to have been committed with the consent o
 
 ## 274. Suspension and inconsistency
 
-(1) The provisions of this Act supercede the provisions of all enactments relating to-
+(1) The provisions of this Act supersede the provisions of all enactments relating to-
 (a) children;
 (b) adoption, fostering, guardianship and wardship;
 (c) approved institutions, remand centres and borstal institutions; and

@@ -41,7 +41,7 @@ are exempted from the application of this Law, however, the Governor may from ti
 
 (1) A Court shall have jurisdiction to determine matters in respect of the tenancy of any premises let before or after the commencement this Law.
 (2) The jurisdiction of a court shall not be ousted by the defendant or respondent setting up the title of any other party.
-(3) The parties’ agreement to resort to Court connected Alternative Dispute Resolution (ADR) or other faci1ities such as the Lagos Multi-Door Court House or to the Citizens Mediation Centre for amicable dispute resolution shall not however be construed as an ouster of Court's jurisdiction.
+(3) The parties’ agreement to resort to Court connected Alternative Dispute Resolution (ADR) or other facilities such as the Lagos Multi-Door Court House or to the Citizens Mediation Centre for amicable dispute resolution shall not however be construed as an ouster of Court's jurisdiction.
 (4) Proceedings shall be brought under this Law at the High Court where the rental value of the premises exceeds the jurisdiction of the Magistrate Court as provided by the Magistrates' Courts Law.
 (5) Subject to the provisions of this Law, a Court shall be bound by the practice and procedure in civil matters in the Magistrates' Court or the High Court of Lagos State.
 
@@ -138,7 +138,7 @@ Where there is a breach or non-observance of any of the conditions or covenants 
 (2) In the case of a monthly tenancy, where the tenant is in arrears of rent for six (6) months, the tenancy shall lapse and the Court shall make an order for possession and arrears of rent upon proof of the arrears by the landlord.
 (3) In the case of a quarterly or half-yearly tenancy, where the tenant is in arrears of one (1) year rent, the tenancy shall lapse and the Court shall make an order for possession and arrears of rent upon proof of the arrears by the landlord.
 (4) Notice for tenants under subsection (1) (c), (d) and (e) of this Section need not terminate on the anniversary of the tenancy but may terminate on or after the date of expiration of the tenancy.
-(5) In the case of a tenancy for a fixed term, no notice to quit shall be required once the tenancy has been determined by efflux ion of time and where the landlord intends to proceed to Court to recover possession, he shall serve a seven (7) days written notice of his intention to apply to recover possession as in Form TL5 in the Schedule to this Law.
+(5) In the case of a tenancy for a fixed term, no notice to quit shall be required once the tenancy has been determined by effluxion of time and where the landlord intends to proceed to Court to recover possession, he shall serve a seven (7) days written notice of his intention to apply to recover possession as in Form TL5 in the Schedule to this Law.
 (6) The nature of a tenancy shall, in the absence of any evidence to the contrary, be determined by reference to the time when the rent is paid or demanded.
 
 ## 14. Notice of Licenses
@@ -199,7 +199,7 @@ Upon the expiration of the time stated in the notice as in Form TL4, if the tena
 
 ## 25. Grounds for Possession
 
-(1) unless the agreement expressly stipulates otherwise, the Court shall have power to make an .order for possession upon proof of any of the following grounds –
+(1) unless the agreement expressly stipulates otherwise, the Court shall have power to make an order for possession upon proof of any of the following grounds –
 (a) arrears of rent;
 (b) breach of any covenant or agreement;
 (c) where the premises is required by the landlord for personal use; or
@@ -248,7 +248,7 @@ The landlord shall be entitled to recovery of the premises where-
 (3) An arbitration award shall be enforceable as a Judgment or Order of the Court upon registration.
 (5) An Arbitration Award in any matter covered by this Law must be registered within three (3) months of the date of the Award.
 
-## 31. Landlord may claim for mense profits or for use and occupation of premises
+## 31. Landlord may claim for mesne profits or for use and occupation of premises
 
 Where mesne profits or a sum for the use and occupation of the premises are claimed, the claim shall show the rate at which such sum is claimed, and where it is proved, judgment shall be entered for the amount so proved.
 
@@ -351,7 +351,7 @@ In this Law, unless the context otherwise requires-
 “Current Rent” means the subsisting rent;
 “ Functions” includes powers and duties;
 "Interested Person" includes any person claiming through the landlord or the tenant or who has an interest in the proceedings;
-"Landlord" in relation to any premises means the person entitled to the immediate reversion of the premises or if the property is held injoint tenancy or tenancy in common, any of the persons entitled to the immediate reversion and includes –
+"Landlord" in relation to any premises means the person entitled to the immediate reversion of the premises or if the property is held in joint tenancy or tenancy in common, any of the persons entitled to the immediate reversion and includes –
 (a) the attorney, solicitor, agent or caretaker of any such landlord;
 (b) any person receiving (whether in his own right or as an attorney or agent) any rent from any person for the occupation of any premises in respect of which he claims a right to receive the same; or
 (c) a former landlord where the context so requires;
@@ -361,7 +361,7 @@ In this Law, unless the context otherwise requires-
 (a) enters into occupation through the tenant or remains in any residential or business premises without the consent of the landlord; or
 (b) enters into or remains in occupation of the premises after an order for possession against a tenant without the consent of the landlord;
 "Premises" except where it is expressly stated otherwise by this Law, includes premises used for business, residential and non-residential purposes;
-"Prescribed" means prescribed by this Law or Schedule or tules or regulations or orders;
+"Prescribed" means prescribed by this Law or Schedule or rules or regulations or orders;
 "Proceedings" includes any proceedings instituted in court in respect of this law;
 "Rents" includes any consideration or money paid or agreed to be paid or value or a right given or agreed to be given or part of any crop rendered or any equivalent given in kind or in labour, in consideration of which a landlord has permitted any person to use and occupy any land, premises, or other corporeal hereditament, and the use of common areas but does not include any charge for services or facilities provided in addition for the occupation of the premises:
 "Rules" means the rules for the time being in force relating to the practice and procedure of the Courts in the exercise of their respective civil jurisdiction made under the law by which such Courts were established or any law amending same;
@@ -380,4 +380,4 @@ The Rent Tribunals (Abolition and Transfer of Functions) Law 2007 is repealed.
 
 ## 49. Citation and Commencement
 
-This Law may be cited as the Tenancy Law and shall come into force on 24 th day of August 20
+This Law may be cited as the Tenancy Law and shall come into force on 24th day of August 20

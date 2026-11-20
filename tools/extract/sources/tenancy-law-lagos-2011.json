@@ -46,6 +46,41 @@
       "find": "modifies a b4i1ding to which",
       "replace": "modifies a building to which",
       "why": "s.44(1)(a), page 10: the source copy itself prints \"b4i1ding\", with digits inside the word. Read as \"building\", the only word the sentence admits. This corrects the source copy, not an extraction error: the rendered page was read and prints the same as its text layer"
+    },
+    {
+      "find": "or other faci1ities such as",
+      "replace": "or other facilities such as",
+      "why": "s.2(3), page 4: the source copy itself prints \"faci1ities\", with the figure 1 for the letter l; \"facilities\" is the only word it can be. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "claim for mense profits",
+      "replace": "claim for mesne profits",
+      "why": "s.31 heading, from the arrangement of sections on page 2: the source copy itself prints \"mense profits\"; the body of s.31 prints \"mesne profits\", the only word it can be. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "by efflux ion of time",
+      "replace": "by effluxion of time",
+      "why": "s.13(5), page 6: the source copy itself prints \"efflux ion\", one word split in two; \"effluxion\" is the only word it can be. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "on 24 th day of August",
+      "replace": "on 24th day of August",
+      "why": "s.49, page 13: the page prints the \"th\" raised against the figure and the text layer puts a space before it. Layout only, no words changed. Checked against the page image"
+    },
+    {
+      "find": "to make an .order for",
+      "replace": "to make an order for",
+      "why": "s.25(1), page 7: the source copy itself prints a stray full stop joined to the front of \"order\". This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "Schedule or tules or regulations",
+      "replace": "Schedule or rules or regulations",
+      "why": "s.47, page 12: the source copy itself prints \"tules\"; \"rules\" is the only word it can be. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "is held injoint tenancy",
+      "replace": "is held in joint tenancy",
+      "why": "s.47, page 11: the source copy itself prints \"injoint\", two words run together. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
     }
   ]
 }

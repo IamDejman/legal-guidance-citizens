@@ -41,7 +41,7 @@ A court judgment uses the same file with `kind: judgment` and no `norm_tier`. Ea
 
 1. No text is written from memory. Everything comes from a source file named in the front matter.
 2. Section numbers must run in sequence to a known last section, or extraction fails.
-3. An OCR correction is made only after reading the page image, and only as an entry in the `fixes` list of the source config (`tools/extract/sources/`), with the page and the reason. The Constitution file carries 33 such corrections, the Labour Act 247 and the Anti-Torture Act 73.
+3. An OCR correction is made only after reading the page image, and only as an entry in the `fixes` list of the source config (`tools/extract/sources/`), with the page and the reason. The Constitution file carries 33 such corrections, the Labour Act 250 and the Anti-Torture Act 73.
 5. A source is used only where its site allows it. NigeriaLII marks its pages `ai-input=no`, and lawnigeria.com disallows AI crawlers, so neither is used. LawPavilion and NWLR are never used.
 4. Irregularities in the source are kept as printed and listed below. A misprint that is corrected instead is listed there too, with its entry in the `fixes` list.
 
@@ -50,7 +50,8 @@ A court judgment uses the same file with `kind: judgment` and no `norm_tier`. Ea
 Administration of Criminal Justice Act 2015:
 
 - The body prints `PART 48` twice: "Appeals from Magistrate Courts to High Courts" and "Fees and Miscellaneous Provisions". The Act's arrangement of sections calls the second one Part 49. The second is referenced as `ACJA 2015 Part 48 [2]`.
-- The first Part 48 heading is printed "MAGISTRSTE".
+- Corrected, not kept: "thesuspect" (s.39(3)), "Cap. .L5" in the marginal note of s.326 and "MAGISTRSTE" in the first Part 48 heading; the text reads "the suspect", "Cap. L5" and "MAGISTRATE". Each is in the `fixes` list.
+- Section 202(2) prints "any any bank or currency note".
 - Sections 39, 210, 360 and 416 have no full stop after the section number.
 - Section 173 has no subsection (3). Section 468 has no "(1)" label.
 - Section 296(4) letters its paragraphs (a), (b), (d).
@@ -60,41 +61,45 @@ Labour Act:
 
 - The naira sign prints as N.
 - Section 39(2) has two paragraphs (b). Section 40(2) letters its paragraphs out of order.
-- Printed wording kept: "Subjection" in s.56(2), "exiting" in s.66, "maybe" in s.68(2)(d), and the cross-references in s.31 and s.33 as printed.
+- The cross-references in s.31 and s.33 are kept as printed.
+- Corrected, not kept: "Subjection" (s.56(2)), "exiting" (s.66) and "maybe" (s.68(2)(d)); the text reads "Subsection", "existing" and "may be". Each is in the `fixes` list.
 - Quotation marks print as doubled apostrophes.
 - Section 39(2)(e): the scan is not legible at "passed fit to perform"; the text layer's reading is kept.
 
 Tenancy Law 2011 (Lagos):
 
-- Printed typos kept: "faci1ities", "mense profits", "efflux ion", "24 th" (s.49), and the heading of s.39.
-- Corrected, not kept: s.44(1)(a) prints "b4i1ding" in the source copy; the text reads "building". The entry is in the `fixes` list.
+- Printed wording kept: the heading of s.39 ("may be used be issued") and "Form TLA" in s.15.
+- Corrected, not kept: the source copy prints "faci1ities" (s.2(3)), "efflux ion" (s.13(5)), "an .order" (s.25(1)), "mense profits" (s.31 heading), "b4i1ding" (s.44(1)(a)), "injoint" and "tules" (s.47); the text reads "facilities", "effluxion", "an order", "mesne profits", "building", "in joint" and "rules". Each is in the `fixes` list.
 - Section 30 prints subsection (5) after (3).
 - The forms in the schedule are not in the source copy.
-- Section 16 prints a line out of place ("cause the tenant to As soon as the term ..."). Section 25(1) prints "an .order". Section 47 prints "tules" and "lodgings. gaming".
+- Section 16 prints a line out of place ("cause the tenant to As soon as the term ..."). Section 47 prints "lodgings. gaming".
 
 Land Use Act:
 
 - The commencement note "[Commencement.)" is not reproduced. The title of Part II, printed over two lines, is joined.
-- Section 28(2) labels its first paragraph "(c)". Section 29 prints "corps" and section 39 "Act. .".
+- Section 28(2) labels its first paragraph "(c)". Section 39 prints "Act. .".
+- Corrected, not kept: section 29(6)(b) prints "corps"; the text reads "crops". The entry is in the `fixes` list.
 - Section 51(1) prints "includes the planting of any crops of economic value;" twice. Its definition of "occupier" breaks "sub-lessee" across a line, so the first spelling of the pair "sublessee or sub-lessee" is not certain.
 
 Matrimonial Causes Act:
 
-- Printed typos kept: "cornpetent", "maner", "Whertr-", "ajudge", "jndicial", "le-gal", "partiesr-", "ofrestitution", "atfi.rmation", "oilier", "date ob which", "a least", "his Act".
-- Section 15(2) labels a paragraph "(if)". Section 15(2)(g) prints "decree or restitution", section 17(2) "anyone period" and section 112(1)(g) "informa pauperis".
+- Printed wording kept: "decree or restitution" (s.15(2)(g)); "sections 1]' to 14" (s.99(1)), where the first figure cannot be read; "any maner" (s.112(2)), which could be "matter" or "manner"; "Nigeria . ." at the end of s.113.
+- Corrected, not kept: the source copy prints "cornpetent" (s.1(4)), "ofrestitution" (s.2), "ajudge" (s.4(1)), "(if)" for paragraph (f), "a least" and "his Act" (s.15(2)), "anyone period" (s.17(2)), "Whertr-" (s.22), "jndicial" (s.45), "practiceable" (s.54(4)), ".do so" (s.74(1)), "partiesr-" (s.81(2)), "le-gal" (s.108(5)(c)), "atfi.rmation" and "informa pauperis" (s.112(1)); the text reads "competent", "of restitution", "a judge", "(f)", "at least", "this Act", "any one period", "Where-", "judicial", "practicable", "do so", "parties-", "legal", "affirmation" and "in forma pauperis". Each is in the `fixes` list.
 
 Child's Rights Act 2003:
 
 - Section 38 prints subsection (5) after (3). Section 165 prints (6) and (7) after (4) and (5).
 - Section 248 labels subsection 1 "(i)". Section 277 has no "(1)" label.
-- Printed typos kept: "Stat Government", "(Iii)", "psycho tropic".
+- Printed wording kept: "encourage of favour" (s.50(k)), "at anytime" (s.171(9)), "Schedule to to this Act" (s.277), and "; ." at the end of sections 30(2)(b), 65(b), 171 and 264(l).
+- Corrected, not kept: the source copy prints "psycho tropic" and "psychotopic" (s.25(1)), "L.F.N. 20004" (s.30(2)(f)), "child,it" (s.45(2)), "c)" for paragraph (c) of s.65, "lo lake" (s.66), "(Iii)" for sub-paragraph (iii) of s.101(b), "oilier" twice (s.209(2)), "Stat Government" (s.224(2)), ".other" (s.253(3)) and "supercede" (s.274(1)); the text reads "psychotropic", "L.F.N. 2004", "child, it", "(c)", "to take", "(iii)", "other", "State Government", "other" and "supersede". Each is in the `fixes` list.
 - Section 38 carries the source's own note "[Editorial Note: Subsection (4) omitted. Numbering as per Gazette.]".
 - Section 277 prints "; ." after several definitions, closes some with no punctuation, and defines "contact order" twice.
 
 Companies and Allied Matters Act 2020:
 
 - Page A 91 (sections 125 to 127) is printed mirrored in the source PDF and is read in reverse.
-- Section 126(1)(b) prints "them,the". Spaces before punctuation are kept as printed.
+- Spaces before punctuation are kept as printed. Section 443(3) prints "extra curia administrator".
+- Corrected, not kept: "them,the" (s.126(1)(b)), "other- wise" (s.595(1)) and "Twelveth Schedule" (s.653(2)); the text reads "them, the", "otherwise" and "Twelfth Schedule". Each is in the `fixes` list.
 - The italic label "(f)" carries a gap in the text layer and is closed in all 50 places it occurs.
 - The 105 cross-headings between groups of sections are not reproduced; they are not part of any section.
 - Cross-references the extractor could not match to a section are kept as printed (14).
@@ -112,7 +117,8 @@ Police Act 2020:
 - Two Parts are numbered XV (Traffic Warden Service, and Police Public Complaints and Discipline) and none is numbered XVI. The cross-headings A to E inside Part VII are not reproduced.
 - Section 104(1) has no full stop at its end.
 - Marginal notes kept as printed: "Appointment tenure and removal" (s.7), "Where reasonable suspicion never exist" (s.54), "Instruction of traffic warden" (s.130).
-- Printed wording kept: "Police of shall" (s.7(4)), "provisions this Act" (s.13(1)), "sections 4" (s.13(1)(b)), "section 51" (s.50(1)), "possession; or conveying" (s.49(2)(a)), "as the case may, for" (s.62(3)), "Administration of the Criminal Justice Act" (s.66), "everyday he visits" (s.89(1)(e)), "is be construed" (s.103), "member of the special constable" (s.106(4)(c)), "Committtee" (s.116(2)), "subsections (1) -(5)" (s.120(6)), "Commissioner of Police a State" (s.134) and "is deem to be service" (s.140(5)).
+- Printed wording kept: "Police of shall" (s.7(4)), "provisions this Act" (s.13(1)), "sections 4" (s.13(1)(b)), "section 51" (s.50(1)), "possession; or conveying" (s.49(2)(a)), "as the case may, for" (s.62(3)), "Administration of the Criminal Justice Act" (s.66), "everyday he visits" (s.89(1)(e)), "is be construed" (s.103), "member of the special constable" (s.106(4)(c)), "subsections (1) -(5)" (s.120(6)), "Commissioner of Police a State" (s.134) and "is deem to be service" (s.140(5)).
+- Corrected, not kept: section 116(2) prints "Committtee"; the text reads "Committee". The entry is in the `fixes` list.
 - Section 108(1) is garbled in print ("as police in that State", "breach of the has taken may reasonably") and is kept.
 - Section 141 opens the definition of "Superintendent of Police" with a quotation mark and never closes it.
 - Spaces before semicolons are kept where the scan shows them. The closing words of sections 55(3) and 106(3) are their own paragraphs.
@@ -137,7 +143,7 @@ Pension Reform Act 2014:
 - The source is the National Assembly's enrolled copy, headed "A Bill For", on the National Pension Commission's site. Its last pages carry the Clerk's certificate under the Acts Authentication Act and the President's assent, dated 1 July 2014 by hand over a typed "June". The commencement bracket is blank in this copy; the Official Gazette print (No. 4 of 2014) gives 1 July 2014, and `effective_date` takes it from there. The gazette scan found lacks page A 60, so it is not the source of the text.
 - The copy still says "this Bill" in sections 10(1), 21(f), 113(5) and 116(1), in the definition of "Pension Fund Custodian" in section 120, and in the marginal note of section 119. Each is kept as printed.
 - Section 21 letters its paragraphs (a), (b), (c), (d), (c), (d), (e), (f). Section 47 has a subsection (2) and no "(1)" label. The closing words of sections 16(2), 52, 74(2), 92(1), 103 and 104 are their own paragraphs.
-- Printed wording kept: "this Bill t shall form" (s.10(1)), "(Miscellaneous Provisions (Amendment) Act, 2012" with one bracket not closed (s.7(1)(d)), "shall be" with no dash before its paragraphs (s.52), no comma after "Trade Union Congress of Nigeria" (s.19(2)(d)(iv)), a comma at the end of the definition of "PIN" (s.120).
+- Printed wording kept: "this Bill t shall form" (s.10(1)), "employee;." (s.50(a)), "(Miscellaneous Provisions (Amendment) Act, 2012" with one bracket not closed (s.7(1)(d)), "shall be" with no dash before its paragraphs (s.52), no comma after "Trade Union Congress of Nigeria" (s.19(2)(d)(iv)), a comma at the end of the definition of "PIN" (s.120).
 - The naira sign is printed as a struck N and is written ₦. Sections 59(1) and 91 print a plain "N", which is kept, as are the spaces printed inside some amounts.
 - Dashes are written as hyphens. Labels and words the copy prints closed up ("(1)The") are given their space; each is in the `fixes` list.
 - Statute references printed beside the marginal notes ("Cap. N88 LFN, 2004", "First Schedule") are not reproduced.

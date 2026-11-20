@@ -34,13 +34,88 @@
   "fixes": [
     {
       "find": "or\u2219atfi.rmation",
-      "replace": "or atfi.rmation",
-      "why": "page 35 (s.112(1)(d)): the text layer has a bullet operator where the page image shows a plain space; the misprint atfi.rmation is printed and kept"
+      "replace": "or affirmation",
+      "why": "page 35 (s.112(1)(d)): the text layer has a bullet operator where the page image shows a plain space, and the source copy itself prints \"atfi.rmation\"; \"affirmation\" is the only word it can be. The second part corrects the source copy, not an extraction error"
     },
     {
       "find": "a person author-ised by any enactment",
       "replace": "a person authorised by any enactment",
       "why": "s.13: page 9 breaks the word author-/ised at a line end; the hyphen is only the line-break hyphen. Checked against the page image"
+    },
+    {
+      "find": "cornpetent",
+      "replace": "competent",
+      "why": "s.1(4), page 5: the source copy itself prints \"cornpetent\", with rn for m. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "Whertr-",
+      "replace": "Where-",
+      "why": "s.22, page 12: the source copy itself prints \"Whertr-\"; \"Where-\" is the only word it can be. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "to ajudge for",
+      "replace": "to a judge for",
+      "why": "s.4(1), page 6: the source copy itself prints \"ajudge\", two words run together. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "jndicial",
+      "replace": "judicial",
+      "why": "s.45 heading, page 17: the source copy itself prints \"jndicial\", with n for u. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "the le-gal or medical",
+      "replace": "the legal or medical",
+      "why": "s.108(5)(c), page 34: the source copy itself prints \"le-gal\" in the middle of a line, a hyphen left from an earlier line break. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "either of those partiesr-",
+      "replace": "either of those parties-",
+      "why": "s.81(2), page 26: the source copy itself prints \"partiesr-\", with a stray r before the dash. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "(e) ofrestitution of",
+      "replace": "(e) of restitution of",
+      "why": "s.2, page 6: the source copy itself prints \"ofrestitution\", two words run together. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "(if) that the parties",
+      "replace": "(f) that the parties",
+      "why": "s.15(2), page 9: the source copy itself prints the paragraph label as \"(if)\"; it stands between (e) and (g), so it is (f). This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "period of a least three years",
+      "replace": "period of at least three years",
+      "why": "s.15(2)(f), page 9: the source copy itself prints \"a least\"; paragraph (e) just above prints \"at least\". This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "made under his Act;",
+      "replace": "made under this Act;",
+      "why": "s.15(2)(g), page 10: the source copy itself prints \"under his Act\", with the t of \"this\" dropped. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "taken of anyone period",
+      "replace": "taken of any one period",
+      "why": "s.17(2), page 11: the source copy itself prints \"anyone period\", two words run together. This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "to proceed informa pauperis",
+      "replace": "to proceed in forma pauperis",
+      "why": "s.112(1)(g), page 35: the source copy itself prints \"informa pauperis\", two words run together; the same paragraph prints \"in forma pauperis\". This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "practiceable",
+      "replace": "practicable",
+      "why": "s.54(4), page 18: the source copy itself prints \"practiceable\", a misspelling of \"practicable\". This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "neglects to .do so",
+      "replace": "neglects to do so",
+      "why": "s.74(1), page 24: the source copy itself prints a stray full stop joined to the front of \"do\". This corrects the source copy, not an extraction error: the page image was read and prints the same as its text layer"
+    },
+    {
+      "find": "nullity of mar-\n\nriage, or judicial separation\n",
+      "replace": "nullity of marriage, or judicial separation\n\n",
+      "why": "s.99 heading: the page breaks the heading over two lines at \"mar-/riage\" and the extractor read the second line as body text; the hyphen is only the line-break hyphen. Layout only, no words changed. Checked against the page image"
     }
   ]
 }
