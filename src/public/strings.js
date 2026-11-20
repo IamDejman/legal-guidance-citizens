@@ -23,7 +23,6 @@ export const STRINGS = {
     "stopped": "Stopped.",
     "source": "Source",
     "call": "Call {number}",
-    "examplesLabel": "Examples",
     "conversation": "Conversation",
     "noticeFirst": "By sending, you agree to the {privacy}. Leave out names and phone numbers.",
     "privacyNotice": "privacy notice",
@@ -34,12 +33,6 @@ export const STRINGS = {
     "kept": "Chats and page use are kept for a year to improve this service.",
     "good": "Good reply",
     "bad": "Bad reply",
-    "examples": [
-      "Police arrested my brother last night. What are his rights?",
-      "My landlord wants me out by the end of the month. Can he do that?",
-      "My employer sacked me and has not paid my salary. What can I do?",
-      "My husband left and stopped supporting our children. What can I do?"
-    ],
     "failed": {
       "too_many_requests": "Too many messages. Wait a minute and try again.",
       "daily_limit": "This service has reached today's limit. Try again tomorrow.",
@@ -69,7 +62,6 @@ export const STRINGS = {
     "stopped": "E don stop.",
     "source": "Source",
     "call": "Call {number}",
-    "examplesLabel": "Examples",
     "conversation": "Conversation",
     "noticeFirst": "If you send, you don agree to the {privacy}. No put name or phone number.",
     "privacyNotice": "privacy notice",
@@ -80,12 +72,6 @@ export const STRINGS = {
     "kept": "We dey keep chats and how people take use this page for one year, to make am better.",
     "good": "Good reply",
     "bad": "Bad reply",
-    "examples": [
-      "Police arrest my brother last night. Wetin be im rights?",
-      "Landlord say make I comot before month end. E fit do am?",
-      "Oga sack me and e no pay my salary. Wetin I fit do?",
-      "My husband don waka comot, e no dey take care of our pikin dem again. Wetin I fit do?"
-    ],
     "failed": {
       "too_many_requests": "Message don too much. Wait one minute, try again.",
       "daily_limit": "This service don reach today limit. Try again tomorrow.",
@@ -115,7 +101,6 @@ export const STRINGS = {
     "stopped": "A ti dúró.",
     "source": "Orísun",
     "call": "Pe {number}",
-    "examplesLabel": "Àpẹẹrẹ",
     "conversation": "Ìjíròrò",
     "noticeFirst": "Tí o bá fi ránṣẹ́, o ti gbà sí {privacy}. Má kọ orúkọ tàbí nọ́mbà fóònù.",
     "privacyNotice": "ìlànà ìpamọ́ àṣírí",
@@ -126,12 +111,6 @@ export const STRINGS = {
     "kept": "A máa ń tọ́jú àwọn ìfọ̀rọ̀wérọ̀ àti bí a ṣe ń lo ojú-ìwé yìí fún ọdún kan, láti mú iṣẹ́ yìí dára sí i.",
     "good": "Èsì tó dára",
     "bad": "Èsì tí kò dára",
-    "examples": [
-      "Ọlọ́pàá mú ẹ̀gbọ́n mi lálẹ́ àná. Kí ni ẹ̀tọ́ rẹ̀?",
-      "Onílé mi ní kí n kúrò ní òpin oṣù yìí. Ṣé ó lè ṣe bẹ́ẹ̀?",
-      "Ọ̀gá mi lé mi kúrò níṣẹ́ láì san owó oṣù mi. Kí ni mo lè ṣe?",
-      "Ọkọ mi ti fi wá sílẹ̀, kò sì tọ́jú àwọn ọmọ wa mọ́. Kí ni mo lè ṣe?"
-    ],
     "failed": {
       "too_many_requests": "Ìránṣẹ́ pọ̀ jù. Dúró ìṣẹ́jú kan kí o tún gbìyànjú.",
       "daily_limit": "Iṣẹ́ yìí ti dé òpin tí ó lè ṣe lónìí. Tún gbìyànjú lọ́la.",
@@ -161,7 +140,6 @@ export const STRINGS = {
     "stopped": "Akwụsịla.",
     "source": "Isi mmalite",
     "call": "Kpọọ {number}",
-    "examplesLabel": "Ọmụmaatụ",
     "conversation": "Mkparịta ụka",
     "noticeFirst": "Ọ bụrụ na ị zipụ ozi, ị kwetala {privacy}. Edela aha ma ọ bụ nọmba ekwentị.",
     "privacyNotice": "amụma nzuzo",
@@ -172,12 +150,6 @@ export const STRINGS = {
     "kept": "Anyị na-edebe mkparịta ụka na otú e si eji ibe a ruo otu afọ, iji meziwanye ọrụ a.",
     "good": "Azịza dị mma",
     "bad": "Azịza adịghị mma",
-    "examples": [
-      "Ndị uwe ojii jidere nwanne m nwoke n’abalị ụnyahụ. Gịnị bụ ikike ya?",
-      "Onye nwe ụlọ m chọrọ ka m pụọ tupu ọnwa a agwụ. Ọ nwere ike ime nke ahụ?",
-      "Onye were m n’ọrụ chụrụ m n’ọrụ na-akwụghị m ụgwọ ọnwa m. Gịnị ka m ga-eme?",
-      "Di m hapụrụ anyị, ọ naghịzi elekọta ụmụ anyị. Gịnị ka m ga-eme?"
-    ],
     "failed": {
       "too_many_requests": "Ozi gị dị ọtụtụ nke ukwuu. Chere nkeji, nwaa ọzọ.",
       "daily_limit": "Ọrụ a ruola oke ya taa. Nwaa ọzọ echi.",
@@ -207,7 +179,6 @@ export const STRINGS = {
     "stopped": "An tsaya.",
     "source": "Madogara",
     "call": "Kira {number}",
-    "examplesLabel": "Misalai",
     "conversation": "Tattaunawa",
     "noticeFirst": "Idan ka aika, ka amince da {privacy}. Kada ka rubuta sunaye ko lambobin waya.",
     "privacyNotice": "manufar sirri",
@@ -218,12 +189,6 @@ export const STRINGS = {
     "kept": "Muna adana tattaunawa da yadda ake amfani da wannan shafi har shekara guda, domin inganta wannan sabis.",
     "good": "Amsa mai kyau",
     "bad": "Amsa mara kyau",
-    "examples": [
-      "ʼYan sanda sun kama ɗanʼuwana jiya da dare. Mene ne haƙƙinsa?",
-      "Mai gidan da nake haya yana so in tashi kafin ƙarshen wata. Zai iya yin haka?",
-      "Maigidana a wurin aiki ya kore ni ba tare da ya biya ni albashi ba. Me zan yi?",
-      "Mijina ya bar mu, ba ya ƙara kula da yaranmu. Me zan yi?"
-    ],
     "failed": {
       "too_many_requests": "Saƙonni sun yi yawa. Ka jira minti ɗaya, sai ka sake gwadawa.",
       "daily_limit": "Wannan sabis ɗin ya kai iyakar yau. Ka sake gwadawa gobe.",

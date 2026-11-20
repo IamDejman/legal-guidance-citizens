@@ -427,7 +427,6 @@ test('every page language has the same words, keeps {number} and {privacy}, and 
     assert.deepEqual(shape(words), shape(en), code);
     assert.match(String(words.call), /\{number\}/, code);
     assert.match(String(words.noticeFirst), /\{privacy\}/, code);
-    assert.equal((words.examples as unknown[]).length, 4, code);
     assert.doesNotMatch(JSON.stringify(words), /\u2014/, code);
   }
 });

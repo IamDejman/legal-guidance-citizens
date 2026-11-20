@@ -2,7 +2,7 @@ import { STRINGS } from './strings.js';
 
 const $ = (id) => document.getElementById(id);
 const form = $('form'), input = $('q'), send = $('send'), log = $('log'), thread = $('thread');
-const starters = $('starters'), reset = $('reset'), status = $('status'), notice = $('notice');
+const reset = $('reset'), status = $('status'), notice = $('notice');
 const hello = $('hello'), langs = $('langs'), title = document.querySelector('h1');
 const sheet = $('sheet'), sheetTitle = $('sheet-title'), sheetAct = $('sheet-act'), sheetBody = $('sheet-body');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -573,14 +573,11 @@ function start(q) {
   // Each message has its place in the chat. A retry keeps it, so the saved reply is replaced, not added.
   const seq = exchanges.reduce((most, e) => Math.max(most, e.seq ?? -1), -1) + 1;
   const ex = { q, reply: '', law: {}, contacts: {}, chat: chatId, seq };
-  const fromStarter = starters.contains(document.activeElement);
   exchanges.push(ex);
   log.append(...view(ex));
   empty();
   pin(ex);
   if (!fine.matches) input.blur();
-  // The starter that had focus is hidden now.
-  if (fromStarter) (fine.matches ? input : nodes.get(ex).body).focus({ preventScroll: true });
   run(ex);
 }
 
@@ -691,17 +688,6 @@ function clear() {
   input.focus();
 }
 
-function examples(list) {
-  starters.replaceChildren(...list.map((text, index) => {
-    const item = el('li');
-    item.append(button('', text, () => {
-      track('starter', { index });
-      start(text);
-    }));
-    return item;
-  }));
-}
-
 // The person's saved pick, else their device's language, else English.
 function chosen() {
   const saved = recall(localStorage, LANG);
@@ -737,14 +723,10 @@ function speak(code) {
   $('q-label').textContent = t.message;
   name(reset, t.newChat);
   name($('sheet-close'), t.close);
-  starters.setAttribute('aria-label', t.examplesLabel);
   log.setAttribute('aria-label', t.conversation);
   langs.setAttribute('aria-label', t.language);
   for (const each of langs.querySelectorAll('button')) each.setAttribute('aria-pressed', String(each.value === code));
-  if (ai) {
-    showNotice();
-    examples(t.examples);
-  }
+  if (ai) showNotice();
   empty();
   setBusy();
   exchanges.forEach(paint);
@@ -767,14 +749,6 @@ function useSearch() {
   input.maxLength = MAX_SEARCH;
   input.placeholder = 'Ask about arrest or bail…';
   showNotice();
-  fetch('/api/guides')
-    .then((res) => (res.ok ? res.json() : []))
-    .then((guides) => {
-      const firsts = new Map();
-      for (const guide of guides) if (!firsts.has(guide.topic)) firsts.set(guide.topic, guide.title);
-      examples([...firsts.values()].slice(0, 4));
-    })
-    .catch(() => examples([]));
 }
 
 form.addEventListener('submit', (event) => {
