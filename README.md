@@ -17,9 +17,9 @@ Early and unreviewed. Read this before using anything here.
 
 | Path | What | Licence |
 | --- | --- | --- |
-| `corpus/` | Constitution 1999 (sections 1 to 320, without its Schedules or the Alteration Acts), Administration of Criminal Justice Act 2015, Police Act 2020, Anti-Torture Act 2017, Labour Act, Employees' Compensation Act 2010, Pension Reform Act 2014, Land Use Act, Tenancy Law 2011 (Lagos), Matrimonial Causes Act, Child's Rights Act 2003, Companies and Allied Matters Act 2020, Nigeria Tax Act 2025 and Nigeria Tax Administration Act 2025, as diffable text | CC0 1.0 |
+| `corpus/` | Constitution 1999 (sections 1 to 320, without its Schedules; of the Alteration Acts, only the Fifth Alteration Acts 2023 Nos. 6, 8 and 37 are applied), Administration of Criminal Justice Act 2015, Police Act 2020, Anti-Torture Act 2017, Labour Act, Employees' Compensation Act 2010, Pension Reform Act 2014, Land Use Act, Tenancy Law 2011 (Lagos), Matrimonial Causes Act, Child's Rights Act 2003, Companies and Allied Matters Act 2020, Nigeria Tax Act 2025 and Nigeria Tax Administration Act 2025, as diffable text | CC0 1.0 |
 | `guides/` | 19 written answers to common situations, each resting on cited corpus provisions | CC BY 4.0 |
-| `evals/` | 121 questions (53 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 95 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
+| `evals/` | 129 questions (57 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 95 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
 | `migrations/` | Postgres schema: jurisdictions, norm tiers, versioned instruments, provisions, conflicts, amendments, texts, retrieval chunks. `migrations/chats/` holds the separate schema for saved chats and analytics | Apache-2.0 |
 | `contacts/` | Legal Aid Council head office and state offices, police and human rights complaint lines, emergency number | CC0 1.0 |
 | `config/` | Which model writes replies | Apache-2.0 |
@@ -60,6 +60,7 @@ Other environment variables:
 - `CHATS_DATABASE_URL` saves chats to any Postgres server instead.
 - `ADMIN_PASSWORD` turns on the analytics page at `/admin`. It needs a chats database.
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` turn on sign-in with Google. They need a chats database. The OAuth client's redirect URI is the site's address followed by `/api/signin/google/back`.
+- `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_ID`, `WHATSAPP_APP_SECRET` and `WHATSAPP_VERIFY_TOKEN` turn on the WhatsApp channel. All four are needed, with the AI chat on.
 
 `npm run eval -- --gate` exits with an error when any number below falls under [evals/baseline.json](evals/baseline.json). CI runs it on every pull request. It replays the searches the model made in the last live run ([evals/searches.jsonl](evals/searches.jsonl)) against the current corpus, so a change to search is measured without calling the model. A question added since that run, such as the eight on citizenship, has no recorded searches and is not counted until the next live run.
 
@@ -94,6 +95,18 @@ With a chats database and a way to sign in set, a visitor gets two complete repl
 An account is a verified email address. The browser holds a 90-day session cookie (`HttpOnly`, `SameSite=Lax`), and the database holds only its hash. The privacy page shows the address and deletes the account and its chats.
 
 A signed-in person's chats follow them: the clock button in the header lists their last 30 chats, newest first, and opening one puts it on screen to read or carry on, on any device. `GET /api/chats` and `GET /api/chats/<id>` answer only for the account in the session cookie.
+
+## WhatsApp
+
+Built and off. It turns on when the four `WHATSAPP_*` variables are set, from a WhatsApp Business app in Meta's developer dashboard: the access token, the phone number id, the app secret, and a verify token of your choosing. The webhook address to give Meta is the site's address followed by `/api/whatsapp`, subscribed to `messages`.
+
+A question sent to the number gets the same reply as on the site, from the same prompt, search tool, citation filter and limits, sent as one message with the citations spelled out and each office's details taken from [contacts/ng.json](contacts/ng.json). The code is in [src/whatsapp.ts](src/whatsapp.ts).
+
+- Every webhook call must carry Meta's signature of the body under the app secret, or it is refused.
+- The first message is held and the person is sent the privacy notice. Nothing goes to the model until they reply 1.
+- A phone number is held in memory only, to keep a conversation together and to apply the limits. It is never logged or saved, and a saved reply carries a random id in its place. A conversation is forgotten after two hours of silence, and a restart forgets every conversation and who agreed.
+- Only text is answered. A voice note or picture gets a request to send text. The fixed messages are in English only.
+- Before it is switched on, the privacy page needs a paragraph on WhatsApp, in all five languages.
 
 ## How an answer is made
 

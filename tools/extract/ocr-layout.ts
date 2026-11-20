@@ -6,7 +6,7 @@
 // the output exactly once.
 
 import { readFile, writeFile } from 'node:fs/promises';
-import { buildItems, checkSubsections, dictionaryJoiner, renderCorpus, type LayoutLine } from './lib.ts';
+import { applyAlterations, buildItems, checkSubsections, dictionaryJoiner, renderCorpus, type Alteration, type LayoutLine } from './lib.ts';
 
 interface Config {
   meta: Record<string, string>;
@@ -41,6 +41,8 @@ interface Config {
   /** Corrections to the OCR rows themselves, for a misread section number that would stop the numbering check. */
   preFixes?: { find: string; replace: string; why: string }[];
   fixes: { find: string; replace: string; why: string }[];
+  /** Amending Acts applied to the corrected text, each read from its own source file. */
+  alterations?: Alteration[];
 }
 
 interface Fragment { page: string; x: number; y: number; w: number; text: string }
@@ -188,6 +190,8 @@ for (const fix of config.fixes) {
   if (count !== 1) throw new Error(`fix must match exactly once, matched ${count}: "${fix.find}"`);
   out = out.replace(fix.find, fix.replace);
 }
+// Amending Acts are applied last, to the corrected text.
+out = applyAlterations(out, config.alterations ?? []);
 await writeFile(outPath, out);
 console.log(`${sections.length} sections, ${config.fixes.length} fixes, ${warnings.length} warnings`);
 for (const w of warnings) console.log('  ' + w);

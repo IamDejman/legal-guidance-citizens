@@ -194,6 +194,30 @@ export function renderCorpus(meta: Record<string, string>, items: Item[]): strin
   return out.join('\n');
 }
 
+export interface Alteration {
+  /** Short title of the amending Act. */
+  act: string;
+  source_url: string;
+  source_sha256: string;
+  /** Date of assent shown on the copy. */
+  assent: string;
+  /** Each change swaps one whole unit (a section, a subsection, a paragraph) for the amending Act's own words. */
+  changes: { find: string; replace: string; why: string }[];
+}
+
+/** Applies amending Acts to a rendered corpus file, in order. Each `find` must match exactly once. */
+export function applyAlterations(text: string, alterations: Alteration[]): string {
+  let out = text;
+  for (const alteration of alterations) {
+    for (const change of alteration.changes) {
+      const count = out.split(change.find).length - 1;
+      if (count !== 1) throw new Error(`${alteration.act}: change must match exactly once, matched ${count}: "${change.find.slice(0, 60)}"`);
+      out = out.replace(change.find, () => change.replace);
+    }
+  }
+  return out;
+}
+
 /**
  * Dictionary-backed joiner for words broken across lines. "consti-" + "tuted" joins;
  * "twenty-" + "four" keeps its hyphen because both halves are words and the whole is not.

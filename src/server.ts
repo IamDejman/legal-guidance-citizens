@@ -10,9 +10,10 @@ import { brokenCitations, indexGuides, readGuides, type Guide } from './guides.t
 import { ingestCorpus } from './ingest.ts';
 import { byRefs, instruments, search } from './search.ts';
 import { lawSearch } from './retrieve.ts';
-import { RefusalError, anthropicLlm, resolveModels, type Llm, type Usage } from './models.ts';
+import { RefusalError, anthropicLlm, resolveModels, type Llm, type Turn, type Usage } from './models.ts';
 import { buildSystem, citationFilter, contactRef, detailGuard, parseTurns, scrub } from './chat.ts';
 import { card, readContacts, type Contact } from './contacts.ts';
+import { SAY, conversations, forWhatsApp, incoming, signed, whatsAppFromEnv, type WhatsApp } from './whatsapp.ts';
 
 const PUBLIC = new URL('./public/', import.meta.url);
 const FILES: Record<string, [file: string, type: string]> = {
@@ -81,6 +82,8 @@ export interface AppOptions {
   adminPassword?: string;
   /** Ways to sign in. With a recorder and at least one way, a visitor is asked to sign in after FREE_REPLIES replies. */
   signIn?: { google?: GoogleSignIn; mail?: Mailer };
+  /** Answers questions sent to the service's WhatsApp number. Without it /api/whatsapp does not exist. */
+  whatsapp?: WhatsApp;
 }
 
 /** The system prompt and the contacts a reply may give, by citation. */
@@ -206,6 +209,17 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
   const saving = new Map<string, Promise<void>>();
   const note = (event: EventRecord): void => void keep('event', (r) => r.events([event]));
   const daily = { day: '', count: 0 };
+  /** Counts one more reply today. True when the day's replies are used up. */
+  const dayFull = (): boolean => {
+    const today = new Date().toISOString().slice(0, 10);
+    if (daily.day !== today) {
+      daily.day = today;
+      daily.count = 0;
+    }
+    if (daily.count >= (opts.dailyLimit ?? 500)) return true;
+    daily.count += 1;
+    return false;
+  };
   const caller = (req: IncomingMessage): string => {
     const forwarded = opts.trustProxy ? String(req.headers['x-forwarded-for'] ?? '').split(',').pop()?.trim() : '';
     return forwarded || req.socket.remoteAddress || '';
@@ -260,6 +274,51 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
     return prompt;
   };
 
+  // WhatsApp gets the same reply as the page, written whole and sent as one message. The same limits apply by number.
+  const wa = opts.llm && opts.whatsapp;
+  const llm = opts.llm;
+  const told = limiter(1, opts.windowMs ?? 60_000);
+  const receive = wa && llm && conversations({
+    sender: wa.sender,
+    refuse(from, asking) {
+      const key = `wa ${from}`;
+      const why = !asking ? (chatWait(key) ? SAY.slow : undefined) : dayWait(key) ? SAY.spent : dayFull() ? SAY.full : undefined;
+      // A refusal is said once a window, so a flood of messages gets one answer.
+      return why === undefined ? undefined : told(`${key} ${why}`) ? '' : why;
+    },
+    async answer(turns: Turn[], chat: string, seq: number) {
+      const began = performance.now();
+      const scrubbed = turns.map((t) => ({ ...t, content: scrub(t.content) }));
+      const { system, contacts: helpers } = await loadPrompt();
+      const law = lawSearch(db);
+      const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) }, law);
+      const guard = detailGuard();
+      let said = '';
+      let used: Usage | null = null;
+      let outcome: Outcome = 'failed';
+      try {
+        const signal = AbortSignal.timeout(120_000);
+        for await (const chunk of llm.stream(system, scrubbed, signal, { tools: [law.tool], usage: (u) => (used = u) })) said += guard.push(await filter.push(chunk));
+        said += guard.push(filter.flush()) + guard.flush();
+        outcome = 'done';
+      } catch (err: unknown) {
+        outcome = err instanceof RefusalError ? 'refusal' : 'failed';
+        console.error(`whatsapp: reply failed: ${err instanceof Error ? err.name : 'unknown'}`);
+      }
+      // Saved like a chat on the page, under a random id: the phone number is not in the row.
+      void keep('reply', (r) => r.reply({
+        chat, seq, visitor: null, lang: null,
+        question: scrubbed[scrubbed.length - 1]?.content ?? '',
+        reply: said, outcome, removed: filter.removed(), cited: filter.cited(),
+        searches: law.queries.map(scrub), found: [...law.found.keys()],
+        model: llm.model, tokens: used, firstTextMs: null, totalMs: Math.round(performance.now() - began),
+      }));
+      if (outcome === 'refusal') return null;
+      if (outcome !== 'done' || !said.trim()) throw new Error('no reply');
+      return { reply: said, text: forWhatsApp(said, law.found, helpers) };
+    },
+  });
+
   async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> {
     const path = new URL(req.url ?? '/', 'http://localhost').pathname;
 
@@ -267,6 +326,24 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
     if (req.method === 'GET' && file) return send(res, 200, file[1], await readFile(new URL(file[0], PUBLIC), 'utf8'));
     if (req.method === 'GET' && path === '/healthz') return json(res, 200, { ok: true });
     if (req.method === 'GET' && path === '/api/guides') return json(res, 200, guides.map((g) => ({ title: g.title, topic: g.topic })));
+
+    if (path === '/api/whatsapp' && wa && receive) {
+      if (req.method === 'GET') {
+        // Meta checks the address once, when the webhook is set up, and expects its challenge back.
+        const asked = new URL(req.url ?? '/', 'http://localhost').searchParams;
+        const known = timingSafeEqual(digest(asked.get('hub.verify_token') ?? ''), digest(wa.verifyToken));
+        if (asked.get('hub.mode') !== 'subscribe' || !known) return json(res, 403, { error: 'forbidden' });
+        return send(res, 200, 'text/plain; charset=utf-8', asked.get('hub.challenge') ?? '');
+      }
+      if (req.method !== 'POST') return json(res, 405, { error: 'method_not_allowed' });
+      const raw = await readBody(req, MAX_CHAT_BODY);
+      if (!signed(wa.appSecret, raw, req.headers['x-hub-signature-256'])) return json(res, 401, { error: 'bad_signature' });
+      const messages = incoming(JSON.parse(raw), wa.phoneId);
+      // Meta sends a call again unless it is answered at once, so the reply is written after the 200.
+      json(res, 200, { ok: true });
+      for (const message of messages) void receive(message, `${origin(req)}/privacy`);
+      return;
+    }
 
     if (req.method === 'GET' && path === '/api/config') {
       const signIn = accounts ? [ways.google && 'google', ways.mail && 'email'].filter(Boolean) : [];
@@ -518,16 +595,10 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
         turnedAway(req, { name: 'limited', visitor, chat: chatId, lang, props: { route: 'chat', kind: 'address' } });
         return json(res, 429, { error: 'address_limit' });
       }
-      const today = new Date().toISOString().slice(0, 10);
-      if (daily.day !== today) {
-        daily.day = today;
-        daily.count = 0;
-      }
-      if (daily.count >= (opts.dailyLimit ?? 500)) {
+      if (dayFull()) {
         turnedAway(req, { name: 'limited', visitor, chat: chatId, lang, props: { route: 'chat', kind: 'daily' } });
         return json(res, 429, { error: 'daily_limit' });
       }
-      daily.count += 1;
 
       // Earlier replies come back from the client, so they are scrubbed too.
       const scrubbed = turns.map((t) => ({ ...t, content: scrub(t.content) }));
@@ -639,6 +710,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const llm = process.env.ANTHROPIC_API_KEY && process.env.AI !== 'off' ? anthropicLlm(resolveModels()) : undefined;
   const chatsDb = await openChats();
   const { GOOGLE_CLIENT_ID: googleId, GOOGLE_CLIENT_SECRET: googleSecret } = process.env;
+  const whatsapp = whatsAppFromEnv();
   const app = createApp(db, await loadGuides(db), {
     trustProxy: process.env.TRUST_PROXY === '1',
     llm,
@@ -648,6 +720,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     recorder: chatsDb && dbRecorder(chatsDb),
     adminPassword: process.env.ADMIN_PASSWORD || undefined,
     signIn: { google: googleId && googleSecret ? googleSignIn(googleId, googleSecret) : undefined },
+    whatsapp,
   });
-  app.listen(port, () => console.log(`listening on http://localhost:${port}, AI chat ${llm ? 'on' : 'off'}, saving ${chatsDb ? 'on' : 'off'}`));
+  const on = (yes: unknown): string => (yes ? 'on' : 'off');
+  app.listen(port, () => console.log(`listening on http://localhost:${port}, AI chat ${on(llm)}, saving ${on(chatsDb)}, WhatsApp ${on(llm && whatsapp)}`));
 }

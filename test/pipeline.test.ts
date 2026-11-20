@@ -106,7 +106,7 @@ test('every evaluation item is well formed and cites provisions that exist', asy
   const others = await readItems(MULTILINGUAL_FILE);
   assert.deepEqual([...new Set(others.map((i) => i.language))], ['yo', 'ig', 'ha']);
   const areas = await readItems(AREAS_FILE);
-  assert.deepEqual([...new Set(areas.map((i) => i.category))].sort(), ['business', 'citizenship', 'employment', 'family', 'police', 'tax', 'tenancy']);
+  assert.deepEqual([...new Set(areas.map((i) => i.category))].sort(), ['business', 'citizenship', 'employment', 'family', 'government', 'police', 'tax', 'tenancy']);
   for (const language of ['en', 'pcm']) assert.equal(areas.filter((i) => i.language === language).length, areas.length / 2);
   const all = [...items, ...others, ...areas];
   assert.equal(new Set(all.map((i) => i.id)).size, all.length);

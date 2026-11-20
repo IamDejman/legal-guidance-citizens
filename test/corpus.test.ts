@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFile } from 'node:fs/promises';
 import { parseCorpus, readCorpus } from '../src/corpus.ts';
+import { applyAlterations, type Alteration } from '../tools/extract/lib.ts';
 import { JUDGMENT, SAMPLE } from './sample.ts';
 
 test('parses front matter, divisions, sections and subsections', () => {
@@ -72,4 +74,32 @@ test('the published corpus parses and its sections run in sequence', async () =>
       }
     }
   }
+});
+
+test('an amending Act is applied whole, once, from a source the file names', async () => {
+  const text = 'A\n(3) old\n(4) kept\n';
+  const alteration: Alteration = { act: 'Amending Act', source_url: 'https://example.org/a.pdf', source_sha256: 'ab', assent: '2023-03-03', changes: [
+    { find: '(3) old\n', replace: '(3) new\n', why: 's.2(a)' },
+    { find: '\n(4) kept\n', replace: '\n(3A) added\n(4) kept\n', why: 's.2(b)' },
+  ] };
+  assert.equal(applyAlterations(text, [alteration]), 'A\n(3) new\n(3A) added\n(4) kept\n');
+  assert.throws(() => applyAlterations(text + '(3) old\n', [alteration]), /Amending Act: change must match exactly once, matched 2/);
+  assert.throws(() => applyAlterations('A\n', [alteration]), /matched 0/);
+
+  // The Constitution carries its alterations: every replacement stands in the file, and every source is named in it.
+  const config = JSON.parse(await readFile(new URL('../tools/extract/sources/constitution-1999.json', import.meta.url), 'utf8')) as { alterations: Alteration[] };
+  const raw = await readFile(new URL('../corpus/ng/constitution-1999.md', import.meta.url), 'utf8');
+  const file = parseCorpus(raw, 'constitution-1999.md');
+  assert.deepEqual(config.alterations.map((a) => a.assent), ['2023-03-03', '2023-03-03', '2023-06-08']);
+  for (const a of config.alterations) {
+    assert.ok(file.meta.alteration_sources?.includes(`${a.source_url} sha256 ${a.source_sha256}`), a.act);
+    for (const change of a.changes) {
+      assert.ok(change.why && raw.includes(change.replace), `${a.act}: ${change.why}`);
+      if (change.replace.length > 1) assert.equal(raw.split(change.replace).length - 1, 1, change.why);
+    }
+  }
+  const refs = new Set(file.provisions.map((p) => p.ref));
+  for (const ref of ['s.54(1A)', 's.96(1A)', 's.121(3A)', 's.121(3H)', 's.291(4)', 's.311(5)']) assert.ok(refs.has(`CFRN 1999 ${ref}`), ref);
+  assert.ok(!refs.has('CFRN 1999 s.311(6)'));
+  assert.match(file.provisions.find((p) => p.ref === 'CFRN 1999 s.291(1)')?.text ?? '', /any of the superior courts of record specified in section 6 \(5\)/);
 });
