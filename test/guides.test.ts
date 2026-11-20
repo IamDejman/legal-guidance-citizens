@@ -83,7 +83,7 @@ test('no evaluation question is given the wrong guide', async () => {
   assert.equal(scoreMatching(index, matching.filter((m) => m.split === 'held_out')).wrong, 0);
 });
 
-test('the demo returns a written answer with its law, lists the guides and limits each caller', async () => {
+test('the site returns a written answer with its law, lists the guides and limits each caller', async () => {
   const server = createApp(db, guides, { limit: 3 }).listen(0);
   try {
     const base = `http://localhost:${(server.address() as AddressInfo).port}`;

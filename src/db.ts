@@ -14,7 +14,7 @@ export interface Db {
 
 const MIGRATIONS_DIR = fileURLToPath(new URL('../migrations/', import.meta.url));
 
-/** In-process Postgres with pgvector. Used for tests, local work and the demo. */
+/** In-process Postgres with pgvector. Used for tests, local work and the site. */
 export async function openPglite(dataDir?: string): Promise<Db> {
   const { PGlite } = await import('@electric-sql/pglite');
   const { vector } = await import('@electric-sql/pglite/vector');
