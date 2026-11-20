@@ -164,7 +164,7 @@ function limiter(limit: number, windowMs: number): (key: string, add?: boolean) 
 }
 
 /**
- * Read-only demo: one page, the list of guides, one question endpoint and a chat endpoint. A question gets the
+ * Read-only site: one page, the list of guides, one question endpoint and a chat endpoint. A question gets the
  * written guide it matches, or the closest guides to choose from, and the closest provisions. The chat endpoint,
  * when a model is given, streams a reply the model writes after searching the corpus, citing provisions and help
  * contacts that the page shows as they arrive. Questions arrive in the request body, never in the URL, and are never logged. With a

@@ -1,6 +1,6 @@
 # Legal guidance for Nigerian citizens
 
-Open infrastructure for answering everyday legal questions from Nigerian law, in English, Nigerian Pidgin, Hausa, Yoruba and Igbo, with a citation for every statement. This repository is the public slice: the corpus schema, a corpus of nine instruments on arrest and police custody, work, renting and land, family and business, a first evaluation set, and a read-only demo. The full plan is in [PLAN.md](PLAN.md).
+Open infrastructure for answering everyday legal questions from Nigerian law, in English, Nigerian Pidgin, Hausa, Yoruba and Igbo, with a citation for every statement. This repository is the public slice: the corpus schema, a corpus of twelve instruments on arrest and police custody, work, renting and land, family and business, a first evaluation set, and a read-only site. The full plan is in [PLAN.md](PLAN.md).
 
 ## Status
 
@@ -9,7 +9,7 @@ Early and unreviewed. Read this before using anything here.
 - **Corpus text is unreviewed.** It is machine-extracted and waiting for its second human check. See [corpus/README.md](corpus/README.md).
 - **Evaluation items are candidates.** All 105 carry `approved: false` until the founder has reviewed them. The Pidgin questions need a native-speaker pass, and the Hausa, Yoruba and Igbo ones were written by an AI from the English items.
 - **Written answers are unreviewed drafts.** All 19 guides in `guides/` were drafted by an AI from the corpus text and no lawyer has approved one. The review status is kept in the data and not shown on the page. See [guides/README.md](guides/README.md).
-- **The demo informs, it does not advise.** With an Anthropic API key set, an AI searches the corpus and writes each reply from the provisions it finds, and code removes any citation its searches did not return. Without one it shows the matching guide and provisions. No accounts. When a chats database is set, every chat is saved for a year to improve answers, and the page says so.
+- **The site informs, it does not advise.** With an Anthropic API key set, an AI searches the corpus and writes each reply from the provisions it finds, and code removes any citation its searches did not return. Without one it shows the matching guide and provisions. No accounts. When a chats database is set, every chat is saved for a year to improve answers, and the page says so.
 - **Page translations are unchecked.** The Hausa, Yoruba and Igbo words on the page were machine-translated and back-translated, and need a native speaker's review.
 - **Not yet in the corpus:** Employee's Compensation Act 2010, Pension Reform Act 2014, the minimum wage and consumer protection Acts, and court judgments, for the reasons given in the corpus README.
 
@@ -23,7 +23,7 @@ Early and unreviewed. Read this before using anything here.
 | `migrations/` | Postgres schema: jurisdictions, norm tiers, versioned instruments, provisions, conflicts, amendments, texts, retrieval chunks. `migrations/chats/` holds the separate schema for saved chats and analytics | Apache-2.0 |
 | `contacts/` | Legal Aid Council head office and state offices, police and human rights complaint lines, emergency number | CC0 1.0 |
 | `config/` | Which model writes replies | Apache-2.0 |
-| `src/`, `tools/`, `test/` | Ingest, search, evaluation runner, demo server, extraction tools, tests | Apache-2.0 |
+| `src/`, `tools/`, `test/` | Ingest, search, evaluation runner, web server, extraction tools, tests | Apache-2.0 |
 
 Conversations, user data, escalation content and the held-out evaluation split are never published.
 
@@ -47,7 +47,7 @@ npm test
 npm run eval
 ```
 
-`npm start` serves the demo on http://localhost:3000. Set `DATABASE_URL` to use a Postgres server with pgvector, and `npm run ingest` to load the corpus into it. Set `TRUST_PROXY=1` only behind a proxy that sets `X-Forwarded-For`.
+`npm start` serves the site on http://localhost:3000. Set `DATABASE_URL` to use a Postgres server with pgvector, and `npm run ingest` to load the corpus into it. Set `TRUST_PROXY=1` only behind a proxy that sets `X-Forwarded-For`.
 
 Other environment variables:
 
@@ -145,7 +145,7 @@ On the held-out split, 7 of the 24 questions that have a guide matched it direct
 
 - A corpus version is immutable, and is published only when a reviewer other than its author is recorded.
 - Every provision has canonical English text; translations are separate rows with their own review status.
-- Search reads published text only in `live` scope. The demo reads drafts.
-- Questions reach the demo in the request body, never in the URL, and are not logged. Saved chats go to their own database, never the corpus database.
+- Search reads published text only in `live` scope. The site reads drafts.
+- Questions reach the site in the request body, never in the URL, and are not logged. Saved chats go to their own database, never the corpus database.
 - Every citation in a guide must resolve to corpus text, or the server does not start. A guide cannot be approved by the person who drafted it.
-- The demo allows 30 questions a minute per address and a daily cap on AI replies, and its content security policy allows no inline script or style and no third-party origin.
+- The site allows 30 questions a minute per address and a daily cap on AI replies, and its content security policy allows no inline script or style and no third-party origin.

@@ -47,7 +47,7 @@ export function queryTerms(question: string): string[] {
  * everyday and Pidgin words stand for, then any query word may match. Each matched word counts by
  * how rare it is in the corpus and is normalised for provision length (BM25 with binary term
  * frequency, k1 1.2, b 0.75), with a bonus when the word is in the section heading. This is the
- * baseline the embedding retriever has to beat, and what the demo serves.
+ * baseline the embedding retriever has to beat, and what the site serves.
  */
 export async function search(db: Db, question: string, opts: SearchOptions = {}): Promise<Hit[]> {
   const terms = expand(queryTerms(question)).slice(0, MAX_EXPANDED);

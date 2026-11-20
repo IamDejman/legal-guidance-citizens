@@ -114,7 +114,7 @@ test('recorded searches replay through search_law and count the required citatio
   assert.deepEqual(await replaySearches(db, items, [{ id: 'nope', language: 'en', calls: [] }]), []);
 });
 
-test('the demo serves the page and answers a search without taking the question in the URL', async () => {
+test('the site serves the page and answers a search without taking the question in the URL', async () => {
   const server = createApp(db).listen(0);
   try {
     const base = `http://localhost:${(server.address() as AddressInfo).port}`;
