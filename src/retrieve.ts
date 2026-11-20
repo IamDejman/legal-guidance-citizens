@@ -16,6 +16,8 @@ const ACT_BEST = 1;
 const SECTIONS = 8;
 /** A section up to this many characters is returned whole; a longer one, only the provisions that matched. */
 const WHOLE = 5000;
+/** Provisions read to find the one that states a sentence. */
+const LOOKUP = 8;
 /** Reciprocal rank fusion constant: a provision's weight in a query is 1 / (RRF + rank). */
 const RRF = 60;
 
@@ -25,6 +27,8 @@ export interface LawSearch {
   found: Map<string, Hit>;
   /** What the model searched for, in order. */
   queries: string[];
+  /** Provisions anywhere in the law that may state a sentence of the reply, to check a citation against. */
+  lookup(sentence: string): Promise<Hit[]>;
 }
 
 const strings = (value: unknown, max: number, longest: number): string[] | null =>
@@ -137,5 +141,5 @@ export function lawSearch(db: Db): LawSearch {
       return { text: parts.join('\n\n') };
     },
   };
-  return { tool, found, queries };
+  return { tool, found, queries, lookup: (sentence) => search(db, sentence, { limit: LOOKUP }) };
 }
