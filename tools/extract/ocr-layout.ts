@@ -30,8 +30,12 @@ interface Config {
   lastSection: number;
   /** Character columns per page width for indents. Default 150; a gazette whose first-line indent is just over 6 columns needs 100. */
   columns?: number;
-  /** 'commonest' takes the page's left edge from the commonest full-width line, for scans with stray marks left of the margin. */
-  leftEdge?: 'commonest';
+  /**
+   * 'commonest' takes the page's left edge from the commonest full-width line, for scans with stray marks left of the margin.
+   * A number is the left edge itself (fraction of page width), for a scan whose pages all sit alike and whose section
+   * numbers hang left of the body.
+   */
+  leftEdge?: 'commonest' | number;
   /** A gazette prints the notes of its even pages left of the body: fragments that end before the body starts are notes too. */
   marginLeft?: boolean;
   /** The first row of every page is its running header (page number, Act number, short title) and is dropped. */
@@ -87,6 +91,7 @@ for (const page of [...byPage.keys()].sort()) {
   // Odd and even pages sit at different offsets; full-width lines mark the body's left edge.
   const wide = fragments.filter((f) => f.w > 0.5).map((f) => f.x);
   let offset = wide.length ? Math.min(...wide) : 0;
+  if (typeof config.leftEdge === 'number') offset = config.leftEdge;
   if (config.leftEdge === 'commonest') {
     // Bins of 1% of page width; the fullest wins, the leftmost on a tie.
     const bins = new Map<number, number[]>();
@@ -104,7 +109,8 @@ for (const page of [...byPage.keys()].sort()) {
     row.sort((a, b) => a.x - b.x);
     const isNote = (f: Fragment) => f.x - offset >= config.marginX || (config.marginLeft === true && f.x + f.w < offset - 0.005);
     const body = row.filter((f) => !isNote(f));
-    const margin = row.filter(isNote).map((f) => f.text).join(' ');
+    // Two lines of a note can fall in one row, since a note's lines are closer together than the body's: top to bottom.
+    const margin = row.filter(isNote).sort((a, b) => (Math.abs(a.y - b.y) < 0.003 ? a.x - b.x : a.y - b.y)).map((f) => f.text).join(' ');
     const first = body[0];
     if (!first) {
       lines.push({ indent: 0, text: '', margin });
