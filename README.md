@@ -1,6 +1,6 @@
 # Legal guidance for Nigerian citizens
 
-Open infrastructure for answering everyday legal questions from Nigerian law, in English, Nigerian Pidgin, Hausa, Yoruba and Igbo, with a citation for every statement. This repository is the public slice: the corpus schema, a corpus of fourteen instruments on arrest and police custody, work, renting and land, family, business and tax, a first evaluation set, and a read-only site. The full plan is in [PLAN.md](PLAN.md).
+Open infrastructure for answering everyday legal questions from Nigerian law, in English, Nigerian Pidgin, Hausa, Yoruba and Igbo, with a citation for every statement. This repository is the public slice: the corpus schema, a corpus of fifteen instruments on arrest and police custody, work, renting and land, family, business, loan apps and tax, a first evaluation set, and a read-only site. The full plan is in [PLAN.md](PLAN.md).
 
 ## Status
 
@@ -17,9 +17,9 @@ Early and unreviewed. Read this before using anything here.
 
 | Path | What | Licence |
 | --- | --- | --- |
-| `corpus/` | Constitution 1999 (sections 1 to 320, without its Schedules; of the Alteration Acts, only the Fifth Alteration Acts 2023 Nos. 6, 8 and 37 are applied), Administration of Criminal Justice Act 2015, Police Act 2020, Anti-Torture Act 2017, Labour Act, Employees' Compensation Act 2010, Pension Reform Act 2014, Land Use Act, Tenancy Law 2011 (Lagos), Matrimonial Causes Act, Child's Rights Act 2003, Companies and Allied Matters Act 2020, Nigeria Tax Act 2025 and Nigeria Tax Administration Act 2025, as diffable text | CC0 1.0 |
+| `corpus/` | Constitution 1999 (sections 1 to 320, without its Schedules; of the Alteration Acts, only the Fifth Alteration Acts 2023 Nos. 6, 8 and 37 are applied), Administration of Criminal Justice Act 2015, Police Act 2020, Anti-Torture Act 2017, Labour Act, Employees' Compensation Act 2010, Pension Reform Act 2014, Land Use Act, Tenancy Law 2011 (Lagos), Matrimonial Causes Act, Child's Rights Act 2003, Companies and Allied Matters Act 2020, Nigeria Tax Act 2025, Nigeria Tax Administration Act 2025 and the Digital, Electronic, Online, or Non-Traditional Consumer Lending Regulations 2025, as diffable text | CC0 1.0 |
 | `guides/` | 19 written answers to common situations, each resting on cited corpus provisions | CC BY 4.0 |
-| `evals/` | 129 questions (57 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 95 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
+| `evals/` | 135 questions (60 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 95 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
 | `migrations/` | Postgres schema: jurisdictions, norm tiers, versioned instruments, provisions, conflicts, amendments, texts, retrieval chunks. `migrations/chats/` holds the separate schema for saved chats and analytics | Apache-2.0 |
 | `contacts/` | Legal Aid Council head office and state offices, police and human rights complaint lines, emergency number | CC0 1.0 |
 | `config/` | Which model writes replies | Apache-2.0 |

@@ -59,6 +59,7 @@ test('the published corpus parses and its sections run in sequence', async () =>
     'ng-matrimonial-causes-act': [1, 115],
     'ng-nigeria-tax-act-2025': [1, 202],
     'ng-nigeria-tax-administration-act-2025': [1, 148],
+    'ng-consumer-lending-regulations-2025': [1, 32],
     'ng-pension-reform-act-2014': [1, 121],
     'ng-police-act-2020': [1, 142],
   };

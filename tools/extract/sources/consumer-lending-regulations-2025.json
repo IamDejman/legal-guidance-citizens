@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "slug": "ng-consumer-lending-regulations-2025",
+    "title": "Digital, Electronic, Online, or Non-Traditional Consumer Lending Regulations, 2025",
+    "ref_prefix": "Consumer Lending Regs 2025",
+    "kind": "regulation",
+    "jurisdiction": "ng",
+    "norm_tier": "3",
+    "citation": "Digital, Electronic, Online, or Non-Traditional Consumer Lending Regulations, 2025, made under the Federal Competition and Consumer Protection Act, 2018",
+    "status": "in_force",
+    "effective_date": "2025-07-21",
+    "law_as_at": "2025-07-21",
+    "text_state": "as made by the Federal Competition and Consumer Protection Commission on 21 July 2025, from the Commission's own copy in Gazette layout with the Gazette number and date left blank, later amendments not applied",
+    "coverage": "regulations 1 to 32, schedules omitted",
+    "source_url": "https://fccpc.gov.ng/wp-content/uploads/2025/11/Digital-Electronic-Online-or-Non-Traditional-Consumer-Lending-Regulations-2025.pdf",
+    "source_sha256": "88a7d28752d716077479f53ef507143f8e03674e135928863518a2744ead442e",
+    "retrieved": "2026-11-21",
+    "extraction": "pdf text layer",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "[21st Day of July, 2025]",
+  "end": "M ADE at Abuja",
+  "firstSection": 1,
+  "lastSection": 32,
+  "division": "^PART \\d+ ?[—–-]",
+  "pageLetter": "B",
+  "geometry": {
+    "headerY": 115,
+    "rectoBodyX": 104,
+    "versoBodyX": 172,
+    "rectoMarginX": 450,
+    "versoMarginMaxX": 168,
+    "indentUnit": 6
+  },
+  "joinBrokenWords": true,
+  "dedentAfterStop": true,
+  "wrapsRunOn": true,
+  "noteLinesAcross": true,
+  "nairaSign": true,
+  "noteAbove": true,
+  "textFixes": [
+    {
+      "find": "(f )",
+      "replace": "(f)",
+      "why": "the italic f of the label is printed with a gap before the bracket, which the text layer gives as a space"
+    }
+  ],
+  "fixes": [
+    {
+      "find": "carry on orparticipate in",
+      "replace": "carry on or participate in",
+      "why": "page 7 (B 7), regulation 4(a): the two words are printed run together"
+    },
+    {
+      "find": "derived shallsubmit the",
+      "replace": "derived shall submit the",
+      "why": "page 10 (B 10), regulation 12(1): the two words are printed run together"
+    },
+    {
+      "find": "of the consumerand carrying",
+      "replace": "of the consumer and carrying",
+      "why": "page 16 (B 16), regulation 19(i): the two words are printed run together"
+    },
+    {
+      "find": "that guaranteesfairness,",
+      "replace": "that guarantees fairness,",
+      "why": "page 17 (B 17), regulation 22(a): the two words are printed run together"
+    },
+    {
+      "find": "transactions andsuch other",
+      "replace": "transactions and such other",
+      "why": "page 19 (B 19), regulation 25(2): the two words are printed run together"
+    },
+    {
+      "find": "meansthe competition",
+      "replace": "means the competition",
+      "why": "page 21 (B 21), regulation 30, \"Sector Regulations\": the two words are printed run together"
+    },
+    {
+      "find": "Consumer Lending Contract/ Agreement, where",
+      "replace": "Consumer Lending Contract/Agreement, where",
+      "why": "page 15 (B 15), regulation 18(b)(iv): the line breaks after the slash, and joining the lines put a space there"
+    },
+    {
+      "find": "consumers, the Lender/ Service Provider shall comply",
+      "replace": "consumers, the Lender/Service Provider shall comply",
+      "why": "page 16 (B 16), regulation 21: the line breaks after the slash, and joining the lines put a space there"
+    },
+    {
+      "find": "from the relevant Lender/ Service Provider.",
+      "replace": "from the relevant Lender/Service Provider.",
+      "why": "page 17 (B 17), regulation 21(b): the line breaks after the slash, and joining the lines put a space there"
+    },
+    {
+      "find": "responsibility of the Lender/ Service Provider in",
+      "replace": "responsibility of the Lender/Service Provider in",
+      "why": "page 17 (B 17), regulation 22: the line breaks after the slash, and joining the lines put a space there"
+    },
+    {
+      "find": "In this regard, the Lender/ Service Provider shall",
+      "replace": "In this regard, the Lender/Service Provider shall",
+      "why": "page 17 (B 17), regulation 22: the line breaks after the slash, and joining the lines put a space there"
+    },
+    {
+      "find": "and/or Lender/ Service Providers shall upon",
+      "replace": "and/or Lender/Service Providers shall upon",
+      "why": "page 18 (B 18), regulation 25(1)(b): the line breaks after the slash, and joining the lines put a space there"
+    }
+  ]
+}

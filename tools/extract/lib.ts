@@ -189,7 +189,8 @@ export function renderCorpus(meta: Record<string, string>, items: Item[]): strin
       continue;
     }
     const s = item.section;
-    out.push(`## ${s.number}. ${s.heading}`, '', ...s.lines, '');
+    // A regulation printed without a marginal note has no heading.
+    out.push(`## ${s.number}. ${s.heading}`.trimEnd(), '', ...s.lines, '');
   }
   return out.join('\n');
 }
