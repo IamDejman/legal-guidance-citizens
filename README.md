@@ -106,7 +106,7 @@ A question sent to the number gets the same reply as on the site, from the same 
 - The first message is held and the person is sent the privacy notice. Nothing goes to the model until they reply 1.
 - A phone number is held in memory only, to keep a conversation together and to apply the limits. It is never logged or saved, and a saved reply carries a random id in its place. A conversation is forgotten after two hours of silence, and a restart forgets every conversation and who agreed.
 - Only text is answered. A voice note or picture gets a request to send text. The fixed messages are in English only.
-- Before it is switched on, the privacy page needs a paragraph on WhatsApp, in all five languages.
+- While it is on, the privacy page says that messages pass through Meta and that the phone number is not saved, in all five languages.
 
 ## How an answer is made
 

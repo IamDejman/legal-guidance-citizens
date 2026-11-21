@@ -92,6 +92,7 @@ test('Meta can check the webhook address only with the verify token', async () =
     assert.match(good.headers.get('content-type') ?? '', /^text\/plain/);
     assert.equal((await fetch(`${base}/api/whatsapp?hub.mode=subscribe&hub.verify_token=guess&hub.challenge=1`)).status, 403);
     assert.equal((await fetch(`${base}/api/whatsapp?hub.challenge=1`)).status, 403);
+    assert.equal(((await (await fetch(`${base}/api/config`)).json()) as { whatsapp: boolean }).whatsapp, true);
   });
 });
 

@@ -347,7 +347,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
 
     if (req.method === 'GET' && path === '/api/config') {
       const signIn = accounts ? [ways.google && 'google', ways.mail && 'email'].filter(Boolean) : [];
-      return json(res, 200, { ai: Boolean(opts.llm), kept: Boolean(recorder), signIn });
+      return json(res, 200, { ai: Boolean(opts.llm), kept: Boolean(recorder), signIn, whatsapp: Boolean(receive) });
     }
 
     // A signed-in person's saved chats, so one started on a phone can be read and continued on a laptop.
