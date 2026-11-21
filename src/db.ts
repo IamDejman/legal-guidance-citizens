@@ -17,7 +17,7 @@ const MIGRATIONS_DIR = fileURLToPath(new URL('../migrations/', import.meta.url))
 /** In-process Postgres with pgvector. Used for tests, local work and the site. */
 export async function openPglite(dataDir?: string): Promise<Db> {
   const { PGlite } = await import('@electric-sql/pglite');
-  const { vector } = await import('@electric-sql/pglite/vector');
+  const { vector } = await import('@electric-sql/pglite-pgvector');
   const pg = await PGlite.create({ dataDir, extensions: { vector } });
   type Runner = Pick<typeof pg, 'query' | 'exec'>;
   const wrap = (runner: Runner): Db => ({
