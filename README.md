@@ -1,13 +1,13 @@
 # Legal guidance for Nigerian citizens
 
-Open infrastructure for answering everyday legal questions from Nigerian law, in English, Nigerian Pidgin, Hausa, Yoruba and Igbo, with a citation for every statement. This repository is the public slice: the corpus schema, a corpus of fourteen instruments on arrest and police custody, work, renting and land, family, business and tax, a first evaluation set, and a read-only site. The full plan is in [PLAN.md](PLAN.md).
+Open infrastructure for answering everyday legal questions from Nigerian law, in English, Nigerian Pidgin, Hausa, Yoruba and Igbo, with a citation for every statement. This repository is the public slice: the corpus schema, a corpus of fifteen instruments on arrest and police custody, work, renting and land, family, business, tax and, for Kaduna State, criminal offences, a first evaluation set, and a read-only site. The full plan is in [PLAN.md](PLAN.md).
 
 ## Status
 
 Early and unreviewed. Read this before using anything here.
 
 - **Corpus text is unreviewed.** It is machine-extracted and waiting for its second human check. See [corpus/README.md](corpus/README.md).
-- **Evaluation items are candidates.** All 121 carry `approved: false` until the founder has reviewed them. The Pidgin questions need a native-speaker pass, and the Hausa, Yoruba and Igbo ones were written by an AI from the English items.
+- **Evaluation items are candidates.** All 131 carry `approved: false` until the founder has reviewed them. The Pidgin questions need a native-speaker pass, and the Hausa, Yoruba and Igbo ones were written by an AI from the English items.
 - **Written answers are unreviewed drafts.** All 19 guides in `guides/` were drafted by an AI from the corpus text and no lawyer has approved one. The review status is kept in the data and not shown on the page. See [guides/README.md](guides/README.md).
 - **The site informs, it does not advise.** With an Anthropic API key set, an AI searches the corpus and writes each reply from the provisions it finds, and code removes any citation its searches did not return. Without one it shows the matching guide and provisions. No accounts. When a chats database is set, every chat is saved for a year to improve answers, and the privacy page says so.
 - **Page translations are unchecked.** The Hausa, Yoruba and Igbo words on the page were machine-translated and back-translated, and need a native speaker's review.
@@ -17,9 +17,9 @@ Early and unreviewed. Read this before using anything here.
 
 | Path | What | Licence |
 | --- | --- | --- |
-| `corpus/` | Constitution 1999 (sections 1 to 320, without its Schedules; of the Alteration Acts, only the Fifth Alteration Acts 2023 Nos. 6, 8 and 37 are applied), Administration of Criminal Justice Act 2015, Police Act 2020, Anti-Torture Act 2017, Labour Act, Employees' Compensation Act 2010, Pension Reform Act 2014, Land Use Act, Tenancy Law 2011 (Lagos), Matrimonial Causes Act, Child's Rights Act 2003, Companies and Allied Matters Act 2020, Nigeria Tax Act 2025 and Nigeria Tax Administration Act 2025, as diffable text | CC0 1.0 |
+| `corpus/` | Constitution 1999 (sections 1 to 320, without its Schedules; of the Alteration Acts, only the Fifth Alteration Acts 2023 Nos. 6, 8 and 37 are applied), Administration of Criminal Justice Act 2015, Police Act 2020, Anti-Torture Act 2017, Labour Act, Employees' Compensation Act 2010, Pension Reform Act 2014, Land Use Act, Tenancy Law 2011 (Lagos), Penal Code Law 2017 (Kaduna, with its 2020 amendment), Matrimonial Causes Act, Child's Rights Act 2003, Companies and Allied Matters Act 2020, Nigeria Tax Act 2025 and Nigeria Tax Administration Act 2025, as diffable text | CC0 1.0 |
 | `guides/` | 19 written answers to common situations, each resting on cited corpus provisions | CC BY 4.0 |
-| `evals/` | 129 questions (57 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 95 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
+| `evals/` | 139 questions (62 scenarios in English and Pidgin, 5 of them also in Hausa, Yoruba and Igbo) with expected action, required citations and a reference answer, 95 questions for guide matching, the searches and replies of the last live run, and the baseline the gate holds | CC BY 4.0 |
 | `migrations/` | Postgres schema: jurisdictions, norm tiers, versioned instruments, provisions, conflicts, amendments, texts, retrieval chunks. `migrations/chats/` holds the separate schema for saved chats and analytics | Apache-2.0 |
 | `contacts/` | Legal Aid Council head office and state offices, police and human rights complaint lines, emergency number | CC0 1.0 |
 | `config/` | Which model writes replies | Apache-2.0 |
@@ -155,10 +155,10 @@ Lexical search: the share of each item's required citations found in the top 5 r
 
 | Language | recall@5 | Items with every citation retrieved |
 | --- | --- | --- |
-| English | 0.56 | 11 of 20 |
+| English | 0.52 | 11 of 20 |
 | Pidgin | 0.48 | 10 of 20 |
 
-English was 0.59 when the corpus held two instruments; with nine it was 0.52, as sections of the new acts took places in the top 5. With twelve it was 0.48, and 0.56 once the lexicon tied "why" and "reason" to the cause of an arrest. The Police Act 2020 restates the arrest, search and bail sections of the Administration of Criminal Justice Act almost word for word, so both copies now appear and fewer distinct sections fit in five results. Where the two Acts state the same rule, an item accepts either citation. Without the lexicon both were 0.22 on the two-instrument corpus. The lexicon was written after reading these same questions, so the lift on unseen questions will be smaller.
+English was 0.59 when the corpus held two instruments; with nine it was 0.52, as sections of the new acts took places in the top 5. With twelve it was 0.48, and 0.56 once the lexicon tied "why" and "reason" to the cause of an arrest. With the Kaduna Penal Code Law it is 0.52: its section 108, on refusing to sign a statement, takes a place in the top 5 for the question about writing a statement before a lawyer comes, and the right to stay silent falls to sixth. A state law is not yet held back from a question that does not name the state. The Police Act 2020 restates the arrest, search and bail sections of the Administration of Criminal Justice Act almost word for word, so both copies now appear and fewer distinct sections fit in five results. Where the two Acts state the same rule, an item accepts either citation. Without the lexicon both were 0.22 on the two-instrument corpus. The lexicon was written after reading these same questions, so the lift on unseen questions will be smaller.
 
 Guide matching, from [evals/guide-matching.jsonl](evals/guide-matching.jsonl). "Right" means the correct guide for a question that has one, or no guide for a question that has none.
 
