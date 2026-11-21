@@ -80,7 +80,7 @@ test('emailOf keeps one form of an address and refuses what is not one', () => {
 
 test('a visitor gets two replies, then must sign in, and the chat goes to the account', async () => {
   await signInApp(async (base, chats, sent) => {
-    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: true, kept: true, signIn: ['email'] });
+    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: true, kept: true, signIn: ['email'], whatsapp: false });
     assert.deepEqual(await (await fetch(`${base}/api/me`)).json(), { email: null });
 
     // The page is told on the last free reply, and the next message is turned away before any model call.
@@ -178,7 +178,7 @@ test('Google sign-in goes out with a state and signs in only the browser that co
 
 test('with no way to sign in, or nowhere to keep accounts, nobody is asked', async () => {
   await signInApp(async (base, chats) => {
-    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: true, kept: true, signIn: [] });
+    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: true, kept: true, signIn: [], whatsapp: false });
     assert.equal((await fetch(`${base}/api/me`)).status, 404);
     for (let seq = 0; seq <= FREE_REPLIES; seq++) {
       assert.equal((await ask(base, seq)).status, 200);
@@ -186,7 +186,7 @@ test('with no way to sign in, or nowhere to keep accounts, nobody is asked', asy
     }
   }, { signIn: {} });
   await signInApp(async (base) => {
-    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: true, kept: false, signIn: [] });
+    assert.deepEqual(await (await fetch(`${base}/api/config`)).json(), { ai: true, kept: false, signIn: [], whatsapp: false });
     assert.equal((await ask(base, 0, '', {})).status, 200);
   }, { recorder: undefined });
 });

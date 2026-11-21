@@ -44,6 +44,7 @@ export const STRINGS = {
     "pastChats": "Past chats",
     "noChats": "No past chats yet.",
     "privacyAccount": "If you sign in, your email address is kept, and your chats are kept with it. You can delete both on this page.",
+    "privacyWhatsApp": "Messages you send on WhatsApp pass through Meta, the company that owns WhatsApp. Your phone number is not saved. It is held for up to a day to keep your chat together, then forgotten.",
     "deleteAccount": "Delete my account and chats",
     "deleted": "Deleted.",
     "failed": {
@@ -99,6 +100,7 @@ export const STRINGS = {
     "pastChats": "Old chats",
     "noChats": "No old chat yet.",
     "privacyAccount": "If you sign in, we go keep your email address, and your chats go dey with am. You fit delete the two for this page.",
+    "privacyWhatsApp": "Message wey you send for WhatsApp dey pass through Meta, the company wey get WhatsApp. We no dey save your phone number. We dey hold am reach one day to keep your chat together, then we go forget am.",
     "deleteAccount": "Delete my account and chats",
     "deleted": "E don delete.",
     "failed": {
@@ -154,6 +156,7 @@ export const STRINGS = {
     "pastChats": "Àwọn ìjíròrò àtijọ́",
     "noChats": "Kò sí ìjíròrò àtijọ́ síbẹ̀.",
     "privacyAccount": "Tí o bá wọlé, a ó tọ́jú àdírẹ́sì ímeèlì rẹ, a ó sì tọ́jú àwọn ìfọ̀rọ̀wérọ̀ rẹ pẹ̀lú rẹ̀. O lè pa méjèèjì rẹ́ ní ojú-ìwé yìí.",
+    "privacyWhatsApp": "Àwọn ìránṣẹ́ tí o bá fi ránṣẹ́ lórí WhatsApp ń gba ọ̀dọ̀ Meta kọjá, ilé-iṣẹ́ tí ó ni WhatsApp. A kì í tọ́jú nọ́mbà fóònù rẹ. A máa ń lò ó fún ọjọ́ kan ó pọ̀ jù láti so ìfọ̀rọ̀wérọ̀ rẹ pọ̀, lẹ́yìn náà a ó gbàgbé rẹ̀.",
     "deleteAccount": "Pa àkáǹtì mi àti àwọn ìfọ̀rọ̀wérọ̀ mi rẹ́",
     "deleted": "A ti pa á rẹ́.",
     "failed": {
@@ -209,6 +212,7 @@ export const STRINGS = {
     "pastChats": "Mkparịta ụka gara aga",
     "noChats": "Enwebeghị mkparịta ụka gara aga.",
     "privacyAccount": "Ọ bụrụ na ị banye, anyị ga-edebe adreesị email gị, debekwa mkparịta ụka gị na ya. Ị nwere ike ihichapụ ha abụọ na ibe a.",
+    "privacyWhatsApp": "Ozi ị zipụrụ na WhatsApp na-agafe na Meta, ụlọ ọrụ nwe WhatsApp. Anyị anaghị edebe nọmba ekwentị gị. A na-eji ya ruo otu ụbọchị iji jikọta mkparịta ụka gị, e mesịa e chefuo ya.",
     "deleteAccount": "Hichapụ akaụntụ m na mkparịta ụka m",
     "deleted": "E hichapụla ya.",
     "failed": {
@@ -264,6 +268,7 @@ export const STRINGS = {
     "pastChats": "Tattaunawar baya",
     "noChats": "Babu tattaunawar baya tukuna.",
     "privacyAccount": "Idan ka shiga, za a adana adireshin imel ɗinka, kuma a adana tattaunawarka tare da shi. Za ka iya goge duka biyun a wannan shafi.",
+    "privacyWhatsApp": "Saƙonnin da ka aika a WhatsApp suna wucewa ta Meta, kamfanin da ya mallaki WhatsApp. Ba a adana lambar wayarka. Ana riƙe ta har zuwa kwana ɗaya domin haɗa tattaunawarka, sannan a manta da ita.",
     "deleteAccount": "Goge asusuna da tattaunawata",
     "deleted": "An goge.",
     "failed": {

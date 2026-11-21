@@ -1,0 +1,682 @@
+{
+  "meta": {
+    "slug": "ng-kd-penal-code-law-2017",
+    "title": "Kaduna State Penal Code Law, 2017",
+    "ref_prefix": "Kaduna PCL 2017",
+    "kind": "statute",
+    "jurisdiction": "ng-kd",
+    "norm_tier": "4",
+    "citation": "Kaduna State Penal Code Law, 2017 (Law No. 5 of 2017)",
+    "applies": "Kaduna State",
+    "status": "in_force",
+    "effective_date": "2017-05-29",
+    "law_as_at": "2020-09-11",
+    "text_state": "as enacted in 2017, with section 258 as substituted by the Kaduna State Penal Code (Amendment) Law, 2020; no other amendment applied",
+    "coverage": "sections 1 to 400",
+    "source_url": "https://kdsg.gov.ng/download/2941/laws/21672/2017_lawv_penal-code",
+    "source_sha256": "d745bc6da9afbd5018086d238e754463dd65b31a2c046c304e57192bfc03489e",
+    "alteration_sources": "https://kdsg.gov.ng/download/2941/laws/21718/kaduna-state-penal-code-amendment-law-2020 sha256 a5e42bfa8e5da798f8a604d6e3e1fb6ee35d4cbdb01b1de17a91a34abcbba2bf",
+    "retrieved": "2026-11-20",
+    "extraction": "ocr of page scans, marginal notes cut from body lines and paragraph labels read on their own (ocr --notes 0.74 --labels 0.07,0.21 --labels 0.07,0.30 --labels 0.14,0.36); the 2020 amendment from ocr of its signed copy",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "THERETO, 2017",
+  "end": "2915 Mart",
+  "yMin": 0.0,
+  "yMax": 0.86,
+  "marginX": 0.64,
+  "romanX": 2,
+  "columns": 200,
+  "leftEdge": 0.105,
+  "headingInline": false,
+  "division": "^(PART|CHAPTER) [IVXL]+$",
+  "divisionTitle": true,
+  "firstSection": 1,
+  "lastSection": 400,
+  "drop": [
+    "^Kaduna State of Nigeria$",
+    "^Law No\\.",
+    "^\\(295 May 2017\\)$",
+    "^BE IT ENACTED by the House of Assembly of Kaduna State as$"
+  ],
+  "preFixes": [
+    {
+      "find": "p-015.png\t0.1162\t0.5038\t0.0752\t0.0141\t1.00\tfollows:\n",
+      "replace": "",
+      "why": "p.1: second line of the enacting formula, which belongs to no section"
+    },
+    {
+      "find": "\tPARTI\n",
+      "replace": "\tPART I\n",
+      "why": "p.1: the space in the Part heading was not read"
+    },
+    {
+      "find": "\tNothing, which is not intended to cause death, is an offence by\n",
+      "replace": "\t19. Nothing, which is not intended to cause death, is an offence by\n",
+      "why": "p.11: the section number 19 stands apart from its text and was not read; it is clear on the page image"
+    },
+    {
+      "find": "\t372.. Whoever defames",
+      "replace": "\t372. Whoever defames",
+      "why": "p.98: a speck after the full stop of the section number was read as a second full stop"
+    }
+  ],
+  "fixes": [
+    {
+      "find": " This Law comes into operation on the ....2975",
+      "replace": "",
+      "why": "p.1, s.1: section 2 begins on its own line; its first line was joined to section 1 because the handwritten date was read as text"
+    },
+    {
+      "find": "\n\nday of\n",
+      "replace": "\n\nThis Law comes into operation on the 29th day of May 2017.\n",
+      "why": "p.1, s.2: the date is written by hand in the blanks (\"29th\", \"May\") and was not read; it is clear on the page image"
+    },
+    {
+      "find": "acknowiedged",
+      "replace": "acknowledged",
+      "why": "p.2, s.3: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "\"Good faith \"means",
+      "replace": "\"Good faith\" means",
+      "why": "p.3, s.3: the space is after the closing quotation mark on the page image"
+    },
+    {
+      "find": "ioose self control",
+      "replace": "loose self control",
+      "why": "p.5, s.3: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "committing an offence; provocation given by anything done in obedience",
+      "replace": "committing an offence;\n(ii) provocation given by anything done in obedience",
+      "why": "p.6, s.3: label (ii) at the top of the page was not read; it is clear on the page image"
+    },
+    {
+      "find": "(¡¡) provocation given by anything done in lawful",
+      "replace": "(iii) provocation given by anything done in lawful",
+      "why": "p.6, s.3: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "vesseis",
+      "replace": "vessels",
+      "why": "p.6, s.3: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "\"State\" means Kaduna State of Nigeria \"The public\"",
+      "replace": "\"State\" means Kaduna State of Nigeria\n\"The public\"",
+      "why": "p.6, s.3: two definitions on separate lines of the page were joined"
+    },
+    {
+      "find": "aimiessly",
+      "replace": "aimlessly",
+      "why": "p.7, s.3: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "magicai",
+      "replace": "magical",
+      "why": "p.7, s.3: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "not legally entitled; Year\" is",
+      "replace": "not legally entitled;\nYear\" is",
+      "why": "p.7, s.3: two definitions on separate lines of the page were joined"
+    },
+    {
+      "find": "PROVIDED that, having regard to all the circumstances of the case, the doing of the thing was reasonable; and (I) where",
+      "replace": "PROVIDED that,\n(i) having regard to all the circumstances of the case, the doing of the thing was reasonable; and\n(ii) where",
+      "why": "p.10, s.14: labels (i) and (ii) of the proviso misread or not read; they are clear on the page image"
+    },
+    {
+      "find": "## 16. Act of a Person of Unsound\n",
+      "replace": "## 16. Act of a Person of Unsound Mind\n",
+      "why": "p.10, s.16: part of the marginal note was not read; it is clear on the page image"
+    },
+    {
+      "find": "restrictions hereinatter contained",
+      "replace": "restrictions hereinafter contained",
+      "why": "p.12, s.23: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "correctional centre; and caning.",
+      "replace": "correctional centre; and\n(i) caning.",
+      "why": "p.14, s.31: label (i) was not read; it is clear on the page image"
+    },
+    {
+      "find": "(C) intentionally aids",
+      "replace": "(c) intentionally aids",
+      "why": "p.16, s.45: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "## 54. Abetment of offence Punishable With Imprisonment if offence is Not\n",
+      "replace": "## 54. Abetment of Offence Punishable With Imprisonment if Offence is Not Committed\n",
+      "why": "p.18, s.54: capitals and the last line of the marginal note misread or not read; they are clear on the page image"
+    },
+    {
+      "find": "\n(a) an act which is not illegal by illegal means",
+      "replace": "\n(b) an act which is not illegal by illegal means",
+      "why": "p.19, s.58: the page prints (a) twice; the second paragraph is (b)"
+    },
+    {
+      "find": "unlawtul",
+      "replace": "unlawful",
+      "why": "p.21, s.68: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "not less than two\n(2) years and twelve",
+      "replace": "not less than two (2) years and twelve",
+      "why": "p.23, s.78: the figure \"(2)\" at the start of a line was taken for a subsection label"
+    },
+    {
+      "find": "(¡¡) If such public servant",
+      "replace": "(ii) If such public servant",
+      "why": "p.24, s.79: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "such public servant; or (C) to render",
+      "replace": "such public servant; or\n(c) to render",
+      "why": "p.24, s.80: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "public service as such; shall be punished",
+      "replace": "public service as such;\nshall be punished",
+      "why": "p.24, s.80: the closing words stand on their own line on the page"
+    },
+    {
+      "find": "not less than Twenty Five Thousand\n",
+      "replace": "not less than Twenty Five Thousand Naira.\n",
+      "why": "p.25, s.83: the last line of the section (\"Naira.\") was not read; it is clear on the page image"
+    },
+    {
+      "find": "not less than Fifty Thousand Naira or\n",
+      "replace": "not less than Fifty Thousand Naira or both.\n",
+      "why": "p.25, s.85: the last line of the section (\"both.\") was not read; it is clear on the page image"
+    },
+    {
+      "find": "(a) Whoever purports to appoint, assign or conter",
+      "replace": "(a) Whoever purports to appoint, assign or confer",
+      "why": "p.28, s.97: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "one hundred thousand Naira (D) Whoever accepts",
+      "replace": "one hundred thousand Naira\n(b) Whoever accepts",
+      "why": "p.29, s.97: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "Court of justices justice",
+      "replace": "Court of justice",
+      "why": "p.29, s.99: a word read twice; the page has \"justice\" once"
+    },
+    {
+      "find": "(с) intentionally removes",
+      "replace": "(c) intentionally removes",
+      "why": "p.30, s.100: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "(ії) If the summons",
+      "replace": "(ii) If the summons",
+      "why": "p.30, s.100: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "shall be punished: (а) with",
+      "replace": "shall be punished:\n(a) with",
+      "why": "p.30, s.101: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "or both. (D) If the summons",
+      "replace": "or both.\n(b) If the summons",
+      "why": "p.30, s.101: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "(D) if the notice or information",
+      "replace": "(b) if the notice or information",
+      "why": "p.31, s.103: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "intormation",
+      "replace": "information",
+      "why": "p.32, s.105: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "believes to be faise",
+      "replace": "believes to be false",
+      "why": "p.32, s.105: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "taise entry",
+      "replace": "false entry",
+      "why": "p.35, s.120: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "lawtully",
+      "replace": "lawfully",
+      "why": "p.39, s.135: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "transters",
+      "replace": "transfers",
+      "why": "p.39, s.137: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "measure of such article or to notice to the purchaser",
+      "replace": "measure of such article or to conceal the inferior quality thereof, or any article of food or drink, from which any part has been intentionally abstracted so as to affect, injuriously, its quality, substance or nature, without notice to the purchaser",
+      "why": "p.44, s.154: three lines of the section were not read; they are clear on the page image"
+    },
+    {
+      "find": "human lite",
+      "replace": "human life",
+      "why": "p.46, s.164: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "\n(a) advances, furnishes",
+      "replace": "\n(d) advances, furnishes",
+      "why": "p.49, s.174: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "(C) to any club",
+      "replace": "(c) to any club",
+      "why": "p.49, s.174: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "sweep- stake",
+      "replace": "sweep-stake",
+      "why": "p.49, s.174: the page has a space after the hyphen; one word"
+    },
+    {
+      "find": "State Gazette\nextend the provision",
+      "replace": "State Gazette extend the provision",
+      "why": "p.50, s.174: a paragraph running over the page break was split"
+    },
+    {
+      "find": "organizes tights between",
+      "replace": "organizes fights between",
+      "why": "p.50, s.175: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "## 177. Power to Order Temporary Custody or Destruction of Animat\n",
+      "replace": "## 177. Power to Order Temporary Custody or Destruction of Animal\n",
+      "why": "p.50, s.177: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "## 180. Disturbing Religious\n",
+      "replace": "## 180. Disturbing Religious Assembly\n",
+      "why": "p.51, s.180: part of the marginal note was not read; it is clear on the page image"
+    },
+    {
+      "find": "\n(a) uses a loudspeaker in a vehicle",
+      "replace": "\n(d) uses a loudspeaker in a vehicle",
+      "why": "p.52, s.182: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "(t) incites disturbance",
+      "replace": "(f) incites disturbance",
+      "why": "p.52, s.182: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "(9) abuses or uses",
+      "replace": "(g) abuses or uses",
+      "why": "p.52, s.182: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "\n(a) offers, gives, distributes",
+      "replace": "\n(d) offers, gives, distributes",
+      "why": "p.53, s.185: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "## 187. cannibalism\n",
+      "replace": "## 187. Cannibalism\n",
+      "why": "p.53, s.187: first letter of the marginal note misread; it is a capital on the page image"
+    },
+    {
+      "find": "likely to cause death; or (D) by doing",
+      "replace": "likely to cause death; or\n(b) by doing",
+      "why": "p.54, s.189: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "detence",
+      "replace": "defence",
+      "why": "p.55, s.191: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "## 196. Abetment of suicide person\n",
+      "replace": "## 196. Abetment of suicide of child or insane person\n",
+      "why": "p.56, s.196: part of the marginal note was not read; it is clear on the page image"
+    },
+    {
+      "find": "(A50,000.00)",
+      "replace": "(₦50,000.00)",
+      "why": "p.57, s.200: the naira sign was read as \"A\"; it is clear on the page image"
+    },
+    {
+      "find": "## 201. causing Miscariage\n",
+      "replace": "## 201. Causing Miscarriage\n",
+      "why": "p.57, s.201: letters of the marginal note misread; the words are clear on the page image"
+    },
+    {
+      "find": "## 203. Causing miscarriage\n",
+      "replace": "## 203. Causing miscarriage unintentionally\n",
+      "why": "p.57, s.203: part of the marginal note was not read; it is clear on the page image"
+    },
+    {
+      "find": "## 208. Indecent treatment of child\n",
+      "replace": "## 208. Indecent treatment of a child\n",
+      "why": "p.59, s.208: the \"a\" of the marginal note was read into the body line beside it"
+    },
+    {
+      "find": "shall be punished a with imprisonment",
+      "replace": "shall be punished with imprisonment",
+      "why": "p.59, s.208: the \"a\" belongs to the marginal note beside the line"
+    },
+    {
+      "find": "## 209. \n",
+      "replace": "## 209. Defilement of a child\n",
+      "why": "p.59, s.209: the marginal note was read into the body line beside it"
+    },
+    {
+      "find": "is guilty of Defilement of a child an offence",
+      "replace": "is guilty of an offence",
+      "why": "p.59, s.209: the words belong to the marginal note beside the line"
+    },
+    {
+      "find": "detains the child; (D) receives",
+      "replace": "detains the child;\n(b) receives",
+      "why": "p.59, s.210: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "## 211. Desertion of a child or an aduit\n",
+      "replace": "## 211. Desertion of a child or an adult\n",
+      "why": "p.59, s.211: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "\n(a) destruction or disfiguration",
+      "replace": "\n(d) destruction or disfiguration",
+      "why": "p.60, s.216: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "## 233. wrongful confinement after Warrant",
+      "replace": "## 233. Wrongful confinement after Warrant",
+      "why": "p.65, s.233: first letter of the marginal note misread; it is a capital on the page image"
+    },
+    {
+      "find": "## 236. wrongful confinement to extort",
+      "replace": "## 236. Wrongful confinement to extort",
+      "why": "p.65, s.236: first letter of the marginal note misread; it is a capital on the page image"
+    },
+    {
+      "find": "(D) in the course of committing",
+      "replace": "(b) in the course of committing",
+      "why": "p.66, s.238: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "## 240. Punishment for assault or criminal force without\n",
+      "replace": "## 240. Punishment for assault or criminal force without provocation\n",
+      "why": "p.66, s.240: part of the marginal note was not read; it is clear on the page image"
+    },
+    {
+      "find": "(D) if grievous bodily harm",
+      "replace": "(b) if grievous bodily harm",
+      "why": "p.66, s.240: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "## 241. Punishment for assault to ceter public servant from discharge of his duty\n",
+      "replace": "## 241. Punishment for assault to deter public servant from discharge of his duty\n",
+      "why": "p.67, s.241: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "offence of kidnapping. (D) Whoever",
+      "replace": "offence of kidnapping.\n(b) Whoever",
+      "why": "p.67, s.246: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "## 255. Unlawful compuisory labour\n",
+      "replace": "## 255. Unlawful compulsory labour\n",
+      "why": "p.70, s.255: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "(a) against her will; or (D) without her consent; or",
+      "replace": "(a) against her will; or\n(b) without her consent; or",
+      "why": "p.71, s.257: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "## 268. Prohibition of the sale of Illicit drink or banned substance\n",
+      "replace": "## 268. Prohibition of the sale of illicit drink or banned substance\n",
+      "why": "p.74, s.268: a small letter read as a capital; it is clear on the page image"
+    },
+    {
+      "find": "thing SO extorted",
+      "replace": "thing so extorted",
+      "why": "p.76, s.278: small letters read as capitals in a widely spaced line"
+    },
+    {
+      "find": "Theft is robbery it, in order",
+      "replace": "Theft is robbery if, in order",
+      "why": "p.77, s.281: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "(b) the offender: (ї) wears",
+      "replace": "(b) the offender:\n(i) wears",
+      "why": "p.78, s.288: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "uniformed services; or (!) uses",
+      "replace": "uniformed services; or\n(ii) uses",
+      "why": "p.79, s.288: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "uniform services; or Uses or attempts",
+      "replace": "uniform services; or\n(iii) Uses or attempts",
+      "why": "p.79, s.288: label (iii) was not read; it is clear on the page image"
+    },
+    {
+      "find": "## 299. criminal breach of trust by clerk or servant\n",
+      "replace": "## 299. Criminal breach of trust by clerk or servant\n",
+      "why": "p.81, s.299: first letter of the marginal note misread; it is a capital on the page image"
+    },
+    {
+      "find": "entitied",
+      "replace": "entitled",
+      "why": "p.82, s.301: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "traudulently",
+      "replace": "fraudulently",
+      "why": "p.83, s.306: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "## 307. Punishment for heating\n",
+      "replace": "## 307. Punishment for cheating\n",
+      "why": "p.83, s.307: misprint in the source: the marginal note reads \"heating\"; the section punishes cheating"
+    },
+    {
+      "find": "## 308. cheating by impersonation\n",
+      "replace": "## 308. Cheating by impersonation\n",
+      "why": "p.83, s.308: first letter of the marginal note misread; it is a capital on the page image"
+    },
+    {
+      "find": "## 309. Punishment for cheating by Impersonation\n",
+      "replace": "## 309. Punishment for cheating by impersonation\n",
+      "why": "p.83, s.309: a small letter read as a capital; it is clear on the page image"
+    },
+    {
+      "find": "mischiet",
+      "replace": "mischief",
+      "why": "p.84, s.312: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "## 313. \n",
+      "replace": "## 313. Punishment for mischief\n",
+      "why": "p.84, s.313: the marginal note was read into the body line beside it"
+    },
+    {
+      "find": "with imprisonment Punishment for mischief for a term",
+      "replace": "with imprisonment for a term",
+      "why": "p.84, s.313: the words belong to the marginal note beside the line"
+    },
+    {
+      "find": "## 317. Mischief by injury to public channel\n",
+      "replace": "## 317. Mischief by injury to public road, bridge, river or channel\n",
+      "why": "p.84, s.317: part of the marginal note was not read; it is clear on the page image"
+    },
+    {
+      "find": "## 320. Mischiet by destroying",
+      "replace": "## 320. Mischief by destroying",
+      "why": "p.85, s.320: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "## 322. with intent to destroy house, etc\n",
+      "replace": "## 322. Mischief by fire or explosive with intent to destroy house, etc\n",
+      "why": "p.85, s.322: the first line of the marginal note was read into the body line beside it"
+    },
+    {
+      "find": "explosive substance Mischief by fire or explosive intending",
+      "replace": "explosive substance intending",
+      "why": "p.85, s.322: the words belong to the marginal note beside the line"
+    },
+    {
+      "find": "## 327. criminal trespass defined\n",
+      "replace": "## 327. Criminal trespass defined\n",
+      "why": "p.86, s.327: first letter of the marginal note misread; it is a capital on the page image"
+    },
+    {
+      "find": "\n(a) if he enters or exits by opening any lock",
+      "replace": "\n(d) if he enters or exits by opening any lock",
+      "why": "p.87, s.331: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "## 335. House trespass to ponishablewith punishable with death\n",
+      "replace": "## 335. House trespass to commit offence punishable with death\n",
+      "why": "p.88, s.335: two lines of the marginal note misread; they are clear on the page image"
+    },
+    {
+      "find": "## 339. Breaking open receptacle\n",
+      "replace": "## 339. Breaking open receptacle containing property\n",
+      "why": "p.89, s.339: part of the marginal note was not read; it is clear on the page image"
+    },
+    {
+      "find": "## 341. Lurking with nouse breaking implement\n",
+      "replace": "## 341. Lurking with house breaking implement\n",
+      "why": "p.89, s.341: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "(D) who without lawful authority",
+      "replace": "(b) who without lawful authority",
+      "why": "p.90, s.343: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "## 351. Fraudulent cancelation or destruction of document of\n",
+      "replace": "## 351. Fraudulent cancelation or destruction of document of title\n",
+      "why": "p.91, s.351: the last word of the marginal note was read into the body line beside it"
+    },
+    {
+      "find": "cancels, title destroys",
+      "replace": "cancels, destroys",
+      "why": "p.91, s.351: the word belongs to the marginal note beside the line"
+    },
+    {
+      "find": "## 355. Punishment for using a faise property mark\n",
+      "replace": "## 355. Punishment for using a false property mark\n",
+      "why": "p.92, s.355: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "ill- treatment",
+      "replace": "ill-treatment",
+      "why": "p.94, s.362: the page has a space after the hyphen; one word"
+    },
+    {
+      "find": "## 363. Breach of contract to attend to and suppy wants of\n",
+      "replace": "## 363. Breach of contract to attend to and supply wants of helpless person\n",
+      "why": "p.94, s.363: a word misread and the last line of the marginal note not read; they are clear on the page image"
+    },
+    {
+      "find": "## 371. Defamation Defined and Exceptions Thereto or\n",
+      "replace": "## 371. Defamation Defined and Exceptions Thereto\n",
+      "why": "p.96, s.371: a stray fragment of a body line was read into the marginal note"
+    },
+    {
+      "find": "question of fact; (ії) to express",
+      "replace": "question of fact;\n(ii) to express",
+      "why": "p.96, s.371: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "(¡¡i) to express",
+      "replace": "(iii) to express",
+      "why": "p.97, s.371: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "in respect of the anect which has been merits of any case",
+      "replace": "in respect of the merits of any case",
+      "why": "p.97, s.371: a fragment of the line below was read twice"
+    },
+    {
+      "find": "(VI) to express",
+      "replace": "(vi) to express",
+      "why": "p.97, s.371: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "(vili) to prefer",
+      "replace": "(viii) to prefer",
+      "why": "p.97, s.371: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "save as hereinatter excepted",
+      "replace": "save as hereinafter excepted",
+      "why": "p.98, s.373: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "(D) If he is shown",
+      "replace": "(b) If he is shown",
+      "why": "p.101, s.384: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "\n(a) any person who being able wholly",
+      "replace": "\n(i) (a) any person who being able wholly",
+      "why": "p.102, s.385: label (i) was not read; the page prints \"(i) (a)\""
+    },
+    {
+      "find": "who is tound in possession",
+      "replace": "who is found in possession",
+      "why": "p.102, s.385: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "(C) any suspected person",
+      "replace": "(c) any suspected person",
+      "why": "p.102, s.385: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "\n(a) any person who knowingly lives",
+      "replace": "\n(d) any person who knowingly lives",
+      "why": "p.102, s.385: paragraph label misread; it is clear on the page image"
+    },
+    {
+      "find": "protession",
+      "replace": "profession",
+      "why": "p.102, s.385: misread letter; the word is clear on the page image"
+    },
+    {
+      "find": "Ten Thousand Naira or with section 383 (1)",
+      "replace": "Ten Thousand Naira or with both in the case of a person falling within the provisions of section 383 (1)",
+      "why": "p.103, s.386: one line of the section was not read; it is clear on the page image"
+    },
+    {
+      "find": "(h), or (1) with imprisonment",
+      "replace": "(h), or (i) with imprisonment",
+      "why": "p.103, s.386: the letter (i) was read as the figure (1)"
+    }
+  ],
+  "alterations": [
+    {
+      "act": "Kaduna State Penal Code (Amendment) Law, 2020 (Law No. 11 of 2020)",
+      "source_url": "https://kdsg.gov.ng/download/2941/laws/21718/kaduna-state-penal-code-amendment-law-2020",
+      "source_sha256": "a5e42bfa8e5da798f8a604d6e3e1fb6ee35d4cbdb01b1de17a91a34abcbba2bf",
+      "assent": "2020-09-11",
+      "changes": [
+        {
+          "find": "## 258. Punishment for rape\n\n(1) Whoever commits rape, shall be punished with imprisonment for life.\n(2) When a Court is trying the offence of rape, corroboration shall be immaterial where the victim is a child.\n(3) Where the victim is a child below the age of fourteen, the Court shall in addition to the conviction under subsection (1) order that he be listed in the Sex Offenders Register.\n",
+          "replace": "## 258. Punishment of Rape\n\n(1) Whoever commits rape of a child below the age of fourteen (14) years shall on conviction, be punished with Surgical Castration and death.\n(2) Whoever has sexual intercourse with a male child below the age of fourteen (14) years shall be punished with Surgical Castration and death.\n(3) Where a female adult is convicted for the offence of rape of a child, the Court shall punish the accused with Bilateral Salpingectomy and death.\n(4) Where the victim is above fourteen (14) years, the Court shall on conviction sentence the accused with punishment of surgical castration and life imprisonment.\n(5) Where the convict is a child, the Court shall order as appropriate under the Children and Young Person Law Cap 26 Laws of Kaduna State 1991.\n(6) Where the victim is a child, the Court shall in addition to the conviction under Sub-section (1) & (2) order that the convict be listed in the Sex Offenders Register to be published in the media by the Attorney General.\n(7) Where the Court is trying the offence of rape involving a child below the age of fourteen (14) years corroboration of medical report shall be necessary.\n",
+          "why": "s.4 of the amending Law substitutes the whole of section 258, marginal note included. Read on both pages of the signed copy, which commenced and was signed by the Governor on 11 September 2020"
+        }
+      ]
+    }
+  ]
+}
