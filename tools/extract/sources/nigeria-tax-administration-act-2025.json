@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "slug": "ng-nigeria-tax-administration-act-2025",
+    "title": "Nigeria Tax Administration Act, 2025",
+    "ref_prefix": "NTAA 2025",
+    "kind": "statute",
+    "jurisdiction": "ng",
+    "norm_tier": "2",
+    "citation": "Nigeria Tax Administration Act, 2025 (Act No. 5 of 2025)",
+    "status": "in_force",
+    "effective_date": "2025-06-26",
+    "law_as_at": "2025-06-26",
+    "text_state": "as enacted in the Official Gazette, later amendments not applied",
+    "coverage": "sections 1 to 148, schedules omitted",
+    "source_url": "https://media.premiumtimesng.com/wp-content/files/2026/01/Approved-Copy-to-Print-NIGERIA-TAX-ADMINISTRATION-ACT-2025.pdf.pdf",
+    "source_sha256": "3c07ddde3bc6e9b717792084d9d37499d62d753ac9e9960f8d421bf7c3dc8b33",
+    "retrieved": "2026-11-20",
+    "extraction": "pdf text layer",
+    "extracted_by": "extraction-pipeline",
+    "review": "unreviewed"
+  },
+  "start": "ENACTED by",
+  "end": "SCHEDULES",
+  "firstSection": 1,
+  "lastSection": 148,
+  "division": "^(PART ?[IVX]+|CHAPTER [A-Z]+)\\b",
+  "geometry": {
+    "headerY": 145,
+    "rectoBodyX": 96,
+    "versoBodyX": 163,
+    "rectoMarginX": 440,
+    "versoMarginMaxX": 160,
+    "indentUnit": 7
+  },
+  "divisionWraps": true,
+  "joinBrokenWords": true,
+  "dedentAfterStop": true,
+  "wrapsRunOn": true,
+  "splitRows": [
+    "127. Any person who",
+    "138.—(1) The relevant"
+  ],
+  "noteLinesAcross": true,
+  "hyphenPrefixes": [
+    "non"
+  ],
+  "dropMargin": [
+    "^(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth|Thirteenth|Fourteenth)( Schedule\\.?)?$",
+    "^Act,? No\\.",
+    "^Cap\\.? ",
+    "^Schedule\\.?$"
+  ],
+  "nairaSign": true,
+  "fixes": [
+    {
+      "find": "returns for companie s engaged",
+      "replace": "returns for companies engaged",
+      "why": "page 14 (A 270): the marginal note breaks the word after \"companie\" and sets its last letter on the next line"
+    },
+    {
+      "find": "## 46. Artifical transactions",
+      "replace": "## 46. Artificial transactions",
+      "why": "page 32 (A 288): marginal note misprints \"Artifical\"; the arrangement of sections prints \"Artificial transactions\""
+    },
+    {
+      "find": "Power of Accountant- General",
+      "replace": "Power of Accountant-General",
+      "why": "page 49 (A 305): the marginal note breaks \"Accountant-General\" at its hyphen, the two lines set wider apart than the lines of a note"
+    },
+    {
+      "find": "## 87. Establish- ment of",
+      "replace": "## 87. Establishment of",
+      "why": "page 51 (A 307): the marginal note breaks \"Establish-ment\" across two lines set wider apart than the lines of a note"
+    },
+    {
+      "find": "authorised and unathorised persons",
+      "replace": "authorised and unauthorised persons",
+      "why": "page 59 (A 315): marginal note misprints \"unathorised\"; the arrangement of sections and section 133 print \"unauthorised\""
+    },
+    {
+      "find": "## 127. Genera l penalty",
+      "replace": "## 127. General penalty",
+      "why": "page 63 (A 319): the marginal note sets the last letter of \"General\" on a line of its own"
+    },
+    {
+      "find": "## 145. Supemacy of this Act",
+      "replace": "## 145. Supremacy of this Act",
+      "why": "page 71 (A 327): marginal note misprints \"Supemacy\""
+    },
+    {
+      "find": "fine of ₦1,000,000 .00or to both",
+      "replace": "fine of ₦1,000,000.00 or to both",
+      "why": "page 62 (A 318): the space is printed before \".00\" and left out before \"or\""
+    },
+    {
+      "find": "lifting details ofcrude oil",
+      "replace": "lifting details of crude oil",
+      "why": "page 18 (A 274): \"of crude\" printed as one word"
+    },
+    {
+      "find": "is designatedaccording to",
+      "replace": "is designated according to",
+      "why": "page 30 (A 286): \"designated according\" printed as one word"
+    },
+    {
+      "find": "shall beadded thereto",
+      "replace": "shall be added thereto",
+      "why": "page 43 (A 299): \"be added\" printed as one word"
+    },
+    {
+      "find": "(\"SOFR\") orany successor rate",
+      "replace": "(\"SOFR\") or any successor rate",
+      "why": "page 43 (A 299): \"or any\" printed as one word"
+    },
+    {
+      "find": "tax exemption asmay be required",
+      "replace": "tax exemption as may be required",
+      "why": "page 53 (A 309): \"as may\" printed as one word"
+    },
+    {
+      "find": "denoting stamp duties, is liable on conviction",
+      "replace": "denoting stamp duties,\nis liable on conviction",
+      "why": "page 59 (A 315): the closing words of section 113 open a new line at the left edge, after paragraph (d) which ends in a comma"
+    },
+    {
+      "find": "any of the above capacities, is liable to be proceeded",
+      "replace": "any of the above capacities,\nis liable to be proceeded",
+      "why": "page 63 (A 319): the closing words of section 126 open a new line at the left edge, after paragraph (e) which ends in a comma"
+    }
+  ]
+}

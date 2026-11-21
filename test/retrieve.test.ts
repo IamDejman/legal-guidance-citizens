@@ -54,9 +54,9 @@ test('search_law reads a section by citation first, and a long one only up to it
 
   const [long] = await db.query<{ section: string }>(
     `select regexp_replace(section_ref, '\\(.*$', '') as section from draft_chunks
-     group by 1 having sum(length(content)) > 5000 order by sum(length(content)) desc limit 1`,
+     group by 1 having sum(length(content)) > 5000 and count(*) > 1 order by sum(length(content)) desc limit 1`,
   );
-  assert.ok(long, 'the corpus has a section longer than the limit');
+  assert.ok(long, 'the corpus has a section of several provisions longer than the limit');
   const fresh = lawSearch(db);
   const read = await fresh.tool.run({ queries: ['zzzz qqqq'], refs: [long.section] });
   const sent = refs(read.text);
