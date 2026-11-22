@@ -65,15 +65,15 @@ export async function search(db: Db, question: string, opts: SearchOptions = {})
     `with term as materialized (
        select distinct plainto_tsquery('english', t) as q from unnest($1::text[]) as t
      ), hit as materialized (
-       select d.id, d.tsv, term.q
+       select d.id, d.tsv, d.version_id, term.q
        from term join chunks d on d.tsv @@ term.q
        where numnode(term.q) > 0 and d.id in (select id from ${view})
      ), df as (
        select q, count(*) as n from hit group by q
      ), elsewhere as materialized (
-       select c.id
-       from ${view} c
-       join instruments i on i.slug = c.instrument_slug
+       select v.id
+       from instrument_versions v
+       join instruments i on i.id = v.instrument_id
        join jurisdictions j on j.id = i.jurisdiction_id
        where j.level <> 'country'
          and not string_to_array(regexp_replace(lower(j.name), ' state$', ''), ' ') <@ $3::text[]
@@ -81,8 +81,8 @@ export async function search(db: Db, question: string, opts: SearchOptions = {})
        select hit.id,
               sum(ln(1 + ((select count(*) from ${view}) - df.n + 0.5) / (df.n + 0.5)) * 2.2 / (1 + 1.2 * (0.25 + 0.75 * length(hit.tsv) / (select avg(length(tsv)) from ${view})))
                   * (1 + ts_rank('{0, 0, 0, 1}', hit.tsv, hit.q, 32)))
-                * (case when hit.id in (select id from elsewhere) then $4::float8 else 1 end) as rank
-       from hit join df on df.q = hit.q
+                * (case when bool_or(elsewhere.id is not null) then $4::float8 else 1 end) as rank
+       from hit join df on df.q = hit.q left join elsewhere on elsewhere.id = hit.version_id
        group by hit.id
        order by rank desc, hit.id
        limit $2
