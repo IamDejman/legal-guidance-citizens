@@ -151,7 +151,8 @@ export function buildItems(lines: LayoutLine[], opts: BuildOptions, warn: (msg: 
   return items;
 }
 
-function join(left: string, right: string, dehyphenate?: BuildOptions['dehyphenate']): string {
+/** Two lines of one paragraph as one: a word broken at the line end is joined, any other line end is a space. */
+export function join(left: string, right: string, dehyphenate?: BuildOptions['dehyphenate']): string {
   const broken = /([A-Za-z]+)-$/.exec(left);
   const next = /^([a-z]+)/.exec(right);
   if (broken && next && dehyphenate) {

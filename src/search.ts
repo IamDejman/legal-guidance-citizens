@@ -25,9 +25,17 @@ type Row = {
   source_url: string | null; reviewed: boolean; rank: number;
 };
 
+/** The heading without the provision's own name: "s.8", "para 37", or a schedule's, which is its reference after the prefix. */
+const headingOf = (r: Row): string => {
+  const [prefix = '', ...rest] = r.heading_path.split(' > ');
+  const path = rest.join(' > ');
+  const name = r.section_ref.slice(prefix.length + 1);
+  return (/ Schedule\b/.test(name) && path.startsWith(name) ? path.slice(name.length) : path.replace(/^(?:s\.|para )\S+/, '')).trimStart();
+};
+
 const toHit = (r: Row): Hit => ({
   ref: r.section_ref,
-  heading: r.heading_path.split(' > ').slice(1).join(' > ').replace(/^(?:(?:s\.|para )\S+|[A-Z][a-z]+ Schedule)\s*/, ''),
+  heading: headingOf(r),
   content: r.content,
   instrument: r.instrument_title,
   sourceUrl: r.source_url,

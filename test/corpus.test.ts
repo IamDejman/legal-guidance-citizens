@@ -44,6 +44,17 @@ test('a schedule kept with its Act is cited by name and never split into subsect
   assert.ok(!file.provisions.some((p) => p.ref.startsWith('SA 2020 Fourth Schedule(')));
 });
 
+test('a schedule kept in parts is cited by its Part and lettered head', () => {
+  const file = parseCorpus(`${SAMPLE}\n## THIRD SCHEDULE PART I F. Bodies - Council\n\n1. The Council shall comprise—\n(a) a Chairman.\n\n## THIRD SCHEDULE PART II AA. Bodies - Commission\n\n1A. As prescribed.\n\n## THIRD SCHEDULE PART III.\n\n2. No title is printed.\n\n## SIXTH SCHEDULE B. Tribunals\n\n3. A tribunal.\n`, 'sample.md');
+  assert.deepEqual(file.provisions.slice(-4).map((p) => [p.ref, p.level, p.heading, p.headingPath]), [
+    ['SA 2020 Third Schedule Part I F', 'part', 'Bodies - Council', 'SA 2020 > Third Schedule Part I F Bodies - Council'],
+    ['SA 2020 Third Schedule Part II AA', 'part', 'Bodies - Commission', 'SA 2020 > Third Schedule Part II AA Bodies - Commission'],
+    ['SA 2020 Third Schedule Part III', 'part', null, 'SA 2020 > Third Schedule Part III'],
+    ['SA 2020 Sixth Schedule B', 'part', 'Tribunals', 'SA 2020 > Sixth Schedule B Tribunals'],
+  ]);
+  assert.equal(file.provisions.at(-4)?.text, '1. The Council shall comprise—\n(a) a Chairman.');
+});
+
 test('the published corpus parses and its sections run in sequence', async () => {
   const files = await readCorpus();
   const expected: Record<string, [number, number]> = {
@@ -89,11 +100,12 @@ test('an amending Act is applied whole, once, from a source the file names', asy
   assert.throws(() => applyAlterations('A\n', [alteration]), /matched 0/);
 
   // The Constitution carries its alterations: every replacement stands in the file, and every source is named in it.
-  const config = JSON.parse(await readFile(new URL('../tools/extract/sources/constitution-1999.json', import.meta.url), 'utf8')) as { alterations: Alteration[] };
+  const config = JSON.parse(await readFile(new URL('../tools/extract/sources/constitution-1999.json', import.meta.url), 'utf8')) as { alterations: Alteration[]; schedules: { alterations: Alteration[] } };
   const raw = await readFile(new URL('../corpus/ng/constitution-1999.md', import.meta.url), 'utf8');
   const file = parseCorpus(raw, 'constitution-1999.md');
   assert.deepEqual(config.alterations.map((a) => a.assent), ['2023-03-03', '2023-03-03', '2023-06-08']);
-  for (const a of config.alterations) {
+  assert.deepEqual(config.schedules.alterations.map((a) => a.assent), Array<string>(6).fill('2023-03-03'));
+  for (const a of [...config.alterations, ...config.schedules.alterations]) {
     assert.ok(file.meta.alteration_sources?.includes(`${a.source_url} sha256 ${a.source_sha256}`), a.act);
     for (const change of a.changes) {
       assert.ok(change.why && raw.includes(change.replace), `${a.act}: ${change.why}`);
@@ -104,4 +116,11 @@ test('an amending Act is applied whole, once, from a source the file names', asy
   for (const ref of ['s.54(1A)', 's.96(1A)', 's.121(3A)', 's.121(3H)', 's.291(4)', 's.311(5)']) assert.ok(refs.has(`CFRN 1999 ${ref}`), ref);
   assert.ok(!refs.has('CFRN 1999 s.311(6)'));
   assert.match(file.provisions.find((p) => p.ref === 'CFRN 1999 s.291(1)')?.text ?? '', /any of the superior courts of record specified in section 6 \(5\)/);
+
+  // The Schedules are held as their printed Parts and heads, with the 2023 names and the new head AA.
+  assert.equal(file.provisions.filter((p) => / Schedule/.test(p.ref)).length, 41);
+  const states = file.provisions.find((p) => p.ref === 'CFRN 1999 First Schedule Part I')?.text ?? '';
+  for (const name of ['Afikpo, Edda', 'Ghari', 'Yewa North, Yewa South', 'Atisbo', 'Obio/Akpor']) assert.ok(states.includes(name), name);
+  for (const name of ['Afikpo North', 'Kunchi', 'Egbado', 'Atigbo', 'Obia/Akpor']) assert.ok(!states.includes(name), name);
+  assert.match(file.provisions.find((p) => p.ref === 'CFRN 1999 Third Schedule Part II AA')?.text ?? '', /^1A\. The composition, tenure/);
 });

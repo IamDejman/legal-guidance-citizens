@@ -69,6 +69,9 @@ test('the citation filter keeps a schedule cited by name', async () => {
   assert.equal(r.out, 'The first band is taxed at 0% [NTA 2025 Fourth Schedule], not.');
   assert.deepEqual(r.cited, ['NTA 2025 Fourth Schedule']);
   assert.equal(r.removed, 1);
+  const parted = await run(['CFRN 1999 Third Schedule Part I M'], 'It appoints officers [CFRN 1999 Third Schedule Part I M], not [CFRN 1999 Third Schedule Part I L].');
+  assert.equal(parted.out, 'It appoints officers [CFRN 1999 Third Schedule Part I M], not.');
+  assert.deepEqual(parted.cited, ['CFRN 1999 Third Schedule Part I M']);
 });
 
 test('the citation filter drops a citation that is not allowed, with its space', async () => {

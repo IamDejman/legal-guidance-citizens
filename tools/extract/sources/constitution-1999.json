@@ -10,14 +10,14 @@
     "status": "in_force",
     "effective_date": "1999-05-29",
     "law_as_at": "",
-    "text_state": "Laws of the Federation 2004 text; Fifth Alteration Acts 2023 Nos. 6, 8 and 37 applied to sections 54, 96, 121, 291 and 311; no other Alteration Act applied",
-    "coverage": "Chapters I to VIII, sections 1 to 320; the Schedules are not included",
+    "text_state": "Laws of the Federation 2004 text; Fifth Alteration Acts 2023 Nos. 1 to 6, 8 and 37 applied to sections 54, 96, 121, 291 and 311, Part I of the First Schedule and Part II of the Third Schedule; no other Alteration Act applied",
+    "coverage": "Chapters I to VIII, sections 1 to 320, and the First to Seventh Schedules",
     "always_retrievable": "33-46",
     "source_url": "https://placng.org/lawsofnigeria/laws/C23.pdf",
     "source_sha256": "3fc548030d7c3a272654085906251cf0885d44a12c3a1767e008802b9afbce7c",
-    "alteration_sources": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-6-Act-2023.pdf sha256 6214fb63150247b91004b7e19990586bf226a1e53c3943990b3661e1fddc9a87; https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-8-Act-2023.pdf sha256 da8278507176489c624da841591b329b8d6e29564150a63dafe7e2f2d002a1b2; https://placng.org/i/wp-content/uploads/2023/06/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-37-Act-2023-.pdf sha256 dc1d9ef508ba4d464c73f53ca0587937a9f3e4806f57830cb4976e66dc01529d",
+    "alteration_sources": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-1-Act-2023.pdf sha256 12df0a3dd73da4f6a7b04b7b61bf8cbb5296c6bd32899b3f08d6a927720a8f5c; https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-2-Act-2023.pdf sha256 5c3f246a9ff003bdab0f34dbdfd020fbaf46c88b932d1bb3d4cc8045c4ef49cd; https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-3-Act-2023.pdf sha256 3c9608fafd30de7c20cdd8dca279749b27476190057e13a490584ba501727ee2; https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-4-Act-2023.pdf sha256 0f3863398d5176ef61be5938229331e70d1bd51e11b620b340ebd53077740c5b; https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-5-Act-2023.pdf sha256 d876cdac4d2b094bf8fa7fd3f392ea70eae6a1c4b677c9a385d9b0d238f3d7cf; https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-6-Act-2023.pdf sha256 6214fb63150247b91004b7e19990586bf226a1e53c3943990b3661e1fddc9a87; https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-8-Act-2023.pdf sha256 da8278507176489c624da841591b329b8d6e29564150a63dafe7e2f2d002a1b2; https://placng.org/i/wp-content/uploads/2023/06/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-37-Act-2023-.pdf sha256 dc1d9ef508ba4d464c73f53ca0587937a9f3e4806f57830cb4976e66dc01529d",
     "retrieved": "2026-11-18",
-    "extraction": "ocr of page scans; the alterations from the Gazette text layer (Nos. 6 and 8) and ocr of an enrolled copy (No. 37)",
+    "extraction": "ocr of page scans; the alterations from the Gazette text layer (Nos. 1 to 6 and 8) and ocr of an enrolled copy (No. 37)",
     "extracted_by": "extraction-pipeline",
     "review": "unreviewed"
   },
@@ -2017,5 +2017,794 @@
         }
       ]
     }
-  ]
+  ],
+  "schedules": {
+    "start": "SCHEDULES",
+    "end": "CHAPTER C23",
+    "drop": [
+      "^\\[.*\\.[\\]}|]+$",
+      "SCHEDULE ?[-—–]? ?continued$",
+      "^Item$",
+      "^Item Extent of Federal and State Legislative Powers$"
+    ],
+    "tables": [
+      {
+        "header": "^State Local Gover\\w+ Areas Capital City$",
+        "columns": [
+          0.06,
+          0.5
+        ]
+      },
+      {
+        "header": "^Area Council Headquarters$",
+        "columns": [
+          0.3
+        ]
+      }
+    ],
+    "preFixes": [
+      {
+        "find": "1. Scientific and technological research",
+        "replace": "I. Scientific and technological research",
+        "why": "head I read as the number 1 (p.143)"
+      },
+      {
+        "find": "p-144.png\t0.4330\t0.3514\t0.0657\t0.0107\t1.00\tPART II\n",
+        "replace": "p-144.png\t0.4330\t0.3514\t0.0657\t0.0107\t1.00\tPART III\n",
+        "why": "PART III read as PART II (p.144)"
+      }
+    ],
+    "fixes": [
+      {
+        "find": ", sisioma Ngwa",
+        "replace": ", Osisioma Ngwa",
+        "why": "first letter at the left edge of the column not read (p.133)"
+      },
+      {
+        "find": "Úmuahia North",
+        "replace": "Umuahia North",
+        "why": "U read with an accent (p.133)"
+      },
+      {
+        "find": "Jama'arc",
+        "replace": "Jama'are",
+        "why": "e read as c (p.134)"
+      },
+      {
+        "find": "Tatawa-Balewa,Toro",
+        "replace": "Tafawa-Balewa, Toro",
+        "why": "f read as t; the print has no space after the comma (p.134)"
+      },
+      {
+        "find": "Damboa, Dikwa, Kala/Balge",
+        "replace": "Damboa, Dikwa, Gubio, Guzamala, Gwoza, Hawul, Jere, Kaga, Kala/Balge",
+        "why": "a line of the table not read (p.134)"
+      },
+      {
+        "find": "Oshimili North, shimili South",
+        "replace": "Oshimili North, Oshimili South",
+        "why": "first letter at the left edge of the column not read (p.134)"
+      },
+      {
+        "find": "Ughelli outh",
+        "replace": "Ughelli South",
+        "why": "S not read (p.134)"
+      },
+      {
+        "find": "Katin Hausa",
+        "replace": "Kafin Hausa",
+        "why": "f read as t (p.135)"
+      },
+      {
+        "find": "kano Municıpal",
+        "replace": "Kano Municipal",
+        "why": "K read as k and i as a dotless i (p.135)"
+      },
+      {
+        "find": "Kibıya",
+        "replace": "Kibiya",
+        "why": "i read as a dotless i (p.135)"
+      },
+      {
+        "find": "Nasarawa, Kano, Kimin Gado, Kogo,",
+        "replace": "Nasarawa, Rano, Rimin Gado, Rogo,",
+        "why": "R read as K three times (p.135)"
+      },
+      {
+        "find": "Tota,",
+        "replace": "Tofa,",
+        "why": "f read as t (p.135)"
+      },
+      {
+        "find": "| Hlorin",
+        "replace": "| Ilorin",
+        "why": "Il read as H (p.135)"
+      },
+      {
+        "find": "Ibeju/Lckki",
+        "replace": "Ibeju/Lekki",
+        "why": "e read as c (p.135)"
+      },
+      {
+        "find": "Itako-Ijaye",
+        "replace": "Ifako-Ijaye",
+        "why": "f read as t (p.135)"
+      },
+      {
+        "find": "Niger | о и р | Minna",
+        "replace": "Niger | Agaie, Agwara, Bida, Borgu, Bosso, Chanchaga, Edati, Gbako, Gurara, Katcha, Kontagora, Lapai, Lavun, Magama, Mariga, Mashegu, Mokwa, Muya, Paikoro, Rafi, Rijau, Shiroro, Suleja, Tafa, Wushishi | Minna",
+        "why": "the four lines of the cell not read (p.135)"
+      },
+      {
+        "find": "Eghado North",
+        "replace": "Egbado North",
+        "why": "b read as h (p.135)"
+      },
+      {
+        "find": "Ewekoro, Ito,",
+        "replace": "Ewekoro, Ifo,",
+        "why": "f read as t (p.135)"
+      },
+      {
+        "find": "Ljebu North,",
+        "replace": "Ijebu North,",
+        "why": "I read as L (p.135)"
+      },
+      {
+        "find": "Imeko-Aron",
+        "replace": "Imeko-Afon",
+        "why": "f read as r (p.135)"
+      },
+      {
+        "find": "Hesha West",
+        "replace": "Ilesha West",
+        "why": "Il read as H (p.136)"
+      },
+      {
+        "find": "Gwadabawa, Ilela",
+        "replace": "Gwadabawa, Illela",
+        "why": "an l not read (p.136)"
+      },
+      {
+        "find": "Sabon Birni, Shagan,",
+        "replace": "Sabon Birni, Shagari,",
+        "why": "ri read as n (p.136)"
+      },
+      {
+        "find": "Lambuwal",
+        "replace": "Tambuwal",
+        "why": "T read as L (p.136)"
+      },
+      {
+        "find": "Yobe | de, Bursari",
+        "replace": "Yobe | Bade, Bursari",
+        "why": "first letters at the left edge of the column not read (p.136)"
+      },
+      {
+        "find": "(с) lighthouses",
+        "replace": "(c) lighthouses",
+        "why": "label read as another script or symbol (p.139)"
+      },
+      {
+        "find": "betwcen",
+        "replace": "between",
+        "why": "e read as c (p.139)"
+      },
+      {
+        "find": "judginents",
+        "replace": "judgments",
+        "why": "m read as in (p.139)"
+      },
+      {
+        "find": "ol'education",
+        "replace": "of education",
+        "why": "f read as an l and a quote mark (p.139)"
+      },
+      {
+        "find": "(є) inspection of produce",
+        "replace": "(c) inspection of produce",
+        "why": "label read as another script or symbol (p.140)"
+      },
+      {
+        "find": "(ii)\n(iii) between the States and local",
+        "replace": "(ii) among the States of the Federation;\n(iii) between the States and local",
+        "why": "text of the line not read (p.140)"
+      },
+      {
+        "find": "House of' Assembly",
+        "replace": "House of Assembly",
+        "why": "speck read as a quote mark (p.141)"
+      },
+      {
+        "find": "Government of a Stale",
+        "replace": "Government of a State",
+        "why": "t read as l (p.141)"
+      },
+      {
+        "find": "make provisions or the collection",
+        "replace": "make provisions for the collection",
+        "why": "f not read (p.141)"
+      },
+      {
+        "find": "local goverment council",
+        "replace": "local government council",
+        "why": "n not read (p.141)"
+      },
+      {
+        "find": "(е) the promotion and establishment of a national grid",
+        "replace": "(e) the promotion and establishment of a national grid",
+        "why": "label read as another script or symbol (p.142)"
+      },
+      {
+        "find": "() the regulation of the right",
+        "replace": "(f) the regulation of the right",
+        "why": "italic label (f) read as () (p.142)"
+      },
+      {
+        "find": "power to arry out",
+        "replace": "power to carry out",
+        "why": "c not read (p.142)"
+      },
+      {
+        "find": "with respect tO—",
+        "replace": "with respect to—",
+        "why": "o read as a capital (p.143)"
+      },
+      {
+        "find": "\nthe establishment of institutions and bodies for the promotion or financing of",
+        "replace": "\n(d) the establishment of institutions and bodies for the promotion or financing of",
+        "why": "label (d) not read (p.143)"
+      },
+      {
+        "find": "pursuit of' such",
+        "replace": "pursuit of such",
+        "why": "speck read as a quote mark (p.144)"
+      },
+      {
+        "find": "the Ґ Fifth Schedule",
+        "replace": "the Fifth Schedule",
+        "why": "speck read as a letter (p.145)"
+      },
+      {
+        "find": "National Ássembly may • prescribe",
+        "replace": "National Assembly may prescribe",
+        "why": "specks read as an accent and a bullet (p.145)"
+      },
+      {
+        "find": "(Đ\n(g) all the Governors",
+        "replace": "(f) the Speaker of the House of Representatives;\n(g) all the Governors",
+        "why": "italic label (f) misread and the text of the line not read (p.145)"
+      },
+      {
+        "find": "() national population census",
+        "replace": "(i) national population census",
+        "why": "label (i) read as () (p.145)"
+      },
+      {
+        "find": "members, ! other than",
+        "replace": "members, other than",
+        "why": "speck read as an exclamation mark (p.145)"
+      },
+      {
+        "find": "(с) take such legal measures",
+        "replace": "(c) take such legal measures",
+        "why": "label read as another script or symbol (p.146)"
+      },
+      {
+        "find": "tederal character",
+        "replace": "federal character",
+        "why": "f read as t (p.146)"
+      },
+      {
+        "find": "shall include ose of",
+        "replace": "shall include those of",
+        "why": "th not read (p.146)"
+      },
+      {
+        "find": "Federal Judicial Service Commisssion",
+        "replace": "Federal Judicial Service Commission",
+        "why": "s read twice (p.147)"
+      },
+      {
+        "find": "cach of whom",
+        "replace": "each of whom",
+        "why": "e read as c (p.147)"
+      },
+      {
+        "find": "(6) to dismiss and exercise",
+        "replace": "(b) to dismiss and exercise",
+        "why": "italic label (b) read as (6) (p.147)"
+      },
+      {
+        "find": "(6) recommend to the National Judicial Council, the removal",
+        "replace": "(b) recommend to the National Judicial Council, the removal",
+        "why": "italic label (b) read as (6) (p.147)"
+      },
+      {
+        "find": "(с) Deputy Chief Registrars of the Supreme Court",
+        "replace": "(c) appoint, dismiss and exercise disciplinary control over the Chief Registrars and Deputy Chief Registrars of the Supreme Court",
+        "why": "label misread and the first line of the paragraph not read (p.147)"
+      },
+      {
+        "find": "Federal Judicial Service Commission. 1",
+        "replace": "Federal Judicial Service Commission.",
+        "why": "speck read as a figure (p.147)"
+      },
+      {
+        "find": "(е) arrange and conduct",
+        "replace": "(e) arrange and conduct",
+        "why": "label read as another script or symbol (p.148)"
+      },
+      {
+        "find": "(h> delegate",
+        "replace": "(h) delegate",
+        "why": "bracket read as > (p.148)"
+      },
+      {
+        "find": "(ї carry out such",
+        "replace": "(i) carry out such",
+        "why": "label (i) misread (p.148)"
+      },
+      {
+        "find": "(с) the Minister of the Govemment",
+        "replace": "(c) the Minister of the Government",
+        "why": "label read as another script; rn read as m (p.148)"
+      },
+      {
+        "find": "(Đ) the Chief of Naval Staff",
+        "replace": "(f) the Chief of Naval Staff",
+        "why": "italic label (f) misread (p.149)"
+      },
+      {
+        "find": "(g> the Chief of Air Staff",
+        "replace": "(g) the Chief of Air Staff",
+        "why": "bracket read as > (p.149)"
+      },
+      {
+        "find": "(Đ) five Chief Judges",
+        "replace": "(f) five Chief Judges",
+        "why": "italic label (f) misread (p.149)"
+      },
+      {
+        "find": "(h) Justice of Nigeria from among the Presidents",
+        "replace": "(h) one President of the Customary Court of Appeal to be appointed by the Chief Justice of Nigeria from among the Presidents",
+        "why": "first line of the paragraph not read (p.149)"
+      },
+      {
+        "find": "(®) five members",
+        "replace": "(i) five members",
+        "why": "label (i) misread (p.149)"
+      },
+      {
+        "find": "only forthe purposes",
+        "replace": "only for the purposes",
+        "why": "words run together (p.149)"
+      },
+      {
+        "find": "\n• two persons not being",
+        "replace": "\n(j) two persons not being",
+        "why": "label (j) read as a bullet (p.150)"
+      },
+      {
+        "find": "(ї) offices of the Chief Justice of Nigeria, the Justices",
+        "replace": "(i) the Federal Judicial Service Commission, persons for appointment to the offices of the Chief Justice of Nigeria, the Justices",
+        "why": "label misread and the first line of the paragraph not read (p.150)"
+      },
+      {
+        "find": "(с) recommend to the Governors from among",
+        "replace": "(c) recommend to the Governors from among",
+        "why": "label read as another script or symbol (p.150)"
+      },
+      {
+        "find": "() advise the President and Governors",
+        "replace": "(f) advise the President and Governors",
+        "why": "italic label (f) read as () (p.150)"
+      },
+      {
+        "find": "(•) deal with all other matters",
+        "replace": "(i) deal with all other matters",
+        "why": "label (i) misread (p.150)"
+      },
+      {
+        "find": "(a)\n(b) one person from each State",
+        "replace": "(a) a Chairman; and\n(b) one person from each State",
+        "why": "text of the line not read (p.151)"
+      },
+      {
+        "find": "(6) establish and maintain",
+        "replace": "(b) establish and maintain",
+        "why": "italic label (b) read as (6) (p.151)"
+      },
+      {
+        "find": "() the Minister of the Government of the Federation charged with",
+        "replace": "(f) the Minister of the Government of the Federation charged with",
+        "why": "italic label (f) read as () (p.151)"
+      },
+      {
+        "find": "Inspector-General of Police. i",
+        "replace": "Inspector-General of Police.",
+        "why": "speck read as a letter (p.151)"
+      },
+      {
+        "find": "(с) advise the Federal and State Governments",
+        "replace": "(c) advise the Federal and State Governments",
+        "why": "label read as another script or symbol (p.152)"
+      },
+      {
+        "find": "(е) discharge such other functions",
+        "replace": "(e) discharge such other functions",
+        "why": "label read as another script or symbol (p.152)"
+      },
+      {
+        "find": "State Civil Service Commission •",
+        "replace": "State Civil Service Commission",
+        "why": "speck read as a bullet (p.152)"
+      },
+      {
+        "find": "(6) not less than five",
+        "replace": "(b) not less than five",
+        "why": "italic label (b) read as (6) (p.153)"
+      },
+      {
+        "find": "Commnission",
+        "replace": "Commission",
+        "why": "m read as mn (p.153)"
+      },
+      {
+        "find": "Chiel Judge",
+        "replace": "Chief Judge",
+        "why": "f read as l (p.153)"
+      },
+      {
+        "find": "(е) two members, who are legal",
+        "replace": "(e) two members, who are legal",
+        "why": "label read as another script or symbol (p.153)"
+      },
+      {
+        "find": "(Đ) two other persons",
+        "replace": "(f) two other persons",
+        "why": "italic label (f) misread (p.153)"
+      },
+      {
+        "find": "(1) the Chief Judge of the State;",
+        "replace": "(i) the Chief Judge of the State;",
+        "why": "label (i) read as (1) (p.153)"
+      },
+      {
+        "find": "(с) to appoint, dismiss",
+        "replace": "(c) to appoint, dismiss",
+        "why": "label read as another script or symbol (p.154)"
+      },
+      {
+        "find": "subparagraph (a) of this paragraph; and",
+        "replace": "sub-paragraph (a) of this paragraph; and",
+        "why": "sub-paragraph broken at its hyphen at the line end (p.154)"
+      },
+      {
+        "find": "subparagraph (a) of this paragraph;",
+        "replace": "sub-paragraph (a) of this paragraph;",
+        "why": "sub-paragraph broken at its hyphen at the line end (p.154)"
+      },
+      {
+        "find": "National udicial Council",
+        "replace": "National Judicial Council",
+        "why": "J not read (p.154)"
+      },
+      {
+        "find": "() one other person, not being",
+        "replace": "(f) one other person, not being",
+        "why": "italic label (f) read as () (p.154)"
+      },
+      {
+        "find": "(с) to appoint, promote",
+        "replace": "(c) to appoint, promote",
+        "why": "label read as another script or symbol (p.154)"
+      },
+      {
+        "find": "Constitution i and of the Judicial",
+        "replace": "Constitution and of the Judicial",
+        "why": "speck read as a letter (p.155)"
+      },
+      {
+        "find": "Thë main",
+        "replace": "The main",
+        "why": "e read with an accent (p.155)"
+      },
+      {
+        "find": "(D construction",
+        "replace": "(f) construction",
+        "why": "italic label (f) misread (p.155)"
+      },
+      {
+        "find": "ughungs",
+        "replace": "lightings",
+        "why": "word misread (p.155)"
+      },
+      {
+        "find": "taculties",
+        "replace": "facilities",
+        "why": "word misread (p.155)"
+      },
+      {
+        "find": "(ż) registration",
+        "replace": "(i) registration",
+        "why": "label (i) misread (p.155)"
+      },
+      {
+        "find": "() assessment of privately",
+        "replace": "(j) assessment of privately",
+        "why": "italic label (j) read as () (p.155)"
+      },
+      {
+        "find": "purposc",
+        "replace": "purpose",
+        "why": "e read as c (p.155)"
+      },
+      {
+        "find": "(ї) outdoor advertising",
+        "replace": "(i) outdoor advertising",
+        "why": "label (i) misread (p.155)"
+      },
+      {
+        "find": "minerals; !",
+        "replace": "minerals;",
+        "why": "speck read as an exclamation mark (p.155)"
+      },
+      {
+        "find": "Contlict",
+        "replace": "Conflict",
+        "why": "f read as t (p.156)"
+      },
+      {
+        "find": "employee ot—",
+        "replace": "employee of—",
+        "why": "f read as t (p.156)"
+      },
+      {
+        "find": "with the goverment shall",
+        "replace": "with the government shall",
+        "why": "n not read (p.157)"
+      },
+      {
+        "find": "untess",
+        "replace": "unless",
+        "why": "l read as t (p.157)"
+      },
+      {
+        "find": "of'a State",
+        "replace": "of a State",
+        "why": "space read as a quote mark (p.157)"
+      },
+      {
+        "find": "Declaration of' assets",
+        "replace": "Declaration of assets",
+        "why": "speck read as a quote mark (p.157)"
+      },
+      {
+        "find": "undera this",
+        "replace": "under this",
+        "why": "speck read as a letter (p.158)"
+      },
+      {
+        "find": "cstablished",
+        "replace": "established",
+        "why": "e read as c (p.158)"
+      },
+      {
+        "find": "discipliary",
+        "replace": "disciplinary",
+        "why": "word broken at the line end and misread (p.158)"
+      },
+      {
+        "find": "benefits _ to which",
+        "replace": "benefits to which",
+        "why": "speck read as an underscore (p.159)"
+      },
+      {
+        "find": "specitied",
+        "replace": "specified",
+        "why": "f read as t (p.159)"
+      },
+      {
+        "find": "(с) seizure and forfeiture",
+        "replace": "(c) seizure and forfeiture",
+        "why": "label read as another script or symbol (p.159)"
+      },
+      {
+        "find": "excrcised",
+        "replace": "exercised",
+        "why": "e read as c (p.159)"
+      },
+      {
+        "find": "prosccution",
+        "replace": "prosecution",
+        "why": "e read as c (p.159)"
+      },
+      {
+        "find": "nature ‡ of trade",
+        "replace": "nature of trade",
+        "why": "speck read as a symbol (p.159)"
+      },
+      {
+        "find": "other than the Goverment",
+        "replace": "other than the Government",
+        "why": "n not read (p.160)"
+      },
+      {
+        "find": "\n. The President and Deputy President of the Senate",
+        "replace": "\n3. The President and Deputy President of the Senate",
+        "why": "number 3 not read (p.160)"
+      },
+      {
+        "find": "Inspector-Gencral",
+        "replace": "Inspector-General",
+        "why": "e read as c (p.160)"
+      },
+      {
+        "find": "ap-- pointed",
+        "replace": "appointed",
+        "why": "word broken at the line end (p.161)"
+      },
+      {
+        "find": "Appcal",
+        "replace": "Appeal",
+        "why": "e read as c (p.161)"
+      },
+      {
+        "find": "1, ........ do solemnly swear/affirm that I will be f'aithful",
+        "replace": "I, ........ do solemnly swear/affirm that I will be faithful",
+        "why": "I read as 1; speck read as a quote mark (p.162)"
+      },
+      {
+        "find": "personale interest to, influence",
+        "replace": "personal interest to influence",
+        "why": "specks read as a letter and a comma (p.162)"
+      },
+      {
+        "find": "L, ........ do solemnly swear/affirm that I will be faithtul",
+        "replace": "I, ........ do solemnly swear/affirm that I will be faithful",
+        "why": "I read as L; f read as t (p.162)"
+      },
+      {
+        "find": "lawlully",
+        "replace": "lawfully",
+        "why": "f read as l (p.162)"
+      },
+      {
+        "find": "L, ........do solemnly",
+        "replace": "I, ........do solemnly",
+        "why": "I read as L (p.163)"
+      },
+      {
+        "find": "Special Adviser to ........ •, I will",
+        "replace": "Special Adviser to ........, I will",
+        "why": "speck read as a bullet (p.163)"
+      },
+      {
+        "find": "• Judicial Oath",
+        "replace": "Judicial Oath",
+        "why": "speck read as a bullet (p.163)"
+      },
+      {
+        "find": "\n........ do solemnly swear",
+        "replace": "\nI, ........ do solemnly swear",
+        "why": "opening \"I,\" not read (p.163)"
+      },
+      {
+        "find": "Chicf Justice",
+        "replace": "Chief Justice",
+        "why": "e read as c (p.163)"
+      },
+      {
+        "find": "Abuja/Chief Judge ........ State",
+        "replace": "Abuja/Chief Judge of ........ State",
+        "why": "\"of\" not read (p.163)"
+      },
+      {
+        "find": "Grand Kadi/ Kadi of the Sharia Court of Appeal of the Federal Capital Territory",
+        "replace": "Grand Kadi/Kadi of the Sharia Court of Appeal of the Federal Capital Territory",
+        "why": "line end after the slash (p.163)"
+      },
+      {
+        "find": "Kadi ofa the",
+        "replace": "Kadi of the",
+        "why": "speck read as a letter (p.163)"
+      }
+    ],
+    "alterations": [
+      {
+        "act": "Constitution of the Federal Republic of Nigeria, 1999 (Fifth Alteration) (No. 1) Act, 2023",
+        "source_url": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-1-Act-2023.pdf",
+        "source_sha256": "12df0a3dd73da4f6a7b04b7b61bf8cbb5296c6bd32899b3f08d6a927720a8f5c",
+        "assent": "2023-03-03",
+        "changes": [
+          {
+            "find": "Afikpo North, Afikpo South",
+            "replace": "Afikpo, Edda",
+            "why": "section 2 substitutes \"Afikpo\" and \"Edda\" for \"Afikpo North\" and \"Afikpo South\" in Part I of the First Schedule, in the row for Ebonyi (Gazette p. A 303); the 2004 text prints the table without paragraph or line numbers, and the words occur once in it"
+          }
+        ]
+      },
+      {
+        "act": "Constitution of the Federal Republic of Nigeria, 1999 (Fifth Alteration) (No. 2) Act, 2023",
+        "source_url": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-2-Act-2023.pdf",
+        "source_sha256": "5c3f246a9ff003bdab0f34dbdfd020fbaf46c88b932d1bb3d4cc8045c4ef49cd",
+        "assent": "2023-03-03",
+        "changes": [
+          {
+            "find": "Kumbotso, Kunchi, Kura",
+            "replace": "Kumbotso, Ghari, Kura",
+            "why": "section 2 substitutes \"Ghari\" for \"Kunchi\" in Part I of the First Schedule, in the row for Kano (Gazette p. A 307); the 2004 text prints the table without paragraph or line numbers, and the words occur once in it; the full stop printed inside the quotation marks after \"Ghari\" closes the amending sentence and is not taken; the assent is printed \"3rd Day of March, 2022\" and the commencement \"3rd day of March, 2023\""
+          }
+        ]
+      },
+      {
+        "act": "Constitution of the Federal Republic of Nigeria, 1999 (Fifth Alteration) (No. 3) Act, 2023",
+        "source_url": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-3-Act-2023.pdf",
+        "source_sha256": "3c9608fafd30de7c20cdd8dca279749b27476190057e13a490584ba501727ee2",
+        "assent": "2023-03-03",
+        "changes": [
+          {
+            "find": "Egbado North, Egbado South",
+            "replace": "Yewa North, Yewa South",
+            "why": "section 2 substitutes \"Yewa North\" and \"Yewa South\" for \"Egbado North\" and \"Egbado South\" in Part I of the First Schedule, in the row for Ogun (Gazette p. A 311); the 2004 text prints the table without paragraph or line numbers, and the words occur once in it"
+          }
+        ]
+      },
+      {
+        "act": "Constitution of the Federal Republic of Nigeria, 1999 (Fifth Alteration) (No. 4) Act, 2023",
+        "source_url": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-4-Act-2023.pdf",
+        "source_sha256": "0f3863398d5176ef61be5938229331e70d1bd51e11b620b340ebd53077740c5b",
+        "assent": "2023-03-03",
+        "changes": [
+          {
+            "find": "Atiba, Atigbo, Egbeda",
+            "replace": "Atiba, Atisbo, Egbeda",
+            "why": "section 2 substitutes \"Atisbo\" for \"Atigbo\" in Part I of the First Schedule, in the row for Oyo (Gazette p. A 315); the 2004 text prints the table without paragraph or line numbers, and the words occur once in it"
+          }
+        ]
+      },
+      {
+        "act": "Constitution of the Federal Republic of Nigeria, 1999 (Fifth Alteration) (No. 5) Act, 2023",
+        "source_url": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-5-Act-2023.pdf",
+        "source_sha256": "d876cdac4d2b094bf8fa7fd3f392ea70eae6a1c4b677c9a385d9b0d238f3d7cf",
+        "assent": "2023-03-03",
+        "changes": [
+          {
+            "find": "Obia/Akpor",
+            "replace": "Obio/Akpor",
+            "why": "section 2 substitutes \"Obio/Akpor\" for \"Obia/Akpor\" in Part I of the First Schedule, in the row for Rivers (Gazette p. A 319); the 2004 text prints the table without paragraph or line numbers, and the words occur once in it; the assent is printed \"3rd Day of March, 2022\" and the commencement \"3rd day of March, 2023\""
+          }
+        ]
+      },
+      {
+        "act": "Constitution of the Federal Republic of Nigeria, 1999 (Fifth Alteration) (No. 6) Act, 2023",
+        "source_url": "https://placng.org/i/wp-content/uploads/2023/05/Constitution-of-the-Federal-Republic-of-Nigeria-1999-Fifth-Alteration-No.-6-Act-2023.pdf",
+        "source_sha256": "6214fb63150247b91004b7e19990586bf226a1e53c3943990b3661e1fddc9a87",
+        "assent": "2023-03-03",
+        "changes": [
+          {
+            "find": "## THIRD SCHEDULE PART II A. States' executive bodies (established by section 197) - ",
+            "replace": "## THIRD SCHEDULE PART II A. STATE BODIES - ",
+            "why": "section 3(a) substitutes the heading of Part II of the Third Schedule with \"STATE BODIES\" (Gazette p. A 324); the heading is one printed line, \"States' executive bodies (established by section 197)\", and the whole line is replaced"
+          },
+          {
+            "find": "## THIRD SCHEDULE PART II B. States' executive bodies (established by section 197) - ",
+            "replace": "## THIRD SCHEDULE PART II B. STATE BODIES - ",
+            "why": "section 3(a) substitutes the heading of Part II of the Third Schedule with \"STATE BODIES\" (Gazette p. A 324); the heading is one printed line, \"States' executive bodies (established by section 197)\", and the whole line is replaced"
+          },
+          {
+            "find": "## THIRD SCHEDULE PART II C. States' executive bodies (established by section 197) - ",
+            "replace": "## THIRD SCHEDULE PART II C. STATE BODIES - ",
+            "why": "section 3(a) substitutes the heading of Part II of the Third Schedule with \"STATE BODIES\" (Gazette p. A 324); the heading is one printed line, \"States' executive bodies (established by section 197)\", and the whole line is replaced"
+          },
+          {
+            "find": "\n\n## THIRD SCHEDULE PART II B. ",
+            "replace": "\n\n## THIRD SCHEDULE PART II AA. STATE BODIES - State House of Assembly Service Commission\n\n1A. The composition, tenure, structure, finance, functions, powers, and other proceedings of the Commission shall be as prescribed by a Law of the House of Assembly of the State\n\n## THIRD SCHEDULE PART II B. ",
+            "why": "section 3(b) and (c) insert a new subheading \"AA\" and a new paragraph \"1A\" in Part II of the Third Schedule (Gazette pp. A 324 to A 325); the Act does not say where they go, so they are placed after the paragraphs under head A and before head B; the full stop is printed after the closing quotation mark, so none is taken"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -36,7 +36,8 @@ const REQUIRED = ['slug', 'title', 'ref_prefix', 'kind', 'jurisdiction', 'citati
  * of the published judgment, cited "<prefix> para 37", and its lines are never split into subsections.
  *
  * A schedule kept with its Act is `## FOURTH SCHEDULE. Title`, cited "<prefix> Fourth Schedule". It is stored at
- * level `part`, holds its own text, and its lines are never split into subsections either.
+ * level `part`, holds its own text, and its lines are never split into subsections either. A long schedule is kept
+ * as its printed Parts and lettered heads, `## THIRD SCHEDULE PART I F. Title`, cited "<prefix> Third Schedule Part I F".
  */
 export function parseCorpus(raw: string, file = ''): CorpusFile {
   const lines = raw.split('\n');
@@ -94,18 +95,18 @@ export function parseCorpus(raw: string, file = ''): CorpusFile {
     }
 
     if (line.startsWith('## ')) {
-      const schedule = judgment ? null : /^## ([A-Z])([A-Z]+) SCHEDULE\.\s*(.*)$/.exec(line);
+      const schedule = judgment ? null : /^## ([A-Z])([A-Z]+) SCHEDULE(?: PART ([IVX]+))?(?: ([A-Z]{1,2}))?\.\s*(.*)$/.exec(line);
       if (schedule) {
-        const name = `${schedule[1]}${schedule[2]?.toLowerCase()} Schedule`;
+        const name = `${schedule[1]}${schedule[2]?.toLowerCase()} Schedule${schedule[3] ? ` Part ${schedule[3]}` : ''}${schedule[4] ? ` ${schedule[4]}` : ''}`;
         division = null;
         section = block = add({
           level: 'part',
           number: null,
-          heading: schedule[3] || null,
+          heading: schedule[5] || null,
           text: '',
           ref: `${prefix} ${name}`,
           parentRef: null,
-          headingPath: `${prefix} > ${name} ${schedule[3] ?? ''}`.trim(),
+          headingPath: `${prefix} > ${name} ${schedule[5] ?? ''}`.trim(),
         });
         continue;
       }
