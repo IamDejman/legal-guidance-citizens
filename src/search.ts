@@ -16,6 +16,8 @@ export interface SearchOptions {
   limit?: number;
   /** `live` reads published versions only. `draft` reads the latest version of every instrument. */
   scope?: 'live' | 'draft';
+  /** What the person wrote, when the question is a search made for them. A state named here counts as named. */
+  about?: string;
 }
 
 type Row = {
@@ -35,6 +37,8 @@ const toHit = (r: Row): Hit => ({
 
 const MAX_TERMS = 24;
 const MAX_EXPANDED = 40;
+/** What a state's own law counts for when the question does not name the state. */
+const OTHER_STATE = 0.8;
 
 /** Words a tsquery can take verbatim. Anything else in the question is dropped, never interpolated. */
 export function queryTerms(question: string): string[] {
@@ -46,11 +50,14 @@ export function queryTerms(question: string): string[] {
  * Lexical retrieval over statute chunks. The question is widened with the statute words its
  * everyday and Pidgin words stand for, then any query word may match. Each matched word counts by
  * how rare it is in the corpus and is normalised for provision length (BM25 with binary term
- * frequency, k1 1.2, b 0.75), with a bonus when the word is in the section heading. This is the
- * baseline the embedding retriever has to beat, and what the site serves.
+ * frequency, k1 1.2, b 0.75), with a bonus when the word is in the section heading. A state's own law
+ * counts for less unless the question names the state, so that it does not push out law that applies
+ * everywhere. This is the baseline the embedding retriever has to beat, and what the site serves.
  */
 export async function search(db: Db, question: string, opts: SearchOptions = {}): Promise<Hit[]> {
-  const terms = expand(queryTerms(question)).slice(0, MAX_EXPANDED);
+  const asked = queryTerms(question);
+  const named = [...asked, ...(opts.about?.toLowerCase().match(/[a-z]+/g) ?? [])];
+  const terms = expand(asked).slice(0, MAX_EXPANDED);
   if (!terms.length) return [];
   const view = opts.scope === 'live' ? 'live_chunks' : 'draft_chunks';
   const limit = Math.min(Math.max(opts.limit ?? 8, 1), 50);
@@ -58,16 +65,24 @@ export async function search(db: Db, question: string, opts: SearchOptions = {})
     `with term as materialized (
        select distinct plainto_tsquery('english', t) as q from unnest($1::text[]) as t
      ), hit as materialized (
-       select d.id, d.tsv, term.q
+       select d.id, d.tsv, d.version_id, term.q
        from term join chunks d on d.tsv @@ term.q
        where numnode(term.q) > 0 and d.id in (select id from ${view})
      ), df as (
        select q, count(*) as n from hit group by q
+     ), elsewhere as materialized (
+       select v.id
+       from instrument_versions v
+       join instruments i on i.id = v.instrument_id
+       join jurisdictions j on j.id = i.jurisdiction_id
+       where j.level <> 'country'
+         and not string_to_array(regexp_replace(lower(j.name), ' state$', ''), ' ') <@ $3::text[]
      ), scored as (
        select hit.id,
               sum(ln(1 + ((select count(*) from ${view}) - df.n + 0.5) / (df.n + 0.5)) * 2.2 / (1 + 1.2 * (0.25 + 0.75 * length(hit.tsv) / (select avg(length(tsv)) from ${view})))
-                  * (1 + ts_rank('{0, 0, 0, 1}', hit.tsv, hit.q, 32))) as rank
-       from hit join df on df.q = hit.q
+                  * (1 + ts_rank('{0, 0, 0, 1}', hit.tsv, hit.q, 32)))
+                * (case when bool_or(elsewhere.id is not null) then $4::float8 else 1 end) as rank
+       from hit join df on df.q = hit.q left join elsewhere on elsewhere.id = hit.version_id
        group by hit.id
        order by rank desc, hit.id
        limit $2
@@ -75,7 +90,7 @@ export async function search(db: Db, question: string, opts: SearchOptions = {})
      select c.section_ref, c.heading_path, c.content, c.instrument_title, c.source_url, c.reviewed, scored.rank
      from scored join ${view} c on c.id = scored.id
      order by scored.rank desc, c.id`,
-    [terms, limit],
+    [terms, limit, named, OTHER_STATE],
   );
   return rows.map(toHit);
 }

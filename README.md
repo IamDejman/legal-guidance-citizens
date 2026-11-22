@@ -155,10 +155,10 @@ Lexical search: the share of each item's required citations found in the top 5 r
 
 | Language | recall@5 | Items with every citation retrieved |
 | --- | --- | --- |
-| English | 0.52 | 11 of 20 |
+| English | 0.56 | 11 of 20 |
 | Pidgin | 0.48 | 10 of 20 |
 
-English was 0.59 when the corpus held two instruments; with nine it was 0.52, as sections of the new acts took places in the top 5. With twelve it was 0.48, and 0.56 once the lexicon tied "why" and "reason" to the cause of an arrest. With the Kaduna Penal Code Law it is 0.52: its section 108, on refusing to sign a statement, takes a place in the top 5 for the question about writing a statement before a lawyer comes, and the right to stay silent falls to sixth. A state law is not yet held back from a question that does not name the state. The Police Act 2020 restates the arrest, search and bail sections of the Administration of Criminal Justice Act almost word for word, so both copies now appear and fewer distinct sections fit in five results. Where the two Acts state the same rule, an item accepts either citation. Without the lexicon both were 0.22 on the two-instrument corpus. The lexicon was written after reading these same questions, so the lift on unseen questions will be smaller.
+English was 0.59 when the corpus held two instruments; with nine it was 0.52, as sections of the new acts took places in the top 5. With twelve it was 0.48, and 0.56 once the lexicon tied "why" and "reason" to the cause of an arrest. The Kaduna Penal Code Law took it to 0.52, as its section 108, on refusing to sign a statement, pushed the right to stay silent out of the top 5 for the question about writing a statement before a lawyer comes. It is 0.56 again now that a state's own law counts for four fifths unless the person names the state, in the question or anywhere in the chat. The Police Act 2020 restates the arrest, search and bail sections of the Administration of Criminal Justice Act almost word for word, so both copies now appear and fewer distinct sections fit in five results. Where the two Acts state the same rule, an item accepts either citation. Without the lexicon both were 0.22 on the two-instrument corpus. The lexicon was written after reading these same questions, so the lift on unseen questions will be smaller.
 
 Guide matching, from [evals/guide-matching.jsonl](evals/guide-matching.jsonl). "Right" means the correct guide for a question that has one, or no guide for a question that has none.
 
