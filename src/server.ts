@@ -94,6 +94,9 @@ function send(res: ServerResponse, status: number, type: string, body: string, e
   res.end(body);
 }
 
+/** Everything the person wrote in this chat, so that a state they named counts in each of the model's searches. */
+const written = (turns: Turn[]): string => turns.filter((t) => t.role === 'user').map((t) => t.content).join(' ');
+
 const json = (res: ServerResponse, status: number, body: unknown, extra?: Record<string, string | string[]>): void =>
   send(res, status, 'application/json', JSON.stringify(body), extra);
 
@@ -290,7 +293,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
       const began = performance.now();
       const scrubbed = turns.map((t) => ({ ...t, content: scrub(t.content) }));
       const { system, contacts: helpers } = await loadPrompt();
-      const law = lawSearch(db);
+      const law = lawSearch(db, written(scrubbed));
       const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) }, law);
       const guard = detailGuard();
       let said = '';
@@ -607,7 +610,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
       const { system, contacts: helpers } = await loadPrompt();
       if (stop.signal.aborted) return;
       // The model searches the law as it writes, and may cite only what its searches returned in this reply.
-      const law = lawSearch(db);
+      const law = lawSearch(db, written(scrubbed));
       const filter = citationFilter({ has: (ref) => law.found.has(ref) || helpers.has(ref) }, law);
       // Addresses and numbers reach the page only on contact cards, whatever the model is talked into writing.
       const guard = detailGuard();

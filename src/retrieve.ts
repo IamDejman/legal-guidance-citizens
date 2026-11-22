@@ -40,9 +40,10 @@ const strings = (value: unknown, max: number, longest: number): string[] | null 
  * The search_law tool for one reply. Each query is searched on its own and the results are merged by rank, so a
  * section that several queries find comes first. A matched section is returned whole when it is short enough, so the
  * model reads a provision with the subsections around it. Provisions already given in this reply are named by section,
- * not repeated, and a long section given in part can still give its other provisions.
+ * not repeated, and a long section given in part can still give its other provisions. `about` is what the person
+ * wrote: a state they name counts as named in every search, whatever words the model searches with.
  */
-export function lawSearch(db: Db): LawSearch {
+export function lawSearch(db: Db, about = ''): LawSearch {
   const found = new Map<string, Hit>();
   const queries: string[] = [];
   /** Sections sent whole in this reply. */
@@ -96,7 +97,7 @@ export function lawSearch(db: Db): LawSearch {
         // is not about.
         const seen = new Map<string, boolean>();
         let own = 0;
-        for (const [i, hit] of (await search(db, q, { limit: DEPTH })).entries()) {
+        for (const [i, hit] of (await search(db, q, { limit: DEPTH, about })).entries()) {
           const s = sectionOf(hit.ref);
           if (!seen.has(s)) {
             const best = always.has(s) && own++ < ACT_BEST ? 1 / (RRF + own - 1) : 0;
@@ -142,5 +143,5 @@ export function lawSearch(db: Db): LawSearch {
       return { text: parts.join('\n\n') };
     },
   };
-  return { tool, found, queries, lookup: (sentence) => search(db, sentence, { limit: LOOKUP }) };
+  return { tool, found, queries, lookup: (sentence) => search(db, sentence, { limit: LOOKUP, about }) };
 }
