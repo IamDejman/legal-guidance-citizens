@@ -69,6 +69,14 @@ test('search_law reads a section by citation first, and a long one only up to it
   assert.ok(next.length > 0 && [...fresh.found.keys()].length === sent.length + next.length);
 });
 
+test('search_law reads a Schedule by its name, whole even when it is long', async () => {
+  const law = lawSearch(db);
+  const out = await law.tool.run({ queries: ['zzzz qqqq'], refs: ['CFRN 1999 Fifth Schedule Part I', 'CFRN 1999 Third Schedule Part I M'] });
+  assert.deepEqual(refs(out.text), ['CFRN 1999 Fifth Schedule Part I', 'CFRN 1999 Third Schedule Part I M']);
+  assert.ok((law.found.get('CFRN 1999 Fifth Schedule Part I')?.content.length ?? 0) > 5000);
+  assert.match(out.text, /^6\. Gifts or benefits in kind$/m);
+});
+
 test('search_law says when nothing matched', async () => {
   const law = lawSearch(db);
   const out = await law.tool.run({ queries: ['zzzz qqqq'] });

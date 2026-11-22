@@ -187,13 +187,14 @@ const outside = (link) => {
 
 // "ACJA 2015 s.8(2)" reads as "Section 8(2), Administration of Criminal Justice Act 2015".
 // A judgment passage, "2014 NGSC 15 para 37", reads "[2014] NGSC 15, para 37" after the case name.
-// A schedule, "NTA 2025 Fourth Schedule", reads "Fourth Schedule, Nigeria Tax Act 2025".
+// A schedule, "NTA 2025 Fourth Schedule", reads "Fourth Schedule, Nigeria Tax Act 2025"; one kept in parts is
+// "CFRN 1999 Third Schedule Part I F".
 const CASE_REF = /^(\d{4}) ([A-Z]+) (\d+) para (\S+)$/;
 const section = (ref) => {
   const c = CASE_REF.exec(ref);
   if (c) return `[${c[1]}] ${c[2]} ${c[3]}, para ${c[4]}`;
   const at = ref.lastIndexOf(' s.');
-  return at < 0 ? / ([A-Z][a-z]+ Schedule)$/.exec(ref)?.[1] ?? ref : `Section ${ref.slice(at + 3)}`;
+  return at < 0 ? / ([A-Z][a-z]+ Schedule(?: Part [IVX]+)?(?: [A-Z]{1,2})?)$/.exec(ref)?.[1] ?? ref : `Section ${ref.slice(at + 3)}`;
 };
 const actName = (title) => title.replace(/,\s*(\d{4})$/, ' $1');
 const actOf = (ref, law) => (law ? actName(law.instrument) : ACTS[ref.slice(0, ref.lastIndexOf(' s.'))] ?? '');

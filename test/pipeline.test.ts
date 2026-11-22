@@ -84,6 +84,10 @@ test('search ranks the provision that states a right first and ignores unusable 
   const schedule = rates.find((h) => h.ref === 'NTA 2025 Fourth Schedule');
   assert.equal(schedule?.heading, "INDIVIDUALS' INCOME TAX RATES");
   assert.match(schedule?.content ?? '', /First ₦800,000 at 0%/);
+  const council = await search(db, 'Fourth Schedule functions of a local government council', { limit: 50 });
+  assert.equal(council.find((h) => h.ref === 'CFRN 1999 Fourth Schedule')?.heading, 'Functions of a local government council');
+  const commission = await search(db, 'Police Service Commission members and power to appoint', { limit: 8 });
+  assert.equal(commission.find((h) => h.ref === 'CFRN 1999 Third Schedule Part I M')?.heading, 'Federal executive bodies (established by section 153) - Police Service Commission');
   assert.deepEqual(await search(db, `'); drop table chunks; -- & | !`), await search(db, 'drop table chunks'));
   assert.deepEqual(await search(db, '?? !! a'), []);
   assert.deepEqual(queryTerms('Police, POLICE & police!'), ['police']);
