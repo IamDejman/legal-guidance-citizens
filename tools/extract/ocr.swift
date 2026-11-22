@@ -2,7 +2,7 @@ import Foundation
 import Vision
 import AppKit
 
-// Usage: ocr [--revision N] [--notes X] [--labels X0,X1]... <png>...  -> TSV: file, x, y(top), w, h, confidence, text
+// Usage: ocr [--revision N] [--bands N] [--notes X] [--labels X0,X1]... <png>...  -> TSV: file, x, y(top), w, h, confidence, text
 // --revision picks the recognition model; record it in the config's extraction note. Revision 3 (the default) fails on
 // some Macs with an e5rt error, where revision 2 still runs.
 // --notes X is for a page whose marginal notes start right of X (fraction of page width) and sit so close to the body
@@ -13,11 +13,16 @@ import AppKit
 // --labels X0,X1 reads the strip of the page between X0 and X1 again, for section numbers and paragraph labels that
 // stand apart from their text and are missed when the whole page is read. Only a label ("5.", "(2)", "(a)") is taken
 // from a strip, and only where the page reading has nothing, or has a short piece that is not a label. May be repeated.
+// --bands N reads the page as N bands, top to bottom, each a little taller than its share, in place of one reading of
+// the whole page. A band is read at a larger scale, which keeps the short lines ("to-", "energy.") and the paragraph
+// labels that a whole-page reading of small print drops. A line is taken from the band its middle lies in.
 var paths = Array(CommandLine.arguments.dropFirst())
 var revision: Int? = nil
 var notesX: Double? = nil
 var strips: [(Double, Double)] = []
-while paths.count > 1, ["--revision", "--notes", "--labels"].contains(paths[0]) {
+var bands = 1
+while paths.count > 1, ["--revision", "--bands", "--notes", "--labels"].contains(paths[0]) {
+    if paths[0] == "--bands", let n = Int(paths[1]), n > 0 { bands = n }
     if paths[0] == "--revision", let n = Int(paths[1]) { revision = n }
     if paths[0] == "--notes", let x = Double(paths[1]) { notesX = x }
     if paths[0] == "--labels" {
@@ -29,21 +34,39 @@ while paths.count > 1, ["--revision", "--notes", "--labels"].contains(paths[0]) 
 struct Row { var x: Double; var top: Double; var w: Double; var h: Double; var confidence: Float; var text: String }
 let isLabel = { (s: String) in s.range(of: #"^(\d{1,3}\.|\([0-9A-Za-z]{1,4}\)|\d{1,3}\. ?\(\d{1,2}\))$"#, options: .regularExpression) != nil }
 
-func recognise(_ cg: CGImage, strip: (Double, Double)?) throws -> [(CGRect, VNRecognizedText)] {
+func recognise(_ cg: CGImage, strip: (Double, Double)?, rows: (Double, Double)? = nil) throws -> [(CGRect, VNRecognizedText)] {
     let req = VNRecognizeTextRequest()
     req.recognitionLevel = .accurate
     req.usesLanguageCorrection = true
     req.recognitionLanguages = ["en-GB"]
     if let r = revision { req.revision = r }
     if let s = strip { req.regionOfInterest = CGRect(x: s.0, y: 0, width: s.1 - s.0, height: 1) }
+    // Rows are measured from the top of the page; Vision measures from the bottom.
+    if let r = rows { req.regionOfInterest = CGRect(x: 0, y: 1 - r.1, width: 1, height: r.1 - r.0) }
     try VNImageRequestHandler(cgImage: cg, options: [:]).perform([req])
     return (req.results ?? []).compactMap { obs in
         guard let c = obs.topCandidates(1).first else { return nil }
         var b = obs.boundingBox
         // A strip's boxes are fractions of the strip.
         if let s = strip { b = CGRect(x: s.0 + Double(b.minX) * (s.1 - s.0), y: Double(b.minY), width: Double(b.width) * (s.1 - s.0), height: Double(b.height)) }
+        if let r = rows { b = CGRect(x: Double(b.minX), y: 1 - r.1 + Double(b.minY) * (r.1 - r.0), width: Double(b.width), height: Double(b.height) * (r.1 - r.0)) }
         return (b, c)
     }
+}
+
+/// The page read in bands. Each band reaches 3% of the page past its share, so a line at the join is whole in one of them.
+func recogniseBands(_ cg: CGImage, _ n: Int) throws -> [(CGRect, VNRecognizedText)] {
+    var out: [(CGRect, VNRecognizedText)] = []
+    for i in 0..<n {
+        let core = (Double(i) / Double(n), Double(i + 1) / Double(n))
+        let band = (max(0, core.0 - 0.03), min(1, core.1 + 0.03))
+        for line in try recognise(cg, strip: nil, rows: band) where 1 - Double(line.0.midY) >= core.0 && 1 - Double(line.0.midY) < core.1 {
+            // A line at the join can fall in both bands' shares, read a hair apart: the first reading stands.
+            let again = out.contains { $0.0.minY < line.0.midY && line.0.midY < $0.0.maxY && $0.0.minX < line.0.maxX && line.0.minX < $0.0.maxX }
+            if !again { out.append(line) }
+        }
+    }
+    return out
 }
 
 for path in paths {
@@ -54,7 +77,7 @@ for path in paths {
     }
     let lines: [(CGRect, VNRecognizedText)]
     do {
-        lines = try recognise(cg, strip: nil)
+        lines = try bands > 1 ? recogniseBands(cg, bands) : recognise(cg, strip: nil)
     } catch {
         FileHandle.standardError.write("ocr failed \(path): \(error)\n".data(using: .utf8)!)
         continue
