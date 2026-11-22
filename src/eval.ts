@@ -175,7 +175,7 @@ export async function runLive(db: Db, llm: Llm, items: EvalItem[], workers = 4):
   const results: LiveResult[] = [];
   const queue = [...items];
   const one = async (item: EvalItem): Promise<LiveResult> => {
-    const law = lawSearch(db);
+    const law = lawSearch(db, item.question);
     const calls: unknown[] = [];
     const tool: Tool = {
       ...law.tool,
@@ -234,7 +234,7 @@ export async function replaySearches(db: Db, items: EvalItem[], recorded: Record
   for (const r of recorded) {
     const item = byId.get(r.id);
     if (!item?.required_citations.length) continue;
-    const law = lawSearch(db);
+    const law = lawSearch(db, item.question);
     for (const call of r.calls) await law.tool.run(call);
     const found = covered(law.found.keys(), item.required_citations);
     results.push({
