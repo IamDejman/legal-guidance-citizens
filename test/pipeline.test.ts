@@ -89,6 +89,22 @@ test('search ranks the provision that states a right first and ignores unusable 
   assert.deepEqual(queryTerms('Police, POLICE & police!'), ['police']);
 });
 
+test('a state law counts for less unless the person names the state', async () => {
+  const question = 'Can I refuse to write a statement until my lawyer comes?';
+  const rank = async (asked: string, about?: string): Promise<number> =>
+    (await search(db, asked, { limit: 50, about })).find((h) => h.ref === 'Kaduna PCL 2017 s.108')?.rank ?? 0;
+  const plain = await rank(question);
+  assert.ok(plain > 0);
+  const top = (await search(db, question, { limit: 5 })).map((h) => h.ref);
+  assert.ok(top.includes('NPA 2020 s.35(2)') && !top.includes('Kaduna PCL 2017 s.108'), top.join(', '));
+
+  // Named in the question, or in what the person wrote before a search made for them.
+  assert.ok((await rank(`${question} I am in Kaduna.`)) >= plain / 0.8 - 1e-6);
+  assert.ok(Math.abs((await rank(question, 'I live in Kaduna State.')) - plain / 0.8) < 1e-6);
+  // Another state named does not count.
+  assert.equal(await rank(question, 'I live in Lagos.'), plain);
+});
+
 test('every evaluation item is well formed and cites provisions that exist', async () => {
   const items = await readItems();
   const refs = new Set((await readCorpus()).flatMap((f) => f.provisions.map((p) => p.ref)));
