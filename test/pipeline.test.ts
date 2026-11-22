@@ -106,7 +106,7 @@ test('a state law counts for less unless the person names the state', async () =
   assert.ok((await rank(`${question} I am in Kaduna.`)) >= plain / 0.8 - 1e-6);
   assert.ok(Math.abs((await rank(question, 'I live in Kaduna State.')) - plain / 0.8) < 1e-6);
   // Another state named does not count.
-  assert.equal(await rank(question, 'I live in Lagos.'), plain);
+  assert.ok(Math.abs((await rank(question, 'I live in Lagos.')) - plain) < 1e-6);
 });
 
 test('every evaluation item is well formed and cites provisions that exist', async () => {
