@@ -53,6 +53,10 @@ interface Config {
   wrapsRunOn?: boolean;
   /** A body line can take the first words of the note line beside it, leaving the rest as a line of its own: the pieces of one note line are read left to right. */
   noteLinesAcross?: boolean;
+  /** The letter before the page number in the running head: "A" for an Act (the default), "B" for subsidiary legislation. */
+  pageLetter?: string;
+  /** A note can be set in the gap above its section: one level with no row belongs to the next row down. */
+  noteAbove?: boolean;
 }
 
 const [htmlPath, configPath, outPath] = process.argv.slice(2);
@@ -102,6 +106,7 @@ const clean = (raw: string): string => {
 };
 const dropRes = (config.dropMargin ?? []).map((r) => new RegExp(r));
 const dropNoteRes = (config.dropNotes ?? []).map((r) => new RegExp(r));
+const pageNumber = new RegExp(`^${config.pageLetter ?? 'A'} ?\\d+$`);
 
 pages.forEach((page, pageIndex) => {
   const frags: Frag[] = [];
@@ -118,8 +123,8 @@ pages.forEach((page, pageIndex) => {
     rowY = f.y;
   }
   const mirrored = config.mirroredPages?.includes(pageIndex + 1) ?? false;
-  const verso = mirrored || head.some((f) => /^A ?\d+$/.test(f.text) && f.x0 < 200);
-  const recto = head.some((f) => /^A ?\d+$/.test(f.text) && f.x0 >= 200);
+  const verso = mirrored || head.some((f) => pageNumber.test(f.text) && f.x0 < 200);
+  const recto = head.some((f) => pageNumber.test(f.text) && f.x0 >= 200);
   if (!mirrored && verso === recto) {
     warn(`page ${pageIndex + 1}: cannot tell recto from verso`);
     return;
@@ -189,6 +194,7 @@ pages.forEach((page, pageIndex) => {
     const first = note[0] as Frag;
     let best = rows[0] as (typeof rows)[number];
     for (const r of rows) if (Math.abs(r.y - first.y) < Math.abs(best.y - first.y)) best = r;
+    if (config.noteAbove && Math.abs(best.y - first.y) > 3) best = rows.find((r) => r.y > first.y) ?? best;
     best.note.push(kept.reduce(joinNote));
   }
 
@@ -222,7 +228,8 @@ const body = lines.slice(from + 1, to).filter((l) => {
   const title = inTitle && !/[a-z]/.test(l.text) && /[A-Z]/.test(l.text);
   inTitle = (config.divisionWraps ?? false) && (division || title);
   // Centred small-capital cross-headings sit between sections and belong to none of them.
-  if (/[a-z]/.test(l.text) || division || title || !/[A-Z]/.test(l.text)) return true;
+  // A line of figures is not one: "N50,000,000.00;" has no two capitals together.
+  if (/[a-z]/.test(l.text) || division || title || !/[A-Z]{2}/.test(l.text)) return true;
   crossHeadings.push(l.text);
   return false;
 }).map((l) => ({
