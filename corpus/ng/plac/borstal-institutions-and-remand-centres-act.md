@@ -8,7 +8,7 @@ norm_tier: 2
 citation: Borstal Institutions and Remand Centres Act
 effective_date: 1962-04-01
 collection: plac-laws-of-nigeria
-coverage: sections 1 to 14, schedules omitted, subsidiary legislation omitted
+coverage: sections 1 to 14, schedules omitted, subsidiary legislation omitted but for 1 held on its own
 source_url: https://placng.org/lawsofnigeria/print.php?sn=53
 source_sha256: 52ee960ad5aab6d9c8ef471c7b6d2b06d83406f0b7eaa0daff42c47e72b3a7b9
 retrieved: 2026-11-29

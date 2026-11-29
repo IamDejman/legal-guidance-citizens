@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { parseCorpus, readCorpus } from '../src/corpus.ts';
 import { blocks } from '../tools/extract/html-blocks.ts';
 import { alike, extractAct, finished, NotExtracted, readLabels, splitRunOns, unwrap } from '../tools/extract/html-act.ts';
-import { buildAct, checkManifest, MAX_PREFIX, type ActEntry, type Manifest } from '../tools/extract/html-acts.ts';
+import { buildAct, checkManifest, MAX_PREFIX, sourceUrl, type ActEntry, type Manifest } from '../tools/extract/html-acts.ts';
 
 // An invented Act in the form of a page of the collection: one <p> to a printed line, headings in bold.
 const p = (text: string, attrs = ''): string => `<p${attrs}>${text}</p>`;
@@ -151,9 +151,9 @@ test('a corpus file is written only from the page the manifest records', () => {
   ]);
   const build = (change: Partial<ActEntry>, page = PAGE): string => buildAct(MANIFEST, { ...ENTRY, ...change }, Buffer.from(page));
   assert.throws(() => build({}, `${PAGE}\n`), /sha256 is [0-9a-f]{64}, not the one recorded/);
-  assert.throws(() => build({ title: 'Sample Fairs Act' }), /the page is titled "SAMPLE MARKETS ACT"/);
+  assert.throws(() => build({ title: 'Sample Fairs Act' }), /the source is titled "SAMPLE MARKETS ACT"/);
   assert.throws(() => build({ lastSection: 4 }), /gives sections 1 to 3, the manifest 4/);
-  assert.throws(() => build({ notes: [...(ENTRY.notes ?? []), 'an irregularity the page does not show'] }), /irregularities read are not the ones listed/);
+  assert.throws(() => build({ notes: [...(ENTRY.notes ?? []), 'an irregularity the page does not show'] }), /irregularities read in the source are not the ones listed/);
   // A correction is a recorded replacement that must match once.
   assert.match(build({ fixes: [{ find: 'one year', replace: 'one year only', why: 'test' }] }), /A licence lasts one year only\./);
   assert.throws(() => build({ fixes: [{ find: 'licence', replace: 'permit', why: 'test' }] }), /fix must match exactly once, matched \d+/);
@@ -171,29 +171,46 @@ test('a manifest is refused when two Acts share a name, or a prefix cannot be ci
   }
 });
 
-test('the collection in the corpus is the one its manifest records', async () => {
-  const m = JSON.parse(await readFile(new URL('../tools/extract/sources/plac-laws-of-nigeria.json', import.meta.url), 'utf8')) as Manifest;
-  assert.deepEqual(checkManifest(m), []);
-  const held = new Map((await readCorpus()).filter((f) => f.meta.collection === m.collection).map((f) => [f.meta.slug, f]));
-  assert.equal(held.size, m.acts.length);
-  for (const e of m.acts) {
-    const file = held.get(`ng-${e.file}`);
-    assert.ok(file, e.file);
-    const where = file.file;
-    assert.equal(where, `ng/plac/${e.file}.md`);
-    assert.deepEqual([file.meta.title, file.meta.ref_prefix, file.meta.source_sha256, file.meta.status], [e.title, e.ref_prefix, e.sha256, 'unverified'], where);
-    assert.equal(file.meta.source_url, m.source.replace('{sn}', String(e.sn)), where);
-    assert.equal(file.meta.reviewed_by, undefined, where);
-    // Sections run 1 to the last the Arrangement lists, each once and in order.
-    const sections = file.provisions.filter((x) => x.level === 'section').map((x) => x.number);
-    const numbers = sections.map((n) => Number.parseInt(n ?? '', 10));
-    assert.equal(numbers[0], 1, where);
-    assert.equal(numbers.at(-1), e.lastSection, where);
-    assert.ok(numbers.every((n, i) => i === 0 || n === (numbers[i - 1] ?? 0) || n === (numbers[i - 1] ?? 0) + 1), where);
-    assert.ok(file.provisions.every((x) => x.level === 'part' || x.level === 'chapter' || x.heading !== null || x.text), where);
+test('the collection in the corpus is the one its manifests record', async () => {
+  const read = async (name: string): Promise<Manifest> => JSON.parse(await readFile(new URL(`../tools/extract/sources/${name}.json`, import.meta.url), 'utf8')) as Manifest;
+  const manifests = [await read('plac-laws-of-nigeria'), await read('plac-laws-of-nigeria-pdf')];
+  assert.deepEqual(checkManifest(...manifests), []);
+  const collection = manifests[0]?.collection;
+  const held = new Map((await readCorpus()).filter((f) => f.meta.collection === collection).map((f) => [f.meta.slug, f]));
+  let listed = 0;
+  for (const m of manifests) {
+    assert.equal(m.collection, collection);
+    for (const e of m.acts) {
+      for (const entry of [e, ...(e.instruments ?? [])]) {
+        listed += 1;
+        const file = held.get(`ng-${entry.file}`);
+        assert.ok(file, entry.file);
+        const where = file.file;
+        assert.equal(where, `ng/plac/${entry.file}.md`);
+        assert.deepEqual([file.meta.title, file.meta.ref_prefix, file.meta.source_sha256, file.meta.status], [entry.title, entry.ref_prefix, e.sha256, 'unverified'], where);
+        assert.equal(file.meta.source_url, sourceUrl(m, e), where);
+        assert.equal(file.meta.reviewed_by, undefined, where);
+        // An Act is a statute; what is printed with it is one too, or a regulation a tier below.
+        const made = [file.meta.kind, file.meta.norm_tier].join(' ');
+        assert.ok(made === 'statute 2' || (entry !== e && made === 'regulation 3'), where);
+        // Sections run from 1 to the last the Arrangement lists, in order. A number is skipped only where the entry
+        // records that the Arrangement skips it, and repeated only for a lettered section.
+        const numbers = file.provisions.filter((x) => x.level === 'section').map((x) => Number.parseInt(x.number ?? '', 10));
+        assert.equal(numbers[0], 1, where);
+        assert.equal(numbers.at(-1), entry.lastSection, where);
+        for (const [i, n] of numbers.entries()) {
+          const before = numbers[i - 1] ?? 0;
+          assert.ok(n === before || n === before + 1 || entry.notes?.includes(`the Arrangement goes from section ${before} to section ${n}`), `${where} s.${n}`);
+        }
+        assert.ok(file.provisions.every((x) => x.level === 'part' || x.level === 'chapter' || x.heading !== null || x.text), where);
+      }
+      // Every instrument set aside says why.
+      assert.ok([...(e.instrumentsNotExtracted ?? []), ...(e.instrumentsLeftOut ?? [])].every((i) => i.reason.length > 10), e.file);
+    }
+    // No source is both extracted and set aside.
+    const out = new Set([...m.notExtracted, ...m.leftOut].map((e) => e.sn ?? e.pdf));
+    assert.ok(m.acts.every((e) => !out.has(e.sn ?? e.pdf)));
+    assert.ok([...m.notExtracted, ...m.leftOut].every((e) => e.reason.length > 10));
   }
-  // No page is both extracted and set aside.
-  const out = new Set([...m.notExtracted, ...m.leftOut].map((e) => e.sn));
-  assert.ok(m.acts.every((e) => !out.has(e.sn)));
-  assert.ok([...m.notExtracted, ...m.leftOut].every((e) => e.reason.length > 10));
+  assert.equal(held.size, listed);
 });

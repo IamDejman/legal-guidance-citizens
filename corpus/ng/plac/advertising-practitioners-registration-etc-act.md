@@ -8,7 +8,7 @@ norm_tier: 2
 citation: Advertising Practitioners (Registration, etc.) Act
 effective_date: 1988-12-27
 collection: plac-laws-of-nigeria
-coverage: sections 1 to 31, schedules omitted, subsidiary legislation omitted
+coverage: sections 1 to 31, schedules omitted, subsidiary legislation omitted but for 1 held on its own
 source_url: https://placng.org/lawsofnigeria/print.php?sn=22
 source_sha256: da3be3bd46638da4f1b7593eb2aa4241716a6f1c1f652fe0729f5f692547df2a
 retrieved: 2026-11-29

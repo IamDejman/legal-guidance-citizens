@@ -8,7 +8,7 @@ norm_tier: 2
 citation: Oil and Gas Export Free Zone Act
 effective_date: 1996-03-29
 collection: plac-laws-of-nigeria
-coverage: sections 1 to 27, schedules omitted, subsidiary legislation omitted
+coverage: sections 1 to 27, schedules omitted, subsidiary legislation omitted but for 1 held on its own
 source_url: https://placng.org/lawsofnigeria/print.php?sn=423
 source_sha256: a77928c9570fbb2cdd5b795c6552137b97b2433be103999fee0ee13d54c81d43
 retrieved: 2026-11-29

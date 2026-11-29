@@ -8,7 +8,7 @@ norm_tier: 2
 citation: National Agency for Science and Engineering Infrastructure Act
 effective_date: 1992-01-01
 collection: plac-laws-of-nigeria
-coverage: sections 1 to 37, schedules omitted, subsidiary legislation omitted
+coverage: sections 1 to 37, schedules omitted, subsidiary legislation omitted but for 1 held on its own
 source_url: https://placng.org/lawsofnigeria/print.php?sn=268
 source_sha256: 693b303904aebd7a35850fdcd9abc6d9ae6d3826e6152b53eae2e795c59b5862
 retrieved: 2026-11-29

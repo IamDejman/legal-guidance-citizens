@@ -8,7 +8,7 @@ norm_tier: 2
 citation: Chartered Institute of Administration Act
 effective_date: 1992-12-30
 collection: plac-laws-of-nigeria
-coverage: sections 1 to 25, schedules omitted, subsidiary legislation omitted
+coverage: sections 1 to 25, schedules omitted, subsidiary legislation omitted but for 1 held on its own
 source_url: https://placng.org/lawsofnigeria/print.php?sn=63
 source_sha256: 87707dc17db137dce31816da417ea69d0d2ba2c9e4915a11c46a6f236f6f9f11
 retrieved: 2026-11-29

@@ -75,16 +75,25 @@ test('the published corpus parses and its sections run in sequence', async () =>
     'ng-pension-reform-act-2014': [1, 121],
     'ng-police-act-2020': [1, 142],
   };
-  // The Laws of Nigeria collection is held to its manifest in html-act.test.ts; here its sections must still run from 1 with none empty.
+  // The Laws of Nigeria collection is held to its manifests in html-act.test.ts. Here its sections must still run upwards
+  // from 1, a lettered section (12A) after its number, and none is empty but one its source prints as repealed.
   assert.deepEqual(files.filter((f) => !f.meta.collection).map((f) => f.meta.slug).sort(), Object.keys(expected).sort());
+  const repealed = /^\(.*\b(?:repealed|deleted|omitted|revoked)\b.*\)$/i;
   for (const file of files) {
-    const numbers = file.provisions.filter((p) => p.level === 'section').map((p) => Number(p.number));
-    const [first, last] = expected[file.meta.slug ?? ''] ?? [file.meta.collection ? 1 : 0, file.meta.collection ? numbers.length : 0];
-    assert.deepEqual(numbers, Array.from({ length: last - first + 1 }, (_, i) => first + i), file.file);
+    const sections = file.provisions.filter((p) => p.level === 'section');
+    const range = expected[file.meta.slug ?? ''];
+    if (range) {
+      assert.deepEqual(sections.map((p) => Number(p.number)), Array.from({ length: range[1] - range[0] + 1 }, (_, i) => range[0] + i), file.file);
+    } else {
+      const numbers = sections.map((p) => Number.parseInt(p.number ?? '', 10));
+      assert.equal(numbers[0], 1, file.file);
+      assert.ok(numbers.every((n, i) => i === 0 || n >= (numbers[i - 1] ?? 0)), file.file);
+    }
+    const parents = new Set(file.provisions.map((p) => p.parentRef));
     for (const p of file.provisions) {
       if (p.level === 'section' || p.level === 'subsection') {
-        const hasChild = file.provisions.some((c) => c.parentRef === p.ref);
-        assert.ok(p.text || hasChild, `${p.ref} is empty`);
+        const gone = !range && p.level === 'section' && repealed.test(p.heading ?? '');
+        assert.ok(p.text || parents.has(p.ref) || gone, `${p.ref} is empty`);
       }
     }
   }
