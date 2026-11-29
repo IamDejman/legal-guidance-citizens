@@ -4,8 +4,8 @@ import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { parseCorpus, readCorpus } from '../src/corpus.ts';
 import { blocks } from '../tools/extract/html-blocks.ts';
-import { alike, extractAct, finished, NotExtracted, readLabels, splitRunOns, unwrap } from '../tools/extract/html-act.ts';
-import { buildAct, checkManifest, MAX_PREFIX, sourceUrl, type ActEntry, type Manifest } from '../tools/extract/html-acts.ts';
+import { alike, extractAct, extractInstruments, finished, NotExtracted, pageBlocks, readLabels, splitRunOns, unwrap } from '../tools/extract/html-act.ts';
+import { buildAct, buildFiles, checkManifest, MAX_PREFIX, sourceUrl, type ActEntry, type InstrumentEntry, type Manifest } from '../tools/extract/html-acts.ts';
 
 // An invented Act in the form of a page of the collection: one <p> to a printed line, headings in bold.
 const p = (text: string, attrs = ''): string => `<p${attrs}>${text}</p>`;
@@ -168,6 +168,276 @@ test('a manifest is refused when two Acts share a name, or a prefix cannot be ci
   });
   for (const want of [/sn 8: file "sample-markets-act" is also sn 7/, /sn 8: title/, /sn 8: ref_prefix/, /sn 9: file "Other Act" is not lower-case/, /holds a bracket/, /is over 60 characters/, /sn 7 is listed twice/]) {
     assert.ok(errors.some((e) => want.test(e)), String(want));
+  }
+});
+
+// An invented Act with what the harder sources print: a lettered section, an asterisk before a number, a section
+// printed as repealed, and two instruments after it, the second with its title cut short.
+const FAIRS = [
+  p('SAMPLE FAIRS ACT'),
+  p('ARRANGEMENT OF SECTIONS', ' align="center"'),
+  p('SECTION'),
+  p('1. Establishment of the Fair.'),
+  p('2. Fees.'),
+  p('2A. Refund of fees.'),
+  p('3. (Repealed by 1972 No. 9)'),
+  p('4. Short title.'),
+  p('SAMPLE FAIRS ACT', ' align="center"'),
+  p('<strong>An Act to make provision for fairs.</strong>', ' align="center"'),
+  p('[1st April, 1990]'),
+  p('[Commencement.]', ' align="center"'),
+  head('1. Establishment of the Fair'),
+  p('There is established a Fair, which shall be held-'),
+  p('(a) at a place the Board names; and'),
+  p('(b) on a day it names.'),
+  head('*2. Fees'),
+  p('(1) A fee is payable.'),
+  p('(2) The fee is set by the Board.'),
+  head('2A. Refund of fees'),
+  p('A fee paid in error is refunded.'),
+  head('3. (Repealed by 1972 No. 9)'),
+  head('4. Short title'),
+  p('This Act may be cited as the Sample Fairs Act.'),
+  head('SUBSIDIARY LEGISLATION'),
+  p('SAMPLE FAIRS REGULATIONS'),
+  p('[L.N. 5 of 1991.]'),
+  p('ARRANGEMENT OF REGULATIONS', ' align="center"'),
+  p('REGULATION'),
+  p('1. Opening hours.'),
+  p('2. Citation.'),
+  p('SAMPLE FAIRS REGULATIONS', ' align="center"'),
+  p('[1st May, 1991]'),
+  p('[Commencement.]', ' align="center"'),
+  head('1. Opening hours'),
+  p('A fair opens at dawn.'),
+  head('2. Citation'),
+  p('These Regulations may be cited as the Sample Fairs Regulations.'),
+  p('SAMPLE FAIRS (CLOSING'),
+  p('ARRANGEMENT OF PARAGRAPHS', ' align="center"'),
+  p('1. Closing.'),
+  p('2. Citation.'),
+  head('1. Closing'),
+  p('A fair closes at dusk.'),
+  head('2. Citation'),
+  p('This Order may be cited as the Sample Fairs (Closing) Order.'),
+].join('\n');
+
+const sections = (page: string) => extractAct(page).items.flatMap((i) => (i.kind === 'section' ? [i.section] : []));
+
+test('a lettered section, a starred number and a repealed section are read as the Arrangement lists them', () => {
+  const act = extractAct(FAIRS);
+  const read = sections(FAIRS);
+  assert.deepEqual(read.map((s) => `${s.number}${s.letter ?? ''}`), ['1', '2', '2A', '3', '4']);
+  assert.deepEqual([act.lastSection, act.subsidiary], [4, true]);
+  assert.deepEqual(act.warnings, ['s.2 has an asterisk before its number', '1 sections printed as repealed or deleted, with no text']);
+  // A dash that opens a list is not a word broken at the end of its line: the items stay apart.
+  assert.deepEqual(read[0]?.lines, ['There is established a Fair, which shall be held-', '(a) at a place the Board names; and', '(b) on a day it names.']);
+  // A repealed section keeps its place and the note printed for it, and has no text.
+  assert.deepEqual([read[3]?.heading, read[3]?.lines], ['(Repealed by 1972 No. 9)', []]);
+});
+
+// An invented Act whose file opens on its Arrangement, as the collection's PDFs do.
+const fund = (o: { title?: string; list: string[]; refunds: string[]; last: number }): string => [
+  p('ARRANGEMENT OF SECTIONS', ' align="center"'),
+  p('SECTION'),
+  ...o.list.map((line) => p(line)),
+  ...(o.title ? [p(o.title, ' align="center"')] : []),
+  p('<strong>An Act to establish a fund.</strong>', ' align="center"'),
+  head('1. Establishment of the Fund'),
+  p('There is established a Fund.'),
+  head('2. Payments'),
+  ...o.refunds,
+  p('A payment made in error is refunded.'),
+  head(`${o.last}. Short title`),
+  p('This Act may be cited as the Sample Fund Act.'),
+].join('\n');
+const LISTED = ['1. Establishment of the Fund.', '2. Payments.', '3. Refunds.', '4. Short title.'];
+const REFUNDS = [p('Payments are made as prescribed by law.'), head('3. Refunds')];
+
+test('a file that opens on its Arrangement is titled by the line above its long title, or by its citation section', () => {
+  const titled = extractAct(fund({ title: 'SAMPLE FUND ACT', list: LISTED, refunds: REFUNDS, last: 4 }));
+  assert.deepEqual([titled.title, titled.lastSection, titled.warnings], ['SAMPLE FUND ACT', 4, []]);
+  const untitled = extractAct(fund({ list: LISTED, refunds: REFUNDS, last: 4 }));
+  assert.deepEqual([untitled.title, untitled.warnings], ['SAMPLE FUND ACT', ['no title is printed: it is the name the citation section gives']]);
+});
+
+test('what the source prints against its own Arrangement is kept and recorded', () => {
+  // The Arrangement skips numbers, and a heading is printed on the end of the section before it.
+  const page = fund({
+    title: 'SAMPLE FUND ACT',
+    list: ['1. Establishment of the Fund.', '2. Payments.', '2A. Refunds.', '5. Short title.'],
+    refunds: [p('Payments are made as prescribed by law. 2A. Refunds')],
+    last: 5,
+  });
+  assert.deepEqual(extractAct(page).warnings, ['the Arrangement goes from section 2 to section 5', 's.2A opens on the last line of the section before']);
+  assert.deepEqual(sections(page).map((s) => `${s.number}${s.letter ?? ''} ${s.heading}: ${s.lines.join(' ')}`), [
+    '1 Establishment of the Fund: There is established a Fund.',
+    '2 Payments: Payments are made as prescribed by law.',
+    '2A Refunds: A payment made in error is refunded.',
+    '5 Short title: This Act may be cited as the Sample Fund Act.',
+  ]);
+  // A number misprinted over a heading the Arrangement lists is read as the Arrangement numbers it.
+  const misnumbered = extractAct(fund({ title: 'SAMPLE FUND ACT', list: LISTED, refunds: [p('Payments are made as prescribed by law.'), head('8. Refunds')], last: 4 }));
+  assert.deepEqual([misnumbered.lastSection, misnumbered.warnings], [4, ['s.3 is numbered 8 over its heading']]);
+  // A heading the Arrangement does not list is not taken for one it does.
+  assert.throws(
+    () => extractAct(fund({ title: 'SAMPLE FUND ACT', list: ['1. Establishment of the Fund.', '2. Payments.', '2. Refunds.', '3. Short title.'], refunds: [p('Payments are made as prescribed by law.'), head('2A. Refunds')], last: 3 })),
+    /bold numbered headings do not follow the Arrangement/,
+  );
+});
+
+test('an instrument printed after an Act is read against its own Arrangement', () => {
+  const [regulations, order, ...more] = extractInstruments(pageBlocks(FAIRS));
+  assert.deepEqual(more, []);
+  assert.deepEqual([regulations?.title, regulations?.subsidiary, regulations?.reason], ['SAMPLE FAIRS REGULATIONS', true, null]);
+  const text = regulations?.text;
+  assert.deepEqual([text?.unit, text?.lastSection, text?.commencement, text?.warnings], ['regulations', 2, '1991-05-01', []]);
+  assert.match(JSON.stringify(text?.items), /A fair opens at dawn\./);
+  assert.doesNotMatch(JSON.stringify(text?.items), /L\.N\. 5|closes at dusk/);
+  // A title cut short, and not printed again above the text, is not guessed at.
+  assert.deepEqual([order?.title, order?.text, order?.reason], ['SAMPLE FAIRS (CLOSING', null, 'its title is not printed whole']);
+});
+
+// An invented Act that enacts a code in its Schedule, which its own Arrangement lists, with rules made under it.
+const CODE = [
+  p('SAMPLE CODE ACT'),
+  p('ARRANGEMENT OF SECTIONS', ' align="center"'),
+  p('SECTION'),
+  p('1. Establishment of the Code.'),
+  p('2. Short title.'),
+  p('SCHEDULE'),
+  p('Sample Code'),
+  p('1. Interpretation.'), p('2. Stealing.'), p('3. Punishment.'), p('4. Attempts.'), p('5. Saving.'),
+  p('SAMPLE CODE ACT', ' align="center"'),
+  p('<strong>An Act to establish a code.</strong>', ' align="center"'),
+  head('1. Establishment of the Code'),
+  p('The Code in the Schedule is established.'),
+  head('2. Short title'),
+  p('This Act may be cited as the Sample Code Act.'),
+  p('SCHEDULE', ' align="center"'),
+  p('Sample Code', ' align="center"'),
+  head('1. Interpretation'), p('In this Code, "thing" means a thing.'),
+  head('2. Stealing'), p('A person who takes a thing steals it.'),
+  head('3. Punishment'), p('Stealing is punished with a fine.'),
+  head('4. Attempts'), p('An attempt is punished as the offence.'),
+  head('5. Saving'), p('Nothing in this Code affects any other law.'),
+  head('SUBSIDIARY LEGISLATION'),
+  p('SAMPLE CODE (FEES AND'),
+  p('FORMS) RULES'),
+  p('ARRANGEMENT OF RULES', ' align="center"'),
+  p('RULE'),
+  p('1. Fees.'), p('2. Citation.'),
+  p('SAMPLE CODE (FEES ADN'),
+  p('FORMS) RULES'),
+  head('1. Fees'), p('A fee is due on filing.'),
+  head('2. Citation'), p('These Rules may be cited as the Sample Code (Fees and Forms) Rules.'),
+].join('\n');
+const MISPRINT = 'its title is printed above its text as "SAMPLE CODE (FEES ADN FORMS) RULES"';
+
+test('a code the Act lists under its Schedule is read with it, and a title over two lines is one title', () => {
+  const act = extractAct(CODE);
+  assert.deepEqual([act.title, act.lastSection, act.schedules, act.subsidiary, act.warnings], ['SAMPLE CODE ACT', 2, true, true, []]);
+  assert.doesNotMatch(JSON.stringify(act.items), /steals it|fee is due/);
+  const [code, rules, ...more] = extractInstruments(pageBlocks(CODE));
+  assert.deepEqual(more, []);
+  assert.deepEqual([code?.title, code?.subsidiary, code?.text?.unit, code?.text?.lastSection, code?.text?.warnings], ['Sample Code', false, 'sections', 5, []]);
+  assert.match(JSON.stringify(code?.text?.items), /A person who takes a thing steals it\./);
+  // The title is misprinted above the text: it is the one printed above the Arrangement, and the other is recorded.
+  assert.deepEqual([rules?.title, rules?.subsidiary, rules?.text?.unit, rules?.text?.lastSection], ['SAMPLE CODE (FEES AND FORMS) RULES', true, 'rules', 2]);
+  assert.deepEqual(rules?.text?.warnings, [MISPRINT]);
+});
+
+const REGULATIONS: InstrumentEntry = { n: 1, file: 'sample-fairs-regulations', title: 'Sample Fairs Regulations', ref_prefix: 'Sample Fairs Regulations', lastSection: 2 };
+const CLOSING = { n: 2, title: 'Sample Fairs (Closing', reason: 'its title is not printed whole' };
+const FAIRS_ENTRY: ActEntry = {
+  sn: 9,
+  file: 'sample-fairs-act',
+  title: 'Sample Fairs Act',
+  ref_prefix: 'Sample Fairs Act',
+  sha256: sha(FAIRS),
+  lastSection: 4,
+  notes: ['s.2 has an asterisk before its number', '1 sections printed as repealed or deleted, with no text'],
+  instruments: [REGULATIONS],
+  instrumentsNotExtracted: [CLOSING],
+};
+
+test('an instrument is written to a file of its own, a regulation a tier below its Act', () => {
+  const files = buildFiles(MANIFEST, FAIRS_ENTRY, Buffer.from(FAIRS), pageBlocks(FAIRS));
+  assert.deepEqual([...files.keys()], ['sample-fairs-act.md', 'sample-fairs-regulations.md']);
+  const act = parseCorpus(files.get('sample-fairs-act.md') ?? '', 'sample-fairs-act.md');
+  assert.deepEqual([act.meta.kind, act.meta.norm_tier, act.meta.coverage], ['statute', '2', 'sections 1 to 4, subsidiary legislation omitted but for 1 held on its own']);
+  // The lettered section is cited by its letter, and the repealed one is held without text.
+  assert.deepEqual(act.provisions.map((x) => x.ref), [
+    'Sample Fairs Act s.1', 'Sample Fairs Act s.2', 'Sample Fairs Act s.2(1)', 'Sample Fairs Act s.2(2)',
+    'Sample Fairs Act s.2A', 'Sample Fairs Act s.3', 'Sample Fairs Act s.4',
+  ]);
+  assert.deepEqual([act.provisions[5]?.heading, act.provisions[5]?.text], ['(Repealed by 1972 No. 9)', '']);
+  const made = parseCorpus(files.get('sample-fairs-regulations.md') ?? '', 'sample-fairs-regulations.md');
+  assert.deepEqual(
+    [made.meta.slug, made.meta.kind, made.meta.norm_tier, made.meta.citation, made.meta.coverage, made.meta.effective_date],
+    ['ng-sample-fairs-regulations', 'regulation', '3', 'Sample Fairs Regulations, subsidiary legislation under the Sample Fairs Act', 'regulations 1 to 2', '1991-05-01'],
+  );
+  // It is the same source as its Act, and held the same way.
+  assert.deepEqual(
+    [made.meta.source_url, made.meta.source_sha256, made.meta.collection, made.meta.status],
+    ['https://laws.example/print.php?sn=9', sha(FAIRS), 'sample-collection', 'unverified'],
+  );
+  assert.deepEqual(made.provisions.map((x) => x.ref), ['Sample Fairs Regulations s.1', 'Sample Fairs Regulations s.2']);
+
+  // Every instrument the source prints is accounted for, and each as the manifest records it.
+  const build = (change: Partial<ActEntry>): Map<string, string> => buildFiles(MANIFEST, { ...FAIRS_ENTRY, ...change }, Buffer.from(FAIRS), pageBlocks(FAIRS));
+  assert.throws(() => build({ instruments: [] }), /the source prints 2 instruments with an Arrangement of their own, the manifest lists 2/);
+  assert.throws(() => build({ instruments: [], instrumentsNotExtracted: [{ ...REGULATIONS, reason: 'test' }, CLOSING] }), /instrument 1 \(Sample Fairs Regulations\) is listed as not extracted and now reads cleanly/);
+  assert.throws(() => build({ instrumentsNotExtracted: [{ ...CLOSING, reason: 'no title above its Arrangement' }] }), /instrument 2 \(Sample Fairs \(Closing\) now fails with: its title is not printed whole/);
+  assert.throws(() => build({ instruments: [], instrumentsLeftOut: [{ n: 1, title: 'Sample Fairs Rules', reason: 'test' }] }), /instrument 1 is titled "SAMPLE FAIRS REGULATIONS"/);
+  assert.throws(() => build({ instruments: [{ ...REGULATIONS, title: 'Sample Fairs Rules' }] }), /instrument 1 is titled "SAMPLE FAIRS REGULATIONS"/);
+  assert.throws(() => build({ instruments: [{ ...REGULATIONS, lastSection: 3 }] }), /instrument 1 gives regulations 1 to 2, the manifest 3/);
+  assert.throws(
+    () => build({ instruments: [REGULATIONS, { ...REGULATIONS, n: 2, file: 'sample-fairs-closing-order', title: 'Sample Fairs (Closing) Order' }], instrumentsNotExtracted: [] }),
+    /instrument 2 \(Sample Fairs \(Closing\) Order\) is not read: its title is not printed whole/,
+  );
+});
+
+test('a code printed with its Act stays a statute, and the Act says what is held on its own', () => {
+  const entry: ActEntry = {
+    sn: 11,
+    file: 'sample-code-act',
+    title: 'Sample Code Act',
+    ref_prefix: 'Sample Code Act',
+    sha256: sha(CODE),
+    lastSection: 2,
+    instruments: [
+      { n: 1, file: 'sample-code', title: 'Sample Code', ref_prefix: 'Sample Code', lastSection: 5 },
+      { n: 2, file: 'sample-code-fees-and-forms-rules', title: 'Sample Code (Fees and Forms) Rules', ref_prefix: 'Sample Code Fees and Forms Rules', lastSection: 2, notes: [MISPRINT] },
+    ],
+  };
+  const files = buildFiles(MANIFEST, entry, Buffer.from(CODE), pageBlocks(CODE));
+  const meta = (name: string): Record<string, string | undefined> => parseCorpus(files.get(name) ?? '', name).meta;
+  assert.equal(meta('sample-code-act.md').coverage, 'sections 1 to 2, schedules omitted but for 1 held on its own, subsidiary legislation omitted but for 1 held on its own');
+  const code = meta('sample-code.md');
+  assert.deepEqual([code.kind, code.norm_tier, code.citation, code.coverage], ['statute', '2', 'Sample Code, printed with the Sample Code Act', 'sections 1 to 5']);
+  const rules = meta('sample-code-fees-and-forms-rules.md');
+  assert.deepEqual([rules.kind, rules.norm_tier, rules.coverage], ['regulation', '3', 'rules 1 to 2']);
+});
+
+test('names are checked across manifests, and an instrument is named by its place in its source', () => {
+  const { sn, ...fairs } = FAIRS_ENTRY;
+  assert.equal(sn, 9);
+  const entry: ActEntry = { ...fairs, pdf: 'laws/Sample Fairs.pdf' };
+  const pdfs: Manifest = { ...MANIFEST, source: 'https://laws.example/{pdf}', acts: [entry] };
+  assert.equal(sourceUrl(pdfs, entry), 'https://laws.example/laws/Sample%20Fairs.pdf');
+  assert.deepEqual(checkManifest(MANIFEST, pdfs), []);
+  const errors = checkManifest(MANIFEST, {
+    ...pdfs,
+    acts: [{ ...entry, instruments: [{ ...REGULATIONS, ref_prefix: 'Sample Markets Act' }], instrumentsLeftOut: [{ n: 1, title: 'Sample Fairs Regulations', reason: 'test' }] }],
+    notExtracted: [{ pdf: 'laws/Sample Fairs.pdf', title: 'Sample Fairs Act', reason: 'test' }],
+  });
+  for (const want of [
+    /^laws\/Sample Fairs\.pdf instrument 1: ref_prefix "Sample Markets Act" is also sn 7$/,
+    /^laws\/Sample Fairs\.pdf: an instrument is listed twice$/,
+    /^laws\/Sample Fairs\.pdf is listed twice$/,
+  ]) {
+    assert.ok(errors.some((e) => want.test(e)), `${want}: ${errors.join(' | ')}`);
   }
 });
 

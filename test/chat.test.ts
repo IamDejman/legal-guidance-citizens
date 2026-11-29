@@ -367,9 +367,9 @@ test('an Act nobody has checked is marked for the model, counted in the prompt a
   const held = (n: number) => ({ title: `Printed Act ${n}`, prefix: `PA${n} 2004`, applies: null, judgment: false, tier: 2, unchecked: true });
   const system = buildSystem({ instruments: [checked, held(1), held(2)], guides: [], contacts: [] });
   assert.match(system, /It holds this Nigerian law: the Sample Act 2020, cited SA 2020\./);
-  assert.match(system, /It also holds 2 more Acts, not listed here/);
+  assert.match(system, /It also holds 2 more Acts and regulations, not listed here/);
   assert.ok(system.includes(`an act marked text="${UNCHECKED}"`));
-  assert.match(system, /say once in that reply that this is the Act as published and that it may have been amended or repealed since/);
+  assert.match(system, /say once in that reply that this is the text as published and that it may have been amended or repealed since/);
   assert.match(system, /Where a law listed above covers the same point, follow the listed law\./);
   assert.doesNotMatch(system, /Printed Act|PA1 2004/);
   assert.doesNotMatch(buildSystem({ instruments: [checked], guides: [], contacts: [] }), /not listed here|as published/);

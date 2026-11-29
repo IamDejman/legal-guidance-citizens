@@ -26,7 +26,7 @@ Every file is machine-extracted and has **not** had its second check against the
 | `ng/nigeria-tax-administration-act-2025.md` | Sections 1 to 148, schedules omitted | As enacted in the Official Gazette, later amendments not applied | [Premium Times copy](https://media.premiumtimesng.com/wp-content/files/2026/01/Approved-Copy-to-Print-NIGERIA-TAX-ADMINISTRATION-ACT-2025.pdf.pdf) of the certified true copy the National Assembly released on 3 January 2026, a re-export of the gazette pages, PDF text layer | `3c07ddde3bc6e9b717792084d9d37499d62d753ac9e9960f8d421bf7c3dc8b33` |
 | `ng/consumer-lending-regulations-2025.md` | Regulations 1 to 32, schedules omitted | As made by the Federal Competition and Consumer Protection Commission on 21 July 2025, later amendments not applied | [fccpc.gov.ng copy](https://fccpc.gov.ng/wp-content/uploads/2025/11/Digital-Electronic-Online-or-Non-Traditional-Consumer-Lending-Regulations-2025.pdf), set as a Gazette supplement with the Gazette number and date left blank, PDF text layer | `88a7d28752d716077479f53ef507143f8e03674e135928863518a2744ead442e` |
 | `ng/kd-penal-code-law-2017.md` | Sections 1 to 400 | As enacted in 2017, with section 258 as substituted by the Kaduna State Penal Code (Amendment) Law, 2020; no other amendment applied | [kdsg.gov.ng copy](https://kdsg.gov.ng/download/2941/laws/21672/2017_lawv_penal-code), page scans, OCR, 120 corrections read off the page images; the amending Law from the [signed copy on kdsg.gov.ng](https://kdsg.gov.ng/download/2941/laws/21718/kaduna-state-penal-code-amendment-law-2020), sha256 `a5e42bfa8e5da798f8a604d6e3e1fb6ee35d4cbdb01b1de17a91a34abcbba2bf` | `d745bc6da9afbd5018086d238e754463dd65b31a2c046c304e57192bfc03489e` |
-| `ng/plac/*.md`, 351 Acts | Each Act's sections, 1 to its last; long titles, schedules and subsidiary legislation omitted | **Unverified**: as PLAC publishes it in its Laws of Nigeria collection, later amendment or repeal not checked | [placng.org Laws of Nigeria](https://placng.org/lawsofnigeria/), one HTML page per Act | One per Act, in `tools/extract/sources/plac-laws-of-nigeria.json` |
+| `ng/plac/*.md`, 452 Acts and 78 instruments printed with them | Each Act's sections, 1 to its last, and each instrument's regulations, rules or paragraphs, 1 to its last; long titles, schedules and instruments with no Arrangement of their own omitted | **Unverified**: as PLAC publishes it in its Laws of Nigeria collection, later amendment or repeal not checked | [placng.org Laws of Nigeria](https://placng.org/lawsofnigeria/), one HTML page or PDF file per Act | One per source, in `tools/extract/sources/plac-laws-of-nigeria.json` and `plac-laws-of-nigeria-pdf.json` |
 
 The ACJA source is a third-party copy, not the Official Gazette. The Constitution's `effective_date` (1999-05-29) has not been checked against a source. The two tax Acts come from a newspaper's site, not a government one: Premium Times hosts the files with [its report](https://www.premiumtimesng.com/news/top-news/847380-download-certified-true-copies-of-nigerias-new-tax-laws.html) that the National Assembly released them as certified true copies. The Nigeria Revenue Service's own copies sit behind a CAPTCHA and are not used. No Act the two repeal is in the corpus. The Consumer Lending Regulations come from the Commission's own site, and the Act they are made under, the Federal Competition and Consumer Protection Act 2018, is not in the corpus: see below. Only Chapter IV of the Constitution (sections 33 to 46, the fundamental rights) is marked `always_retrievable`: the line takes `true` for a whole file or a range of sections such as `33-46`.
 
@@ -225,18 +225,18 @@ Consumer Lending Regulations 2025:
 
 ## The Laws of Nigeria collection (`ng/plac/`)
 
-The Policy and Legal Advocacy Centre publishes a collection headed "2004 Laws of Nigeria" at [placng.org/lawsofnigeria](https://placng.org/lawsofnigeria/). It lists 546 Acts: 413 as HTML pages and 133 as PDF files. This release reads the HTML pages, retrieved on 29 November 2026. Of the 413, 351 are held, 51 could not be read whole and are not held, and 11 are left out. The PDF files are not read yet.
+The Policy and Legal Advocacy Centre publishes a collection headed "2004 Laws of Nigeria" at [placng.org/lawsofnigeria](https://placng.org/lawsofnigeria/). It lists 546 Acts: 413 as HTML pages and 133 as PDF files, all retrieved on 29 November 2026. Of the 546, 452 are held (363 from pages, 89 from PDF files), 67 could not be read whole and are not held (39 pages, 28 files), and 27 are left out (11 pages, 16 files). Held with them are 78 instruments that a page or file prints after its Act: 76 regulations, rules, orders, warrants and directions, the Criminal Code, and the University of Benin Law.
 
-`tools/extract/sources/plac-laws-of-nigeria.json` is the record of the collection: for every Act held, its page number in the collection (`sn`), file, title, last section, the sha256 of the page, and its notes; and every page not held, with the reason. A test checks each file in `ng/plac/` against it.
+Two manifests are the record of the collection: `tools/extract/sources/plac-laws-of-nigeria.json` for the pages and `tools/extract/sources/plac-laws-of-nigeria-pdf.json` for the PDF files. Each gives, for every Act held, its place in the collection (a page's number, `sn`, or a file's path, `pdf`), file, title, last section, the sha256 of the source, its notes, and the instruments printed with it, read or not; and every source not held, with the reason. A test checks each file in `ng/plac/` against them.
 
 ### Text state: unverified
 
-Each file is the Act as its page prints it. **Nobody has checked any of them for later amendment or repeal**, and an Act here may have been amended, replaced or repealed since. The collection is headed 2004, and it also holds some later Acts, such as the National Lottery Act, 2005. Each file says `status: unverified` and names its `collection`; the database keeps both.
+Each file is the Act or instrument as its page or PDF file prints it. **Nobody has checked any of them for later amendment or repeal**, and an Act here may have been amended, replaced or repealed since. The collection is headed 2004, and it also holds some later Acts, such as the National Lottery Act, 2005. Each file says `status: unverified` and names its `collection`; the database keeps both.
 
 The site treats these Acts differently from the laws in the table above:
 
 - A provision of an unverified Act counts for six tenths of its rank in search, so a checked law that matches as well comes first.
-- The model is told how many such Acts are held and is not given their names. Their provisions reach it marked "as published, not checked for later amendment or repeal", with the rule to say so once in a reply that relies on one, and to follow a listed law where both cover the point.
+- The model is told how many such Acts and regulations are held and is not given their names. Their provisions reach it marked "as published, not checked for later amendment or repeal", with the rule to say so once in a reply that relies on one, and to follow a listed law where both cover the point.
 - The page shows the same warning under the text of such an Act.
 
 Deletions that a held Act makes and that are **not** applied to these files, read from section 196 of the Nigeria Tax Act 2025:
@@ -249,52 +249,74 @@ Deletions that a held Act makes and that are **not** applied to these files, rea
 
 No other amending Act has been compared with these files.
 
-### How a page is read
+### How a source is read
 
-`tools/extract/html-act.ts` reads one page; `tools/extract/html-acts.ts` reads the collection from the manifest.
+`tools/extract/html-act.ts` reads one Act from its printed lines. `tools/extract/html-acts.ts` reads the pages from their manifest and `tools/extract/pdf-acts.ts` the PDF files from theirs.
 
-- The Arrangement of Sections at the head of the page gives every section's number and heading. The text must then give each of those sections in order, 1 to the last, each under its numbered heading. A page that does not is not held.
+- The Arrangement of Sections at the head of the source gives every section's number and heading. The text must then give each of those sections in order, 1 to the last, each under its numbered heading. A source that does not is not held.
+- A section added between two others keeps its letter, as section 2A. Where the Arrangement's own numbers run upwards with gaps, because sections were repealed and left out, the Act is read with the numbers the Arrangement prints. A section printed as repealed or deleted, with no text, is kept under its heading and noted.
 - Printed lines are regrouped into paragraphs: a line joins the one before it until that one reaches a stop. A subsection printed on the end of the paragraph before it gets its own line, where its number is the next due.
-- A section heading is kept as the text prints it. Where it differs from the Arrangement's, the difference is noted. A heading the page breaks over two lines is joined when the joined heading is the Arrangement's.
-- A label misread in transcription is read by its place in the sequence: "(l)" or "(I)" where subsection (1) is due and (2) follows, "(S)" where (5) is due, "(1)" between paragraphs (k) and (m), "(0)" after (n). The Act's notes give the count.
+- A section heading is kept as the text prints it. Where it differs from the Arrangement's, the difference is noted. A heading the source breaks over two lines is joined when the joined heading is the Arrangement's.
+- A label misread in transcription is read by its place in the sequence: "(l)" or "(I)" where subsection (1) is due and (2) follows, "(S)" where (5) is due, "(1)" between paragraphs (k) and (m), "(0)" after (n). The text's notes give the count.
 - A bracketed margin note that falls inside a sentence is moved to the end of its paragraph.
-- Part headings are kept. Cross-headings printed between sections and running heads are left out, and the Act's notes give the count. Rule lines are left out.
-- The title is the Act's name with its year where its own citation section gives one. For 9 Acts the page's title is misprinted or differs from the citation section, and the manifest keeps it as `printed`.
-- `effective_date` is the date printed with "[Commencement.]" where the page prints one whole date. 28 files have none.
+- Part headings are kept. Cross-headings printed between sections and running heads are left out, and the text's notes give the count. Rule lines are left out.
+- The title is the Act's name with its year where its own citation section gives one. A file that opens on its Arrangement is titled by the line above its long title, or by its citation section where no title is printed. For 13 Acts the source's title is misprinted or differs from the citation section, and the manifest keeps it as `printed`; 4 instruments carry one too.
+- `effective_date` is the date printed with "[Commencement.]" where the source prints one whole date. 57 files have none.
 
-Two files carry a correction, each a config `fixes` entry made after reading the page: in the General Loan and Stock Act and the Public Officers Protection Act, a side heading printed on its own line after a margin note had been joined to the sentence before it.
+Three files carry a correction, each a config `fixes` entry made after reading the source. In the General Loan and Stock Act and the Public Officers Protection Act, a side heading printed on its own line after a margin note had been joined to the sentence before it. In the Criminal Code, an editorial list of sections printed after the Code had been joined to section 521, and is taken off.
 
-Omitted from every file: the long title, schedules, and subsidiary legislation printed after the Act. Each file's `coverage` says which of these its page prints: 208 files omit schedules and 32 omit subsidiary legislation.
+Omitted from every file: the long title. Schedules are omitted, and so is subsidiary legislation printed with no Arrangement of its own. Each file's `coverage` says which of these its source prints: 322 files omit schedules and 83 omit subsidiary legislation, and 36 Acts say what is held on its own instead.
+
+### How a PDF file is read
+
+`tools/extract/pdf-blocks.ts` takes the file's text layer from poppler's `pdftohtml -xml -i -stdout`, which gives every run of text its place on the page and its font. Runs on one line are joined in reading order into a printed line, marked bold, italic or centred as the page sets it. Page numbers and lines repeated at the head or foot of the pages are left out, a title that runs over several lines above the Arrangement becomes one line, and the two hyphen characters a PDF can carry (U+2010 and U+2011) are written as the plain hyphen. The lines then go through the same reader as a page's.
+
+The manifest names the poppler version it was read with, 26.03.0, and `pdf-acts.ts` writes nothing with another: a different version can place a run of text differently. A file whose pages are pictures of the print has no text layer and is not held. None of them is put through OCR.
+
+### Instruments printed with an Act
+
+After its sections a source may print the Act's schedules and its subsidiary legislation. An instrument there that carries an Arrangement of its own is read as the Act is, against that Arrangement, and held as a file of its own: 78 are, 14 from pages and 64 from PDF files. One with no Arrangement has nothing to be checked against and is not held.
+
+- A regulation, rule, order, notice, bye-law, warrant or direction is `kind: regulation` at `norm_tier: 3`, a tier below its Act, and is cited as its title, "subsidiary legislation under" its Act. 76 are held, among them the Firearms Regulations, the Hire-Purchase Regulations, the National Industrial Court Rules, the Legal Practitioners (Disciplinary Committee) Rules and 13 sets of regulations printed with the National Agency for Food and Drug Administration and Control Act.
+- A code or law that an Act sets out in its Schedule stays `kind: statute`: the Criminal Code (sections 1 to 521, the Schedule to the Criminal Code Act, whose sections the Act's own Arrangement lists under the Schedule's heading) and the University of Benin Law.
+- The manifest lists every instrument a source prints with an Arrangement, read or not. 19 could not be read. 16 print no title above their Arrangement: one each with the Federal Universities of Agriculture Act, the Federal Universities of Technology Act, the National Open University Act, the Nigerian Defence Academy Act, the Nnamdi Azikiwe University Act, the Penal Code (Northern States) Federal Provisions Act, the University of Abuja Act, the University of Calabar Act, the University of Ibadan Act, the University of Ilorin Act, the University of Lagos Act, the University of Maiduguri Act, the University of Nigeria Act, the University of Port Harcourt Act, the Usmanu Dan Fodio University Sokoto Act and the Wages Boards and Industrial Councils Act. The other three are the statute printed with the Bayero University Act (no first paragraph is found after its Arrangement), the Oil in Navigable Waters Regulations (the Arrangement lists a schedule and the text shows none, so the last regulation may run into it) and the Weights and Measures Regulations (the numbered headings do not follow the Arrangement).
+- One is left out: the Honours (Prison Services) Warrant printed with the Prisons Act is the same Warrant as the one held with the National Honours Act.
 
 ### Kept as printed
 
-The pages carry misprints of their own, such as "ofthe" for "of the" in the heading of section 11 of the Federal Roads Maintenance Agency (Establishment, etc.) Act. They are kept. The manifest lists 281 irregularities across 187 Acts, each in the Act's `notes`:
+The sources carry misprints of their own, such as "ofthe" for "of the" in the heading of section 11 of the Federal Roads Maintenance Agency (Establishment, etc.) Act. They are kept. The manifests list 601 irregularities across 298 texts, each in the text's `notes`:
 
-- 127 Acts with labels read by their place in the sequence.
-- 88 Acts with cross-headings left out, and 3 with running heads left out.
-- 36 places where a subsection number repeats or is out of order.
-- 18 headings that differ from the Arrangement's.
-- 9 places where the Arrangement misnumbers a line.
+- 184 texts with labels read by their place in the sequence.
+- 143 texts with cross-headings left out, and 5 with running heads left out.
+- 96 places where a subsection number repeats or is out of order.
+- 94 lines that the Arrangement misnumbers.
+- 37 headings that differ from the Arrangement's.
+- 22 sections with the wrong number over their heading, 10 with none, and 4 that open on the last line of the section before.
+- 6 others: an Arrangement that skips a number, one that lists a section under another number, a section number with an asterisk, sections printed as repealed with no text, a text with no title printed, and one whose title is printed differently above its text.
 
-### Pages not held
+### Sources not held
 
-51 pages could not be read as sections running 1 to the last, and are not in the corpus. The manifest gives the reason for each.
+67 sources could not be read as sections running 1 to the last, 39 pages and 28 PDF files, and are not in the corpus. The manifests give the reason for each. A page is named by its number in the collection, a file by its name where that is not the Act's title.
 
-- 35 where the numbered headings in the text do not follow the Arrangement, so where a section starts cannot be told: Education Tax Act (sn 127); Federal Airports Authority of Nigeria Act (sn 164); Federal Polytechnics Act (sn 175); Federal Universities of Agriculture Act (sn 180); Foreign Judgments (Reciprocal Enforcement) Act (sn 193); Institute of Chartered Accountants of Nigeria Act (sn 207); Live Fish (Control of Importation) Act (sn 237); Money Laundering (Prohibition) Act (sn 257); National Agency for Population Programmes and Development Act (sn 267); National Health Insurance Scheme Act (sn 304); National Human Rights Commission Act (sn 308); National Information Technology Development Agency Act (sn 412); National Institute for Cultural Orientation Act (sn 310); National Insurance Corporation of Nigeria Act (sn 316); National Mathematical Centre Act (sn 320); National Metallurgical Development Centre Act (sn 322); National Orientation Agency Act (sn 326); National Teachers' Institute Act (sn 340); Nigeria Christian Pilgrim Commission Act (sn 414); Nigeria Extractive Industries Transparency Initiative (sn 415); Nigerian Bank for Commerce and Industry Act (sn 351); Nigerian Communications Act (sn 355); Nigerian Education Bank Act (sn 361); Nigerian Export-Import Bank Act (sn 363); Nigerian Institute of Science Laboratory Technology Act (sn 406); Nigerian Legion Act (sn 376); Nigerian Maritime Administration and Safety Agency Act (sn 417); Nigerian Meteorological Agency (sn 408); Nigerian Urban and Regional Planning Act (sn 394); Obafemi Awolowo University (Transitional Provisions) Act (sn 420); Regional Centre for International Commercial Arbitration Act (sn 477); Robbery and Firearms (Special Provisions) Act (sn 483); Statistics Act (sn 494); Survey Co-ordination Act (sn 501); University of Jos Act (sn 536).
-- 7 where the text gives fewer sections than the Arrangement lists: Consular Conventions Act (sn 80); Federal Government Staff Housing Board Act (sn 170); National Industrial Court Act (sn 411); National Primary Health Care Development Agency Act (sn 331); National Steel Raw Materials Exploration Agency Act (sn 338); Nigerian Coal Corporation Act (sn 353); Nigerian College of Aviation Technology Act (sn 354).
-- 4 where no section 1 is found after the Arrangement: National Automotive Council Act (sn 273); Nigerian Minerals and Mining Act (sn 418); Nigerian Reinsurance Corporation Act (sn 387); Taxes and Levies (Approved List for Collection) Act (sn 505).
-- 2 where the page prints no Arrangement of Sections: Bills of Exchange Act (sn 50); National Theatre and the National Troupe of Nigeria Board Act (sn 341).
-- 1 where a section has a heading and no text: Ahmadu Bello University (Transitional Provisions) Act (sn 28).
+- 34 where the numbered headings in the text do not follow the Arrangement, so where a section starts cannot be told. 28 pages: Education Tax Act (sn 127); Federal Polytechnics Act (sn 175); Foreign Judgments (Reciprocal Enforcement) Act (sn 193); Institute of Chartered Accountants of Nigeria Act (sn 207); Live Fish (Control of Importation) Act (sn 237); National Health Insurance Scheme Act (sn 304); National Human Rights Commission Act (sn 308); National Information Technology Development Agency Act (sn 412); National Institute for Cultural Orientation Act (sn 310); National Insurance Corporation of Nigeria Act (sn 316); National Mathematical Centre Act (sn 320); National Metallurgical Development Centre Act (sn 322); National Orientation Agency Act (sn 326); National Teachers' Institute Act (sn 340); Nigeria Christian Pilgrim Commission Act (sn 414); Nigeria Extractive Industries Transparency Initiative (sn 415); Nigerian Bank for Commerce and Industry Act (sn 351); Nigerian Communications Act (sn 355); Nigerian Education Bank Act (sn 361); Nigerian Export-Import Bank Act (sn 363); Nigerian Institute of Science Laboratory Technology Act (sn 406); Nigerian Legion Act (sn 376); Nigerian Maritime Administration and Safety Agency Act (sn 417); Nigerian Meteorological Agency (sn 408); Nigerian Minerals and Mining Act (sn 418); Nigerian Urban and Regional Planning Act (sn 394); Obafemi Awolowo University (Transitional Provisions) Act (sn 420); University of Jos Act (sn 536). 6 files: Copyright Act (`copyright.pdf`); Failed Banks (Recovery of Debts) and Financial Malpractices in Banks Act (`F2.pdf`); Insurance Act (`I17.pdf`); National Deposit Insurance Corporation Act (`N102.pdf`); National Population Commission Act (`N67.pdf`); Petroleum Act (`P10.pdf`).
+- 11 files with no text layer, whose pages are scans: Abubakar Tafawa Balewa University, Bauchi Act (`A1.pdf`); Institute of Public Analysts of Nigeria Act; International Convention on Civil Liability for Oil Pollution Damage (Ratification and Enforcement) Act; International Convention on the Establishment of an International Fund for Compensation for Oil Pollution Damage 1971 as Amended (Ratification and Enforcement) Act (`INTERNATIONAL CONVENTION.pdf`); Lagos International Trade Fair Complex Management Board Act; National Drug Law Enforcement Agency Act; National Youth Service Corps Act; Nigerian Agricultural Insurance Corporation Act; Trade Marks Act; Trade Unions Act; World Meteorological Organisation (Protection) Act.
+- 8 where the text gives fewer sections than the Arrangement lists. 6 pages: Consular Conventions Act (sn 80); National Industrial Court Act (sn 411); National Primary Health Care Development Agency Act (sn 331); National Steel Raw Materials Exploration Agency Act (sn 338); Nigerian Coal Corporation Act (sn 353); Nigerian College of Aviation Technology Act (sn 354). 2 files: Private Guard Companies Act (`P30.pdf`); River Basins Development Authorities Act (`R9.pdf`).
+- 6 files where no section 1 is found after the Arrangement, each named as the collection lists it: Certain Political, Public and Judicial Office Holders (Salaries and Allowances, etc.); Electric Power Sector Reform Act, 2004; Extradition Treaty between Nigeria and South Africa (Ratification and Enforcement) Act; Federal Capital Territory Customary Court; Infrastructure Concession Regulatory Commission (Establishment, etc.); National Boundary Commission (Establishment) Act.
+- 5 that print no Arrangement of Sections. 2 pages: Bills of Exchange Act (sn 50); National Theatre and the National Troupe of Nigeria Board Act (sn 341). 3 files: Corporate Bodies (Members' Emoluments) Act (`C30.pdf`); Merchant Shipping Act (`M11.pdf`); Recovery of Public Property (Special Provisions) Act (`R4.pdf`).
+- 1 where sections have a heading and no text: Ahmadu Bello University (Transitional Provisions) Act (sn 28).
 - 1 where more than a tenth of the headings differ from the Arrangement: Casino Taxation Act (sn 59).
 - 1 where the Arrangement lists no sections: University of Nigeria Teaching Hospital Management Board Act (sn 540).
 
-11 pages are left out:
+27 sources are left out, 11 pages and 16 files:
 
-- Land Use Act (sn 228): held from its own source file as `ng/land-use-act.md`.
+- Five held from their own source files: Land Use Act (sn 228, `ng/land-use-act.md`), Constitution of the Federal Republic of Nigeria (Promulgation) Act (`C23.pdf`, `ng/constitution-1999.md`), Child's Rights Act (`C50.pdf`, `ng/childs-rights-act-2003.md`), Labour Act (`L1.pdf`, `ng/labour-act.md`) and Matrimonial Causes Act (`M7.pdf`, `ng/matrimonial-causes-act.md`).
 - Three pages that print the same page as another: Family Economic Advancement Programme (Establishment, etc.) Act (sn 178, the page of sn 162), National Council of Nigerian Vision (Establishment, etc.) Act (sn 362, the page of sn 290) and Trade Disputes (Essential Services) Act (sn 512, the page of sn 511).
 - National Emergency Management Agency (Establishment, etc.) Act (sn 294): the same Act as sn 297, whose Arrangement of Sections is complete.
-- Administration of Justice Commission Act (sn 15): repealed by section 493 of the Administration of Criminal Justice Act 2015, which is held.
-- Five Acts repealed by section 195 of the Nigeria Tax Act 2025, which is held: Capital Gains Tax Act (sn 57), Deep Offshore and Inland Basin Production Sharing Contracts Act (sn 114), Income Tax (Authorised Communications) Act (sn 201), Industrial Development (Income Tax Relief) Act (sn 203) and Venture Capital (Incentives) Act (sn 548).
+- National Primary Education Commission, etc., Act (`N68.pdf`): the file prints the National Population Commission Act, not the Act it is listed as.
+- Electoral Act (`E6.pdf`): the file is headed "A Bill for an Act to repeal the Electoral Act 2006". It is a Bill with no sign of assent, and a Bill is never used.
+- Three Acts repealed by section 493 of the Administration of Criminal Justice Act 2015, which is held: Administration of Justice Commission Act (sn 15), Criminal Procedure Act (`C41.pdf`) and Criminal Procedure (Northern States) Act.
+- Nine Acts repealed by section 195 of the Nigeria Tax Act 2025, which is held: Capital Gains Tax Act (sn 57), Deep Offshore and Inland Basin Production Sharing Contracts Act (sn 114), Income Tax (Authorised Communications) Act (sn 201), Industrial Development (Income Tax Relief) Act (sn 203), Venture Capital (Incentives) Act (sn 548), Companies Income Tax Act (`C21.pdf`), Petroleum Profits Tax Act (`P13.pdf`), Stamp Duties Act (`S8.pdf`) and Value Added Tax Act (`V1.pdf`).
+- Four Acts each repealed by the held Act that replaced it: Companies and Allied Matters Act (`C20.pdf`), by section 869 of the Companies and Allied Matters Act 2020; Police Act (`P19.pdf`), by section 139 of the Police Act 2020; Pension Reform Act (`P4.pdf`), by section 117 of the Pension Reform Act 2014; and Workmen's Compensation Act (`W6.pdf`), by section 72 of the Employees' Compensation Act 2010.
 
 An Act is left out as repealed only where a held Act says so in a section that was read. No other Act in the collection has been checked for repeal.
 
@@ -308,9 +330,9 @@ An Act is left out as repealed only where a held Act says so in a section that w
 - **National Minimum Wage Act 2019 and its 2024 amendment.** No copy was found on a site that allows this use, and no official copy of the 2024 amendment was found at all.
 - **Recovery of Premises Act (FCT).** The only copy found is a watermarked photograph of a book.
 - **Wills Law.** The copies found are behind a paywall.
-- **The rest of the Laws of Nigeria collection.** 133 Acts that PLAC publishes as PDF files only; the 51 pages listed above that could not be read whole; and the schedules and subsidiary legislation of the Acts that are held.
+- **The rest of the Laws of Nigeria collection.** The 67 pages and files listed above that could not be read whole, 11 of them scans; the 19 instruments that could not be read; the schedules of the Acts that are held; and subsidiary legislation printed with no Arrangement of its own.
 - **A check of the collection against later law.** See "Text state: unverified" above.
-- **Court judgments.** NigeriaLII marks its pages `ai-input=no`, and no other permitted source of judgments was found. The file format and the citation format for judgments are in place.
+- **Court judgments.** NigeriaLII, AfricanLII and gazettes.africa mark their pages `ai-input=no`, lawnigeria.com disallows AI crawlers, and no permitted source of Nigerian judgments was found on a second search. The file format and the citation format for judgments are in place.
 
 ## Regenerating
 
@@ -319,11 +341,14 @@ pdftotext -layout act.pdf act.txt
 node tools/extract/text-layer.ts act.txt tools/extract/sources/acja-2015.json corpus/ng/acja-2015.md
 ```
 
-The Laws of Nigeria collection is read from saved pages, one `<sn>.html` per Act, with the manifest naming each page and its sha256:
+The Laws of Nigeria collection is read from saved sources: one `<sn>.html` per page, and each PDF file at its `pdf` path. A manifest names each source and its sha256. Each run is given the other manifest, so that no file name or citation prefix is used twice:
 
 ```bash
-node tools/extract/html-acts.ts pages/ tools/extract/sources/plac-laws-of-nigeria.json corpus/ng/plac
+node tools/extract/html-acts.ts pages/ tools/extract/sources/plac-laws-of-nigeria.json corpus/ng/plac tools/extract/sources/plac-laws-of-nigeria-pdf.json
+node tools/extract/pdf-acts.ts pdfs/ tools/extract/sources/plac-laws-of-nigeria-pdf.json corpus/ng/plac tools/extract/sources/plac-laws-of-nigeria.json
 ```
+
+`pdf-acts.ts` needs poppler's `pdftohtml` in the version its manifest names.
 
 Other layouts have their own copy of the extractor: `text-layer-parts.ts` (a Part heading on two lines), `text-layer-scan.ts` (a scan's embedded OCR text layer) and `gazette-bbox.ts` (a gazette whose marginal notes alternate sides, read from `pdftotext -bbox-layout`).
 

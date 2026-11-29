@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { migrate, openPglite, type Db } from '../src/db.ts';
-import { ingestCorpus } from '../src/ingest.ts';
+import { parseCorpus } from '../src/corpus.ts';
+import { ingestCorpus, ingestFile } from '../src/ingest.ts';
 import { lawSearch } from '../src/retrieve.ts';
-import { bySections, sectionOf } from '../src/search.ts';
+import { alwaysRetrievable, bySections, search, sectionOf } from '../src/search.ts';
 
 let db: Db;
 
@@ -97,4 +98,35 @@ test('search_law searches the first four queries and says it dropped the rest', 
   const out = await law.tool.run({ queries: ['bail', 'arrest', 'search', 'lawyer', 'torture'] });
   assert.match(out.text, /^Only the first 4 queries were searched\./);
   assert.deepEqual(law.queries, ['bail', 'arrest', 'search', 'lawyer']);
+});
+
+// Run last: it adds a text to the law every test here reads.
+test('search_law finds the Constitution\'s rights in the checked law when unchecked texts fill the first matches', async () => {
+  const query = 'time limit to bring arrested person before court';
+  const rights = await alwaysRetrievable(db);
+
+  // A text nobody has checked, sixty sections long, each in the very words asked.
+  const sections = Array.from({ length: 60 }, (_, i) => `## ${i + 1}. Time limit to bring an arrested person before a court\n\nAn arrested person shall be brought before a court within the time limit, in district ${i + 1}.\n`);
+  await ingestFile(db, parseCorpus(`---
+slug: ng-sample-arrests-act
+title: Sample Arrests Act
+ref_prefix: SAA 2001
+kind: statute
+jurisdiction: ng
+norm_tier: 2
+citation: Sample Arrests Act
+extracted_by: extraction-pipeline
+status: unverified
+collection: Sample Laws of Nigeria
+---
+
+${sections.join('\n')}`, 'sample-arrests.md'));
+  const first = await search(db, query, { limit: 50 });
+  assert.ok(first.every((h) => h.unchecked && !rights.has(sectionOf(h.ref))), 'the first fifty matches are not all unchecked');
+  assert.ok((await search(db, query, { limit: 50, checked: true })).some((h) => sectionOf(h.ref) === 'CFRN 1999 s.35'));
+
+  const law = lawSearch(db);
+  const given = refs((await law.tool.run({ queries: [query] })).text);
+  assert.ok(given.some((r) => r.startsWith('SAA 2001 s.')), given.join(', '));
+  assert.ok(given.includes('CFRN 1999 s.35(4)'), given.join(', '));
 });

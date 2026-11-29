@@ -22,7 +22,7 @@ export const STRINGS = {
     "ready": "Reply ready.",
     "stopped": "Stopped.",
     "source": "Source",
-    "unchecked": "This is the Act as published. It may have been amended or repealed since.",
+    "unchecked": "This is the law as published. It may have been amended or repealed since.",
     "call": "Call {number}",
     "conversation": "Conversation",
     "noticeFirst": "By sending, you agree to the {privacy}. Leave out names and phone numbers.",
