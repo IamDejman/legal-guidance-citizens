@@ -18,6 +18,8 @@ export const EVAL_FILE = fileURLToPath(new URL('../evals/police-interaction.json
 export const MULTILINGUAL_FILE = fileURLToPath(new URL('../evals/multilingual.jsonl', import.meta.url));
 /** Police law beyond arrest, work, renting and land, family, business, citizenship, government, tax, and crime under a state law: the item's category is its area. */
 export const AREAS_FILE = fileURLToPath(new URL('../evals/everyday-law.jsonl', import.meta.url));
+/** Questions that only an Act of the Laws of Nigeria collection answers: plain search must still find it, though it counts for less. */
+export const COLLECTION_FILE = fileURLToPath(new URL('../evals/collection.jsonl', import.meta.url));
 /** What the model searched for on each item in the last live run, replayed offline by the gate. */
 export const SEARCHES_FILE = fileURLToPath(new URL('../evals/searches.jsonl', import.meta.url));
 
@@ -288,6 +290,8 @@ interface Baseline {
   replay?: Record<string, number>;
   /** Found recall of the recorded searches on the everyday-law items, by area. */
   areas?: Record<string, number>;
+  /** recall@5 of plain search on the collection items. */
+  collection?: number;
   guides: { right: number; wrong: number };
   matching: Record<string, { right: number; wrong: number }>;
 }
@@ -360,6 +364,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes(
       console.log(`${language}: recall@${k} ${recall(subset).toFixed(2)}, ${complete}/${subset.length} items with every citation retrieved`);
     }
 
+    const collected = await runRetrieval(db, await readItems(COLLECTION_FILE), k);
+    for (const r of collected) if (r.missing.length) console.log(`${r.id}: missing ${r.missing.join(', ')}`);
+    measured.collection = Math.round(recall(collected) * 100) / 100;
+    console.log(`collection: recall@${k} ${recall(collected).toFixed(2)}, ${collected.filter((r) => !r.missing.length).length}/${collected.length} items with every citation retrieved`);
+
     const index = indexGuides(await readGuides());
     const matched = runGuides(index, items);
     for (const m of matched) if (m.outcome !== 'right') console.log(`${m.id}: ${m.outcome === 'none' ? 'no guide' : `wrong guide ${m.guide}`}`);
@@ -402,6 +411,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv.includes(
         ...Object.entries(base.replay ?? {}).filter(([l, v]) => (measured.replay?.[l] ?? 0) < v).map(([l, v]) => `${l} replayed search recall ${measured.replay?.[l] ?? 0} is below ${v}`),
         ...Object.entries(base.areas ?? {}).filter(([a, v]) => (measured.areas?.[a] ?? 0) < v).map(([a, v]) => `${a} replayed search recall ${measured.areas?.[a] ?? 0} is below ${v}`),
         ...Object.entries(base.recall_at_5).filter(([l, v]) => (measured.recall_at_5[l] ?? 0) < v).map(([l, v]) => `${l} recall@${k} ${measured.recall_at_5[l]} is below ${v}`),
+        ...((measured.collection ?? 0) < (base.collection ?? 0) ? [`collection recall@${k} ${measured.collection} is below ${base.collection}`] : []),
         ...(measured.guides.right < base.guides.right ? [`guides right ${measured.guides.right} is below ${base.guides.right}`] : []),
         ...(measured.guides.wrong > base.guides.wrong ? [`guides wrong ${measured.guides.wrong} is above ${base.guides.wrong}`] : []),
         ...Object.entries(base.matching).flatMap(([split, was]) => {

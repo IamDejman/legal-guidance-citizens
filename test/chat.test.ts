@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { after, before, test } from 'node:test';
 import type { AddressInfo } from 'node:net';
 import type Anthropic from '@anthropic-ai/sdk';
-import { MAX_TURNS, buildSystem, citationFilter, detailGuard, parseTurns, scrub } from '../src/chat.ts';
+import { MAX_TURNS, UNCHECKED, buildSystem, citationFilter, detailGuard, parseTurns, renderLaw, scrub } from '../src/chat.ts';
 import { readContacts, type Contact } from '../src/contacts.ts';
 import { migrate, openPglite, type Db } from '../src/db.ts';
 import { ingestCorpus } from '../src/ingest.ts';
@@ -123,6 +123,7 @@ const provision = (ref: string, heading: string, content: string, instrument = '
   instrument,
   sourceUrl: null,
   reviewed: false,
+  unchecked: false,
   rank: 0,
 });
 const RIGHTS = provision(
@@ -346,13 +347,32 @@ test('the system prompt names the law held but not its text, and stays the same 
 });
 
 test('the system prompt says where a law applies, and adds the rule for judgments only when it holds one', () => {
-  const act = { title: 'Sample Law of Lagos State, 2011', prefix: 'SL 2011', applies: 'Lagos State', judgment: false, tier: 4 };
+  const act = { title: 'Sample Law of Lagos State, 2011', prefix: 'SL 2011', applies: 'Lagos State', judgment: false, tier: 4, unchecked: false };
   const statutes = buildSystem({ instruments: [act], guides: [], contacts: [] });
   assert.match(statutes, /the Sample Law of Lagos State 2011, cited SL 2011 \(applies in Lagos State\)\./);
   assert.doesNotMatch(statutes, /judgment passage|NGSC/);
-  const judgment = { title: 'Sample v State', prefix: '2014 NGSC 15', applies: null, judgment: true, tier: null };
+  const judgment = { title: 'Sample v State', prefix: '2014 NGSC 15', applies: null, judgment: true, tier: null, unchecked: false };
   const both = buildSystem({ instruments: [act, judgment], guides: [], contacts: [] });
   assert.match(both, /court judgments: Sample v State, cited 2014 NGSC 15\. A judgment passage shows/);
+});
+
+test('an Act nobody has checked is marked for the model, counted in the prompt and not listed there', () => {
+  const printed = { ...provision('SMA 2004 s.2', '2. Market days', 'A market shall open on a market day.', 'Sample Markets Act'), unchecked: true };
+  const law = renderLaw([printed, RIGHTS]);
+  assert.equal(UNCHECKED, 'as published, not checked for later amendment or repeal');
+  assert.match(law, /^<act name="Sample Markets Act" text="as published, not checked for later amendment or repeal">\n\[SMA 2004 s\.2\]/);
+  assert.match(law, /<act name="Administration of Criminal Justice Act 2015">\n\[ACJA 2015 s\.6\(2\)\]/);
+
+  const checked = { title: 'Sample Act, 2020', prefix: 'SA 2020', applies: null, judgment: false, tier: 2, unchecked: false };
+  const held = (n: number) => ({ title: `Printed Act ${n}`, prefix: `PA${n} 2004`, applies: null, judgment: false, tier: 2, unchecked: true });
+  const system = buildSystem({ instruments: [checked, held(1), held(2)], guides: [], contacts: [] });
+  assert.match(system, /It holds this Nigerian law: the Sample Act 2020, cited SA 2020\./);
+  assert.match(system, /It also holds 2 more Acts, not listed here/);
+  assert.ok(system.includes(`an act marked text="${UNCHECKED}"`));
+  assert.match(system, /say once in that reply that this is the Act as published and that it may have been amended or repealed since/);
+  assert.match(system, /Where a law listed above covers the same point, follow the listed law\./);
+  assert.doesNotMatch(system, /Printed Act|PA1 2004/);
+  assert.doesNotMatch(buildSystem({ instruments: [checked], guides: [], contacts: [] }), /not listed here|as published/);
 });
 
 test('a citation the searches did not give is removed, even one an earlier reply cited', async () => {

@@ -9,6 +9,8 @@ export interface Hit {
   sourceUrl: string | null;
   /** False until a second person has reviewed the instrument version this text comes from. */
   reviewed: boolean;
+  /** True for a text held as a collection published it, not checked for later amendment or repeal. */
+  unchecked: boolean;
   rank: number;
 }
 
@@ -22,7 +24,7 @@ export interface SearchOptions {
 
 type Row = {
   section_ref: string; heading_path: string; content: string; instrument_title: string;
-  source_url: string | null; reviewed: boolean; rank: number;
+  source_url: string | null; reviewed: boolean; unchecked: boolean; rank: number;
 };
 
 /** The heading without the provision's own name: "s.8", "para 37", or a schedule's, which is its reference after the prefix. */
@@ -40,6 +42,7 @@ const toHit = (r: Row): Hit => ({
   instrument: r.instrument_title,
   sourceUrl: r.source_url,
   reviewed: r.reviewed,
+  unchecked: r.unchecked,
   rank: Number(r.rank),
 });
 
@@ -47,6 +50,11 @@ const MAX_TERMS = 24;
 const MAX_EXPANDED = 40;
 /** What a state's own law counts for when the question does not name the state. */
 const OTHER_STATE = 0.8;
+/**
+ * A text nobody has checked for later amendment or repeal ranks below a checked one that matches as well: it answers
+ * only where the checked laws say little.
+ */
+const UNCHECKED = 0.6;
 
 /** Words a tsquery can take verbatim. Anything else in the question is dropped, never interpolated. */
 export function queryTerms(question: string): string[] {
@@ -85,20 +93,27 @@ export async function search(db: Db, question: string, opts: SearchOptions = {})
        join jurisdictions j on j.id = i.jurisdiction_id
        where j.level <> 'country'
          and not string_to_array(regexp_replace(lower(j.name), ' state$', ''), ' ') <@ $3::text[]
+     ), aside as materialized (
+       select v.id
+       from instrument_versions v
+       join instruments i on i.id = v.instrument_id
+       where i.status = 'unverified'
      ), scored as (
        select hit.id,
               sum(ln(1 + ((select count(*) from ${view}) - df.n + 0.5) / (df.n + 0.5)) * 2.2 / (1 + 1.2 * (0.25 + 0.75 * length(hit.tsv) / (select avg(length(tsv)) from ${view})))
                   * (1 + ts_rank('{0, 0, 0, 1}', hit.tsv, hit.q, 32)))
-                * (case when bool_or(elsewhere.id is not null) then $4::float8 else 1 end) as rank
+                * (case when bool_or(elsewhere.id is not null) then $4::float8 else 1 end)
+                * (case when bool_or(aside.id is not null) then $5::float8 else 1 end) as rank
        from hit join df on df.q = hit.q left join elsewhere on elsewhere.id = hit.version_id
+       left join aside on aside.id = hit.version_id
        group by hit.id
        order by rank desc, hit.id
        limit $2
      )
-     select c.section_ref, c.heading_path, c.content, c.instrument_title, c.source_url, c.reviewed, scored.rank
+     select c.section_ref, c.heading_path, c.content, c.instrument_title, c.source_url, c.reviewed, c.unchecked, scored.rank
      from scored join ${view} c on c.id = scored.id
      order by scored.rank desc, c.id`,
-    [terms, limit, named, OTHER_STATE],
+    [terms, limit, named, OTHER_STATE, UNCHECKED],
   );
   return rows.map(toHit);
 }
@@ -107,7 +122,7 @@ export async function search(db: Db, question: string, opts: SearchOptions = {})
 export async function byRefs(db: Db, refs: string[], scope: SearchOptions['scope'] = 'draft'): Promise<Hit[]> {
   const view = scope === 'live' ? 'live_chunks' : 'draft_chunks';
   const rows = await db.query<Row>(
-    `select section_ref, heading_path, content, instrument_title, source_url, reviewed, 0 as rank
+    `select section_ref, heading_path, content, instrument_title, source_url, reviewed, unchecked, 0 as rank
      from ${view} where section_ref = any($1::text[])`,
     [refs],
   );
@@ -119,7 +134,7 @@ export async function byRefs(db: Db, refs: string[], scope: SearchOptions['scope
 export async function allProvisions(db: Db, scope: SearchOptions['scope'] = 'draft'): Promise<Hit[]> {
   const view = scope === 'live' ? 'live_chunks' : 'draft_chunks';
   const rows = await db.query<Row>(
-    `select section_ref, heading_path, content, instrument_title, source_url, reviewed, 0 as rank from ${view} order by id`,
+    `select section_ref, heading_path, content, instrument_title, source_url, reviewed, unchecked, 0 as rank from ${view} order by id`,
   );
   return rows.map(toHit);
 }
@@ -141,7 +156,7 @@ export async function bySections(db: Db, sections: string[], scope: SearchOption
   if (!sections.length) return [];
   const view = scope === 'live' ? 'live_chunks' : 'draft_chunks';
   const rows = await db.query<Row>(
-    `select section_ref, heading_path, content, instrument_title, source_url, reviewed, 0 as rank
+    `select section_ref, heading_path, content, instrument_title, source_url, reviewed, unchecked, 0 as rank
      from ${view} where regexp_replace(section_ref, '\\(.*$', '') = any($1::text[]) order by id`,
     [sections],
   );
@@ -157,13 +172,15 @@ export type Instrument = {
   judgment: boolean;
   /** The rank of its tier in the hierarchy of norms, 1 for the Constitution; null for a judgment. */
   tier: number | null;
+  /** True for a text held as a collection published it, not checked for later amendment or repeal. */
+  unchecked: boolean;
 };
 
 /** Each instrument in scope, in the order it was loaded. */
 export async function instruments(db: Db, scope: SearchOptions['scope'] = 'draft'): Promise<Instrument[]> {
   const view = scope === 'live' ? 'live_chunks' : 'draft_chunks';
   return db.query<Instrument>(
-    `select i.title, i.ref_prefix as prefix, i.applies, i.kind = 'judgment' as judgment, t.rank as tier
+    `select i.title, i.ref_prefix as prefix, i.applies, i.kind = 'judgment' as judgment, t.rank as tier, i.status = 'unverified' as unchecked
      from instruments i
      left join norm_tiers t on t.id = i.norm_tier_id
      where exists (select 1 from ${view} c where c.instrument_slug = i.slug)

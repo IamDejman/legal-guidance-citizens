@@ -1,0 +1,3817 @@
+{
+ "collection": "plac-laws-of-nigeria",
+ "source": "https://placng.org/lawsofnigeria/print.php?sn={sn}",
+ "retrieved": "2026-11-29",
+ "meta": {
+  "kind": "statute",
+  "jurisdiction": "ng",
+  "norm_tier": "2",
+  "status": "unverified",
+  "text_state": "text as PLAC publishes it in its Laws of Nigeria collection, later amendment or repeal not checked",
+  "extraction": "html page, lines regrouped",
+  "extracted_by": "extraction-pipeline",
+  "review": "unreviewed"
+ },
+ "acts": [
+  {
+   "sn": 100,
+   "file": "currency-offences-act",
+   "title": "Currency Offences Act",
+   "ref_prefix": "Currency Offences Act",
+   "sha256": "033219d87e296fe5b81279a66698fd7cab3df99994a38b401eee3d79fbc84ef3",
+   "lastSection": 6
+  },
+  {
+   "sn": 102,
+   "file": "customs-and-excise-management-disposal-of-goods-act",
+   "title": "Customs and Excise Management (Disposal of Goods) Act",
+   "ref_prefix": "Customs and Excise Management Disposal of Goods Act",
+   "sha256": "813c005106ac4724c62c67160ce60b7cefe238bbdfd9e26197ee66ac70b2ed87",
+   "lastSection": 7
+  },
+  {
+   "sn": 103,
+   "file": "customs-and-excise-special-penal-and-other-provisions-act",
+   "title": "Customs and Excise (Special Penal and Other Provisions) Act",
+   "ref_prefix": "Customs and Excise Special Penal and Other Provisions Act",
+   "sha256": "9f2dfc5d161663f183b58f86092df06fcab1aba5df305f32cebdf73c714f45dc",
+   "lastSection": 5
+  },
+  {
+   "sn": 104,
+   "file": "customs-duties-dumped-and-subsidized-goods-act",
+   "title": "Customs Duties (Dumped and Subsidized Goods) Act",
+   "ref_prefix": "Customs Duties Dumped and Subsidized Goods Act",
+   "sha256": "8cba31c9d9002e368df3d158560bd19cb7f2815fec7406feb16a10f749cee904",
+   "lastSection": 11,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 107,
+   "file": "coastal-and-inland-shipping-cabotage-act-2003",
+   "title": "Coastal and Inland Shipping (Cabotage) Act, 2003",
+   "ref_prefix": "Coastal and Inland Shipping Cabotage Act 2003",
+   "sha256": "77169adc2a5f6b83eb2111a291081d3c97e068332657ac2cd704e5ad09b16fbc",
+   "lastSection": 55,
+   "notes": [
+    "s.40: heading \"Strict liability and general penalty jurisdiction\" is \"Strict liability and general penalty\" in the Arrangement",
+    "s.44: heading \"Collection etc, fund\" is \"Collection, etc. of the Fund\" in the Arrangement"
+   ]
+  },
+  {
+   "sn": 108,
+   "file": "compulsory-free-universal-basic-education-act-2004",
+   "title": "Compulsory, Free Universal Basic Education Act, 2004",
+   "ref_prefix": "Compulsory Free Universal Basic Education Act 2004",
+   "sha256": "62af4a9a8f78552381c6ddd254019a64c2b7cfce85c88e0ecfa1e8a4db04c424",
+   "lastSection": 16,
+   "notes": [
+    "s.11: heading \"Financing of the Compulsory, Free Universal Basic Education\" is \"Financing of the Universal Basic Education\" in the Arrangement",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 110,
+   "file": "council-for-the-regulation-of-freight-forwarding-in-nigeria-act-2007",
+   "title": "Council for the Regulation of Freight Forwarding in Nigeria Act, 2007",
+   "ref_prefix": "Council for the Regulation of Freight Forwarding Act 2007",
+   "sha256": "752a88f6cd1c402dbb394956fbb0e94a2c822517e21a10ccdba498c6cba864e1",
+   "lastSection": 31
+  },
+  {
+   "sn": 111,
+   "file": "chartered-institute-of-professional-printers-of-nigeria-act-2007",
+   "title": "Chartered Institute of Professional Printers of Nigeria Act, 2007",
+   "ref_prefix": "Chartered Institute of Professional Printers Act 2007",
+   "sha256": "b2c858590dd14cb56aae41bdf9c6f6839842149d280ae43cb5399eeb5de1151f",
+   "lastSection": 36,
+   "notes": [
+    "1 cross-headings between sections left out",
+    "s.19: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 113,
+   "file": "decimal-currency-act",
+   "title": "Decimal Currency Act",
+   "ref_prefix": "Decimal Currency Act",
+   "sha256": "4163d215d4c8f6f3d8da3fba1dac36cf38fa33c9142d386d5265cab93edf5ed0",
+   "lastSection": 8
+  },
+  {
+   "sn": 115,
+   "file": "defence-industries-corporation-of-nigeria-act",
+   "title": "Defence Industries Corporation of Nigeria Act",
+   "ref_prefix": "Defence Industries Corporation of Nigeria Act",
+   "sha256": "3596e89a5398b6d27821fb71a7251942757922ccf935a4135aac6768e15bca03",
+   "lastSection": 14
+  },
+  {
+   "sn": 116,
+   "file": "defence-industries-corporation-of-nigeria-exclusion-of-armed-forces-armament-depot-act",
+   "title": "Defence Industries Corporation of Nigeria (Exclusion of Armed Forces Armament Depot) Act",
+   "ref_prefix": "Defence Industries Corporation Exclusion of Depot Act",
+   "sha256": "fd892d1f4b77ea19f7c242da982f6604386d0c3272a204eec1607eba278ed4d6",
+   "lastSection": 2
+  },
+  {
+   "sn": 117,
+   "file": "dental-technologists-registration-etc-act",
+   "title": "Dental Technologists (Registration, etc.) Act",
+   "ref_prefix": "Dental Technologists Registration Act",
+   "sha256": "cfe39584b893738488ef20995e5f922fdc22384e2b8955090dc3249e3f26ad3d",
+   "lastSection": 29
+  },
+  {
+   "sn": 118,
+   "file": "dental-therapists-registration-etc-act",
+   "title": "Dental Therapists (Registration, etc.) Act",
+   "ref_prefix": "Dental Therapists Registration Act",
+   "sha256": "c8be1774194337044382c513a852817671294667dcbb7bc1a5d71bd65a66e019",
+   "lastSection": 29
+  },
+  {
+   "sn": 119,
+   "file": "designation-of-enactments-act",
+   "title": "Designation of Enactments Act",
+   "ref_prefix": "Designation of Enactments Act",
+   "sha256": "182e2e726bcd8c1bdeb0dc8204e93eb206686f9902072c731552c3a5906634dd",
+   "lastSection": 2,
+   "notes": [
+    "s.1: heading \"Short title\" is \"Short title, etc\" in the Arrangement"
+   ]
+  },
+  {
+   "sn": 121,
+   "file": "directorate-of-food-roads-and-rural-infrastructures-act",
+   "title": "Directorate of Food, Roads and Rural Infrastructures Act",
+   "ref_prefix": "Directorate of Food Roads and Rural Infrastructures Act",
+   "sha256": "32e50354a987f95ce7a90a25e988aebce47082aa3971fc6fbf49d1f14f7be11f",
+   "lastSection": 14
+  },
+  {
+   "sn": 122,
+   "file": "dishonoured-cheques-offences-act",
+   "title": "Dishonoured Cheques (Offences) Act",
+   "ref_prefix": "Dishonoured Cheques Offences Act",
+   "sha256": "2e97210820b6ec95674c4956b550415d73d91ffefcf6eb38c4a6d9bfad9758c7",
+   "lastSection": 4
+  },
+  {
+   "sn": 123,
+   "file": "debt-management-office-establishment-etc-act-2003",
+   "title": "Debt Management Office (Establishment, etc.) Act, 2003",
+   "ref_prefix": "Debt Management Office Establishment Act 2003",
+   "sha256": "93c582d50de2118f37cf82eb7b1d7acc5a0679637fe087d729d78f9022498ee1",
+   "lastSection": 34,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 125,
+   "file": "educational-correspondence-colleges-accreditation-act",
+   "title": "Educational Correspondence Colleges Accreditation Act",
+   "ref_prefix": "Educational Correspondence Colleges Accreditation Act",
+   "sha256": "93b22616286439ccca6bef9bca3912d681fd911b3b77d26115955632ad3e1e76",
+   "lastSection": 16,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 126,
+   "file": "education-national-minimum-standards-and-establishment-of-institutions-act",
+   "title": "Education (National Minimum Standards and Establishment of Institutions) Act",
+   "ref_prefix": "Education Act",
+   "sha256": "b3a47154fbf9aad97a834236fae19af8457e98a5d955b43b8cf0719ab4d5f234",
+   "lastSection": 26,
+   "notes": [
+    "6 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 131,
+   "file": "employees-housing-schemes-special-provisions-act",
+   "title": "Employees Housing Schemes (Special Provisions) Act",
+   "ref_prefix": "Employees Housing Schemes Special Provisions Act",
+   "sha256": "93311ef0020a51625f48f0b1e4533ba0ae92be037addf20351e9f454a4f926e4",
+   "lastSection": 16
+  },
+  {
+   "sn": 133,
+   "file": "energy-commission-of-nigeria-act",
+   "title": "Energy Commission of Nigeria Act",
+   "ref_prefix": "Energy Commission of Nigeria Act",
+   "sha256": "d15ba7648c873e634937d56e600c4bceb8ceb5ba625e0c80fe1bb4d4aa78eb9b",
+   "lastSection": 10,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 134,
+   "file": "engineers-registration-etc-act",
+   "title": "Engineers (Registration, etc.) Act",
+   "ref_prefix": "Engineers Registration Act",
+   "sha256": "d90211a09910690a031f3096970fc3dc2a750f4bde23bb216757a21977d93b5c",
+   "lastSection": 23,
+   "notes": [
+    "s.1: heading \"Establishment of the Council for the Registration of Engineering in Nigeria\" is \"Establishment of the Council of Registered Engineers of Nigeria\" in the Arrangement",
+    "s.19: heading \"Miscellaneous supplementary provisions\" is \"Miscellaneous and general\" in the Arrangement",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 136,
+   "file": "estate-surveyors-and-valuers-registration-etc-act",
+   "title": "Estate Surveyors and Valuers (Registration, etc.) Act",
+   "ref_prefix": "Estate Surveyors and Valuers Registration Act",
+   "sha256": "6e5fa051b19d523c8d75147031b2accca75ad576a021a8392be7e30eef20070b",
+   "lastSection": 20,
+   "notes": [
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 138,
+   "file": "examination-malpractices-act",
+   "title": "Examination Malpractices Act",
+   "ref_prefix": "Examination Malpractices Act",
+   "sha256": "55868caebb85ebb0a9f72fe15a9ef4fa427e5090a621ec5c605582fa7412ded4",
+   "lastSection": 20
+  },
+  {
+   "sn": 14,
+   "file": "acts-authentication-act",
+   "title": "Acts Authentication Act",
+   "ref_prefix": "Acts Authentication Act",
+   "sha256": "e574aba02e033d0ff0aebeb33860ca5b45258519a294fa0ecb87f435c27052a3",
+   "lastSection": 6
+  },
+  {
+   "sn": 140,
+   "file": "exclusive-economic-zone-act",
+   "title": "Exclusive Economic Zone Act",
+   "ref_prefix": "Exclusive Economic Zone Act",
+   "sha256": "209e0be414da7b69bad096158cb88acac62f405835d26be3ee498f140f760100",
+   "lastSection": 7
+  },
+  {
+   "sn": 141,
+   "file": "explosives-act",
+   "title": "Explosives Act",
+   "ref_prefix": "Explosives Act",
+   "sha256": "d5cb89f654b40c1305f9d2db1b2860285ba1fedb33429ee0b1a8be2d2d3e2fa2",
+   "lastSection": 2
+  },
+  {
+   "sn": 142,
+   "file": "export-incentives-and-miscellaneous-provisions-act",
+   "title": "Export (Incentives and Miscellaneous Provisions) Act",
+   "ref_prefix": "Export Incentives and Miscellaneous Provisions Act",
+   "sha256": "1523221a49de9c9c2f7b7432508e94a5f5c9053baf4e1d7d4976b291a8645a1c",
+   "lastSection": 13,
+   "notes": [
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 143,
+   "file": "export-of-nigerian-produce-act",
+   "title": "Export of Nigerian Produce Act",
+   "ref_prefix": "Export of Nigerian Produce Act",
+   "sha256": "2ba21b7dfbc0ffb8266db615ad51c7af673dd04ecc264f20085a6e158bf8914b",
+   "lastSection": 10
+  },
+  {
+   "sn": 144,
+   "file": "export-produce-federal-powers-act",
+   "title": "Export Produce (Federal Powers) Act",
+   "ref_prefix": "Export Produce Federal Powers Act",
+   "sha256": "818ab89d120b146a7d5bba5b064c7e4912679f98f449399f5a734fc19932a98c",
+   "lastSection": 2
+  },
+  {
+   "sn": 145,
+   "file": "export-prohibition-act",
+   "title": "Export (Prohibition) Act",
+   "ref_prefix": "Export Prohibition Act",
+   "sha256": "932f5cea042c022c6b54a67d127cc6838360b825c77f9f6fecbc2ee20a829bac",
+   "lastSection": 3,
+   "notes": [
+    "s.2: heading \"Offences, penalty, etc\" is \"Offences\" in the Arrangement"
+   ]
+  },
+  {
+   "sn": 146,
+   "file": "external-loans-rehabilitation-reconstruction-and-development-act",
+   "title": "External Loans (Rehabilitation, Reconstruction and Development) Act",
+   "ref_prefix": "External Loans Act",
+   "sha256": "0f2b65ee937fcb3334145828f873f8917261740c01a78dd067b7d6bad0070e28",
+   "lastSection": 2
+  },
+  {
+   "sn": 147,
+   "file": "external-trade-letters-of-credit-control-act",
+   "title": "External Trade Letters of Credit (Control) Act",
+   "ref_prefix": "External Trade Letters of Credit Control Act",
+   "sha256": "85694b3147f0bcc269b8e917cd6ea741d5badd475988ddcacd1cafe84c0ed7a3",
+   "lastSection": 2
+  },
+  {
+   "sn": 148,
+   "file": "extradition-act",
+   "title": "Extradition Act",
+   "ref_prefix": "Extradition Act",
+   "sha256": "b10228d09380fc65e8401f996e827fc12ffc4aad9f91b29c296bba42c131ca45",
+   "lastSection": 23,
+   "notes": [
+    "5 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 149,
+   "file": "extradition-treaty-between-the-government-of-the-federal-republic-of-nigeria-and-the-government-of-the-republic-of-south-africa-ratification-and-enforcement-act",
+   "title": "Extradition Treaty between the Government of the Federal Republic of Nigeria and the Government of the Republic of South Africa (Ratification and Enforcement) Act",
+   "printed": "EXTRADITION TREATY BETWEEN THE GOVERNMENT OF THE FEDERAL REBUBLIC OF NIGERIA AND THE GOVERNMENT OF THE REBUPLIC OF SOUTH AFRICA (RATIFICATION AND ENFORCEMENT) ACT",
+   "ref_prefix": "Extradition Treaty with South Africa Act",
+   "sha256": "17172916c7d4c55a1596af9f1744e362a7bd525cf0214d42165a2b7aafc53fef",
+   "lastSection": 2
+  },
+  {
+   "sn": 150,
+   "file": "gaming-machines-prohibition-act",
+   "title": "Gaming Machines (Prohibition) Act",
+   "ref_prefix": "Gaming Machines Prohibition Act",
+   "sha256": "db86a64e8d24125e5b421d0847e371ee1878bfb8941a352f2cbcdf8ae2292cfa",
+   "lastSection": 4
+  },
+  {
+   "sn": 151,
+   "file": "general-loan-and-stock-act",
+   "title": "General Loan and Stock Act",
+   "ref_prefix": "General Loan and Stock Act",
+   "sha256": "37cd793667b144e7d034ed808203b11e001653355ff007b36c0b081ca7df312e",
+   "lastSection": 41,
+   "notes": [
+    "s.11: heading \"Registry of interest\" is \"Registry of debentures\" in the Arrangement"
+   ],
+   "fixes": [
+    {
+     "find": "or any of them-Conversion of debentures into stock",
+     "replace": "or any of them-\nConversion of debentures into stock",
+     "why": "the side heading \"Conversion of debentures into stock\" is printed on its own line after the note [1951 No. 33.]"
+    }
+   ]
+  },
+  {
+   "sn": 152,
+   "file": "geneva-conventions-act",
+   "title": "Geneva Conventions Act",
+   "ref_prefix": "Geneva Conventions Act",
+   "sha256": "78d7697c80e3e604bebfc971cae17637bbb1ba5b9676269d876aca0e0a4b9f44",
+   "lastSection": 13,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 153,
+   "file": "government-promissory-notes-act",
+   "title": "Government Promissory Notes Act",
+   "ref_prefix": "Government Promissory Notes Act",
+   "sha256": "933d6060ae1bbf1c80e093a93002293bcb55a18aa9d147b2c5df184cfe17911d",
+   "lastSection": 23
+  },
+  {
+   "sn": 155,
+   "file": "health-records-officers-registration-etc-act",
+   "title": "Health Records Officers (Registration, etc.) Act",
+   "ref_prefix": "Health Records Officers Registration Act",
+   "sha256": "5041a7c2360b915f51a750ab9500b95f3f8e2985207430415b9477bd09ba1e38",
+   "lastSection": 29,
+   "notes": [
+    "s.17: subsection (4) follows (2)"
+   ]
+  },
+  {
+   "sn": 159,
+   "file": "high-court-of-the-federal-capital-territory-abuja-number-of-judges-act-2003",
+   "title": "High Court of the Federal Capital Territory, Abuja (Number of Judges) Act, 2003",
+   "ref_prefix": "High Court of the Federal Capital Territory Abuja Act 2003",
+   "sha256": "d4b1b2e5ca4f1e4272941911d269edfac8a31addc03edc7588f90a85162d3917",
+   "lastSection": 5
+  },
+  {
+   "sn": 16,
+   "file": "administrative-staff-college-of-nigeria-act",
+   "title": "Administrative Staff College of Nigeria Act",
+   "ref_prefix": "Administrative Staff College of Nigeria Act",
+   "sha256": "1df70c93a6601dce5710aff5ae1d055b06c31e7f844c0f25fc2958ab6f4270f6",
+   "lastSection": 18,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "5 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 162,
+   "file": "family-economic-advancement-programme-establishment-etc-act",
+   "title": "Family Economic Advancement Programme (Establishment, etc.) Act",
+   "ref_prefix": "Family Economic Advancement Programme Establishment Act",
+   "sha256": "1ac68095ddb30afb8132c541420ef861a1a01b3eabcc67aeea14b1637b6c1ebd",
+   "lastSection": 39,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "s.9: subsection (2) follows (0)",
+    "s.15: subsection (2) follows (2)",
+    "s.22: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 163,
+   "file": "family-support-trust-fund-act",
+   "title": "Family Support Trust Fund Act",
+   "printed": "FAMILY SUPPORT TRUST FUND ACT LAWS",
+   "ref_prefix": "Family Support Trust Fund Act",
+   "sha256": "d5e1eb6bb2f25d1e696efd1d9e70bfd44c394ff9ad20db4075c2e27995878042",
+   "lastSection": 22,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 167,
+   "file": "federal-colleges-of-education-act",
+   "title": "Federal Colleges of Education Act",
+   "ref_prefix": "Federal Colleges of Education Act",
+   "sha256": "fe034510588888047893184d64be12ad45b762e3b7fdde40271adc4796aae698",
+   "lastSection": 25,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 168,
+   "file": "federal-commissions-privileges-and-immunities-act",
+   "title": "Federal Commissions (Privileges and Immunities) Act",
+   "ref_prefix": "Federal Commissions Privileges and Immunities Act",
+   "sha256": "fe1d35069534e49c27b0a5db71af02cbbc77650eff7146a796e658e217f6b5f0",
+   "lastSection": 4
+  },
+  {
+   "sn": 17,
+   "file": "admiralty-jurisdiction-act",
+   "title": "Admiralty Jurisdiction Act",
+   "ref_prefix": "Admiralty Jurisdiction Act",
+   "sha256": "216f4e484c2bf6fd91a546cc1ed37200ff4e2f6e520a935f81b3f34a6380a619",
+   "lastSection": 26
+  },
+  {
+   "sn": 172,
+   "file": "federal-housing-authority-act",
+   "title": "Federal Housing Authority Act",
+   "ref_prefix": "Federal Housing Authority Act",
+   "sha256": "852576753067346c3e068ea229c4ba8b017f92830f6478930d3dcd8f5b910423",
+   "lastSection": 14
+  },
+  {
+   "sn": 173,
+   "file": "federal-lands-registry-miscellaneous-provisions-act",
+   "title": "Federal Lands Registry (Miscellaneous Provisions) Act",
+   "ref_prefix": "Federal Lands Registry Miscellaneous Provisions Act",
+   "sha256": "0cad5c21bb050fa844e5a9fc907c57d14a956a2f845886135e477d670b534a86",
+   "lastSection": 12,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 174,
+   "file": "federal-mortgage-bank-of-nigeria-act",
+   "title": "Federal Mortgage Bank of Nigeria Act",
+   "ref_prefix": "Federal Mortgage Bank of Nigeria Act",
+   "sha256": "ae72ba6331d1d6742819009a21a2618fdb260e54e7d02f5a76d98ce80d875a39",
+   "lastSection": 24
+  },
+  {
+   "sn": 176,
+   "file": "federal-radio-corporation-of-nigeria-act",
+   "title": "Federal Radio Corporation of Nigeria Act",
+   "ref_prefix": "Federal Radio Corporation of Nigeria Act",
+   "sha256": "2f2c1e17b95d0cca4419bb53a80a8171d44eb9505c660809c253f50a85350536",
+   "lastSection": 34,
+   "notes": [
+    "6 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 179,
+   "file": "federal-school-of-surveying-act",
+   "title": "Federal School of Surveying Act",
+   "ref_prefix": "Federal School of Surveying Act",
+   "sha256": "288e807b54e1ef1c525bd2ad1eea0ef58c0df20e9d14f508ae3cc444effaa111",
+   "lastSection": 23
+  },
+  {
+   "sn": 18,
+   "file": "advance-fee-fraud-and-other-fraud-related-offences-act-2006",
+   "title": "Advance Fee Fraud and Other Fraud Related Offences Act, 2006",
+   "ref_prefix": "Advance Fee Fraud and Other Fraud Related Offences Act 2006",
+   "sha256": "aaf17c75243bf8cd4a4ed1907e7d2c2eaa7b0d37d5513fff8fc10d8167730ffb",
+   "lastSection": 22
+  },
+  {
+   "sn": 181,
+   "file": "federal-universities-of-technology-act",
+   "title": "Federal Universities of Technology Act",
+   "ref_prefix": "Federal Universities of Technology Act",
+   "sha256": "14b297899550dff019893b0d9bc706dc6dfbf590709d76c850e854fb42936f65",
+   "lastSection": 26,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 182,
+   "file": "federal-urban-mass-transit-agency-act",
+   "title": "Federal Urban Mass Transit Agency Act",
+   "ref_prefix": "Federal Urban Mass Transit Agency Act",
+   "sha256": "b39df49f3cde065315535bfaf9fa3fbc4bcaada7f7e31c735519d47b8bf5ec70",
+   "lastSection": 20
+  },
+  {
+   "sn": 183,
+   "file": "fertilizer-control-act",
+   "title": "Fertilizer (Control) Act",
+   "ref_prefix": "Fertilizer Control Act",
+   "sha256": "0cd2514c1a9fdd455e84af7c7d31456a3a28e1af894e37557319525a1eea8199",
+   "lastSection": 11
+  },
+  {
+   "sn": 184,
+   "file": "finance-control-and-management-act",
+   "title": "Finance (Control and Management) Act",
+   "ref_prefix": "Finance Control and Management Act",
+   "sha256": "f7702b5ca331370f5d4cec77316921da31f86f4bdd0ff54050ef468d64a26ec9",
+   "lastSection": 24
+  },
+  {
+   "sn": 185,
+   "file": "financial-year-act",
+   "title": "Financial Year Act",
+   "ref_prefix": "Financial Year Act",
+   "sha256": "48b00a1b4aa52dc260e95af976f6b6c43055c0e6eb432675228605591c144943",
+   "lastSection": 2
+  },
+  {
+   "sn": 187,
+   "file": "fire-service-act",
+   "title": "Fire Service Act",
+   "ref_prefix": "Fire Service Act",
+   "sha256": "1d5d8503b9ddd33fb2da4a28ba7f233be613d1ab5a7358a38c7fc15e9540e854",
+   "lastSection": 38,
+   "notes": [
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 188,
+   "file": "flags-and-coats-of-arms-act",
+   "title": "Flags and Coats of Arms Act",
+   "ref_prefix": "Flags and Coats of Arms Act",
+   "sha256": "610f403949585623aac6158963a42ed4635e6de9ec9462c4ffec927b1e064588",
+   "lastSection": 10,
+   "notes": [
+    "s.6: heading \"Restrictions on using National Flag, National Coat of Arms and Royal Coat of Arms\" is \"Restriction on using National Flag, National Coat of Arms, etc\" in the Arrangement"
+   ]
+  },
+  {
+   "sn": 189,
+   "file": "flags-of-nigerian-ships-act",
+   "title": "Flags of Nigerian Ships Act",
+   "ref_prefix": "Flags of Nigerian Ships Act",
+   "sha256": "dbf56e08f2165a57d25d9724ff5e8c06d12f2a0f9ae3a16d6fc18799cea6ed71",
+   "lastSection": 6
+  },
+  {
+   "sn": 191,
+   "file": "food-drugs-and-related-products-registration-etc-act",
+   "title": "Food, Drugs and Related Products (Registration, etc.) Act",
+   "ref_prefix": "Food Drugs and Related Products Registration Act",
+   "sha256": "bb6fe18afa0edd17989890965ba0cb3277203ce8068a9c32858d91271fadd2c3",
+   "lastSection": 14,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 192,
+   "file": "foreign-exchange-monitoring-and-miscellaneous-provisions-act",
+   "title": "Foreign Exchange (Monitoring and Miscellaneous Provisions) Act",
+   "ref_prefix": "Foreign Exchange Monitoring and Miscellaneous Provisions Act",
+   "sha256": "e8e888db60ad5a516d7305d62d36110fd56f345a89f020e26d4c7d13655cc85c",
+   "lastSection": 42
+  },
+  {
+   "sn": 195,
+   "file": "federal-judicial-officers-administration-of-pensions-act-2007",
+   "title": "Federal Judicial Officers (Administration of Pensions) Act, 2007",
+   "ref_prefix": "Federal Judicial Officers Act 2007",
+   "sha256": "dede427ca7107dc5fa61dd0fd84a7f4c8534cc4651b0c70f557763d865488107",
+   "lastSection": 6
+  },
+  {
+   "sn": 196,
+   "file": "federal-roads-maintenance-agency-establishment-etc-act",
+   "title": "Federal Roads Maintenance Agency (Establishment, etc.) Act",
+   "ref_prefix": "Federal Roads Maintenance Agency Establishment Act",
+   "sha256": "8b8be468e6eb4a3fd375ca8ae92314e23a3423e59e79944b74ce1cae655924aa",
+   "lastSection": 32,
+   "notes": [
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 197,
+   "file": "joint-admissions-and-matriculation-board-act",
+   "title": "Joint Admissions and Matriculation Board Act",
+   "ref_prefix": "Joint Admissions and Matriculation Board Act",
+   "sha256": "3cb10b65a03f6c34ec68fdda6e5be96ecec937da01a41d5b4c8c22befe831b4f",
+   "lastSection": 18
+  },
+  {
+   "sn": 199,
+   "file": "immigration-and-prisons-services-board-act",
+   "title": "Immigration and Prisons Services Board Act",
+   "ref_prefix": "Immigration and Prisons Services Board Act",
+   "sha256": "1a5b3e8632eb7bc7539b2939636688931e384006f653096713773114a7171d1b",
+   "lastSection": 11,
+   "notes": [
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 200,
+   "file": "import-prohibition-act",
+   "title": "Import (Prohibition) Act",
+   "ref_prefix": "Import Prohibition Act",
+   "sha256": "e8085ecb79f077e5c7fd5b719e17e1c4f9e8b3286a13def3c10b65f299ddd67b",
+   "lastSection": 3
+  },
+  {
+   "sn": 202,
+   "file": "indian-hemp-act",
+   "title": "Indian Hemp Act",
+   "ref_prefix": "Indian Hemp Act",
+   "sha256": "cb1e0c0f02ceb7649f51bf2bc9d32a5e290e746bf10ef1a667bfe8f751bf6671",
+   "lastSection": 15
+  },
+  {
+   "sn": 205,
+   "file": "industrial-training-fund-act",
+   "title": "Industrial Training Fund Act",
+   "ref_prefix": "Industrial Training Fund Act",
+   "sha256": "28194efef8488d904c11c0a247829574f9c3693c0347fa8c7f35f1f4ee9f1750",
+   "lastSection": 17
+  },
+  {
+   "sn": 206,
+   "file": "inland-fisheries-act",
+   "title": "Inland Fisheries Act",
+   "ref_prefix": "Inland Fisheries Act",
+   "sha256": "c7be6bdcf998247c82e68c9dfe503f472fa7152f47954c85a000c0fe70d1df44",
+   "lastSection": 17,
+   "notes": [
+    "s.15: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 209,
+   "file": "institute-of-chartered-secretaries-and-administrators-of-nigeria-act",
+   "title": "Institute of Chartered Secretaries and Administrators of Nigeria Act",
+   "ref_prefix": "Institute of Chartered Secretaries and Administrators Act",
+   "sha256": "fad271e3b3c720713be135e11097b23f32035c5aa0b4f9e2f1bfd7e6b2585635",
+   "lastSection": 19
+  },
+  {
+   "sn": 210,
+   "file": "institute-of-personnel-management-of-nigeria-act",
+   "title": "Institute of Personnel Management of Nigeria Act",
+   "ref_prefix": "Institute of Personnel Management of Nigeria Act",
+   "sha256": "6a24bed9ddf684301f3a206d56284fa74ca42911319fa5d4c32c3ba3c70d4812",
+   "lastSection": 22,
+   "notes": [
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 213,
+   "file": "internal-loans-act",
+   "title": "Internal Loans Act",
+   "ref_prefix": "Internal Loans Act",
+   "sha256": "1f926d35a073b11206e7939179d4647dc47b1c2fd36506ee2c7c99cf741a3df2",
+   "lastSection": 2
+  },
+  {
+   "sn": 214,
+   "file": "internal-loans-rehabilitation-reconstruction-and-development-act",
+   "title": "Internal Loans (Rehabilitation, Reconstruction and Development) Act",
+   "ref_prefix": "Internal Loans Rehabilitation and Development Act",
+   "sha256": "31c1c7a26dde00d8cea7164242545d9c0cbc6d033815fc169f5ea67b06c46c79",
+   "lastSection": 2
+  },
+  {
+   "sn": 215,
+   "file": "international-centre-for-settlement-of-investment-disputes-enforcement-of-awards-act",
+   "title": "International Centre for Settlement of Investment Disputes (Enforcement of Awards) Act",
+   "ref_prefix": "Settlement of Investment Disputes Enforcement of Awards Act",
+   "sha256": "6c7714a4ed53cc0ae259ec290f951971fae5994ce10a526426c9c9807c3534a0",
+   "lastSection": 2
+  },
+  {
+   "sn": 216,
+   "file": "international-financial-organisations-act",
+   "title": "International Financial Organisations Act",
+   "ref_prefix": "International Financial Organisations Act",
+   "sha256": "ccb39f236b92fd290870919b4631d48aca01b93cf97eb05d22133483d7cd970e",
+   "lastSection": 6
+  },
+  {
+   "sn": 217,
+   "file": "international-institute-of-tropical-agriculture-act",
+   "title": "International Institute of Tropical Agriculture Act",
+   "ref_prefix": "International Institute of Tropical Agriculture Act",
+   "sha256": "b5bddea69be54eb5e8151084b9b6446571bf41edcdc5d0969a53e92393f4e338",
+   "lastSection": 17
+  },
+  {
+   "sn": 218,
+   "file": "interpretation-act",
+   "title": "Interpretation Act",
+   "ref_prefix": "Interpretation Act",
+   "sha256": "f2ceb08786c0c5dd9d9c1118340171e0bad2e403223335a506050ac6d228b690",
+   "lastSection": 39,
+   "notes": [
+    "s.13: heading \"Condition for performance subject to payment and recovery fines and fees\" is \"Payment to precede the performance of certain duties\" in the Arrangement",
+    "5 cross-headings between sections left out",
+    "s.31: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 22,
+   "file": "advertising-practitioners-registration-etc-act",
+   "title": "Advertising Practitioners (Registration, etc.) Act",
+   "ref_prefix": "Advertising Practitioners Registration Act",
+   "sha256": "da3be3bd46638da4f1b7593eb2aa4241716a6f1c1f652fe0729f5f692547df2a",
+   "lastSection": 31
+  },
+  {
+   "sn": 220,
+   "file": "irrua-specialist-teaching-hospital-act",
+   "title": "Irrua Specialist Teaching Hospital Act",
+   "ref_prefix": "Irrua Specialist Teaching Hospital Act",
+   "sha256": "2f1895abf742803c96a5083a093203da1d230afa5febab39028138c69c812533",
+   "lastSection": 5
+  },
+  {
+   "sn": 222,
+   "file": "institute-for-peace-and-conflict-resolution-establishment-act-2007",
+   "title": "Institute for Peace and Conflict Resolution (Establishment) Act, 2007",
+   "ref_prefix": "Institute for Peace and Conflict Resolution Act 2007",
+   "sha256": "cbfcddd56ee6b772d428ddb760f815ac4ce4ce725392eb3eedf5ba09fb536976",
+   "lastSection": 37
+  },
+  {
+   "sn": 226,
+   "file": "lagos-port-operations-special-provisions-act",
+   "title": "Lagos Port Operations (Special Provisions) Act",
+   "ref_prefix": "Lagos Port Operations Special Provisions Act",
+   "sha256": "4e7f9721d6b3f7a6cbad39663f6524c1a0275f4854935a7651bdf17f52cb2c08",
+   "lastSection": 10
+  },
+  {
+   "sn": 227,
+   "file": "lagos-university-teaching-hospital-act",
+   "title": "Lagos University Teaching Hospital Act",
+   "ref_prefix": "Lagos University Teaching Hospital Act",
+   "sha256": "4af0080fe654f62eebbf21e9d8c0d23530dc54324a81cddb6c0d27e4eef88667",
+   "lastSection": 3
+  },
+  {
+   "sn": 229,
+   "file": "land-use-act-validation-of-certain-laws-etc-act",
+   "title": "Land Use Act (Validation of Certain Laws, etc.) Act",
+   "ref_prefix": "Land Use Act Validation of Certain Laws Act",
+   "sha256": "b35b5c03f764112e729eff16a336cebc51c983b8a88efeff9685a137e22da3f9",
+   "lastSection": 2
+  },
+  {
+   "sn": 23,
+   "file": "advisory-council-on-religious-affairs-act",
+   "title": "Advisory Council on Religious Affairs Act",
+   "ref_prefix": "Advisory Council on Religious Affairs Act",
+   "sha256": "9f1c6abba9164f6428361457a761a664c195958c5b830b11392ce0ca0741fa5c",
+   "lastSection": 10
+  },
+  {
+   "sn": 230,
+   "file": "lands-title-vesting-etc-act",
+   "title": "Lands (Title Vesting, etc.) Act",
+   "ref_prefix": "Lands Title Vesting Act",
+   "sha256": "c11b4b5cc907f81da93787cfa43255736579c47eb256dff0b128ff8da4848667",
+   "lastSection": 6
+  },
+  {
+   "sn": 231,
+   "file": "law-officers-act",
+   "title": "Law Officers Act",
+   "ref_prefix": "Law Officers Act",
+   "sha256": "4162f9a56c066b8e0fe7dc64dfa19cb50e687222aa87f48dae5f77a296b8d71c",
+   "lastSection": 4
+  },
+  {
+   "sn": 232,
+   "file": "legal-aid-act",
+   "title": "Legal Aid Act",
+   "ref_prefix": "Legal Aid Act",
+   "sha256": "79c189b7de6d20b34bd5a2f6d5cd940a497dbaae68b79ccef20f05e0cd37e4bf",
+   "lastSection": 20
+  },
+  {
+   "sn": 233,
+   "file": "legal-education-consolidation-etc-act",
+   "title": "Legal Education (Consolidation, etc.) Act",
+   "ref_prefix": "Legal Education Consolidation Act",
+   "sha256": "b2804470b2263c846365b3137b7440f1eb79deec2e1933888a515f3ae46600e1",
+   "lastSection": 10
+  },
+  {
+   "sn": 235,
+   "file": "legislative-houses-powers-and-privileges-act",
+   "title": "Legislative Houses (Powers and Privileges) Act",
+   "ref_prefix": "Legislative Houses Powers and Privileges Act",
+   "sha256": "526b94527c679da0afbed369b7d3cadf6a77c60abacbc1166384a56cd2a3a907",
+   "lastSection": 33,
+   "notes": [
+    "7 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 236,
+   "file": "librarians-registration-etc-council-of-nigeria-act",
+   "title": "Librarians (Registration, etc.) Council of Nigeria Act",
+   "ref_prefix": "Librarians Registration Council of Nigeria Act",
+   "sha256": "7cc66996e9085fb42855be3b5c057449dc77e812b97d0c613512120f4075708d",
+   "lastSection": 22,
+   "notes": [
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 238,
+   "file": "loan-act",
+   "title": "Loan Act",
+   "ref_prefix": "Loan Act",
+   "sha256": "99db5d842779f4a9b19d3157db4f5da7665f77d2b328fdf84fb8248f0e4f2348",
+   "lastSection": 5
+  },
+  {
+   "sn": 24,
+   "file": "african-charter-on-human-and-peoples-rights-ratification-and-enforcement-act",
+   "title": "African Charter on Human and Peoples' Rights (Ratification and Enforcement) Act",
+   "ref_prefix": "African Charter on Human and Peoples' Rights Act",
+   "sha256": "ba5c2cb018092c2b7d1d7a5857946e9897ae8537b1aea68fee3f4206412c4b83",
+   "lastSection": 2
+  },
+  {
+   "sn": 240,
+   "file": "local-loans-registered-stock-and-securities-act",
+   "title": "Local Loans (Registered Stock and Securities) Act",
+   "ref_prefix": "Local Loans Registered Stock and Securities Act",
+   "sha256": "9e770696f848fbea8c41eb1c76ea24c3b639097b5e5944ae0851fa9c1ae062f3",
+   "lastSection": 43,
+   "notes": [
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 242,
+   "file": "marine-insurance-act",
+   "title": "Marine Insurance Act",
+   "ref_prefix": "Marine Insurance Act",
+   "sha256": "d6f43fcea15c815ac4f0383786ac2c5294bb2f8db7877c784a7c5cd83d0d00db",
+   "lastSection": 91,
+   "notes": [
+    "the Arrangement numbers its line 31 as 32",
+    "17 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 243,
+   "file": "maritime-academy-of-nigeria-act",
+   "title": "Maritime Academy of Nigeria Act",
+   "ref_prefix": "Maritime Academy of Nigeria Act",
+   "sha256": "047a94970d1d6d24a876e117848d33cfd23dc2813281f08c04875f652234f6af",
+   "lastSection": 19,
+   "notes": [
+    "s.17: heading \"Restriction on disposal of land by Academy\" is \"Exclusion of discrimination on account of race, religion, etc\" in the Arrangement",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 244,
+   "file": "maritime-operations-co-ordinating-board-act",
+   "title": "Maritime Operations Co-ordinating Board Act",
+   "ref_prefix": "Maritime Operations Co-ordinating Board Act",
+   "sha256": "92100b118fbd065da166ddabb93dde9ecdd59871fc2f0c7e191361bfbec6c8c3",
+   "lastSection": 11,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 245,
+   "file": "marketing-breast-milk-substitutes-act",
+   "title": "Marketing (Breast-Milk Substitutes) Act",
+   "ref_prefix": "Marketing Breast-Milk Substitutes Act",
+   "sha256": "0e12a9e07c1e70ed6e3cb83b37420a85d1e11eec7f050fe5e4f58753f573ff1f",
+   "lastSection": 15
+  },
+  {
+   "sn": 249,
+   "file": "medical-rehabilitation-therapists-registration-etc-act",
+   "title": "Medical Rehabilitation Therapists (Registration, etc.) Act",
+   "ref_prefix": "Medical Rehabilitation Therapists Registration Act",
+   "sha256": "9951692fb0ba391c643cbe37e1cb4a0126718b77c8768bdc7637ec54b5927c87",
+   "lastSection": 28,
+   "notes": [
+    "s.11: heading \"Approved courses\" is \"Approval of courses\" in the Arrangement",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 25,
+   "file": "agricultural-and-rural-management-training-institute-act",
+   "title": "Agricultural and Rural Management Training Institute Act",
+   "ref_prefix": "Agricultural and Rural Management Training Institute Act",
+   "sha256": "b1b355bb2010bdd61979d16691dce7836003705a14576ecfc7e8c0a06ea569da",
+   "lastSection": 17
+  },
+  {
+   "sn": 250,
+   "file": "merchandise-marks-act",
+   "title": "Merchandise Marks Act",
+   "ref_prefix": "Merchandise Marks Act",
+   "sha256": "b968ad04135b1835c400ffbd695eb480d4698e07d40f8ecdb911817fad248db9",
+   "lastSection": 18
+  },
+  {
+   "sn": 252,
+   "file": "mines-and-quarries-control-of-buildings-etc-act",
+   "title": "Mines and Quarries (Control of Buildings, etc.) Act",
+   "ref_prefix": "Mines and Quarries Control of Buildings Act",
+   "sha256": "66ece217fc4d7b610d2dbbb80856e98e4d934b5da7b41967927f3450e66fab70",
+   "lastSection": 2
+  },
+  {
+   "sn": 253,
+   "file": "ministers-statutory-powers-and-duties-miscellaneous-provisions-act",
+   "title": "Ministers' Statutory Powers and Duties (Miscellaneous Provisions) Act",
+   "ref_prefix": "Ministers' Statutory Powers and Duties Act",
+   "sha256": "dda7520a672447dc8b7275999fa9de5c095c50a898adbbaeee5a8d15a8a00732",
+   "lastSection": 5
+  },
+  {
+   "sn": 254,
+   "file": "ministry-of-finance-incorporated-act",
+   "title": "Ministry of Finance Incorporated Act",
+   "ref_prefix": "Ministry of Finance Incorporated Act",
+   "sha256": "39fd3f6c6cd1aef23b9c50a0296e19d95faaa3251280d65fc88589aaa78082fd",
+   "lastSection": 8
+  },
+  {
+   "sn": 255,
+   "file": "minor-offences-miscellaneous-provisions-act",
+   "title": "Minor Offences (Miscellaneous Provisions) Act",
+   "ref_prefix": "Minor Offences Miscellaneous Provisions Act",
+   "sha256": "9025ce735519acd3fc64e078b529d0ba5d87bf1575e6371ed7eaacd5818b1651",
+   "lastSection": 3
+  },
+  {
+   "sn": 256,
+   "file": "miscellaneous-offences-act",
+   "title": "Miscellaneous Offences Act",
+   "ref_prefix": "Miscellaneous Offences Act",
+   "sha256": "564a3432d894c8b8c2629e8894139b1f8bc0a81b820473d3df0d2a48ea079719",
+   "lastSection": 5
+  },
+  {
+   "sn": 258,
+   "file": "mortgage-institutions-act",
+   "title": "Mortgage Institutions Act",
+   "ref_prefix": "Mortgage Institutions Act",
+   "sha256": "ac9ad4246f14ddd9bd209952655854ff8b845171a90f10d6efe3bde6e4d0aaf0",
+   "lastSection": 27,
+   "notes": [
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 259,
+   "file": "motor-spirit-returns-act",
+   "title": "Motor Spirit (Returns) Act",
+   "ref_prefix": "Motor Spirit Returns Act",
+   "sha256": "4ae35a5dac28b1bfd265625abec8a74f645aab55825a712ffdf44228582b315a",
+   "lastSection": 16
+  },
+  {
+   "sn": 26,
+   "file": "agricultural-credit-guarantee-scheme-fund-act",
+   "title": "Agricultural Credit Guarantee Scheme Fund Act",
+   "ref_prefix": "Agricultural Credit Guarantee Scheme Fund Act",
+   "sha256": "c00652a1f0026e0f12d84322b491f4a65e8ee73ff1f661322687e0d68f5f564d",
+   "lastSection": 23,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 260,
+   "file": "motor-vehicles-prohibition-of-tinted-glass-act",
+   "title": "Motor Vehicles (Prohibition of Tinted Glass) Act",
+   "ref_prefix": "Motor Vehicles Prohibition of Tinted Glass Act",
+   "sha256": "e3a573f37f6b81d0558f1509e66e42ca7e76720be90f3a9cbc258dd4e21f6818",
+   "lastSection": 6
+  },
+  {
+   "sn": 262,
+   "file": "motor-vehicles-third-party-liability-insurance-ecowas-brown-card-scheme-act",
+   "title": "Motor Vehicles (Third Party Liability Insurance) (ECOWAS Brown Card Scheme) Act",
+   "ref_prefix": "Motor Vehicles Act",
+   "sha256": "a1c40e6e89327b89e838b2e2e0c79659259aa18ae1115afa3daf8675e4bf823f",
+   "lastSection": 5
+  },
+  {
+   "sn": 263,
+   "file": "mutual-assistance-in-criminal-matters-within-the-commonwealth-enactment-and-enforcement-act",
+   "title": "Mutual Assistance in Criminal Matters within the Commonwealth (Enactment and Enforcement) Act",
+   "ref_prefix": "Mutual Assistance in Criminal Matters Act",
+   "sha256": "514612a38d643bac1ebb9f1b50c85f11866345d370762452899ca8a0a33acef9",
+   "lastSection": 30,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 264,
+   "file": "medical-laboratory-science-council-of-nigeria-act",
+   "title": "Medical Laboratory Science Council of Nigeria Act",
+   "ref_prefix": "Medical Laboratory Science Council of Nigeria Act",
+   "sha256": "19b266837761639e570db06b80badbea7c4718e7634fd030a2b0d10a7bd45636",
+   "lastSection": 30,
+   "notes": [
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 265,
+   "file": "monitoring-of-revenue-allocation-to-local-governments-act-2005",
+   "title": "Monitoring of Revenue Allocation to Local Governments Act, 2005",
+   "ref_prefix": "Monitoring of Revenue Allocation Act 2005",
+   "sha256": "4000b9faddea221298d98f0c299d24267873f1a49390b3ab739fb1ee84ac94b1",
+   "lastSection": 10
+  },
+  {
+   "sn": 268,
+   "file": "national-agency-for-science-and-engineering-infrastructure-act",
+   "title": "National Agency for Science and Engineering Infrastructure Act",
+   "ref_prefix": "Science and Engineering Infrastructure Agency Act",
+   "sha256": "693b303904aebd7a35850fdcd9abc6d9ae6d3826e6152b53eae2e795c59b5862",
+   "lastSection": 37
+  },
+  {
+   "sn": 269,
+   "file": "national-agricultural-land-development-authority-act",
+   "title": "National Agricultural Land Development Authority Act",
+   "ref_prefix": "National Agricultural Land Development Authority Act",
+   "sha256": "732f27cc5917d65a658eea5a30bfc47e2f022db6d0a1f5e4f22d65bf3e558139",
+   "lastSection": 22,
+   "notes": [
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 27,
+   "file": "agricultural-research-council-of-nigeria-act",
+   "title": "Agricultural Research Council of Nigeria Act",
+   "ref_prefix": "Agricultural Research Council of Nigeria Act",
+   "sha256": "9c212fe22d55fcd21dd27e3844062435a7e8f6b0a004eb89b9699880fcacbcaa",
+   "lastSection": 20,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 270,
+   "file": "national-agricultural-seeds-act",
+   "title": "National Agricultural Seeds Act",
+   "ref_prefix": "National Agricultural Seeds Act",
+   "sha256": "1bd6afe8b08bc7c8ca41076aae9210de3d6fbbc6a2c06cc1c1697c5da265aeb5",
+   "lastSection": 39,
+   "notes": [
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 271,
+   "file": "national-archives-act",
+   "title": "National Archives Act",
+   "ref_prefix": "National Archives Act",
+   "sha256": "9d67ba939fb3b6f19112242c9c4370dc130f7edc29db1963c3d212c8754317da",
+   "lastSection": 53,
+   "notes": [
+    "4 labels read by their place in the sequence",
+    "7 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 272,
+   "file": "national-assembly-service-commission-act",
+   "title": "National Assembly Service Commission Act",
+   "ref_prefix": "National Assembly Service Commission Act",
+   "sha256": "a2083093441963c988e5c71f6098fc0793c4ae704562c61b796f188bf6201c04",
+   "lastSection": 19,
+   "notes": [
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 274,
+   "file": "national-board-for-technical-education-act",
+   "title": "National Board for Technical Education Act",
+   "ref_prefix": "National Board for Technical Education Act",
+   "sha256": "bee5856e7bffa3f38338ca223f78eafef945a77251242170f0c5c8559d5f212b",
+   "lastSection": 18,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 275,
+   "file": "national-boundary-commission-establishment-act-2006",
+   "title": "National Boundary Commission (Establishment) Act, 2006",
+   "ref_prefix": "National Boundary Commission Establishment Act 2006",
+   "sha256": "1e3f36c9a3035c2b778f32a981726a6069ce315020c0e803e3c3e0f07f5df205",
+   "lastSection": 41,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 276,
+   "file": "national-broadcasting-commission-act",
+   "title": "National Broadcasting Commission Act",
+   "ref_prefix": "National Broadcasting Commission Act",
+   "sha256": "54886a4df2d5daa4c30f7b1ead0981483d18551b09424ea003a3ed6a6ebf7d6c",
+   "lastSection": 27,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "3 cross-headings between sections left out",
+    "s.8: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 277,
+   "file": "national-business-and-technical-examinations-board-act",
+   "title": "National Business and Technical Examinations Board Act",
+   "ref_prefix": "National Business and Technical Examinations Board Act",
+   "sha256": "661ce7ca04327108af7a344ff4b74501ef27c2c75df31dadcf9d4a5f96b6fe94",
+   "lastSection": 24,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 278,
+   "file": "national-centre-for-agricultural-mechanisation-act",
+   "title": "National Centre for Agricultural Mechanisation Act",
+   "ref_prefix": "National Centre for Agricultural Mechanisation Act",
+   "sha256": "7c202bc6429ef41efec13e4ef749b08a1fe86d3e215c0682ceebb04d328b89c1",
+   "lastSection": 22,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 279,
+   "file": "national-centre-for-economic-management-and-administration-act",
+   "title": "National Centre for Economic Management and Administration Act",
+   "ref_prefix": "National Centre for Economic Management Act",
+   "sha256": "a1b1004ac844275424fded3de2dd3b93dcd5a16a85140f2f919a1e0ea99b4fde",
+   "lastSection": 16,
+   "notes": [
+    "s.6: subsection (6) follows (4)"
+   ]
+  },
+  {
+   "sn": 280,
+   "file": "national-centre-for-women-development-act",
+   "title": "National Centre for Women Development Act",
+   "ref_prefix": "National Centre for Women Development Act",
+   "sha256": "27359a0769ea417cadba72fec4544848a69422660182edfb31639a64f0b8cc9e",
+   "lastSection": 26,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 281,
+   "file": "national-commission-for-colleges-of-education-act",
+   "title": "National Commission for Colleges of Education Act",
+   "ref_prefix": "National Commission for Colleges of Education Act",
+   "sha256": "b03e5951b5f177c7b9d60bd88c1c1da252d3a782dde05b58741ebebae1f575b6",
+   "lastSection": 18,
+   "notes": [
+    "s.15: subsection (3) follows (1)"
+   ]
+  },
+  {
+   "sn": 282,
+   "file": "national-commission-for-mass-literacy-adult-and-non-formal-education-act",
+   "title": "National Commission for Mass Literacy, Adult and Non-Formal Education Act",
+   "ref_prefix": "National Commission for Mass Literacy Act",
+   "sha256": "69fd7ee8700e952b608ba35b3276821ee6bf917680c69d392a0d437b2010794c",
+   "lastSection": 22,
+   "notes": [
+    "s.10: heading \"Fund of the Commission\" is \"Fund of the Institute\" in the Arrangement",
+    "3 labels read by their place in the sequence",
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 284,
+   "file": "national-commission-for-nomadic-education-act",
+   "title": "National Commission for Nomadic Education Act",
+   "ref_prefix": "National Commission for Nomadic Education Act",
+   "sha256": "e40aee6330587e531c01b12e8810fbd03e35abff93cc24462784b6d8ce8f90d6",
+   "lastSection": 18
+  },
+  {
+   "sn": 285,
+   "file": "national-commission-for-refugees-etc-act",
+   "title": "National Commission for Refugees, etc. Act",
+   "ref_prefix": "National Commission for Refugees Act",
+   "sha256": "c2806da11e54f006226a4a2e73f89de8d42ad158bd4a59f2dfd3585d4961e4b1",
+   "lastSection": 22,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 287,
+   "file": "national-commission-for-women-act",
+   "title": "National Commission for Women Act",
+   "ref_prefix": "National Commission for Women Act",
+   "sha256": "c72f2f8cbdd1005baa8e4da223c6ed2b110294b88d179f90008f72f44ba08eab",
+   "lastSection": 26,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 288,
+   "file": "national-committee-on-geographical-names-act",
+   "title": "National Committee on Geographical Names Act",
+   "ref_prefix": "National Committee on Geographical Names Act",
+   "sha256": "e8d99f46368f17116f9799b683a1b7b04ec37091f2d3bff05e3c38a2c909f8e2",
+   "lastSection": 11
+  },
+  {
+   "sn": 289,
+   "file": "national-council-for-arts-and-culture-act",
+   "title": "National Council for Arts and Culture Act",
+   "ref_prefix": "National Council for Arts and Culture Act",
+   "sha256": "dc41b6dfead23c862c0d7c7dd24a9aa8a18ca5d4d7fc5605f51dece15f12fc97",
+   "lastSection": 17
+  },
+  {
+   "sn": 29,
+   "file": "allocation-of-revenue-federation-account-etc-act",
+   "title": "Allocation of Revenue (Federation Account, etc.) Act",
+   "ref_prefix": "Allocation of Revenue Federation Account Act",
+   "sha256": "59ba24d2c194a800559d66c920c9963826e5d09fd39fb5f75ae6decce462d7d0",
+   "lastSection": 11,
+   "notes": [
+    "s.7: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 290,
+   "file": "national-council-of-nigerian-vision-establishment-etc-act",
+   "title": "National Council of Nigerian Vision (Establishment, etc.) Act",
+   "ref_prefix": "National Council of Nigerian Vision Establishment Act",
+   "sha256": "43473e534ad31756d2545350a800c6828f8281f481c2f6455e20f5725e0db1b0",
+   "lastSection": 22
+  },
+  {
+   "sn": 291,
+   "file": "national-crop-varieties-and-livestock-breeds-registration-etc-act",
+   "title": "National Crop Varieties and Livestock Breeds (Registration, etc.) Act",
+   "ref_prefix": "National Crop Varieties and Livestock Breeds Act",
+   "sha256": "b408aa2a78a0ae1d1703911def20bf8183ebd7b3cf15d748c30e904f2e7a8829",
+   "lastSection": 11,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 292,
+   "file": "national-directorate-of-employment-act",
+   "title": "National Directorate of Employment Act",
+   "ref_prefix": "National Directorate of Employment Act",
+   "sha256": "334cd4ff4cd417b305ef3f2333a19afea16007346333c439b624696d6bcbdd82",
+   "lastSection": 20,
+   "notes": [
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 295,
+   "file": "national-economic-intelligence-committee-establishment-etc-act",
+   "title": "National Economic Intelligence Committee (Establishment, etc.) Act",
+   "ref_prefix": "National Economic Intelligence Committee Establishment Act",
+   "sha256": "aace13ef9c8ccaa574294ce3c5848328ef674d3e23534ea004573cfe075e0d8c",
+   "lastSection": 15,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 296,
+   "file": "national-economic-reconstruction-fund-act",
+   "title": "National Economic Reconstruction Fund Act",
+   "ref_prefix": "National Economic Reconstruction Fund Act",
+   "sha256": "967c7ba66d34f42a063a3a9d266d98e2d2885df7481837882f6bb22f3bb5518b",
+   "lastSection": 13,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 297,
+   "file": "national-emergency-management-agency-establishment-etc-act",
+   "title": "National Emergency Management Agency (Establishment, etc.) Act",
+   "ref_prefix": "National Emergency Management Agency Establishment Act",
+   "sha256": "adf300d8adf6f2632bc48d70959ceec3fe8d8acccaa7043a05f7cd1ed96cfcd1",
+   "lastSection": 26
+  },
+  {
+   "sn": 298,
+   "file": "national-endowment-for-the-arts-act",
+   "title": "National Endowment for the Arts Act",
+   "ref_prefix": "National Endowment for the Arts Act",
+   "sha256": "e6c012b39408d0c1f8c8c9bb6ba7933db32fcb701f1ec7384ab75bc78c03cc2d",
+   "lastSection": 14
+  },
+  {
+   "sn": 299,
+   "file": "national-examinations-council-neco-establishment-act-2002",
+   "title": "National Examinations Council (NECO) (Establishment) Act, 2002",
+   "ref_prefix": "National Examinations Council NECO Establishment Act 2002",
+   "sha256": "218bf615a4a7dc8268d53a05885fa7831da9ed70ce2f834990f859f92518d633",
+   "lastSection": 30
+  },
+  {
+   "sn": 30,
+   "file": "anatomy-act",
+   "title": "Anatomy Act",
+   "ref_prefix": "Anatomy Act",
+   "sha256": "75c825842b657acb83093d658cf86f35c0c361a91b78e2de8464a87fd21e028c",
+   "lastSection": 12,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 300,
+   "file": "national-eye-centre-act",
+   "title": "National Eye Centre Act",
+   "ref_prefix": "National Eye Centre Act",
+   "sha256": "b75cf96bc440b203f57121711eac6c12e80c6a1f67702cc4e597a741eb484866",
+   "lastSection": 23,
+   "notes": [
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 301,
+   "file": "national-fertilizer-board-act",
+   "title": "National Fertilizer Board Act",
+   "ref_prefix": "National Fertilizer Board Act",
+   "sha256": "9327af0a11773a6f84d2da12959baa62cc4c1084784e3ef75e61a84100ec9c49",
+   "lastSection": 12,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 303,
+   "file": "national-gallery-of-art-act",
+   "title": "National Gallery of Art Act",
+   "ref_prefix": "National Gallery of Art Act",
+   "sha256": "06ed00a7689fc087dbf089e2f26f6ab392359cedf6271251db37b68ccd32fe1f",
+   "lastSection": 19,
+   "notes": [
+    "7 labels read by their place in the sequence",
+    "4 running heads left out"
+   ]
+  },
+  {
+   "sn": 309,
+   "file": "national-inland-waterways-authority-act",
+   "title": "National Inland Waterways Authority Act",
+   "ref_prefix": "National Inland Waterways Authority Act",
+   "sha256": "4cc40e1df703f26c5f9211e67f86f7dd564592a810039486eac788f8a4991e3c",
+   "lastSection": 30,
+   "notes": [
+    "12 labels read by their place in the sequence",
+    "s.17: subsection (4) follows (1)"
+   ]
+  },
+  {
+   "sn": 311,
+   "file": "national-institute-for-labour-studies-act",
+   "title": "National Institute for Labour Studies Act",
+   "printed": "NATIONAL INSTITUTE FOR LABOUR STUDlES ACT",
+   "ref_prefix": "National Institute for Labour Studies Act",
+   "sha256": "606b1c313262a3dffadd80148fc1fc2174d785e697b58ff6d9bd2ceb332c6ced",
+   "lastSection": 16,
+   "notes": [
+    "4 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 312,
+   "file": "national-institute-for-nigerian-languages-act",
+   "title": "National Institute for Nigerian Languages Act",
+   "ref_prefix": "National Institute for Nigerian Languages Act",
+   "sha256": "c1db61338c508ddf2b1882ebbf72dee44cd5c9ebd7f6e52cb309a82294eb90db",
+   "lastSection": 40,
+   "notes": [
+    "19 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 313,
+   "file": "national-institute-for-policy-and-strategic-studies-act",
+   "title": "National Institute for Policy and Strategic Studies Act",
+   "ref_prefix": "National Institute for Policy and Strategic Studies Act",
+   "sha256": "536b8fc7493eec0e643c5e93289258e159298c4b6f5ca12c58832148551f2917",
+   "lastSection": 15,
+   "notes": [
+    "5 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 314,
+   "file": "national-institute-for-sports-act",
+   "title": "National Institute for Sports Act",
+   "ref_prefix": "National Institute for Sports Act",
+   "sha256": "a86413d647555ff11d5389adbb4c04ea899303cc2ad5a971d263c01b9d27f828",
+   "lastSection": 19,
+   "notes": [
+    "5 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 315,
+   "file": "national-insurance-commission-act",
+   "title": "National Insurance Commission Act",
+   "ref_prefix": "National Insurance Commission Act",
+   "sha256": "46d722e2181ca48db92c158f0fe0a4c14b76ec92d21e50de728161c37ecb75f2",
+   "lastSection": 66,
+   "notes": [
+    "18 labels read by their place in the sequence",
+    "5 cross-headings between sections left out",
+    "s.30: subsection (7) follows (0)",
+    "s.30: subsection (2) follows (7)",
+    "s.36: subsection (2) follows (0)",
+    "s.50: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 317,
+   "file": "national-judicial-institute-act",
+   "title": "National Judicial Institute Act",
+   "ref_prefix": "National Judicial Institute Act",
+   "sha256": "0db1787fe069795ecc83e00b4d3d3ae4970a968e78b681a3deaf3f3e054dd4f4",
+   "lastSection": 18,
+   "notes": [
+    "9 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 318,
+   "file": "national-library-act",
+   "title": "National Library Act",
+   "ref_prefix": "National Library Act",
+   "sha256": "d895e4286be7f8996648d53086fa6621fd9015ebc8d00fd4cb4050449a7c0b76",
+   "lastSection": 14,
+   "notes": [
+    "8 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 319,
+   "file": "national-manpower-board-act",
+   "title": "National Manpower Board Act",
+   "ref_prefix": "National Manpower Board Act",
+   "sha256": "c1874af81467faae029b0340109e859f2131d12f1b84caf3c7e99d7ba12c09c1",
+   "lastSection": 24,
+   "notes": [
+    "5 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 32,
+   "file": "arbitration-and-conciliation-act",
+   "title": "Arbitration and Conciliation Act",
+   "ref_prefix": "Arbitration and Conciliation Act",
+   "sha256": "b1c98ae99d973eac4b4959e32f9d216109b3ea54f8eb3a5159f488a809f5d1fc",
+   "lastSection": 58,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "10 running heads left out",
+    "12 cross-headings between sections left out",
+    "s.54: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 321,
+   "file": "national-medical-college-act",
+   "title": "National Medical College Act",
+   "ref_prefix": "National Medical College Act",
+   "sha256": "ee484dea366296934ab809e29b7f0958f9ed5c15a144b088c5fd2d922f839cec",
+   "lastSection": 16,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 323,
+   "file": "national-minimum-wage-act",
+   "title": "National Minimum Wage Act",
+   "ref_prefix": "National Minimum Wage Act",
+   "sha256": "97a6ebfe284b88be90f3b9a4007d593368f6298642e86eb51cf7285bb752cadc",
+   "lastSection": 10,
+   "notes": [
+    "3 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 324,
+   "file": "national-office-for-technology-acquisition-and-promotion-act",
+   "title": "National Office for Technology Acquisition and Promotion Act",
+   "ref_prefix": "National Office for Technology Acquisition and Promotion Act",
+   "sha256": "4aa1a384bfc9b46d807670188736e6e718f97e338f310b1de81d3393810ddd66",
+   "lastSection": 23,
+   "notes": [
+    "13 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 325,
+   "file": "national-open-university-act",
+   "title": "National Open University Act",
+   "ref_prefix": "National Open University Act",
+   "sha256": "5768f2453c598408686435cb57f150ffb62efab6c63567ed960dce5d40194abe",
+   "lastSection": 23,
+   "notes": [
+    "10 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 328,
+   "file": "national-planning-commission-act",
+   "title": "National Planning Commission Act",
+   "ref_prefix": "National Planning Commission Act",
+   "sha256": "b80db5a6be1326b2c209731926b835ba4ee6c6eb0516f18e521a7cdbab8c2cb7",
+   "lastSection": 22,
+   "notes": [
+    "3 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 33,
+   "file": "architects-registration-etc-act",
+   "title": "Architects (Registration, etc.) Act",
+   "ref_prefix": "Architects Registration Act",
+   "sha256": "ace5fe6a56a41229a23f2809c402418b5236568b6485b704064769dd54ca5c69",
+   "lastSection": 18,
+   "notes": [
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 332,
+   "file": "national-productivity-centre-act",
+   "title": "National Productivity Centre Act",
+   "ref_prefix": "National Productivity Centre Act",
+   "sha256": "75cce01d93d23e9ac825e3f43ded8e6112d2bb84ad52ec245c44fe1720e9856a",
+   "lastSection": 18,
+   "notes": [
+    "5 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 333,
+   "file": "national-programme-on-immunisation-act",
+   "title": "National Programme on Immunisation Act",
+   "ref_prefix": "National Programme on Immunisation Act",
+   "sha256": "4dd1874cbf7718202f75eb717ebab96e4fca7100deff507c67475f7caeabc507",
+   "lastSection": 23,
+   "notes": [
+    "the Arrangement numbers its line 22 as 23",
+    "the Arrangement numbers its line 23 as 24",
+    "6 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 334,
+   "file": "national-salaries-incomes-and-wages-commission-act",
+   "title": "National Salaries, Incomes and Wages Commission Act",
+   "ref_prefix": "National Salaries Incomes and Wages Commission Act",
+   "sha256": "c2806beab2b2679b44ccd75d55c059b5c53e05575d976f242f1543cfd2d72f6a",
+   "lastSection": 24,
+   "notes": [
+    "10 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 335,
+   "file": "national-secondary-education-commission-etc-act",
+   "title": "National Secondary Education Commission, etc., Act",
+   "ref_prefix": "National Secondary Education Commission Act",
+   "sha256": "b365337a614ff8a858eb2966d86d2fb02fe460729d464cfa0ca3134e744ed928",
+   "lastSection": 21,
+   "notes": [
+    "7 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 336,
+   "file": "national-security-agencies-act",
+   "title": "National Security Agencies Act",
+   "ref_prefix": "National Security Agencies Act",
+   "sha256": "7e5ac756fd949aa3feb563963cf867e7540ab3c9f33dbcc44e6d9e430e6051c7",
+   "lastSection": 8,
+   "notes": [
+    "s.7: heading \"Repeal, etc\" is \"Repeal\" in the Arrangement",
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 337,
+   "file": "national-steel-council-act",
+   "title": "National Steel Council Act",
+   "ref_prefix": "National Steel Council Act",
+   "sha256": "56562008192d778fb92ec8c5d6005ba44b46bc70711a00d3f72e61f7cbdc98c0",
+   "lastSection": 13,
+   "notes": [
+    "4 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 339,
+   "file": "national-sugar-development-council-act",
+   "title": "National Sugar Development Council Act",
+   "ref_prefix": "National Sugar Development Council Act",
+   "sha256": "cddb357ed18848dc58a59412b913f939e07e2f3a8d6586c8b38d44039cbe3dc2",
+   "lastSection": 18,
+   "notes": [
+    "5 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 342,
+   "file": "national-universities-commission-act",
+   "title": "National Universities Commission Act",
+   "ref_prefix": "National Universities Commission Act",
+   "sha256": "db98825eecded2ad1c8da0aa388e10d13256fcbb45cf62a7b5c5b3efd0d9ea2d",
+   "lastSection": 16,
+   "notes": [
+    "9 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 343,
+   "file": "national-war-college-act",
+   "title": "National War College Act",
+   "ref_prefix": "National War College Act",
+   "sha256": "2102f005644e5b990bdf12dd7ae84c06a0d1103dc788e96bac0c06098ebdfaac",
+   "lastSection": 19,
+   "notes": [
+    "6 labels read by their place in the sequence",
+    "s.3: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 344,
+   "file": "national-water-resources-institute-act",
+   "title": "National Water Resources Institute Act",
+   "ref_prefix": "National Water Resources Institute Act",
+   "sha256": "c13798aaa3be1759b7815de763b612df5896a7f48ddf2b75870d7bf1b1a32a8c",
+   "lastSection": 16,
+   "notes": [
+    "5 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 345,
+   "file": "news-agency-of-nigeria-act",
+   "title": "News Agency of Nigeria Act",
+   "ref_prefix": "News Agency of Nigeria Act",
+   "sha256": "872b1dcaf1d83aca23ba432f3196eaf9be3ddd186342f423a0c2e7ef109500a6",
+   "lastSection": 18,
+   "notes": [
+    "7 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 346,
+   "file": "niger-delta-development-commission-establishment-etc-act",
+   "title": "Niger-Delta Development Commission (Establishment, etc.) Act",
+   "ref_prefix": "Niger-Delta Development Commission Establishment Act",
+   "sha256": "1be89615b451dfc1a97629d3192db3cc043574cd87c9fc2036d578744ca994b3",
+   "lastSection": 31,
+   "notes": [
+    "13 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 347,
+   "file": "nigeria-lng-fiscal-incentives-guarantees-and-assurances-act",
+   "title": "Nigeria LNG (Fiscal Incentives, Guarantees and Assurances) Act",
+   "ref_prefix": "Nigeria LNG Fiscal Incentives Guarantees and Assurances Act",
+   "sha256": "20a68f71eeb184bff23043da21e5b704734c73b0b57e512d21d5e2ed483d18a3",
+   "lastSection": 11,
+   "notes": [
+    "4 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 348,
+   "file": "nigeria-social-insurance-trust-fund-act",
+   "title": "Nigeria Social Insurance Trust Fund Act",
+   "ref_prefix": "Nigeria Social Insurance Trust Fund Act",
+   "sha256": "713abb074c996811792180328be8de79c481aa281d248688d1608f1e39ac48ec",
+   "lastSection": 45,
+   "notes": [
+    "7 labels read by their place in the sequence",
+    "s.17: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 349,
+   "file": "nigerian-airspace-management-agency-establishment-etc-act",
+   "title": "Nigerian Airspace Management Agency (Establishment, etc.) Act",
+   "ref_prefix": "Nigerian Airspace Management Agency Establishment Act",
+   "sha256": "8e49c16c0a0369229491413ba18bfade93bdd999db581dfefc22b75a71c85888",
+   "lastSection": 37,
+   "notes": [
+    "16 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 35,
+   "file": "armed-forces-act",
+   "title": "Armed Forces Act",
+   "ref_prefix": "Armed Forces Act",
+   "sha256": "21ab1beeb34d78a92fc80fde6df815755da4b4cbdffb0bdbafaf8fdd170f9195",
+   "lastSection": 292,
+   "notes": [
+    "45 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 350,
+   "file": "nigerian-atomic-energy-commission-act",
+   "title": "Nigerian Atomic Energy Commission Act",
+   "ref_prefix": "Nigerian Atomic Energy Commission Act",
+   "sha256": "305e57948823e535e5d79c60a8f268815fcbb1d34e32371d6b871bf3710ab0e2",
+   "lastSection": 13,
+   "notes": [
+    "3 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 352,
+   "file": "nigerian-childrens-trust-fund-act",
+   "title": "Nigerian Children's Trust Fund Act",
+   "ref_prefix": "Nigerian Children's Trust Fund Act",
+   "sha256": "43bdb21cd379618e84ae8ac53a5fb8b9daec435a389046f1c88bb97216b710e5",
+   "lastSection": 12,
+   "notes": [
+    "5 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 356,
+   "file": "nigerian-co-operative-societies-act",
+   "title": "Nigerian Co-operative Societies Act",
+   "ref_prefix": "Nigerian Co-operative Societies Act",
+   "sha256": "b49c93a293beacea943e6baa5fa70a375a512deb01a4e61086c449db60003113",
+   "lastSection": 58,
+   "notes": [
+    "the Arrangement numbers its line 42 as 41",
+    "the Arrangement numbers its line 43 as 42",
+    "the Arrangement numbers its line 44 as 43",
+    "the Arrangement numbers its line 45 as 44",
+    "the Arrangement numbers its line 57 as 56",
+    "the Arrangement numbers its line 58 as 57",
+    "24 labels read by their place in the sequence",
+    "1 running heads left out",
+    "s.56: subsection (2) follows (2)"
+   ]
+  },
+  {
+   "sn": 357,
+   "file": "nigerian-council-for-management-development-act",
+   "title": "Nigerian Council for Management Development Act",
+   "ref_prefix": "Nigerian Council for Management Development Act",
+   "sha256": "968d30696d72cf79d79cb4a4eaba8e948be9519ef51375908f7aab5f46bac02a",
+   "lastSection": 21,
+   "notes": [
+    "8 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 358,
+   "file": "nigerian-customs-service-board-act",
+   "title": "Nigerian Customs Service Board Act",
+   "ref_prefix": "Nigerian Customs Service Board Act",
+   "sha256": "569de0af4ac76ff3396bca054e4602eda116b4456b99853bad962e7605a18d22",
+   "lastSection": 12,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 359,
+   "file": "nigerian-defence-academy-act",
+   "title": "Nigerian Defence Academy Act",
+   "ref_prefix": "Nigerian Defence Academy Act",
+   "sha256": "aa67ad8ffac28c0950e5e92218d03c3a78f1454a384f8a5b5148c76d83be61ad",
+   "lastSection": 17,
+   "notes": [
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 36,
+   "file": "armed-forces-comfort-fund-act",
+   "title": "Armed Forces Comfort Fund Act",
+   "ref_prefix": "Armed Forces Comfort Fund Act",
+   "sha256": "53011466026dc4b6810c322c88fd3ad651e4b15a7c4c4a16dee83b3d1566f810",
+   "lastSection": 4,
+   "notes": [
+    "s.2: heading \"Purpose of Fund\" is \"Purposes of the Fund\" in the Arrangement"
+   ]
+  },
+  {
+   "sn": 365,
+   "file": "nigerian-export-promotion-council-act",
+   "title": "Nigerian Export Promotion Council Act",
+   "ref_prefix": "Nigerian Export Promotion Council Act",
+   "sha256": "d1334d8b25479e56800411416790accc4e9aa10eeb9200a0df829d4c4292c558",
+   "lastSection": 16,
+   "notes": [
+    "4 labels read by their place in the sequence",
+    "s.2: subsection (4) follows (1)"
+   ]
+  },
+  {
+   "sn": 366,
+   "file": "nigerian-film-corporation-act",
+   "title": "Nigerian Film Corporation Act",
+   "ref_prefix": "Nigerian Film Corporation Act",
+   "sha256": "6db41c4358162753a85859806d424eb7edab4f0efeb62de481eb0aecb5d6d580",
+   "lastSection": 15,
+   "notes": [
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 367,
+   "file": "nigerian-football-association-act",
+   "title": "Nigerian Football Association Act",
+   "ref_prefix": "Nigerian Football Association Act",
+   "sha256": "a83bb225b86a3bf2d687b3e0d5fa5080c39714dd5d1fb96315c9be57990bb3d1",
+   "lastSection": 24,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 368,
+   "file": "nigerian-industrial-development-bank-guarantee-act",
+   "title": "Nigerian Industrial Development Bank (Guarantee) Act",
+   "ref_prefix": "Nigerian Industrial Development Bank Guarantee Act",
+   "sha256": "4f0226d09c96430dfa1c1710616fe72a0d6353fdd5f3bf2d1bccc7ea47709354",
+   "lastSection": 3
+  },
+  {
+   "sn": 369,
+   "file": "nigerian-institute-of-advanced-legal-studies-act",
+   "title": "Nigerian Institute of Advanced Legal Studies Act",
+   "ref_prefix": "Nigerian Institute of Advanced Legal Studies Act",
+   "sha256": "821d528ad6af0d246369544732254b42037a9171496afb53c3c93b34a47b85c8",
+   "lastSection": 24,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 37,
+   "file": "armed-forces-disciplinary-proceedings-special-provisions-act",
+   "title": "Armed Forces (Disciplinary Proceedings) (Special Provisions) Act",
+   "ref_prefix": "Armed Forces Disciplinary Proceedings Special Provisions Act",
+   "sha256": "5cd0ae3280ac124b6c1d8e09f4792d3a87dbc9355cd9de4dcdf1a24f1a8b12dd",
+   "lastSection": 6
+  },
+  {
+   "sn": 370,
+   "file": "nigerian-institute-of-international-affairs-act",
+   "title": "Nigerian Institute of International Affairs Act",
+   "ref_prefix": "Nigerian Institute of International Affairs Act",
+   "sha256": "0880be70796e49608e1842d93935ba12140b8f066c3ffae57886f94ed49e8272",
+   "lastSection": 20,
+   "notes": [
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 371,
+   "file": "nigerian-institute-of-public-relations-practitioners-act",
+   "title": "Nigerian Institute of Public Relations Practitioners Act",
+   "ref_prefix": "Nigerian Institute of Public Relations Practitioners Act",
+   "sha256": "146aa88a0acc8290888b6636c55d32622cf13186d822b8557df837ddef7b962e",
+   "lastSection": 23,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 372,
+   "file": "nigerian-institute-of-social-and-economic-research-act",
+   "title": "Nigerian Institute of Social and Economic Research Act",
+   "ref_prefix": "Nigerian Institute of Social and Economic Research Act",
+   "sha256": "d7046b295bd0ae5bd3ff97f8bb61f124c730a43484ee17aae4d30955a8daaa46",
+   "lastSection": 15
+  },
+  {
+   "sn": 373,
+   "file": "nigerian-institute-of-transport-technology-act",
+   "title": "Nigerian Institute of Transport Technology Act",
+   "ref_prefix": "Nigerian Institute of Transport Technology Act",
+   "sha256": "b45f53b1c016a4f6c6dbe89f3af750b1808c06732e77f9a7bdbd60ffc69e9f24",
+   "lastSection": 18,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 374,
+   "file": "nigerian-investment-promotion-commission-act",
+   "title": "Nigerian Investment Promotion Commission Act",
+   "ref_prefix": "Nigerian Investment Promotion Commission Act",
+   "sha256": "36966784d4249ef40fc95265306e5fd9a8bab88d7e3ed82251944fbe70914006",
+   "lastSection": 32,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 375,
+   "file": "nigerian-law-reform-commission-act",
+   "title": "Nigerian Law Reform Commission Act",
+   "ref_prefix": "Nigerian Law Reform Commission Act",
+   "sha256": "53a36b4303b3596201159abeb0cbe5859e81a4bd7bbd47efb27bbe64385f6ae6",
+   "lastSection": 15,
+   "notes": [
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 377,
+   "file": "nigerian-mining-corporation-act",
+   "title": "Nigerian Mining Corporation Act",
+   "ref_prefix": "Nigerian Mining Corporation Act",
+   "sha256": "d24bbce8361835343ce52b0acd11034de1fa30e85322a37f1a1273e925c16ee4",
+   "lastSection": 20,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 378,
+   "file": "nigerian-national-heroes-register-act",
+   "title": "Nigerian National Heroes Register Act",
+   "ref_prefix": "Nigerian National Heroes Register Act",
+   "sha256": "780cb22c85118266b54325cfa7789ad41912e48a140a8a5eb57fbe489b7901aa",
+   "lastSection": 8
+  },
+  {
+   "sn": 379,
+   "file": "nigerian-national-merit-award-act",
+   "title": "Nigerian National Merit Award Act",
+   "ref_prefix": "Nigerian National Merit Award Act",
+   "sha256": "a084bc45aeefffedb7a3434f9f35cb7a6a12c45728dead5a65243de39965c970",
+   "lastSection": 15
+  },
+  {
+   "sn": 380,
+   "file": "nigerian-national-petroleum-corporation-act",
+   "title": "Nigerian National Petroleum Corporation Act",
+   "ref_prefix": "Nigerian National Petroleum Corporation Act",
+   "sha256": "6ac1850561316ea73d3b61e29175224839aedcd5d6867dcd0a46c8a61a89bee7",
+   "lastSection": 23,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 381,
+   "file": "nigerian-national-petroleum-corporation-projects-act",
+   "title": "Nigerian National Petroleum Corporation (Projects) Act",
+   "ref_prefix": "Nigerian National Petroleum Corporation Projects Act",
+   "sha256": "68d61b74db498efc27b155be3ed6160e8fa50037a655e61e8aba9d9a0f768de3",
+   "lastSection": 5
+  },
+  {
+   "sn": 383,
+   "file": "nigerian-postal-service-act",
+   "title": "Nigerian Postal Service Act",
+   "ref_prefix": "Nigerian Postal Service Act",
+   "sha256": "b1293a2ac5df16ace72e7ece6487b3e814fc3f2e1b7575695651f4e5ccc7e9cd",
+   "lastSection": 65,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "3 cross-headings between sections left out",
+    "s.49: subsection (2) follows (0)",
+    "s.49: subsection (2) follows (2)"
+   ]
+  },
+  {
+   "sn": 384,
+   "file": "nigerian-press-council-act",
+   "title": "Nigerian Press Council Act",
+   "ref_prefix": "Nigerian Press Council Act",
+   "sha256": "7ddb467bbb5edd861de6bc21a7bbfe393617808ea421aeee1360a37e966783ea",
+   "lastSection": 39,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 386,
+   "file": "nigerian-red-cross-society-act",
+   "title": "Nigerian Red Cross Society Act",
+   "ref_prefix": "Nigerian Red Cross Society Act",
+   "sha256": "c968b9f763c1fcc9243cf234e6d8918c20bc9d9dec2c25865e07333451d696c0",
+   "lastSection": 9,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 388,
+   "file": "nigerian-research-institutes-act",
+   "title": "Nigerian Research Institutes Act",
+   "ref_prefix": "Nigerian Research Institutes Act",
+   "sha256": "e8f841f746c207f382ae23f90bd8b3ebf388e093642a91c250b05bfeca4fdd60",
+   "lastSection": 10,
+   "notes": [
+    "s.8: subsection (2) follows (0)",
+    "s.8: subsection (2) follows (2)"
+   ]
+  },
+  {
+   "sn": 389,
+   "file": "nigerian-shippers-council-act",
+   "title": "Nigerian Shippers' Council Act",
+   "ref_prefix": "Nigerian Shippers' Council Act",
+   "sha256": "71905a1b12aca5bd5b2218b82bd7f996620189e24475e9982442d73210d13869",
+   "lastSection": 11
+  },
+  {
+   "sn": 39,
+   "file": "army-colour-prohibition-of-use-act",
+   "title": "Army Colour (Prohibition of Use) Act",
+   "ref_prefix": "Army Colour Prohibition of Use Act",
+   "sha256": "479aa14b5ddda40f9edc814c52c581b260e8c45339ab9bff067a9de927d2a79a",
+   "lastSection": 5
+  },
+  {
+   "sn": 390,
+   "file": "nigerian-steel-development-authority-act",
+   "title": "Nigerian Steel Development Authority Act",
+   "ref_prefix": "Nigerian Steel Development Authority Act",
+   "sha256": "298127eefee62cb63bf5abbcc75d031a527d70df010a609e110161159965e3aa",
+   "lastSection": 12,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 392,
+   "file": "nigerian-television-authority-act",
+   "title": "Nigerian Television Authority Act",
+   "ref_prefix": "Nigerian Television Authority Act",
+   "sha256": "5cffa3dd1b56439db8d7974b54e0fbe1dcfb988ff8dbe931ddc4a8c3b08c6463",
+   "lastSection": 35,
+   "notes": [
+    "6 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 395,
+   "file": "nnamdi-azikiwe-university-act",
+   "title": "Nnamdi Azikiwe University Act",
+   "ref_prefix": "Nnamdi Azikiwe University Act",
+   "sha256": "8ffabf142efaf1797013e830a5099ac4f1f7cd948ff0ae5b9720bcbae20d47dd",
+   "lastSection": 30,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 396,
+   "file": "nnamdi-azikiwe-university-teaching-hospital-act",
+   "title": "Nnamdi Azikiwe University Teaching Hospital Act",
+   "ref_prefix": "Nnamdi Azikiwe University Teaching Hospital Act",
+   "sha256": "ac2b327446c8a4f6fbf589c716a22ab734388b1a8e29b5547609529d1f2aad94",
+   "lastSection": 6,
+   "notes": [
+    "s.4: heading \"Repeal of Edict No. 10 of 1988\" is \"Repeal of Edict 1988 No. 10\" in the Arrangement"
+   ]
+  },
+  {
+   "sn": 397,
+   "file": "notaries-public-act",
+   "title": "Notaries Public Act",
+   "ref_prefix": "Notaries Public Act",
+   "sha256": "cc87d643113bfcf1eacfb318bc53eb38f5c7013bc5b381971de43665c8ab53af",
+   "lastSection": 21,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 398,
+   "file": "nuclear-safety-and-radiation-protection-act",
+   "title": "Nuclear Safety and Radiation Protection Act",
+   "ref_prefix": "Nuclear Safety and Radiation Protection Act",
+   "sha256": "567be1a3c0f7bcf71c4b91ba8bf67240b8fc1b8f64718e0cefba9ca0ac2d614b",
+   "lastSection": 49,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 40,
+   "file": "associated-gas-re-injection-act",
+   "title": "Associated Gas Re-injection Act",
+   "ref_prefix": "Associated Gas Re-injection Act",
+   "sha256": "120354e6a56c98c096e6cef0dbd526afcf4698ceb94d4d2aeb7d32e857118717",
+   "lastSection": 8
+  },
+  {
+   "sn": 400,
+   "file": "national-institute-of-marketing-of-nigeria-act-2003",
+   "title": "National Institute of Marketing of Nigeria Act, 2003",
+   "ref_prefix": "National Institute of Marketing of Nigeria Act 2003",
+   "sha256": "254eaf64e046002febf29a1248d9746daca600aa9a6e075b04acad60b482ca21",
+   "lastSection": 26,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "s.11: subsection (4) follows (2)",
+    "s.14: subsection (4) follows (2)"
+   ]
+  },
+  {
+   "sn": 401,
+   "file": "national-lottery-act-2005",
+   "title": "National Lottery Act, 2005",
+   "ref_prefix": "National Lottery Act 2005",
+   "sha256": "bbb505c32dc3428eecc9d118294d8993be30e82679efd9835473d3aed2f97959",
+   "lastSection": 58,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "5 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 402,
+   "file": "nigeria-security-and-civil-defence-corps-act-2003",
+   "title": "Nigeria Security and Civil Defence Corps Act, 2003",
+   "ref_prefix": "Nigeria Security and Civil Defence Corps Act 2003",
+   "sha256": "c6e7aa6b0a9ccbdba2ed04c25bd10b3e0c012aaf33320358ed924cead5d9d2c4",
+   "lastSection": 30,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 403,
+   "file": "nigerian-accounting-standards-board-act-2003",
+   "title": "Nigerian Accounting Standards Board Act, 2003",
+   "ref_prefix": "Nigerian Accounting Standards Board Act 2003",
+   "sha256": "dfa8c93f6b61e1a2c2bb1c727a33497a2ddf900efcee9f3fa12940b6ccd25277",
+   "lastSection": 32,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 404,
+   "file": "nigerian-council-of-registered-insurance-brokers-act-2003",
+   "title": "Nigerian Council of Registered Insurance Brokers Act, 2003",
+   "ref_prefix": "Nigerian Council of Registered Insurance Brokers Act 2003",
+   "sha256": "efb34834c85f48266f37281e0d003d624ceb235c79158f7f77c94ed784cdea26",
+   "lastSection": 35,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 405,
+   "file": "nigerian-institute-of-management-establishment-act-2003",
+   "title": "Nigerian Institute of Management (Establishment) Act, 2003",
+   "printed": "NIGERIAN INSTITUTE OF MANAGEMENT ACT",
+   "ref_prefix": "Nigerian Institute of Management Establishment Act 2003",
+   "sha256": "80a946ca60ea078b4b2aa3471be1c336027605aeb62dc8cf23004e3ee2410562",
+   "lastSection": 22,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 407,
+   "file": "nigerian-maritime-labour-act-2003",
+   "title": "Nigerian Maritime Labour Act, 2003",
+   "ref_prefix": "Nigerian Maritime Labour Act 2003",
+   "sha256": "595f91deac2f62bbb06c576ccb46a08c9d3d5dea2699e7b3664c36764a1c5193",
+   "lastSection": 44,
+   "notes": [
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 409,
+   "file": "national-hajj-commission-of-nigeria-nahcon-act-2006",
+   "title": "National Hajj Commission of Nigeria (NAHCON) Act, 2006",
+   "printed": "NATIONAL HAJJ COMMISSION OF NIGERIA (NAHCON)",
+   "ref_prefix": "National Hajj Commission of Nigeria NAHCON Act 2006",
+   "sha256": "56947b6b1e005bda351280adaabc071e6fac46d9ce95189da8762ac3d659cfb5",
+   "lastSection": 26
+  },
+  {
+   "sn": 41,
+   "file": "association-of-national-accountants-of-nigeria-act",
+   "title": "Association of National Accountants of Nigeria Act",
+   "ref_prefix": "Association of National Accountants of Nigeria Act",
+   "sha256": "28bb502c8bf3151f4de255e1f2db56d94b496353ddc9d26841f6aaa891ee28e7",
+   "lastSection": 21
+  },
+  {
+   "sn": 410,
+   "file": "national-identity-management-commission-act-2007",
+   "title": "National Identity Management Commission Act, 2007",
+   "ref_prefix": "National Identity Management Commission Act 2007",
+   "sha256": "1c3b91083890bb8b09fafa28f8f9b5bb4bf8785f304ad7e0111fc58ede9882e1",
+   "lastSection": 34,
+   "notes": [
+    "s.28: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 413,
+   "file": "national-oil-spill-detection-response-agency-establishment-act-2006",
+   "title": "National Oil Spill Detection Response Agency (Establishment) Act, 2006",
+   "printed": "NATIONAL OIL SPILL DETECTION RESPONSE AGENCY",
+   "ref_prefix": "National Oil Spill Detection Response Agency Act 2006",
+   "sha256": "34ef6d3f759cb55e298ff5c9094cdc83c984472550c5a8384c31dc3aeefa102f",
+   "lastSection": 28,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 416,
+   "file": "nigerian-institute-of-animal-science-act-2007",
+   "title": "Nigerian Institute of Animal Science Act, 2007",
+   "ref_prefix": "Nigerian Institute of Animal Science Act 2007",
+   "sha256": "9f719724b679cf76e60c69a3c5b623aa09c8d7cd88237260e44df4dec97ff470",
+   "lastSection": 34,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 42,
+   "file": "allocation-of-revenue-abolition-of-dichotomy-in-the-application-of-the-principle-of-derivation-act-2004",
+   "title": "Allocation of Revenue (Abolition of Dichotomy in the Application of the Principle of Derivation) Act, 2004",
+   "printed": "ALLOCATION OF REVENUE (ABOLITION OF DICHOTOMY IN THE APPLICATION OF THE PRINCIPLE OF DERIVATION)",
+   "ref_prefix": "Allocation of Revenue Act 2004",
+   "sha256": "6038c7f02c4c9edd79e027d878fa9eac9f5af41b81873f9d5f869a446b0d03b5",
+   "lastSection": 2
+  },
+  {
+   "sn": 421,
+   "file": "official-secrets-act",
+   "title": "Official Secrets Act",
+   "ref_prefix": "Official Secrets Act",
+   "sha256": "5b542ea11b35e014abd0fdcec45b71c269406de7ff1db447a2729b810ee33800",
+   "lastSection": 10,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 422,
+   "file": "off-shore-oil-revenues-registration-of-grants-act",
+   "title": "Off-Shore Oil Revenues (Registration of Grants) Act",
+   "ref_prefix": "Off-Shore Oil Revenues Registration of Grants Act",
+   "sha256": "6bb12656678033fd51d862da68001d9de548b4fe9c30502bbf0b366abe5b9a60",
+   "lastSection": 2
+  },
+  {
+   "sn": 423,
+   "file": "oil-and-gas-export-free-zone-act",
+   "title": "Oil and Gas Export Free Zone Act",
+   "ref_prefix": "Oil and Gas Export Free Zone Act",
+   "sha256": "a77928c9570fbb2cdd5b795c6552137b97b2433be103999fee0ee13d54c81d43",
+   "lastSection": 27,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 425,
+   "file": "oil-pipelines-act",
+   "title": "Oil Pipelines Act",
+   "ref_prefix": "Oil Pipelines Act",
+   "sha256": "db009558bde5883dce65b7f108959f94ab860620bba54b540c1524f4d6ae6d48",
+   "lastSection": 34
+  },
+  {
+   "sn": 427,
+   "file": "optometrists-and-dispensing-opticians-registration-etc-act",
+   "title": "Optometrists and Dispensing Opticians (Registration, etc.) Act",
+   "ref_prefix": "Optometrists and Dispensing Opticians Registration Act",
+   "sha256": "1d611953ec5a10c033d70c5780b1f1ef5aee5b59d46c33433a3182ad5879b96d",
+   "lastSection": 30,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 428,
+   "file": "orthopedic-hospitals-management-board-act",
+   "title": "Orthopedic Hospitals Management Board Act",
+   "ref_prefix": "Orthopedic Hospitals Management Board Act",
+   "sha256": "151000f6a6efba42875411d4fd66f07ba7737d986e2264c5353f67397831b303",
+   "lastSection": 20,
+   "notes": [
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 429,
+   "file": "oso-condensate-project-act",
+   "title": "Oso Condensate Project Act",
+   "ref_prefix": "Oso Condensate Project Act",
+   "sha256": "72e07745c729722152da4c45aa25f82ca88aa611542877900e710be24232094e",
+   "lastSection": 5
+  },
+  {
+   "sn": 430,
+   "file": "passport-miscellaneous-provisions-act",
+   "title": "Passport (Miscellaneous Provisions) Act",
+   "ref_prefix": "Passport Miscellaneous Provisions Act",
+   "sha256": "7d42025fb44e5ec85f22ff1c08ea4acb45e165c58ab56daa447a9fe15f75f3fd",
+   "lastSection": 7,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 432,
+   "file": "penal-code-northern-states-federal-provisions-act",
+   "title": "Penal Code (Northern States) Federal Provisions Act",
+   "ref_prefix": "Penal Code Northern States Federal Provisions Act",
+   "sha256": "86fecca53ad1805f44e58d31422a77747c251b5308cad8bd19ccb1b88ba3f660",
+   "lastSection": 6
+  },
+  {
+   "sn": 434,
+   "file": "pension-rights-of-judges-act",
+   "title": "Pension Rights of Judges Act",
+   "ref_prefix": "Pension Rights of Judges Act",
+   "sha256": "600b520140a0f6d0e3f8a3abc08b54614914c69c74cf980188cdadff2c8880b1",
+   "lastSection": 5
+  },
+  {
+   "sn": 435,
+   "file": "pensions-transfer-of-responsibility-united-kingdom-agreement-act",
+   "title": "Pensions (Transfer of Responsibility) (United Kingdom Agreement) Act",
+   "ref_prefix": "Pensions Act",
+   "sha256": "e9c33be54a25af0d80fcbe53afa590c903a881b0a5600974b488db221c4378f8",
+   "lastSection": 2
+  },
+  {
+   "sn": 436,
+   "file": "peoples-bank-of-nigeria-act",
+   "title": "People's Bank of Nigeria Act",
+   "ref_prefix": "People's Bank of Nigeria Act",
+   "sha256": "382202efe20f66d3ea60f13f10a03aacf1cb178539013cfc08b042a202c124e5",
+   "lastSection": 19,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 438,
+   "file": "pest-control-of-produce-special-powers-act",
+   "title": "Pest Control of Produce (Special Powers) Act",
+   "ref_prefix": "Pest Control of Produce Special Powers Act",
+   "sha256": "ee9aa773cd44f3ad1439e4f0db50fc55a8e0641f3e86935cd2c344c3f870ff5f",
+   "lastSection": 4
+  },
+  {
+   "sn": 440,
+   "file": "petroleum-equalisation-fund-management-board-etc-act",
+   "title": "Petroleum Equalisation Fund (Management Board, etc.) Act",
+   "ref_prefix": "Petroleum Equalisation Fund Management Board Act",
+   "sha256": "2a1035a44e7b7f1f3b650c7b59e64b78eac3c195adbe370e2e77e71342828a9c",
+   "lastSection": 14,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 441,
+   "file": "petroleum-production-and-distribution-anti-sabotage-act",
+   "title": "Petroleum Production and Distribution (Anti-Sabotage) Act",
+   "ref_prefix": "Petroleum Production and Distribution Anti-Sabotage Act",
+   "sha256": "4a4f36988e1363b83a7a641f0390b7fe944bc3cfde714f03ec38e2f15f072b3a",
+   "lastSection": 5
+  },
+  {
+   "sn": 444,
+   "file": "petroleum-technology-development-fund-act",
+   "title": "Petroleum Technology Development Fund Act",
+   "ref_prefix": "Petroleum Technology Development Fund Act",
+   "sha256": "aff415330130fe078ab3de3cd856e5135c6d834363593abbbd4c619c2d4390a6",
+   "lastSection": 4
+  },
+  {
+   "sn": 445,
+   "file": "petroleum-training-institute-act",
+   "title": "Petroleum Training Institute Act",
+   "ref_prefix": "Petroleum Training Institute Act",
+   "sha256": "53f330d44c225f12a298702c3fc1a5f50131982c8ce129494a6e6ed9b7310445",
+   "lastSection": 16,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 446,
+   "file": "pharmacists-council-of-nigeria-act",
+   "title": "Pharmacists Council of Nigeria Act",
+   "ref_prefix": "Pharmacists Council of Nigeria Act",
+   "sha256": "7abc9ff657926d1f4dff7dc934e62f4a501e6b03dbbce17ad87738e63b536a65",
+   "lastSection": 28,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "s.8: subsection (3) follows (3)"
+   ]
+  },
+  {
+   "sn": 447,
+   "file": "piers-act",
+   "title": "Piers Act",
+   "ref_prefix": "Piers Act",
+   "sha256": "4c879611429d7093efb71ba3263b036c038983659395fdb2ba1e62764f2c17fe",
+   "lastSection": 16
+  },
+  {
+   "sn": 449,
+   "file": "population-activities-fund-act",
+   "title": "Population Activities Fund Act",
+   "ref_prefix": "Population Activities Fund Act",
+   "sha256": "d05929a8cced915eef7e616e0a53e2c885c9c119b25e76ea449b6a8d7805ce47",
+   "lastSection": 20,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 45,
+   "file": "banks-and-other-financial-institutions-act",
+   "title": "Banks and Other Financial Institutions Act",
+   "ref_prefix": "Banks and Other Financial Institutions Act",
+   "sha256": "d54056df5d6e6da8255988f52419f483953ceda466e14775f045c0b43d68d2ad",
+   "lastSection": 67,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "5 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 450,
+   "file": "ports-related-offences-etc-act",
+   "title": "Ports (Related Offences, etc.) Act",
+   "ref_prefix": "Ports Related Offences Act",
+   "sha256": "8cf4ada4ad8c49c7027583a8b5f2162f0391ecac38b25bfe45ecba8669431ea3",
+   "lastSection": 8
+  },
+  {
+   "sn": 451,
+   "file": "posts-and-telecommunications-proceedings-act",
+   "title": "Posts and Telecommunications Proceedings Act",
+   "ref_prefix": "Posts and Telecommunications Proceedings Act",
+   "sha256": "9e4af9a63cc0fe4e06eceb9e5266922e831d02093bd2beddfd921e715159ced1",
+   "lastSection": 2
+  },
+  {
+   "sn": 452,
+   "file": "pre-shipment-inspection-of-exports-act",
+   "title": "Pre-Shipment Inspection of Exports Act",
+   "ref_prefix": "Pre-Shipment Inspection of Exports Act",
+   "sha256": "2b20825d6431d3832f0400e7735983f4e2d99e869a2499b744811e198153b6b2",
+   "lastSection": 26,
+   "notes": [
+    "s.12: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 453,
+   "file": "pre-shipment-inspection-of-imports-act",
+   "title": "Pre-Shipment Inspection of Imports Act",
+   "ref_prefix": "Pre-Shipment Inspection of Imports Act",
+   "sha256": "e7325f7b1a1826758cf05f98d83158adada7a61c356daf483d1ca0559bf34a4f",
+   "lastSection": 16,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 455,
+   "file": "price-control-act",
+   "title": "Price Control Act",
+   "ref_prefix": "Price Control Act",
+   "sha256": "504a7420026abaeaa6712badde0bb1a70d320546c5c0b4cbc32423dedd11ca1b",
+   "lastSection": 19,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 458,
+   "file": "probates-re-sealing-act",
+   "title": "Probates (Re-sealing) Act",
+   "ref_prefix": "Probates Re-sealing Act",
+   "sha256": "51766bb7facecf68569709dfdfeea550b412aafea1dc59e058d1cc0a65815c7b",
+   "lastSection": 9
+  },
+  {
+   "sn": 459,
+   "file": "produce-enforcement-of-export-standards-act",
+   "title": "Produce (Enforcement of Export Standards) Act",
+   "ref_prefix": "Produce Enforcement of Export Standards Act",
+   "sha256": "1d4257e32e65d1c42bd21c51cd2b10bb016b94c9f91cfd37c45348f3a7b6a1d4",
+   "lastSection": 27,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 46,
+   "file": "banks-motor-vehicle-loans-miscellaneous-provisions-act",
+   "title": "Banks (Motor Vehicle Loans) (Miscellaneous Provisions) Act",
+   "ref_prefix": "Banks Motor Vehicle Loans Miscellaneous Provisions Act",
+   "sha256": "e0bb0c63d81db01134ee43151c5d06b917d3cd1c549c8362a40820b3cf568519",
+   "lastSection": 5
+  },
+  {
+   "sn": 460,
+   "file": "professional-bodies-special-provisions-act",
+   "title": "Professional Bodies (Special Provisions) Act",
+   "ref_prefix": "Professional Bodies Special Provisions Act",
+   "sha256": "5b90ba138571d9fdf4913f2767e50879330ba28ee87aebbcfc146a977368b38a",
+   "lastSection": 3
+  },
+  {
+   "sn": 461,
+   "file": "psychiatric-hospitals-management-board-act",
+   "title": "Psychiatric Hospitals Management Board Act",
+   "ref_prefix": "Psychiatric Hospitals Management Board Act",
+   "sha256": "ad042e9b5aa90038d643636c28059866346e0603263783d043bcc5b4a0e6030a",
+   "lastSection": 20,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 462,
+   "file": "public-accounts-committee-act",
+   "title": "Public Accounts Committee Act",
+   "ref_prefix": "Public Accounts Committee Act",
+   "sha256": "2bd64f4db817f337a3da5c3d47616ad8b629e899aab61f313c3be001bdd674e9",
+   "lastSection": 9,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 463,
+   "file": "public-accounts-implementation-tribunal-act",
+   "title": "Public Accounts Implementation Tribunal Act",
+   "ref_prefix": "Public Accounts Implementation Tribunal Act",
+   "sha256": "6985b6d680a729b2380faca3c370f2e7f0e098dcc591531f48f205594a7aee46",
+   "lastSection": 15
+  },
+  {
+   "sn": 464,
+   "file": "public-complaints-commission-act",
+   "title": "Public Complaints Commission Act",
+   "ref_prefix": "Public Complaints Commission Act",
+   "sha256": "692feb666aa58fde6add3515074cd51cc8f779797f6cd7a7c15e5110a9bd6847",
+   "lastSection": 12
+  },
+  {
+   "sn": 467,
+   "file": "public-holidays-act",
+   "title": "Public Holidays Act",
+   "ref_prefix": "Public Holidays Act",
+   "sha256": "680be26b5af2866a7b027c730bacb6a9941f5a1bd1ff02fb76502dd6850adda5",
+   "lastSection": 7
+  },
+  {
+   "sn": 468,
+   "file": "public-officers-protection-act",
+   "title": "Public Officers Protection Act",
+   "ref_prefix": "Public Officers Protection Act",
+   "sha256": "e74d8c172ca9699d2f55184b43812dca95acfec39067e927f9633014f5f29cdc",
+   "lastSection": 2,
+   "fixes": [
+    {
+     "find": "shall have effect-Limitation of time",
+     "replace": "shall have effect-\nLimitation of time",
+     "why": "the side heading \"Limitation of time\" is printed on its own line after the note [Order 47 of 1951.]"
+    }
+   ]
+  },
+  {
+   "sn": 47,
+   "file": "bayero-university-act",
+   "title": "Bayero University Act",
+   "ref_prefix": "Bayero University Act",
+   "sha256": "f588f0035c06ec8cfa81de102c330cba5445e5bbb45af8f69d665c13536fece2",
+   "lastSection": 27,
+   "notes": [
+    "3 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 470,
+   "file": "petroleum-products-pricing-regulatory-agency-establishment-etc-act-2003",
+   "title": "Petroleum Products Pricing Regulatory Agency (Establishment, etc.) Act, 2003",
+   "ref_prefix": "Petroleum Products Pricing Regulatory Agency Act 2003",
+   "sha256": "d4baaad018593a3742edbf063ecd4e9d106d0dbaa084a6c94bba22fd0f41ba97",
+   "lastSection": 26
+  },
+  {
+   "sn": 471,
+   "file": "quantity-surveyors-registration-etc-act",
+   "title": "Quantity Surveyors (Registration, etc.) Act",
+   "ref_prefix": "Quantity Surveyors Registration Act",
+   "sha256": "845eb04e641778f6db1ad8fc9a86a44cce9f535e49455d0c7b2e35f674ed24fb",
+   "lastSection": 20,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "5 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 473,
+   "file": "radiographers-registration-etc-act",
+   "title": "Radiographers (Registration, etc.) Act",
+   "ref_prefix": "Radiographers Registration Act",
+   "sha256": "c0b7441c3cb217f1c09bc0dab04ef6b2643830119f9def9fffd7b9613264dd75",
+   "lastSection": 29
+  },
+  {
+   "sn": 474,
+   "file": "railway-loan-international-bank-act",
+   "title": "Railway Loan (International Bank) Act",
+   "ref_prefix": "Railway Loan International Bank Act",
+   "sha256": "ac50b9dbb0fba54babe6c17f7347ffa8379091cf9a64c3e1292ac5970c6b1787",
+   "lastSection": 8
+  },
+  {
+   "sn": 475,
+   "file": "raw-materials-research-and-development-council-act",
+   "title": "Raw Materials Research and Development Council Act",
+   "ref_prefix": "Raw Materials Research and Development Council Act",
+   "sha256": "0cb5ac21e5eb2fe243ddbded50a700ba59226d5208db0f3c619e42c20bc397bf",
+   "lastSection": 17,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 478,
+   "file": "remuneration-of-former-presidents-and-heads-of-state-and-other-ancillary-matters-act",
+   "title": "Remuneration of Former Presidents and Heads of State (and other Ancillary Matters) Act",
+   "ref_prefix": "Remuneration of Former Presidents and Heads of State Act",
+   "sha256": "1dcbcba3c5626cea888c9a5f2f6ab55f46bf4b09039ed74a5bb1848e6f3ef30f",
+   "lastSection": 6
+  },
+  {
+   "sn": 479,
+   "file": "revenue-mobilisation-allocation-and-fiscal-commission-act",
+   "title": "Revenue Mobilisation, Allocation and Fiscal Commission Act",
+   "ref_prefix": "Revenue Mobilisation Allocation and Fiscal Commission Act",
+   "sha256": "885b9f86cb922f6f362afb33d052ba25b1de465e475373e8162d105914cf598d",
+   "lastSection": 16
+  },
+  {
+   "sn": 480,
+   "file": "revolving-loans-fund-for-industry-act",
+   "title": "Revolving Loans Fund for Industry Act",
+   "ref_prefix": "Revolving Loans Fund for Industry Act",
+   "sha256": "2a3f664e715fd9012fbd7b8474d8a030703d82a6c93effd99fe7ff76f19dd5dc",
+   "lastSection": 5
+  },
+  {
+   "sn": 482,
+   "file": "river-niger-transit-act",
+   "title": "River Niger Transit Act",
+   "ref_prefix": "River Niger Transit Act",
+   "sha256": "5517a07fe605b4c012ee5e6c856da09e5d141094d5e5f5f44802a51f5699b416",
+   "lastSection": 4
+  },
+  {
+   "sn": 485,
+   "file": "savings-bonds-and-certificates-act",
+   "title": "Savings Bonds and Certificates Act",
+   "ref_prefix": "Savings Bonds and Certificates Act",
+   "sha256": "e09e3ba26beb917d0c6b7a57b6169dfdfc46cc23d4bbda46d02b3b57f86771f9",
+   "lastSection": 2
+  },
+  {
+   "sn": 486,
+   "file": "school-year-variation-act",
+   "title": "School Year (Variation) Act",
+   "ref_prefix": "School Year Variation Act",
+   "sha256": "6ffab9f722f265692c13cf30c018b0ba11688e1636f4f65484134e72aaeb4c58",
+   "lastSection": 5
+  },
+  {
+   "sn": 487,
+   "file": "scientific-and-industrial-research-act",
+   "title": "Scientific and Industrial Research Act",
+   "printed": "SCIENTIFlC AND INDUSTRIAL RESEARCH ACT",
+   "ref_prefix": "Scientific and Industrial Research Act",
+   "sha256": "e9b7c3b6bccc5bc24d66f53a1fff095d2169757c34afd4332dc99a75d4abd763",
+   "lastSection": 25,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 489,
+   "file": "sheda-science-and-technology-complex-act",
+   "title": "Sheda Science and Technology Complex Act",
+   "ref_prefix": "Sheda Science and Technology Complex Act",
+   "sha256": "3622654c9b363e5df479ef8b07de82e1077071f7673dc18369f6757ae5234694",
+   "lastSection": 25,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 49,
+   "file": "bight-of-bonny-act",
+   "title": "Bight of Bonny Act",
+   "ref_prefix": "Bight of Bonny Act",
+   "sha256": "177c2dd003827641b406fc237f6092abce446c111697f7be45f093554f0c7a84",
+   "lastSection": 2
+  },
+  {
+   "sn": 491,
+   "file": "social-development-act",
+   "title": "Social Development Act",
+   "ref_prefix": "Social Development Act",
+   "sha256": "907a5ee57ee0957714edc712f7ad8920e15432318a75da4d25986ebb9210a72a",
+   "lastSection": 5
+  },
+  {
+   "sn": 495,
+   "file": "statutory-corporations-etc-special-provisions-act",
+   "title": "Statutory Corporations, etc. (Special Provisions) Act",
+   "ref_prefix": "Statutory Corporations Special Provisions Act",
+   "sha256": "91bd1770c5838c454334aca5f4a011f4d1c580bf37fa811e2df527325236a36a",
+   "lastSection": 6
+  },
+  {
+   "sn": 496,
+   "file": "statutory-corporations-modifications-etc-act",
+   "title": "Statutory Corporations (Modifications, etc.) Act",
+   "ref_prefix": "Statutory Corporations Modifications Act",
+   "sha256": "93b8ee5a3e74baa96e0be7e9358e589df3a98daaba81971b49b27a8b32aa0e5e",
+   "lastSection": 4
+  },
+  {
+   "sn": 497,
+   "file": "statutory-corporations-pensionable-officers-retiring-age-limit-act",
+   "title": "Statutory Corporations Pensionable Officers (Retiring Age Limit) Act",
+   "ref_prefix": "Statutory Corporations Pensionable Officers Act",
+   "sha256": "81125a160fa7d808af7f0fcb95abeeb710f89647b237b26dab6bfb41e542a6d0",
+   "lastSection": 5
+  },
+  {
+   "sn": 498,
+   "file": "students-union-activities-control-and-regulation-act",
+   "title": "Students' Union Activities (Control and Regulation) Act",
+   "ref_prefix": "Students' Union Activities Control and Regulation Act",
+   "sha256": "75db9c61ca920fcf22e1d5d9b6ea9d084a806f29a8e1789d6a8b960039abce0b",
+   "lastSection": 9
+  },
+  {
+   "sn": 499,
+   "file": "supreme-court-act",
+   "title": "Supreme Court Act",
+   "ref_prefix": "Supreme Court Act",
+   "sha256": "de2c5d413a766c8b87f65f51b8df07783991e96b0c86385e06aa520fdff2024e",
+   "lastSection": 33,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 500,
+   "file": "supreme-court-additional-original-jurisdiction-act-2002",
+   "title": "Supreme Court (Additional Original Jurisdiction) Act, 2002",
+   "ref_prefix": "Supreme Court Additional Original Jurisdiction Act 2002",
+   "sha256": "2b11f98eab95a30c91cef53c7bf3256adc96e0a3324f4268867204adb55f2c81",
+   "lastSection": 5
+  },
+  {
+   "sn": 506,
+   "file": "teachers-registration-council-of-nigeria-act",
+   "title": "Teachers Registration Council of Nigeria Act",
+   "ref_prefix": "Teachers Registration Council of Nigeria Act",
+   "sha256": "4ca930da0fe41d45a89996083b53e220fc2a8fb8eaefb61697f4751c255e6cad",
+   "lastSection": 19,
+   "notes": [
+    "3 labels read by their place in the sequence",
+    "s.17: subsection (4) follows (2)"
+   ]
+  },
+  {
+   "sn": 507,
+   "file": "territorial-waters-act",
+   "title": "Territorial Waters Act",
+   "ref_prefix": "Territorial Waters Act",
+   "sha256": "c8c460764c6adb2dcea502f4751ccd3921f12f22743d8d1066613f2f79453c75",
+   "lastSection": 4
+  },
+  {
+   "sn": 508,
+   "file": "tobacco-smoking-control-act",
+   "title": "Tobacco Smoking (Control) Act",
+   "ref_prefix": "Tobacco Smoking Control Act",
+   "sha256": "2b2d526ce65e43d7e02d765ea0131a8f00272555e04ad1df8b43854e9267279a",
+   "lastSection": 7
+  },
+  {
+   "sn": 509,
+   "file": "town-planners-registration-etc-act",
+   "title": "Town Planners (Registration, etc.) Act",
+   "ref_prefix": "Town Planners Registration Act",
+   "sha256": "fdd528575ed3a21828b618966a065adb912f399569dc9405d70cabb252ccf785",
+   "lastSection": 19,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 511,
+   "file": "trade-disputes-essential-services-act",
+   "title": "Trade Disputes (Essential Services) Act",
+   "ref_prefix": "Trade Disputes Essential Services Act",
+   "sha256": "e415e1581ac9e9e36a8bac936f633216cb02649a3c6b80d29a02ebd51a97e050",
+   "lastSection": 8,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 513,
+   "file": "trade-eec-preferences-under-the-lome-convention-act",
+   "title": "Trade (EEC Preferences under the Lome Convention) Act",
+   "ref_prefix": "Trade EEC Preferences under the Lome Convention Act",
+   "sha256": "65158afcdc0b8b52b1c9a481088787cab7990c6a92568b089547edf1ac33eed5",
+   "lastSection": 7
+  },
+  {
+   "sn": 515,
+   "file": "trade-malpractices-miscellaneous-offences-act",
+   "title": "Trade Malpractices (Miscellaneous Offences) Act",
+   "ref_prefix": "Trade Malpractices Miscellaneous Offences Act",
+   "sha256": "4f2a2b3ee57d38ceb8c180176ab92cd6c8e5638d29dc3849dc9eac6f839e3966",
+   "lastSection": 7,
+   "notes": [
+    "s.1: subsection (3) follows (1)"
+   ]
+  },
+  {
+   "sn": 517,
+   "file": "trade-unions-international-affiliation-act",
+   "title": "Trade Unions (International Affiliation) Act",
+   "ref_prefix": "Trade Unions International Affiliation Act",
+   "sha256": "06b693f3bfcf48432598116cf1bd9f73c0dcfb57ee28b593a94c29ec472aa7f7",
+   "lastSection": 3
+  },
+  {
+   "sn": 519,
+   "file": "transferred-officers-and-pensions-liability-etc-act",
+   "title": "Transferred Officers and Pensions Liability, etc., Act",
+   "ref_prefix": "Transferred Officers and Pensions Liability Act",
+   "sha256": "f0bafc2635bdc304e5a087fa8c8fceef4688002d9de347949dd286ab82d72ab1",
+   "lastSection": 11,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 52,
+   "file": "border-communities-development-agency-establishment-etc-act-2003",
+   "title": "Border Communities Development Agency (Establishment, etc.) Act, 2003",
+   "ref_prefix": "Border Communities Development Agency Establishment Act 2003",
+   "sha256": "3628e75d1a8fd65cf1b6c49c538ea4376bcd8d38b8a933e0fe71e00c02869f30",
+   "lastSection": 24
+  },
+  {
+   "sn": 520,
+   "file": "treasury-bills-act",
+   "title": "Treasury Bills Act",
+   "ref_prefix": "Treasury Bills Act",
+   "sha256": "016d3145284cbb76261c3caae3421517968187e836a1f990308ff71593e5f26e",
+   "lastSection": 11
+  },
+  {
+   "sn": 521,
+   "file": "treasury-certificates-act",
+   "title": "Treasury Certificates Act",
+   "ref_prefix": "Treasury Certificates Act",
+   "sha256": "d42581f97423e0d299aa4b713b29e2a7adcf3a8cc8665aff73ee73e44debf411",
+   "lastSection": 9
+  },
+  {
+   "sn": 522,
+   "file": "treaties-making-procedure-etc-act",
+   "title": "Treaties (Making Procedure, etc.) Act",
+   "ref_prefix": "Treaties Making Procedure Act",
+   "sha256": "433295d76236fed352eff5358df4d55d22f955892ec1f5391b331f2b9c5d2536",
+   "lastSection": 7
+  },
+  {
+   "sn": 523,
+   "file": "tribunals-of-inquiry-act",
+   "title": "Tribunals of Inquiry Act",
+   "ref_prefix": "Tribunals of Inquiry Act",
+   "sha256": "7fda73a0b0816c43763a4e65ec932714043a28d6d2e565a27a562bf7ed885973",
+   "lastSection": 22,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 524,
+   "file": "trustee-investments-act",
+   "title": "Trustee Investments Act",
+   "ref_prefix": "Trustee Investments Act",
+   "sha256": "fd4cbf1cda4914b3da16d9ba9f7f712df989291535f03087d6114cd27a3bec10",
+   "lastSection": 5
+  },
+  {
+   "sn": 53,
+   "file": "borstal-institutions-and-remand-centres-act",
+   "title": "Borstal Institutions and Remand Centres Act",
+   "ref_prefix": "Borstal Institutions and Remand Centres Act",
+   "sha256": "52ee960ad5aab6d9c8ef471c7b6d2b06d83406f0b7eaa0daff42c47e72b3a7b9",
+   "lastSection": 14,
+   "notes": [
+    "s.1: heading \"Short title\" is \"Short title, commencement and application\" in the Arrangement"
+   ]
+  },
+  {
+   "sn": 530,
+   "file": "university-of-abuja-act",
+   "title": "University of Abuja Act",
+   "ref_prefix": "University of Abuja Act",
+   "sha256": "b0e96c83378e5cd8b1c442f3d9a84bde08ab873d0df37078b7570bb7fc622dfb",
+   "lastSection": 29,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 531,
+   "file": "university-of-benin-teaching-hospital-management-board-act",
+   "title": "University of Benin Teaching Hospital Management Board Act",
+   "ref_prefix": "University of Benin Teaching Hospital Management Board Act",
+   "sha256": "9a204102b5a81088de86a4481b415b1c47c86b4efeb06a8d8305e2090f491c52",
+   "lastSection": 3
+  },
+  {
+   "sn": 532,
+   "file": "university-of-benin-transitional-provisions-act",
+   "title": "University of Benin (Transitional Provisions) Act",
+   "ref_prefix": "University of Benin Transitional Provisions Act",
+   "sha256": "cb5cdcfbe55a602b8a91540e631ec1a6f7b0f0734134682b1955190d1418c962",
+   "lastSection": 8
+  },
+  {
+   "sn": 533,
+   "file": "university-of-calabar-act",
+   "title": "University of Calabar Act",
+   "ref_prefix": "University of Calabar Act",
+   "sha256": "e8d8fe3e9aa40b2fcd0b12f7be2dd2f2852a72e73b6f9de2478223a265dd1145",
+   "lastSection": 27,
+   "notes": [
+    "3 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 534,
+   "file": "university-of-ibadan-act",
+   "title": "University of Ibadan Act",
+   "ref_prefix": "University of Ibadan Act",
+   "sha256": "4eae9a56e787144ca901f74e0c522a7b702bc099e845a61d09801aa45ea1066c",
+   "lastSection": 19,
+   "notes": [
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 535,
+   "file": "university-of-ilorin-act",
+   "title": "University of Ilorin Act",
+   "ref_prefix": "University of Ilorin Act",
+   "sha256": "44f4f07d8773a7f1bca959b4b98f99f5a14995da1f317b369f4c3a45068be8a7",
+   "lastSection": 27,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 538,
+   "file": "university-of-maiduguri-act",
+   "title": "University of Maiduguri Act",
+   "ref_prefix": "University of Maiduguri Act",
+   "sha256": "cf469096af428006cc536d136157252d537fc9f023adc0f8e58a24e655e72f38",
+   "lastSection": 28,
+   "notes": [
+    "4 cross-headings between sections left out",
+    "s.16: subsection (6) follows (4)"
+   ]
+  },
+  {
+   "sn": 539,
+   "file": "university-of-nigeria-act",
+   "title": "University of Nigeria Act",
+   "ref_prefix": "University of Nigeria Act",
+   "sha256": "8a6ac251c9164e7f495bdb218114ff14af5b5f98642b3e70018b377e860ffad2",
+   "lastSection": 28,
+   "notes": [
+    "3 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 54,
+   "file": "boy-scouts-act",
+   "title": "Boy Scouts Act",
+   "ref_prefix": "Boy Scouts Act",
+   "sha256": "c8518dcd6bcfb4f88b37e1ebd1ea9534bb90b75c37f1aac35c5df9d7d8f01f04",
+   "lastSection": 8
+  },
+  {
+   "sn": 541,
+   "file": "university-of-port-harcourt-act",
+   "title": "University of Port Harcourt Act",
+   "ref_prefix": "University of Port Harcourt Act",
+   "sha256": "1721ec51ecfe114990710adf62ea46992baf26ea4b526c4950afec50b3a83a9a",
+   "lastSection": 27,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 542,
+   "file": "usmanu-dan-fodio-university-sokoto-act",
+   "title": "Usmanu Dan Fodio University, Sokoto Act",
+   "ref_prefix": "Usmanu Dan Fodio University Sokoto Act",
+   "sha256": "8bed7270f4423d444b24be3ef075c524ecb5fa08b214f721fd4053920a1d9053",
+   "lastSection": 27,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 544,
+   "file": "urban-development-bank-of-nigeria-act",
+   "title": "Urban Development Bank of Nigeria Act",
+   "ref_prefix": "Urban Development Bank of Nigeria Act",
+   "sha256": "77565e1192d74317d8badb6ed649be2ac2fe17ac090215d844fa141534ef6589",
+   "lastSection": 7
+  },
+  {
+   "sn": 545,
+   "file": "utilities-charges-commission-act",
+   "title": "Utilities Charges Commission Act",
+   "ref_prefix": "Utilities Charges Commission Act",
+   "sha256": "884f3b4ac8e65dbbe6246a4900e50b8539665c4fb8394aa0179e449a1ee3c453",
+   "lastSection": 20,
+   "notes": [
+    "3 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 546,
+   "file": "united-nations-convention-on-carriage-of-goods-by-sea-ratification-and-enforcement-act-2005",
+   "title": "United Nations Convention on Carriage of Goods by Sea (Ratification and Enforcement) Act, 2005",
+   "ref_prefix": "UN Convention on Carriage of Goods by Sea Act 2005",
+   "sha256": "45690f8d180d0a36480e50de1e09f7c35e97e3e659c3d8c477df318cd66b0f56",
+   "lastSection": 2
+  },
+  {
+   "sn": 55,
+   "file": "builders-registration-etc-act",
+   "title": "Builders (Registration, etc.) Act",
+   "ref_prefix": "Builders Registration Act",
+   "sha256": "8c76352db1e002d4035d3f5443956a9e6463d022fe49379d4c875cf5600fb6cc",
+   "lastSection": 24,
+   "notes": [
+    "5 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 551,
+   "file": "voice-of-nigeria-corporation-act",
+   "title": "Voice of Nigeria Corporation Act",
+   "ref_prefix": "Voice of Nigeria Corporation Act",
+   "sha256": "ee496ee41ab47f9dc1aeb06bbb6ef636abfb84d518b1f1ad2ef00aa327a7e38d",
+   "lastSection": 31,
+   "notes": [
+    "4 labels read by their place in the sequence",
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 553,
+   "file": "water-resources-act",
+   "title": "Water Resources Act",
+   "ref_prefix": "Water Resources Act",
+   "sha256": "9dad92ccb6da0c39920cbfb1035fb6d0556f14789a561925d7656e3eb24417b0",
+   "lastSection": 21,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 555,
+   "file": "west-african-examinations-council-act",
+   "title": "West African Examinations Council Act",
+   "ref_prefix": "West African Examinations Council Act",
+   "sha256": "22253522f100ec7c323359229df69febfec6dca38374b3ffa9bae6e2518fa3a3",
+   "lastSection": 26,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 56,
+   "file": "building-lines-federal-trunk-roads-act",
+   "title": "Building Lines (Federal Trunk Roads) Act",
+   "ref_prefix": "Building Lines Federal Trunk Roads Act",
+   "sha256": "b6ba63aca1c908f94b20771024c5bb72f1c7142acc9da9a17c37946d0b8ba583",
+   "lastSection": 4
+  },
+  {
+   "sn": 58,
+   "file": "carriage-of-goods-by-sea-act",
+   "title": "Carriage of Goods by Sea Act",
+   "ref_prefix": "Carriage of Goods by Sea Act",
+   "sha256": "32f52321588644a586f6bcac20c85c1059dd91d5f95343c83d6b42c82e497db3",
+   "lastSection": 6
+  },
+  {
+   "sn": 60,
+   "file": "central-bank-of-nigeria-establishment-act-2007",
+   "title": "Central Bank of Nigeria (Establishment) Act, 2007",
+   "ref_prefix": "Central Bank of Nigeria Establishment Act 2007",
+   "sha256": "4c464b1d4ed8ec8035077abc354b06c2ac851348eed5d47856ca68c857482667",
+   "lastSection": 61,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "s.59: subsection (2) follows (2)"
+   ]
+  },
+  {
+   "sn": 61,
+   "file": "centre-for-automotive-design-and-development-act",
+   "title": "Centre for Automotive Design and Development Act",
+   "ref_prefix": "Centre for Automotive Design and Development Act",
+   "sha256": "4b660d416ee2d8c648f99d3345d06dd1dd4850b97dc468dececa29f9b389c36a",
+   "lastSection": 18
+  },
+  {
+   "sn": 62,
+   "file": "centre-for-black-and-african-arts-and-civilisation-act",
+   "title": "Centre for Black and African Arts and Civilisation Act",
+   "ref_prefix": "Centre for Black and African Arts and Civilisation Act",
+   "sha256": "e8514f7b8d249d9179b7dff0d5d8d4e2dd41fed92b977349905cc2ab1d4a23d8",
+   "lastSection": 14
+  },
+  {
+   "sn": 63,
+   "file": "chartered-institute-of-administration-act",
+   "title": "Chartered Institute of Administration Act",
+   "ref_prefix": "Chartered Institute of Administration Act",
+   "sha256": "87707dc17db137dce31816da417ea69d0d2ba2c9e4915a11c46a6f236f6f9f11",
+   "lastSection": 25
+  },
+  {
+   "sn": 64,
+   "file": "chartered-institute-of-bankers-of-nigeria-act-2007",
+   "title": "Chartered Institute of Bankers of Nigeria Act, 2007",
+   "ref_prefix": "Chartered Institute of Bankers of Nigeria Act 2007",
+   "sha256": "d52fb1a538cb4533ce7f90a7223c42a9078cb590036e608f34ba7eb2b0975e8e",
+   "lastSection": 23
+  },
+  {
+   "sn": 65,
+   "file": "chartered-institute-of-stockbrokers-act",
+   "title": "Chartered Institute of Stockbrokers Act",
+   "ref_prefix": "Chartered Institute of Stockbrokers Act",
+   "sha256": "3e7ce25aeedc302d504a1be281c7d62965033e6ccd33c7ea6526e988f30d0a39",
+   "lastSection": 19
+  },
+  {
+   "sn": 66,
+   "file": "chartered-institute-of-taxation-of-nigeria-act",
+   "title": "Chartered Institute of Taxation of Nigeria Act",
+   "ref_prefix": "Chartered Institute of Taxation of Nigeria Act",
+   "sha256": "1c89c289c1f2c7b04a999499f55a80117da0438051e6126466935e7447620c59",
+   "lastSection": 23
+  },
+  {
+   "sn": 67,
+   "file": "chartered-insurance-institute-of-nigeria-act",
+   "title": "Chartered Insurance Institute of Nigeria Act",
+   "ref_prefix": "Chartered Insurance Institute of Nigeria Act",
+   "sha256": "6024e5a16ca6029f7d0db740f35b5b0fb9856bc9275273ff105d8979ca96d1c5",
+   "lastSection": 23
+  },
+  {
+   "sn": 68,
+   "file": "citizenship-and-leadership-training-centre-act",
+   "title": "Citizenship and Leadership Training Centre Act",
+   "ref_prefix": "Citizenship and Leadership Training Centre Act",
+   "sha256": "df41d43054d50812e84a6a916255edc37ef34ef87a3fba0c7a913ee6a9115c28",
+   "lastSection": 22,
+   "notes": [
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 70,
+   "file": "civil-aviation-fire-and-security-measures-act",
+   "title": "Civil Aviation (Fire and Security Measures) Act",
+   "ref_prefix": "Civil Aviation Fire and Security Measures Act",
+   "sha256": "b7342cd48b517b7c74544b56031fbf2d877f85a906371c0b121c6cc32ad3ee64",
+   "lastSection": 23
+  },
+  {
+   "sn": 72,
+   "file": "coins-act",
+   "title": "Coins Act",
+   "ref_prefix": "Coins Act",
+   "sha256": "14cf698f8342ca723b23bc0c136cff3fab88e1184cea07b5fa02436c73902347",
+   "lastSection": 9,
+   "notes": [
+    "s.3: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 73,
+   "file": "commodity-boards-act",
+   "title": "Commodity Boards Act",
+   "ref_prefix": "Commodity Boards Act",
+   "sha256": "b98ed79fdea18d6e561466c4d5a4026c5bd4b0775820890400e386e3c308233c",
+   "lastSection": 27
+  },
+  {
+   "sn": 74,
+   "file": "community-banks-act",
+   "title": "Community Banks Act",
+   "ref_prefix": "Community Banks Act",
+   "sha256": "104e51619f6350b3d1f75fb8988b4106e6615eda5ca34efed27cd7a5f52b8120",
+   "lastSection": 38
+  },
+  {
+   "sn": 75,
+   "file": "community-health-practitioners-registration-etc-act",
+   "title": "Community Health Practitioners (Registration, etc.) Act",
+   "ref_prefix": "Community Health Practitioners Registration Act",
+   "sha256": "78698bed5848b09c06b374d3b9d9ea89dfd19cef2f011b0a1e90166c833241a2",
+   "lastSection": 29
+  },
+  {
+   "sn": 78,
+   "file": "computer-professionals-registration-council-of-nigeria-act",
+   "title": "Computer Professionals (Registration Council of Nigeria) Act",
+   "ref_prefix": "Computer Professionals Registration Council of Nigeria Act",
+   "sha256": "4d41ae7c1df9c307e6ec622bcdaf612eac4c22680aba88d62c15c7d44199a52d",
+   "lastSection": 24,
+   "notes": [
+    "s.11: subsection (3) follows (1)"
+   ]
+  },
+  {
+   "sn": 81,
+   "file": "consumer-protection-council-act",
+   "title": "Consumer Protection Council Act",
+   "ref_prefix": "Consumer Protection Council Act",
+   "sha256": "0e2e04769541c6cd68e068fad63b898232075a192c71c0cc9f821c851d25ccea",
+   "lastSection": 33
+  },
+  {
+   "sn": 82,
+   "file": "control-of-advertisement-federal-highways-act",
+   "title": "Control of Advertisement (Federal Highways) Act",
+   "ref_prefix": "Control of Advertisement Federal Highways Act",
+   "sha256": "0b848a195f2f882947662f47db0f8ff0e96ecae4b067e4603d38cfaa7afab8eb",
+   "lastSection": 2
+  },
+  {
+   "sn": 83,
+   "file": "co-operative-development-act",
+   "title": "Co-operative Development Act",
+   "ref_prefix": "Co-operative Development Act",
+   "sha256": "e6ead426180a6d91249964b0a38a61bd0e76eb4aa5ec57212aad968c22d011bd",
+   "lastSection": 5
+  },
+  {
+   "sn": 85,
+   "file": "corneal-grafting-act",
+   "title": "Corneal Grafting Act",
+   "ref_prefix": "Corneal Grafting Act",
+   "sha256": "0e1c84287dceaf47166707eb3e6355c3c77c18d0d6595c01e86ec2597a281fff",
+   "lastSection": 3
+  },
+  {
+   "sn": 87,
+   "file": "corrupt-practices-and-other-related-offences-act-2003",
+   "title": "Corrupt Practices and Other Related Offences Act, 2003",
+   "ref_prefix": "Corrupt Practices and Other Related Offences Act 2003",
+   "sha256": "b3dc1aa93aac87769c5b4a485cc99892973dd87cf66cccec14fb50e4d52fd07f",
+   "lastSection": 56
+  },
+  {
+   "sn": 88,
+   "file": "council-of-ministers-evidence-act",
+   "title": "Council of Ministers (Evidence) Act",
+   "ref_prefix": "Council of Ministers Evidence Act",
+   "sha256": "3a80b8a85d56d1f89a8efe7d21fb6538520cdf44cc46c385a94f8e6bbbea002e",
+   "lastSection": 2,
+   "notes": [
+    "s.2: heading \"Short title, extent, etc\" is \"Short title\" in the Arrangement"
+   ]
+  },
+  {
+   "sn": 90,
+   "file": "counterfeit-and-fake-drugs-and-unwholesome-processed-foods-miscellaneous-provisions-act",
+   "title": "Counterfeit and Fake Drugs and Unwholesome Processed Foods (Miscellaneous Provisions) Act",
+   "ref_prefix": "Counterfeit and Fake Drugs Act",
+   "sha256": "9118f708697aaa51c238cc31f3517ae943c34fffdefee5610ef02e0582f3d34d",
+   "lastSection": 13
+  },
+  {
+   "sn": 91,
+   "file": "counterfeit-currency-special-provisions-act",
+   "title": "Counterfeit Currency (Special Provisions) Act",
+   "ref_prefix": "Counterfeit Currency Special Provisions Act",
+   "sha256": "2455ad5bd2b1e4d30688de1d678c0b0d7a006b574e3f7e296c2f93c4dd20ec8f",
+   "lastSection": 13,
+   "notes": [
+    "3 cross-headings between sections left out"
+   ]
+  },
+  {
+   "sn": 92,
+   "file": "court-of-appeal-act",
+   "title": "Court of Appeal Act",
+   "ref_prefix": "Court of Appeal Act",
+   "sha256": "de2c4d10b434acd0ef2c9063e47710b0826c55425790817fcf65b8deb10bdd22",
+   "lastSection": 31
+  },
+  {
+   "sn": 95,
+   "file": "criminal-justice-miscellaneous-provisions-act",
+   "title": "Criminal Justice (Miscellaneous Provisions) Act",
+   "ref_prefix": "Criminal Justice Miscellaneous Provisions Act",
+   "sha256": "97ea0408fa6953d3374b6d313ef175afab8e644524fdfca13391d764da6d1257",
+   "lastSection": 10
+  },
+  {
+   "sn": 96,
+   "file": "criminal-justice-release-from-custody-special-provisions-act",
+   "title": "Criminal Justice (Release from Custody) (Special Provisions) Act",
+   "ref_prefix": "Criminal Justice Release from Custody Special Provisions Act",
+   "sha256": "afb14b2c07095f1a3306c8e6f6ca3c49bb906dea83a13ac06d0afcdcdc9c73fd",
+   "lastSection": 2
+  },
+  {
+   "sn": 99,
+   "file": "currency-conversion-freezing-orders-act",
+   "title": "Currency Conversion (Freezing Orders) Act",
+   "printed": "CURRENCY CONVERSION (FREEZING ORDERS) ACT LAWS",
+   "ref_prefix": "Currency Conversion Freezing Orders Act",
+   "sha256": "035842a0d81b3fdf00cbc2b042c4f5c27e0c6bf8ce232c3078d24aab6b2899cd",
+   "lastSection": 11
+  }
+ ],
+ "notExtracted": [
+  {
+   "sn": 127,
+   "title": "EDUCATION TAX ACT",
+   "reason": "1 bold numbered headings do not follow the Arrangement, the first before its last section: \"18. Short title\""
+  },
+  {
+   "sn": 164,
+   "title": "FEDERAL AIRPORTS AUTHORITY OF NIGERIA ACT",
+   "reason": "2 bold numbered headings do not follow the Arrangement, the first before section 29 \"Interpretation\" was found: \"30. Interpretation\""
+  },
+  {
+   "sn": 170,
+   "title": "FEDERAL GOVERNMENT STAFF HOUSING BOARD ACT",
+   "reason": "the Arrangement lists 14 sections, the text gives 13: section 14 \"Short title\" not found"
+  },
+  {
+   "sn": 175,
+   "title": "FEDERAL POLYTECHNICS ACT",
+   "reason": "12 bold numbered headings do not follow the Arrangement, the first before section 20 \"Audit of accounts\" was found: \"21. Funds of each Council\""
+  },
+  {
+   "sn": 180,
+   "title": "FEDERAL UNIVERSITIES OF AGRICULTURE ACT",
+   "reason": "1 bold numbered headings do not follow the Arrangement, the first before section 29 \"Interpretation\" was found: \"9. Interpretation\""
+  },
+  {
+   "sn": 193,
+   "title": "FOREIGN JUDGMENTS (RECIPROCAL ENFORCEMENT) ACT",
+   "reason": "6 bold numbered headings do not follow the Arrangement, the first before section 7 \"Power of registering court on application to set aside registration\" was found: \"Foreign judgments which can be registered not to be enforcea\""
+  },
+  {
+   "sn": 207,
+   "title": "INSTITUTE OF CHARTERED ACCOUNTANTS OF NIGERIA ACT",
+   "reason": "9 bold numbered headings do not follow the Arrangement, the first before section 11 \"Establishment of Disciplinary Tribunal and Investigating Panel\" was found: \"13. Application of Act to unenrolled persons\""
+  },
+  {
+   "sn": 237,
+   "title": "LIVE FISH (CONTROL OF IMPORTATION) ACT",
+   "reason": "1 bold numbered headings do not follow the Arrangement, the first before section 6 \"Short title and commencement\" was found: \"Short title\""
+  },
+  {
+   "sn": 257,
+   "title": "MONEY LAUNDERING (PROHIBITION) ACT",
+   "reason": "4 bold numbered headings do not follow the Arrangement, the first before section 21 \"Obstruction of the Agency or authorised officers\" was found: \"22. Repeal of section 13, L.F.N. 2004 Cap. N30\""
+  },
+  {
+   "sn": 267,
+   "title": "NATIONAL AGENCY FOR POPULATION PROGRAMMES AND DEVELOPMENT ACT",
+   "reason": "1 bold numbered headings do not follow the Arrangement, the first before its last section: \"26. Short title\""
+  },
+  {
+   "sn": 273,
+   "title": "NATIONAL AUTOMOTIVE COUNCIL ACT",
+   "reason": "no section 1 after the Arrangement"
+  },
+  {
+   "sn": 28,
+   "title": "AHMADU BELLO UNIVERSITY (TRANSITIONAL PROVISIONS) ACT",
+   "reason": "sections with no text: 2, 3"
+  },
+  {
+   "sn": 304,
+   "title": "NATIONAL HEALTH INSURANCE SCHEME ACT",
+   "reason": "3 bold numbered headings do not follow the Arrangement, the first before section 6 \"Functions and powers of the Scheme\" was found: \"24. Annual report by Zonal Offices\""
+  },
+  {
+   "sn": 308,
+   "title": "NATIONAL HUMAN RIGHTS COMMISSION ACT",
+   "reason": "4 bold numbered headings do not follow the Arrangement, the first before section 4 \"Cessation of membership\" was found: \"15. Annual estimates, accounts and audit\""
+  },
+  {
+   "sn": 310,
+   "title": "NATIONAL INSTITUTE FOR CULTURAL ORIENTATION ACT",
+   "reason": "2 bold numbered headings do not follow the Arrangement, the first before section 11 \"Estimates, accounts and audit\" was found: \"16. Interpretation\""
+  },
+  {
+   "sn": 316,
+   "title": "NATIONAL INSURANCE CORPORATION OF NIGERIA ACT",
+   "reason": "11 bold numbered headings do not follow the Arrangement, the first before section 4 \"Corporation not to be exempt from taxation, etc\" was found: \"General directions\""
+  },
+  {
+   "sn": 320,
+   "title": "NATIONAL MATHEMATICAL CENTRE ACT",
+   "reason": "3 bold numbered headings do not follow the Arrangement, the first before section 3 \"Tenure of office, etc\" was found: \"11. Fund of the Centre\""
+  },
+  {
+   "sn": 322,
+   "title": "NATIONAL METALLURGICAL DEVELOPMENT CENTRE ACT",
+   "reason": "2 bold numbered headings do not follow the Arrangement, the first before section 3 \"Functions of the Board\" was found: \"3. Functions of the Board\""
+  },
+  {
+   "sn": 326,
+   "title": "NATIONAL ORIENTATION AGENCY ACT",
+   "reason": "7 bold numbered headings do not follow the Arrangement, the first before section 11 \"Power of the Minister to give directives to the Agency\" was found: \"12. Establishment of State Directorates, etc.\""
+  },
+  {
+   "sn": 331,
+   "title": "NATIONAL PRIMARY HEALTH CARE DEVELOPMENT AGENCY ACT",
+   "reason": "the Arrangement lists 15 sections, the text gives 2: section 3 \"Functions of the Agency\" not found"
+  },
+  {
+   "sn": 338,
+   "title": "NATIONAL STEEL RAW MATERIALS EXPLORATION AGENCY ACT",
+   "reason": "the Arrangement lists 25 sections, the text gives 10: section 11 \"Conditions of service of officers and staff\" not found"
+  },
+  {
+   "sn": 340,
+   "title": "NATIONAL TEACHERS' INSTITUTE ACT",
+   "reason": "4 bold numbered headings do not follow the Arrangement, the first before section 5 \"Registrar and other staff of the Institute\" was found: \"Duties of the Council in relation to the Institute\""
+  },
+  {
+   "sn": 341,
+   "title": "NATIONAL THEATRE AND THE NATIONAL TROUPE OF NIGERIA BOARD ACT",
+   "reason": "no Arrangement of Sections"
+  },
+  {
+   "sn": 351,
+   "title": "NIGERIAN BANK FOR COMMERCE AND INDUSTRY ACT",
+   "reason": "5 bold numbered headings do not follow the Arrangement, the first before section 3 \"Board of directors\" was found: \"14. Bye-laws\""
+  },
+  {
+   "sn": 353,
+   "title": "NIGERIAN COAL CORPORATION ACT",
+   "reason": "the Arrangement lists 33 sections, the text gives 4: section 5 \"Appointment of general manager and delegation of functions\" not found"
+  },
+  {
+   "sn": 354,
+   "title": "NIGERIAN COLLEGE OF AVIATION TECHNOLOGY ACT",
+   "reason": "the Arrangement lists 13 sections, the text gives 7: section 8 \"Pensions in special cases\" not found"
+  },
+  {
+   "sn": 355,
+   "title": "NIGERIAN COMMUNICATIONS ACT",
+   "reason": "4 bold numbered headings do not follow the Arrangement, the first before section 110 \"Tariff rates, rules and regulations\" was found: \"123. Regulations\""
+  },
+  {
+   "sn": 361,
+   "title": "NIGERIAN EDUCATION BANK ACT",
+   "reason": "1 bold numbered headings do not follow the Arrangement, the first before its last section: \"30. Short title\""
+  },
+  {
+   "sn": 363,
+   "title": "NIGERIAN EXPORT-IMPORT BANK ACT",
+   "reason": "7 bold numbered headings do not follow the Arrangement, the first before section 7 \"Uncovered risks\" was found: \"8. Establishment and composition of the Board\""
+  },
+  {
+   "sn": 376,
+   "title": "NIGERIAN LEGION ACT",
+   "reason": "10 bold numbered headings do not follow the Arrangement, the first before section 5 \"Minister's directives\" was found: \"5. Minister's directives\""
+  },
+  {
+   "sn": 387,
+   "title": "NIGERIAN REINSURANCE CORPORATION ACT",
+   "reason": "no section 1 after the Arrangement"
+  },
+  {
+   "sn": 394,
+   "title": "NIGERIAN URBAN AND REGIONAL PLANNING ACT",
+   "reason": "58 bold numbered headings do not follow the Arrangement, the first before section 32 \"Consideration of representation by a developer\" was found: \"33. Submission of detailed environmental impact statement\""
+  },
+  {
+   "sn": 406,
+   "title": "NIGERIAN INSTITUTE OF SCIENCE LABORATORY TECHNOLOGY ACT",
+   "reason": "25 bold numbered headings do not follow the Arrangement, the first before section 7 \"Accounts, audits, etc\" was found: \"Preparation of Register\""
+  },
+  {
+   "sn": 408,
+   "title": "NIGERIAN METEOROLOGICAL AGENCY",
+   "reason": "35 bold numbered headings do not follow the Arrangement, the first before section 3 \"Tenure of office, etc\" was found: \"Functions of the Agency\""
+  },
+  {
+   "sn": 411,
+   "title": "NATIONAL INDUSTRIAL COURT ACT",
+   "reason": "the Arrangement lists 55 sections, the text gives 54: section 55 \"Short title\" not found"
+  },
+  {
+   "sn": 412,
+   "title": "NATIONAL INFORMATION TECHNOLOGY DEVELOPMENT AGENCY ACT",
+   "reason": "26 bold numbered headings do not follow the Arrangement, the first before section 7 \"Powers of the Board\" was found: \"7. Powers of the Board\""
+  },
+  {
+   "sn": 414,
+   "title": "NIGERIA CHRISTIAN PILGRIM COMMISSION ACT",
+   "reason": "9 bold numbered headings do not follow the Arrangement, the first before section 11 \"Financial provisions\" was found: \"13. Delegation of functions\""
+  },
+  {
+   "sn": 415,
+   "title": "NIGERIA EXTRACTIVE INDUSTRIES TRANSPARENCY INITIATIVE",
+   "reason": "11 bold numbered headings do not follow the Arrangement, the first before section 13 \"Financial provisions\" was found: \"15. Bank accounts\""
+  },
+  {
+   "sn": 417,
+   "title": "NIGERIAN MARITIME ADMINISTRATION AND SAFETY AGENCY ACT",
+   "reason": "51 bold numbered headings do not follow the Arrangement, the first before section 13 \"Board Secretary\" was found: \"14. Employment and conditions of service\""
+  },
+  {
+   "sn": 418,
+   "title": "NIGERIAN MINERALS AND MINING ACT",
+   "reason": "no section 1 after the Arrangement"
+  },
+  {
+   "sn": 420,
+   "title": "OBAFEMI AWOLOWO UNIVERSITY (TRANSITIONAL PROVISIONS) ACT",
+   "reason": "59 bold numbered headings do not follow the Arrangement, the first before its last section: \"8. Common seal\""
+  },
+  {
+   "sn": 477,
+   "title": "REGIONAL CENTRE FOR INTERNATIONAL COMMERCIAL ARBITRATION ACT",
+   "reason": "1 bold numbered headings do not follow the Arrangement, the first before its last section: \"20. Short title\""
+  },
+  {
+   "sn": 483,
+   "title": "ROBBERY AND FIREARMS (SPECIAL PROVISIONS) ACT",
+   "reason": "3 bold numbered headings do not follow the Arrangement, the first before section 8 \"Power to arrest by force without warrant, etc\" was found: \"9. Trial of offences\""
+  },
+  {
+   "sn": 494,
+   "title": "STATISTICS ACT",
+   "reason": "1 bold numbered headings do not follow the Arrangement, the first before its last section: \"17. Regulations\""
+  },
+  {
+   "sn": 50,
+   "title": "BILLS OF EXCHANGE ACT",
+   "reason": "no Arrangement of Sections"
+  },
+  {
+   "sn": 501,
+   "title": "SURVEY CO-ORDINATION ACT",
+   "reason": "1 bold numbered headings do not follow the Arrangement, the first before section 3 \"Compensation\" was found: \"4. Short title\""
+  },
+  {
+   "sn": 505,
+   "title": "TAXES AND LEVIES (APPROVED LIST FOR COLLECTION) ACT",
+   "reason": "no section 1 after the Arrangement"
+  },
+  {
+   "sn": 536,
+   "title": "UNIVERSITY OF JOS ACT",
+   "reason": "15 bold numbered headings do not follow the Arrangement, the first before section 12 \"Proof of statutes\" was found: \"12. Proof of statutes\""
+  },
+  {
+   "sn": 540,
+   "title": "UNIVERSITY OF NIGERIA TEACHING HOSPITAL MANAGEMENT BOARD ACT",
+   "reason": "the Arrangement lists no sections"
+  },
+  {
+   "sn": 59,
+   "title": "CASINO TAXATION ACT",
+   "reason": "3 of 26 headings differ from the Arrangement"
+  },
+  {
+   "sn": 80,
+   "title": "CONSULAR CONVENTIONS ACT",
+   "reason": "the Arrangement lists 6 sections, the text gives 5: section 6 \"Powers to remit taxes, etc\" not found"
+  }
+ ],
+ "leftOut": [
+  {
+   "sn": 114,
+   "title": "DEEP OFFSHORE AND INLAND BASIN PRODUCTION SHARING CONTRACTS ACT",
+   "reason": "repealed by section 195 of the Nigeria Tax Act, 2025, which is held"
+  },
+  {
+   "sn": 15,
+   "title": "ADMINISTRATION OF JUSTICE COMMISSION ACT",
+   "reason": "repealed by section 493 of the Administration of Criminal Justice Act, 2015, which is held"
+  },
+  {
+   "sn": 178,
+   "title": "FAMILY ECONOMIC ADVANCEMENT PROGRAMME (ESTABLISHMENT, ETC.) ACT",
+   "reason": "the same page as sn 162"
+  },
+  {
+   "sn": 201,
+   "title": "INCOME TAX (AUTHORISED COMMUNICATIONS) ACT",
+   "reason": "repealed by section 195 of the Nigeria Tax Act, 2025, which is held"
+  },
+  {
+   "sn": 203,
+   "title": "INDUSTRIAL DEVELOPMENT (INCOME TAX RELIEF) ACT",
+   "reason": "repealed by section 195 of the Nigeria Tax Act, 2025, which is held"
+  },
+  {
+   "sn": 228,
+   "title": "LAND USE ACT",
+   "reason": "held from its own source file as land-use-act.md"
+  },
+  {
+   "sn": 294,
+   "title": "NATIONAL EMERGENCY MANAGEMENT AGENCY(ESTABLISHMENT, ETC.) ACT",
+   "reason": "the same Act as sn 297, whose Arrangement of Sections is complete"
+  },
+  {
+   "sn": 362,
+   "title": "NATIONAL COUNCIL OF NIGERIAN VISION (ESTABLISHMENT, ETC.) ACT",
+   "reason": "the same page as sn 290"
+  },
+  {
+   "sn": 512,
+   "title": "TRADE DISPUTES (ESSENTIAL SERVICES) ACT",
+   "reason": "the same page as sn 511"
+  },
+  {
+   "sn": 548,
+   "title": "VENTURE CAPITAL (INCENTIVES) ACT",
+   "reason": "repealed by section 195 of the Nigeria Tax Act, 2025, which is held"
+  },
+  {
+   "sn": 57,
+   "title": "CAPITAL GAINS TAX ACT",
+   "reason": "repealed by section 195 of the Nigeria Tax Act, 2025, which is held"
+  }
+ ]
+}

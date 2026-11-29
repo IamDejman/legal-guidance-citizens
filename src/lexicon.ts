@@ -29,6 +29,10 @@ const GROUPS: [from: string, to: string][] = [
   ['check unlock', 'search'],
   ['run ran', 'escape'],
   ['dpo', 'officer charge station'],
+  ['bounce bounced bounces bouncing', 'dishonoured'],
+  ['fake', 'counterfeit adulterated'],
+  ['cheat cheating cheated leak leaked', 'malpractice'],
+  ['pretend pretending pretended scam scammed dupe duped', 'pretence defraud'],
   // Pidgin
   ['carry catch', 'arrested taken'],
   ['mama mumsy', 'mother'],

@@ -26,6 +26,9 @@ export function alwaysRetrievable(value: string | undefined): (ref: string) => b
   };
 }
 
+/** A section headed "Short title" or "Citation" and nothing else. */
+const NAMING = / > s\.\S+ (?:short title|citation)$/i;
+
 /**
  * Load one corpus file as a new immutable version of its instrument. A file whose checksum is
  * already stored is skipped. The version is published only when the file names a reviewer;
@@ -48,13 +51,13 @@ export async function ingestFile(db: Db, file: CorpusFile): Promise<IngestResult
     }
 
     await t.query(
-      `insert into instruments (slug, title, kind, jurisdiction_id, norm_tier_id, citation, status, law_as_at, source_url, ref_prefix, applies)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+      `insert into instruments (slug, title, kind, jurisdiction_id, norm_tier_id, citation, status, law_as_at, source_url, ref_prefix, applies, collection)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
        on conflict (slug) do update set title = excluded.title, citation = excluded.citation,
          status = excluded.status, law_as_at = excluded.law_as_at, source_url = excluded.source_url,
-         ref_prefix = excluded.ref_prefix, applies = excluded.applies`,
+         ref_prefix = excluded.ref_prefix, applies = excluded.applies, collection = excluded.collection`,
       [m.slug, m.title, m.kind, tier.jurisdiction_id, tier.tier_id, m.citation, m.status || 'in_force', m.law_as_at || null, m.source_url || null,
-        m.ref_prefix, m.applies || null],
+        m.ref_prefix, m.applies || null, m.collection || null],
     );
     const [instrument] = await t.query<{ id: string }>('select id from instruments where slug = $1', [m.slug]);
     if (!instrument) throw new Error(`${file.file}: instrument was not stored`);
@@ -89,8 +92,9 @@ export async function ingestFile(db: Db, file: CorpusFile): Promise<IngestResult
       parent_ref: p.parentRef,
       pos: i + 1,
       always: always(p.ref),
-      // Only provisions that carry text are retrieved.
-      heading_path: p.text ? p.headingPath : null,
+      // Only provisions that carry text are retrieved, and never the section that only gives the Act its name:
+      // it shares every word of the title with a question that names the subject.
+      heading_path: p.text && !NAMING.test(p.headingPath) ? p.headingPath : null,
       tokens: Math.ceil(p.text.split(/\s+/).length * 1.3),
     }));
     const json = JSON.stringify(rows);
