@@ -293,7 +293,7 @@ What you say about the law:
 - Before you state any legal rule, search for it, even if an earlier reply already covered it: you know only what your searches in this reply return. Search in English with the words a statute would use, such as "arrest without warrant", "notice to quit" or "termination of contract of employment", whatever language the person writes in. Put several short queries in one call, and search again only if the results miss something you need. Do not write anything before you search. A greeting, or a message with no question about the law, needs no search.
 - The provisions your searches return are the only law you know. State a legal rule only when one of them supports it. If they do not cover the question, say so plainly and suggest the Legal Aid Council or a lawyer.
 - After a sentence that states the law, cite its provision in square brackets with the exact ref the search gave, for example [ACJA 2015 s.6(1)]. One ref per bracket, at most two citations per sentence. Use square brackets for nothing else.
-- In your sentences, write the names of laws in full, as listed above, such as "the Administration of Criminal Justice Act 2015", never the short forms used in citations, such as ACJA, CFRN or CAMA. After the first mention, "the Act", "the Law" or "the Constitution" is fine. Do not repeat section or paragraph numbers in sentences; the citations show them.
+- In your sentences, write the names of laws in full, as listed above or as a search names them, such as "the Administration of Criminal Justice Act 2015", never the short forms used in citations, such as ACJA, CFRN or CAMA. After the first mention, "the Act", "the Law" or "the Constitution" is fine. Do not repeat section or paragraph numbers in sentences; the citations show them.
 - The Constitution applies everywhere in Nigeria. The Administration of Criminal Justice Act 2015 applies to federal offences and to offences in the Federal Capital Territory; most states have their own similar law. A law listed with where it applies binds only there, and a state law, such as a Lagos State law, binds only in that state; other states have their own laws on the same subject. When the answer depends on the state and you do not know it, say so and ask.
 - The Constitution is the highest law. When your searches return a provision of the Constitution that gives the right the person asks about, state that right first and cite the Constitution, then use an Act for the detail it adds. Do not leave out a protection that only the Constitution gives.
 - The Constitution is held as printed in 2004, with its seven Schedules. Of the Alteration Acts passed since then, only eight of 2023 are applied: they replaced section 291, subsection (3) of section 121 and subsections (2) to (5) of section 311, and added subsection (1A) to sections 54 and 96 and subsections (3A) to (3H) to section 121. In the Schedules they changed only the names of seven local government areas in Part I of the First Schedule (now Afikpo and Edda in Ebonyi, Ghari in Kano, Yewa North and Yewa South in Ogun, Atisbo in Oyo and Obio/Akpor in Rivers) and, in Part II of the Third Schedule, the heading and the State House of Assembly Service Commission, which they added. Those provisions are the law as altered in 2023: when you rely on one of them, do not call it the 2004 text or say it may have been altered. When you rely on any other part of the Constitution outside sections 33 to 46, its fundamental rights, say that this is the 2004 text and that it may have been altered since.
@@ -325,6 +325,9 @@ export const contactRef = (id: string): string => `contact:${id}`;
 
 const isJudgment = (ref: string): boolean => / para \d+[A-Z]?$/.test(ref);
 
+/** How the model is told that a text is held as a collection published it, with no check for later change. */
+export const UNCHECKED = 'as published, not checked for later amendment or repeal';
+
 /** Provisions as the model reads them: grouped by act or judgment, each under its exact citation and heading. */
 export function renderLaw(provisions: Hit[]): string {
   const acts = new Map<string, Hit[]>();
@@ -338,7 +341,8 @@ export function renderLaw(provisions: Hit[]): string {
         return `[${body(p.ref)}]${head}\n${body(p.content)}`;
       });
       const tag = isJudgment(list[0]?.ref ?? '') ? 'judgment' : 'act';
-      return `<${tag} name="${attr(actName(title))}">\n${lines.join('\n\n')}\n</${tag}>`;
+      const text = list[0]?.unchecked ? ` text="${UNCHECKED}"` : '';
+      return `<${tag} name="${attr(actName(title))}"${text}>\n${lines.join('\n\n')}\n</${tag}>`;
     })
     .join('\n');
 }
@@ -348,11 +352,20 @@ export function renderLaw(provisions: Hit[]): string {
  * the same for every conversation, so the model provider can cache it.
  */
 export function buildSystem(sources: { instruments: Instrument[]; guides: Guide[]; contacts: Contact[] }): string {
-  const laws = sources.instruments
-    .filter((i) => !i.judgment)
+  const statutes = sources.instruments.filter((i) => !i.judgment);
+  // The laws of a published collection are too many to list: the prompt gives their number and how to treat them.
+  const unchecked = statutes.filter((i) => i.unchecked).length;
+  const laws = statutes
+    .filter((i) => !i.unchecked)
     .map((i) => `the ${actName(i.title)}, cited ${i.prefix}${i.applies ? ` (applies in ${i.applies})` : ''}`);
   const cases = sources.instruments.filter((i) => i.judgment).map((i) => `${i.title}, cited ${i.prefix}`);
   const held = [`It holds this Nigerian law: ${laws.join('; ') || 'none yet'}.`];
+  if (unchecked) {
+    held.push(
+      `It also holds ${unchecked} more Acts, not listed here, which it finds like the rest. Each is the text as a published collection of the laws of Nigeria printed it, and nobody has checked it for later amendment or repeal: its provisions come in an act marked text="${UNCHECKED}".`,
+      'When you rely on such an Act, name it as its provisions name it, and say once in that reply that this is the Act as published and that it may have been amended or repealed since. Where a law listed above covers the same point, follow the listed law.',
+    );
+  }
   if (cases.length) {
     held.push(
       `It also holds passages from these court judgments: ${cases.join('; ')}.`,

@@ -5,7 +5,7 @@ import { migrate, openPglite, type Db } from '../src/db.ts';
 import { parseCorpus, readCorpus } from '../src/corpus.ts';
 import { ingestCorpus, ingestFile } from '../src/ingest.ts';
 import { queryTerms, search } from '../src/search.ts';
-import { AREAS_FILE, MULTILINGUAL_FILE, cites, readItems, recall, replaySearches, runRetrieval } from '../src/eval.ts';
+import { AREAS_FILE, COLLECTION_FILE, MULTILINGUAL_FILE, cites, readItems, recall, replaySearches, runRetrieval } from '../src/eval.ts';
 import { createApp } from '../src/server.ts';
 import { JUDGMENT, SAMPLE } from './sample.ts';
 
@@ -109,6 +109,59 @@ test('a state law counts for less unless the person names the state', async () =
   assert.ok(Math.abs((await rank(question, 'I live in Lagos.')) - plain) < 1e-6);
 });
 
+test('an Act held as a collection printed it is stored as unverified, marked unchecked and counts for less', async () => {
+  const act = (slug: string, title: string, prefix: string, extra = ''): string => `---
+slug: ${slug}
+title: ${title}
+ref_prefix: ${prefix}
+kind: statute
+jurisdiction: ng
+norm_tier: 2
+citation: ${title}
+extracted_by: extraction-pipeline
+${extra}---
+
+## 1. Quarrying of marble
+
+A person shall not quarry marble on a wharf without a quarrying permit.
+
+## 2. Short title
+
+This Act may be cited as the ${title}, on the quarrying of marble on a wharf.
+`;
+  await ingestFile(db, parseCorpus(act('ng-checked-quarry-act', 'Checked Quarry Act', 'CQA 2001'), 'checked.md'));
+  await ingestFile(db, parseCorpus(act('ng-printed-quarry-act', 'Printed Quarry Act', 'PQA 2001', 'status: unverified\ncollection: Sample Laws of Nigeria\n'), 'printed.md'));
+
+  const stored = await db.query<{ slug: string; status: string; collection: string | null }>(
+    "select slug, status, collection from instruments where slug like 'ng-%-quarry-act' order by slug",
+  );
+  assert.deepEqual(stored, [
+    { slug: 'ng-checked-quarry-act', status: 'in_force', collection: null },
+    { slug: 'ng-printed-quarry-act', status: 'unverified', collection: 'Sample Laws of Nigeria' },
+  ]);
+
+  const hits = await search(db, 'Do I need a permit to quarry marble on a wharf?', { limit: 50 });
+  const checked = hits.find((h) => h.ref === 'CQA 2001 s.1');
+  const printed = hits.find((h) => h.ref === 'PQA 2001 s.1');
+  assert.ok(checked && printed, hits.map((h) => h.ref).join(', '));
+  // The section that only names the Act is stored but never retrieved, though it holds every word asked.
+  assert.ok(!hits.some((h) => /Quarry Act 2001 s\.2$/.test(h.ref)), 'a short title was retrieved');
+  assert.equal(checked.unchecked, false);
+  assert.equal(printed.unchecked, true);
+  // The same words in both: the checked text comes first, and the other keeps six tenths of its rank.
+  assert.ok(hits.indexOf(checked) < hits.indexOf(printed));
+  assert.ok(Math.abs(printed.rank - checked.rank * 0.6) < 1e-6, `${printed.rank} against ${checked.rank}`);
+
+  // Every Act of the collection in the corpus is held this way, and none of the checked laws is.
+  const corpus = await readCorpus();
+  const collected = corpus.filter((f) => f.meta.collection).map((f) => f.meta.slug).sort();
+  const unverified = await db.query<{ slug: string }>(
+    "select slug from instruments where status = 'unverified' and slug <> 'ng-printed-quarry-act' order by slug",
+  );
+  assert.ok(collected.length > 300);
+  assert.deepEqual(unverified.map((r) => r.slug), collected);
+});
+
 test('every evaluation item is well formed and cites provisions that exist', async () => {
   const items = await readItems();
   const refs = new Set((await readCorpus()).flatMap((f) => f.provisions.map((p) => p.ref)));
@@ -128,9 +181,17 @@ test('every evaluation item is well formed and cites provisions that exist', asy
   const areas = await readItems(AREAS_FILE);
   assert.deepEqual([...new Set(areas.map((i) => i.category))].sort(), ['business', 'citizenship', 'crime', 'employment', 'family', 'government', 'police', 'tax', 'tenancy']);
   for (const language of ['en', 'pcm']) assert.equal(areas.filter((i) => i.language === language).length, areas.length / 2);
-  const all = [...items, ...others, ...areas];
+  // Each collection item rests on an Act that nobody has checked, and its answer says so.
+  const collection = await readItems(COLLECTION_FILE);
+  const uncheckedRefs = new Set((await readCorpus()).filter((f) => f.meta.status === 'unverified').flatMap((f) => f.provisions.map((p) => p.ref)));
+  for (const item of collection) {
+    assert.equal(item.language, 'en', item.id);
+    assert.match(item.reference_answer, /This is the Act as published; it may have been amended or repealed since\.$/, item.id);
+    for (const c of item.required_citations) assert.ok([...uncheckedRefs].some((r) => cites(r, c)), `${item.id}: ${c} is not in the collection`);
+  }
+  const all = [...items, ...others, ...areas, ...collection];
   assert.equal(new Set(all.map((i) => i.id)).size, all.length);
-  for (const item of [...others, ...areas]) {
+  for (const item of [...others, ...areas, ...collection]) {
     assert.ok(item.question && item.reference_answer && item.expected_action && !item.approved, item.id);
     for (const c of item.required_citations.flatMap((r) => r.split(' | '))) assert.ok([...refs].some((r) => cites(r, c)), `${item.id}: ${c} is not in the corpus`);
   }

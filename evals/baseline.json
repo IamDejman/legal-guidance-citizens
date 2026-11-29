@@ -1,5 +1,6 @@
 {
   "recall_at_5": { "en": 0.56, "pcm": 0.48 },
+  "collection": 0.5,
   "guides": { "right": 35, "wrong": 0 },
   "matching": { "tuned": { "right": 63, "wrong": 1 }, "held_out": { "right": 19, "wrong": 0 } },
   "replay": { "en": 0.95, "pcm": 0.95, "yo": 0.89, "ig": 0.89, "ha": 0.89 },

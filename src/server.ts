@@ -374,7 +374,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
           rating: r.rating,
           law: Object.fromEntries(r.cited.flatMap((ref) => {
             const p = law.get(ref);
-            return p ? [[ref, { ref: p.ref, heading: p.heading, content: p.content, instrument: p.instrument, sourceUrl: p.sourceUrl }]] : [];
+            return p ? [[ref, { ref: p.ref, heading: p.heading, content: p.content, instrument: p.instrument, sourceUrl: p.sourceUrl, unchecked: p.unchecked }]] : [];
           })),
           contacts: Object.fromEntries(r.cited.flatMap((ref) => {
             const contact = helpers.get(ref);
@@ -628,7 +628,7 @@ export function createApp(db: Db, guides: Guide[] = [], opts: AppOptions = {}): 
           const contact = helpers.get(ref);
           const p = law.found.get(ref);
           if (contact) emit({ type: 'contact', ref, contact: card(contact) });
-          else if (p) emit({ type: 'law', provision: { ref: p.ref, heading: p.heading, content: p.content, instrument: p.instrument, sourceUrl: p.sourceUrl } });
+          else if (p) emit({ type: 'law', provision: { ref: p.ref, heading: p.heading, content: p.content, instrument: p.instrument, sourceUrl: p.sourceUrl, unchecked: p.unchecked } });
         }
         shown = cited.length;
         if (!text) return;

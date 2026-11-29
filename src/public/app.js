@@ -226,6 +226,7 @@ function openLaw(ref, ex, from) {
   if (law.heading) body.push(el('p', 'note', law.heading));
   body.push(el('p', 'text', law.content));
   for (const node of body) node.lang = 'en';
+  if (law.unchecked) body.push(el('p', 'caveat', t.unchecked));
   if (http(law.sourceUrl)) {
     const acts = el('div', 'acts');
     const link = outside(el('a', 'link', t.source));
@@ -382,6 +383,7 @@ function provision(hit) {
     acts.append(link);
   }
   item.append(text);
+  if (hit.unchecked) item.append(el('p', 'caveat', t.unchecked));
   if (acts.children.length) item.append(acts);
   return item;
 }

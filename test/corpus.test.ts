@@ -75,10 +75,11 @@ test('the published corpus parses and its sections run in sequence', async () =>
     'ng-pension-reform-act-2014': [1, 121],
     'ng-police-act-2020': [1, 142],
   };
-  assert.deepEqual(files.map((f) => f.meta.slug).sort(), Object.keys(expected).sort());
+  // The Laws of Nigeria collection is held to its manifest in html-act.test.ts; here its sections must still run from 1 with none empty.
+  assert.deepEqual(files.filter((f) => !f.meta.collection).map((f) => f.meta.slug).sort(), Object.keys(expected).sort());
   for (const file of files) {
-    const [first, last] = expected[file.meta.slug ?? ''] ?? [0, 0];
     const numbers = file.provisions.filter((p) => p.level === 'section').map((p) => Number(p.number));
+    const [first, last] = expected[file.meta.slug ?? ''] ?? [file.meta.collection ? 1 : 0, file.meta.collection ? numbers.length : 0];
     assert.deepEqual(numbers, Array.from({ length: last - first + 1 }, (_, i) => first + i), file.file);
     for (const p of file.provisions) {
       if (p.level === 'section' || p.level === 'subsection') {
