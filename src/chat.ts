@@ -362,8 +362,8 @@ export function buildSystem(sources: { instruments: Instrument[]; guides: Guide[
   const held = [`It holds this Nigerian law: ${laws.join('; ') || 'none yet'}.`];
   if (unchecked) {
     held.push(
-      `It also holds ${unchecked} more Acts, not listed here, which it finds like the rest. Each is the text as a published collection of the laws of Nigeria printed it, and nobody has checked it for later amendment or repeal: its provisions come in an act marked text="${UNCHECKED}".`,
-      'When you rely on such an Act, name it as its provisions name it, and say once in that reply that this is the Act as published and that it may have been amended or repealed since. Where a law listed above covers the same point, follow the listed law.',
+      `It also holds ${unchecked} more Acts and regulations, not listed here, which it finds like the rest. Each is the text as a published collection of the laws of Nigeria printed it, and nobody has checked it for later amendment or repeal: its provisions come in an act marked text="${UNCHECKED}".`,
+      'When you rely on one of them, name it as its provisions name it, and say once in that reply that this is the text as published and that it may have been amended or repealed since. Where a law listed above covers the same point, follow the listed law.',
     );
   }
   if (cases.length) {

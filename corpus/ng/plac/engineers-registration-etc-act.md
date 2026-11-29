@@ -7,7 +7,7 @@ jurisdiction: ng
 norm_tier: 2
 citation: Engineers (Registration, etc.) Act
 collection: plac-laws-of-nigeria
-coverage: sections 1 to 23, schedules omitted, subsidiary legislation omitted
+coverage: sections 1 to 23, schedules omitted, subsidiary legislation omitted but for 1 held on its own
 source_url: https://placng.org/lawsofnigeria/print.php?sn=134
 source_sha256: d90211a09910690a031f3096970fc3dc2a750f4bde23bb216757a21977d93b5c
 retrieved: 2026-11-29

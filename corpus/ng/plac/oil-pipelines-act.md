@@ -8,7 +8,7 @@ norm_tier: 2
 citation: Oil Pipelines Act
 effective_date: 1956-10-04
 collection: plac-laws-of-nigeria
-coverage: sections 1 to 34, subsidiary legislation omitted
+coverage: sections 1 to 34, subsidiary legislation omitted but for 1 held on its own
 source_url: https://placng.org/lawsofnigeria/print.php?sn=425
 source_sha256: db009558bde5883dce65b7f108959f94ab860620bba54b540c1524f4d6ae6d48
 retrieved: 2026-11-29

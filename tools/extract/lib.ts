@@ -14,6 +14,8 @@ export interface LayoutLine {
 
 export interface Section {
   number: number;
+  /** The letter of a section added between two others: "A" in section 12A. */
+  letter?: string;
   heading: string;
   /** One logical paragraph per entry, already unwrapped. */
   lines: string[];
@@ -174,7 +176,7 @@ export function checkSubsections(items: Item[], warn: (msg: string) => void): vo
       const m = /^\((\d+)\)/.exec(line);
       if (!m) continue;
       const got = Number(m[1]);
-      if (got !== n + 1) warn(`s.${item.section.number}: subsection (${got}) follows (${n})`);
+      if (got !== n + 1) warn(`s.${item.section.number}${item.section.letter ?? ''}: subsection (${got}) follows (${n})`);
       n = got;
     }
   }
@@ -191,7 +193,7 @@ export function renderCorpus(meta: Record<string, string>, items: Item[]): strin
     }
     const s = item.section;
     // A regulation printed without a marginal note has no heading.
-    out.push(`## ${s.number}. ${s.heading}`.trimEnd(), '', ...s.lines, '');
+    out.push(`## ${s.number}${s.letter ?? ''}. ${s.heading}`.trimEnd(), '', ...s.lines, '');
   }
   return out.join('\n');
 }

@@ -222,6 +222,18 @@
     "s.1: heading \"Establishment of the Council for the Registration of Engineering in Nigeria\" is \"Establishment of the Council of Registered Engineers of Nigeria\" in the Arrangement",
     "s.19: heading \"Miscellaneous supplementary provisions\" is \"Miscellaneous and general\" in the Arrangement",
     "4 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "registered-engineers-disciplinary-tribunal-and-assessors-rules",
+     "title": "Registered Engineers (Disciplinary Tribunal and Assessors) Rules",
+     "ref_prefix": "Registered Engineers Disciplinary Tribunal Rules",
+     "lastSection": 17,
+     "notes": [
+      "2 cross-headings between sections left out"
+     ]
+    }
    ]
   },
   {
@@ -292,7 +304,19 @@
    "title": "Export Produce (Federal Powers) Act",
    "ref_prefix": "Export Produce Federal Powers Act",
    "sha256": "818ab89d120b146a7d5bba5b064c7e4912679f98f449399f5a734fc19932a98c",
-   "lastSection": 2
+   "lastSection": 2,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "export-produce-rubber-grades-and-standards-regulations",
+     "title": "Export Produce (Federal Powers) (Prescribed Grades and Standards for Rubber) Regulations",
+     "ref_prefix": "Export Produce Rubber Grades and Standards Regulations",
+     "lastSection": 3,
+     "notes": [
+      "s.1: heading \"Short title and application\" is \"Short title\" in the Arrangement"
+     ]
+    }
+   ]
   },
   {
    "sn": 145,
@@ -535,6 +559,13 @@
    "notes": [
     "2 labels read by their place in the sequence",
     "4 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -769,7 +800,19 @@
    "title": "Advertising Practitioners (Registration, etc.) Act",
    "ref_prefix": "Advertising Practitioners Registration Act",
    "sha256": "da3be3bd46638da4f1b7593eb2aa4241716a6f1c1f652fe0729f5f692547df2a",
-   "lastSection": 31
+   "lastSection": 31,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "advertising-practitioners-disciplinary-committee-rules",
+     "title": "Advertising Practitioners (Disciplinary Committee) Rules",
+     "ref_prefix": "Advertising Practitioners Disciplinary Committee Rules",
+     "lastSection": 14,
+     "notes": [
+      "2 cross-headings between sections left out"
+     ]
+    }
+   ]
   },
   {
    "sn": 220,
@@ -898,6 +941,23 @@
    "lastSection": 43,
    "notes": [
     "1 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "local-loans-registered-stock-regulations",
+     "title": "Local Loans (Registered Stock) Regulations",
+     "ref_prefix": "Local Loans Registered Stock Regulations",
+     "lastSection": 14
+    },
+    {
+     "n": 2,
+     "file": "local-loans-federal-government-bonds-2003-directions-2004",
+     "title": "Local Loans (First Federal Government of Nigeria Bonds 2003) (Amendment) Directions, 2004",
+     "printed": "LOCAL LOANS (FIRST FEDERAL GOVERNMENT OF NIGERIA BONDS 2003) (AMENDMENT) DIRECTIONS, 2004",
+     "ref_prefix": "Local Loans Federal Government Bonds 2003 Directions 2004",
+     "lastSection": 7
+    }
    ]
   },
   {
@@ -1094,7 +1154,19 @@
    "title": "National Agency for Science and Engineering Infrastructure Act",
    "ref_prefix": "Science and Engineering Infrastructure Agency Act",
    "sha256": "693b303904aebd7a35850fdcd9abc6d9ae6d3826e6152b53eae2e795c59b5862",
-   "lastSection": 37
+   "lastSection": 37,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "research-institutes-establishment-etc-order",
+     "title": "Research Institutes (Establishment, etc.) Order",
+     "ref_prefix": "Research Institutes Establishment Order",
+     "lastSection": 15,
+     "notes": [
+      "1 labels read by their place in the sequence"
+     ]
+    }
+   ]
   },
   {
    "sn": 269,
@@ -1604,6 +1676,13 @@
    "notes": [
     "10 labels read by their place in the sequence",
     "3 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -1886,6 +1965,13 @@
    "lastSection": 17,
    "notes": [
     "1 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -2166,6 +2252,13 @@
    "notes": [
     "2 labels read by their place in the sequence",
     "4 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -2382,6 +2475,20 @@
    "notes": [
     "1 labels read by their place in the sequence",
     "1 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "oil-and-gas-export-free-zone-regulations-2003",
+     "title": "Oil and Gas Export Free Zone Regulations, 2003",
+     "printed": "OIL AND GAS EXPORT FREE ZONE REGULATIONS, 2003",
+     "ref_prefix": "Oil and Gas Export Free Zone Regulations 2003",
+     "lastSection": 53,
+     "notes": [
+      "s.1 has no number over its heading",
+      "s.38: subsection (2) follows (0)"
+     ]
+    }
    ]
   },
   {
@@ -2390,7 +2497,19 @@
    "title": "Oil Pipelines Act",
    "ref_prefix": "Oil Pipelines Act",
    "sha256": "db009558bde5883dce65b7f108959f94ab860620bba54b540c1524f4d6ae6d48",
-   "lastSection": 34
+   "lastSection": 34,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "oil-and-gas-pipelines-regulations",
+     "title": "Oil and Gas Pipelines Regulations",
+     "ref_prefix": "Oil and Gas Pipelines Regulations",
+     "lastSection": 28,
+     "notes": [
+      "5 cross-headings between sections left out"
+     ]
+    }
+   ]
   },
   {
    "sn": 427,
@@ -2439,7 +2558,14 @@
    "title": "Penal Code (Northern States) Federal Provisions Act",
    "ref_prefix": "Penal Code Northern States Federal Provisions Act",
    "sha256": "86fecca53ad1805f44e58d31422a77747c251b5308cad8bd19ccb1b88ba3f660",
-   "lastSection": 6
+   "lastSection": 6,
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
+   ]
   },
   {
    "sn": 434,
@@ -2626,6 +2752,25 @@
    "lastSection": 27,
    "notes": [
     "2 labels read by their place in the sequence"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "copra-inspection-for-export-regulations",
+     "title": "Copra (Inspection for Export) Regulations",
+     "ref_prefix": "Copra Inspection for Export Regulations",
+     "lastSection": 18,
+     "notes": [
+      "1 labels read by their place in the sequence"
+     ]
+    },
+    {
+     "n": 2,
+     "file": "coffee-inspection-for-export-regulations",
+     "title": "Coffee (Inspection for Export) Regulations",
+     "ref_prefix": "Coffee Inspection for Export Regulations",
+     "lastSection": 14
+    }
    ]
   },
   {
@@ -2716,6 +2861,13 @@
    "notes": [
     "3 labels read by their place in the sequence",
     "4 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "BAYERO UNIVERSITY OF STATUTE NO. 1",
+     "reason": "no section 1 after the Arrangement"
+    }
    ]
   },
   {
@@ -3053,6 +3205,19 @@
    "lastSection": 14,
    "notes": [
     "s.1: heading \"Short title\" is \"Short title, commencement and application\" in the Arrangement"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "borstal-institutions-and-remand-centres-regulations",
+     "title": "Borstal Institutions and Remand Centres Regulations",
+     "ref_prefix": "Borstal Institutions and Remand Centres Regulations",
+     "lastSection": 133,
+     "notes": [
+      "1 labels read by their place in the sequence",
+      "s.28: subsection (2) follows (0)"
+     ]
+    }
    ]
   },
   {
@@ -3065,6 +3230,13 @@
    "notes": [
     "1 labels read by their place in the sequence",
     "3 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -3081,7 +3253,19 @@
    "title": "University of Benin (Transitional Provisions) Act",
    "ref_prefix": "University of Benin Transitional Provisions Act",
    "sha256": "cb5cdcfbe55a602b8a91540e631ec1a6f7b0f0734134682b1955190d1418c962",
-   "lastSection": 8
+   "lastSection": 8,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "university-of-benin-law",
+     "title": "University of Benin Law",
+     "ref_prefix": "University of Benin Law",
+     "lastSection": 32,
+     "notes": [
+      "1 labels read by their place in the sequence"
+     ]
+    }
+   ]
   },
   {
    "sn": 533,
@@ -3093,6 +3277,13 @@
    "notes": [
     "3 labels read by their place in the sequence",
     "4 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -3104,6 +3295,13 @@
    "lastSection": 19,
    "notes": [
     "3 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -3116,6 +3314,13 @@
    "notes": [
     "1 labels read by their place in the sequence",
     "4 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -3128,6 +3333,13 @@
    "notes": [
     "4 cross-headings between sections left out",
     "s.16: subsection (6) follows (4)"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -3140,6 +3352,13 @@
    "notes": [
     "3 labels read by their place in the sequence",
     "4 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -3160,6 +3379,13 @@
    "notes": [
     "1 labels read by their place in the sequence",
     "4 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -3172,6 +3398,13 @@
    "notes": [
     "2 labels read by their place in the sequence",
     "4 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
    ]
   },
   {
@@ -3297,7 +3530,21 @@
    "title": "Chartered Institute of Administration Act",
    "ref_prefix": "Chartered Institute of Administration Act",
    "sha256": "87707dc17db137dce31816da417ea69d0d2ba2c9e4915a11c46a6f236f6f9f11",
-   "lastSection": 25
+   "lastSection": 25,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "chartered-institute-of-administration-regulations",
+     "title": "Chartered Institute of Administration Regulations",
+     "ref_prefix": "Chartered Institute of Administration Regulations",
+     "lastSection": 72,
+     "notes": [
+      "s.7: heading \"Entrance of fees subscription\" is \"Entrance fees and subscriptions\" in the Arrangement",
+      "21 cross-headings between sections left out",
+      "s.69: subsection (2) follows (0)"
+     ]
+    }
+   ]
   },
   {
    "sn": 64,
@@ -3498,6 +3745,199 @@
    "ref_prefix": "Currency Conversion Freezing Orders Act",
    "sha256": "035842a0d81b3fdf00cbc2b042c4f5c27e0c6bf8ce232c3078d24aab6b2899cd",
    "lastSection": 11
+  },
+  {
+   "sn": 164,
+   "file": "federal-airports-authority-of-nigeria-act",
+   "title": "Federal Airports Authority of Nigeria Act",
+   "ref_prefix": "Federal Airports Authority of Nigeria Act",
+   "sha256": "def433aee319ffa352048cc139ed3b1c6dc5cf02ef1b3d2c2deb8b681dd9a745",
+   "lastSection": 30,
+   "notes": [
+    "s.29 is numbered 30 over its heading",
+    "s.30 is numbered 31 over its heading",
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 170,
+   "file": "federal-government-staff-housing-board-act",
+   "title": "Federal Government Staff Housing Board Act",
+   "ref_prefix": "Federal Government Staff Housing Board Act",
+   "sha256": "1d7c41128cb06d4301d3785b606385425ee1fda0949f22c2c03d9b67a9815511",
+   "lastSection": 14,
+   "notes": [
+    "s.14 opens on the last line of the section before"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "federal-government-staff-housing-board-regulations",
+     "title": "Federal Government Staff Housing Board Regulations",
+     "ref_prefix": "Federal Government Staff Housing Board Regulations",
+     "lastSection": 25,
+     "notes": [
+      "s.25: heading \"Short title\" is \"Short title Schedule\" in the Arrangement"
+     ]
+    }
+   ]
+  },
+  {
+   "sn": 180,
+   "file": "federal-universities-of-agriculture-act",
+   "title": "Federal Universities of Agriculture Act",
+   "ref_prefix": "Federal Universities of Agriculture Act",
+   "sha256": "ae9a8b88a1fa44bcde1989f60e272e537f001248e01b5b22315d43704545fd6f",
+   "lastSection": 30,
+   "notes": [
+    "s.29 is numbered 9 over its heading",
+    "3 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
+   ]
+  },
+  {
+   "sn": 257,
+   "file": "money-laundering-prohibition-act-2003",
+   "title": "Money Laundering (Prohibition) Act, 2003",
+   "ref_prefix": "Money Laundering Prohibition Act 2003",
+   "sha256": "f392c1b5efde9389139f587df2a916b50cf2643a8cf39010fbba0c06b4903a0e",
+   "lastSection": 26,
+   "notes": [
+    "s.21 opens on the last line of the section before",
+    "s.4: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 267,
+   "file": "national-agency-for-population-programmes-and-development-act",
+   "title": "National Agency for Population Programmes and Development Act",
+   "ref_prefix": "National Agency for Population Programmes Act",
+   "sha256": "7520d2c884e186f2396f35b1e4b8704d824221507db16d042bd7a1106dd3b848",
+   "lastSection": 26,
+   "notes": [
+    "3 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 273,
+   "file": "national-automotive-council-act",
+   "title": "National Automotive Council Act",
+   "ref_prefix": "National Automotive Council Act",
+   "sha256": "7a53ad6c0e7a33b78689e00809a38d66b472f70f445fab8b241fe1e2497f91f3",
+   "lastSection": 16,
+   "notes": [
+    "s.1 has no number over its heading"
+   ]
+  },
+  {
+   "sn": 387,
+   "file": "nigeria-reinsurance-corporation-act",
+   "title": "Nigeria Reinsurance Corporation Act",
+   "printed": "NIGERIAN REINSURANCE CORPORATION ACT",
+   "ref_prefix": "Nigeria Reinsurance Corporation Act",
+   "sha256": "8b8413eaa2fc203b12e5bfb40d8f941988fa239346ebf6ae86a32cd9959c2424",
+   "lastSection": 20,
+   "notes": [
+    "the Arrangement numbers its line 7 as 8",
+    "the Arrangement numbers its line 8 as 9",
+    "the Arrangement numbers its line 9 as 10",
+    "the Arrangement numbers its line 10 as 11",
+    "the Arrangement numbers its line 11 as 12",
+    "the Arrangement numbers its line 12 as 13",
+    "the Arrangement numbers its line 13 as 14",
+    "the Arrangement numbers its line 14 as 15",
+    "the Arrangement numbers its line 15 as 16",
+    "the Arrangement numbers its line 16 as 17",
+    "the Arrangement numbers its line 17 as 18",
+    "the Arrangement numbers its line 18 as 19",
+    "the Arrangement numbers its line 19 as 20",
+    "the Arrangement numbers its line 20 as 21",
+    "s.1 has no number over its heading",
+    "s.9 is numbered 10 over its heading",
+    "s.10 is numbered 11 over its heading",
+    "s.11 is numbered 12 over its heading",
+    "s.12 is numbered 13 over its heading",
+    "s.13 is numbered 14 over its heading",
+    "s.14 is numbered 15 over its heading",
+    "s.15 is numbered 16 over its heading",
+    "s.16 is numbered 17 over its heading",
+    "s.17 is numbered 18 over its heading",
+    "s.18 is numbered 19 over its heading",
+    "s.19 is numbered 20 over its heading",
+    "s.20 is numbered 21 over its heading",
+    "2 labels read by their place in the sequence",
+    "4 cross-headings between sections left out",
+    "s.10: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "sn": 477,
+   "file": "regional-centre-for-international-commercial-arbitration-act",
+   "title": "Regional Centre for International Commercial Arbitration Act",
+   "ref_prefix": "Regional Centre for International Commercial Arbitration Act",
+   "sha256": "67a44c2995e506d0d50fe62087ac9f905398d0ba7bae611115c79c99cb880916",
+   "lastSection": 20,
+   "notes": [
+    "the Arrangement numbers its line 12 as 11",
+    "the Arrangement numbers its line 13 as 12",
+    "the Arrangement numbers its line 14 as 13",
+    "s.1: heading \"Establishment of the Centre\" is \"Establ ishment of the Regional Centre\" in the Arrangement",
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 483,
+   "file": "robbery-and-firearms-special-provisions-act",
+   "title": "Robbery and Firearms (Special Provisions) Act",
+   "ref_prefix": "Robbery and Firearms Special Provisions Act",
+   "sha256": "d85d71ec9c5064cda9b76c72d8813477186e7519ff1207f499e7ca80af949ff1",
+   "lastSection": 12,
+   "notes": [
+    "s.8 has no number over its heading"
+   ]
+  },
+  {
+   "sn": 494,
+   "file": "statistics-act",
+   "title": "Statistics Act",
+   "ref_prefix": "Statistics Act",
+   "sha256": "66da261972bb6d7d26cc932fedbd0a8efa64d02682f458f07344762d666496a0",
+   "lastSection": 17,
+   "notes": [
+    "the Arrangement numbers its line 16 as 15",
+    "the Arrangement numbers its line 17 as 16",
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 501,
+   "file": "survey-co-ordination-act",
+   "title": "Survey Co-ordination Act",
+   "ref_prefix": "Survey Co-ordination Act",
+   "sha256": "31f98b198170a592cefb73b41ffff07e458779b312bc547eaf2371cb9b93d155",
+   "lastSection": 4,
+   "notes": [
+    "s.3 has no number over its heading",
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "sn": 505,
+   "file": "taxes-and-levies-approved-list-for-collection-act",
+   "title": "Taxes and Levies (Approved List for Collection) Act",
+   "ref_prefix": "Taxes and Levies Approved List for Collection Act",
+   "sha256": "4412d0443e3cbdf4c7a502dafc2aedd8f0f679da7712eca9346242532140bd5e",
+   "lastSection": 5,
+   "notes": [
+    "s.1 has no number over its heading"
+   ]
   }
  ],
  "notExtracted": [
@@ -3507,24 +3947,9 @@
    "reason": "1 bold numbered headings do not follow the Arrangement, the first before its last section: \"18. Short title\""
   },
   {
-   "sn": 164,
-   "title": "FEDERAL AIRPORTS AUTHORITY OF NIGERIA ACT",
-   "reason": "2 bold numbered headings do not follow the Arrangement, the first before section 29 \"Interpretation\" was found: \"30. Interpretation\""
-  },
-  {
-   "sn": 170,
-   "title": "FEDERAL GOVERNMENT STAFF HOUSING BOARD ACT",
-   "reason": "the Arrangement lists 14 sections, the text gives 13: section 14 \"Short title\" not found"
-  },
-  {
    "sn": 175,
    "title": "FEDERAL POLYTECHNICS ACT",
    "reason": "12 bold numbered headings do not follow the Arrangement, the first before section 20 \"Audit of accounts\" was found: \"21. Funds of each Council\""
-  },
-  {
-   "sn": 180,
-   "title": "FEDERAL UNIVERSITIES OF AGRICULTURE ACT",
-   "reason": "1 bold numbered headings do not follow the Arrangement, the first before section 29 \"Interpretation\" was found: \"9. Interpretation\""
   },
   {
    "sn": 193,
@@ -3540,21 +3965,6 @@
    "sn": 237,
    "title": "LIVE FISH (CONTROL OF IMPORTATION) ACT",
    "reason": "1 bold numbered headings do not follow the Arrangement, the first before section 6 \"Short title and commencement\" was found: \"Short title\""
-  },
-  {
-   "sn": 257,
-   "title": "MONEY LAUNDERING (PROHIBITION) ACT",
-   "reason": "4 bold numbered headings do not follow the Arrangement, the first before section 21 \"Obstruction of the Agency or authorised officers\" was found: \"22. Repeal of section 13, L.F.N. 2004 Cap. N30\""
-  },
-  {
-   "sn": 267,
-   "title": "NATIONAL AGENCY FOR POPULATION PROGRAMMES AND DEVELOPMENT ACT",
-   "reason": "1 bold numbered headings do not follow the Arrangement, the first before its last section: \"26. Short title\""
-  },
-  {
-   "sn": 273,
-   "title": "NATIONAL AUTOMOTIVE COUNCIL ACT",
-   "reason": "no section 1 after the Arrangement"
   },
   {
    "sn": 28,
@@ -3652,11 +4062,6 @@
    "reason": "10 bold numbered headings do not follow the Arrangement, the first before section 5 \"Minister's directives\" was found: \"5. Minister's directives\""
   },
   {
-   "sn": 387,
-   "title": "NIGERIAN REINSURANCE CORPORATION ACT",
-   "reason": "no section 1 after the Arrangement"
-  },
-  {
    "sn": 394,
    "title": "NIGERIAN URBAN AND REGIONAL PLANNING ACT",
    "reason": "58 bold numbered headings do not follow the Arrangement, the first before section 32 \"Consideration of representation by a developer\" was found: \"33. Submission of detailed environmental impact statement\""
@@ -3699,7 +4104,7 @@
   {
    "sn": 418,
    "title": "NIGERIAN MINERALS AND MINING ACT",
-   "reason": "no section 1 after the Arrangement"
+   "reason": "102 bold numbered headings do not follow the Arrangement, the first before section 57 \"Duration of Reconnaissance Permit\" was found: \"57. Duration of Reconnaissance Permit\""
   },
   {
    "sn": 420,
@@ -3707,34 +4112,9 @@
    "reason": "59 bold numbered headings do not follow the Arrangement, the first before its last section: \"8. Common seal\""
   },
   {
-   "sn": 477,
-   "title": "REGIONAL CENTRE FOR INTERNATIONAL COMMERCIAL ARBITRATION ACT",
-   "reason": "1 bold numbered headings do not follow the Arrangement, the first before its last section: \"20. Short title\""
-  },
-  {
-   "sn": 483,
-   "title": "ROBBERY AND FIREARMS (SPECIAL PROVISIONS) ACT",
-   "reason": "3 bold numbered headings do not follow the Arrangement, the first before section 8 \"Power to arrest by force without warrant, etc\" was found: \"9. Trial of offences\""
-  },
-  {
-   "sn": 494,
-   "title": "STATISTICS ACT",
-   "reason": "1 bold numbered headings do not follow the Arrangement, the first before its last section: \"17. Regulations\""
-  },
-  {
    "sn": 50,
    "title": "BILLS OF EXCHANGE ACT",
    "reason": "no Arrangement of Sections"
-  },
-  {
-   "sn": 501,
-   "title": "SURVEY CO-ORDINATION ACT",
-   "reason": "1 bold numbered headings do not follow the Arrangement, the first before section 3 \"Compensation\" was found: \"4. Short title\""
-  },
-  {
-   "sn": 505,
-   "title": "TAXES AND LEVIES (APPROVED LIST FOR COLLECTION) ACT",
-   "reason": "no section 1 after the Arrangement"
   },
   {
    "sn": 536,

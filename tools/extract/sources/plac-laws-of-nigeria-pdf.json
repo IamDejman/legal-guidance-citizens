@@ -1,0 +1,1925 @@
+{
+ "collection": "plac-laws-of-nigeria",
+ "source": "https://placng.org/lawsofnigeria/{pdf}",
+ "retrieved": "2026-11-29",
+ "meta": {
+  "kind": "statute",
+  "jurisdiction": "ng",
+  "norm_tier": "2",
+  "status": "unverified",
+  "text_state": "text as PLAC publishes it in its Laws of Nigeria collection, later amendment or repeal not checked",
+  "extraction": "pdf text layer (pdftohtml 26.03.0), lines regrouped",
+  "extracted_by": "extraction-pipeline",
+  "review": "unreviewed"
+ },
+ "acts": [
+  {
+   "pdf": "laws/A13.pdf",
+   "file": "agriculture-control-of-importation-act",
+   "title": "Agriculture (Control of Importation) Act",
+   "ref_prefix": "Agriculture Control of Importation Act",
+   "sha256": "97810aa1badb72a64194868971db37a6619ea933cc5527603ee745943cdf2e72",
+   "lastSection": 12
+  },
+  {
+   "pdf": "laws/A17.pdf",
+   "file": "animal-diseases-control-act",
+   "title": "Animal Diseases (Control) Act",
+   "ref_prefix": "Animal Diseases Control Act",
+   "sha256": "8029085292b592400f4d010e308cefa6f6b5b279b29fe7c132325207e1138fae",
+   "lastSection": 24,
+   "notes": [
+    "s.13: subsection (1) follows (1)",
+    "s.13: subsection (3) follows (1)"
+   ]
+  },
+  {
+   "pdf": "laws/A23.pdf",
+   "file": "armed-forces-pensions-act",
+   "title": "Armed Forces Pensions Act",
+   "ref_prefix": "Armed Forces Pensions Act",
+   "sha256": "e95d93676c8166b6291893abab73583c80a9b010cbc2391f94a22536062352c9",
+   "lastSection": 17
+  },
+  {
+   "pdf": "laws/B1.pdf",
+   "file": "bank-employees-etc-declaration-of-assets-act",
+   "title": "Bank Employees, etc. (Declaration of Assets) Act",
+   "ref_prefix": "Bank Employees Declaration of Assets Act",
+   "sha256": "6b626d1bb7a1e0e251282c657391a7cd23bac0299a4be9796fb044419d4d01eb",
+   "lastSection": 15
+  },
+  {
+   "pdf": "laws/B6.pdf",
+   "file": "bees-import-control-and-management-act",
+   "title": "Bees (Import Control and Management) Act",
+   "ref_prefix": "Bees Import Control and Management Act",
+   "sha256": "d3fabe5db886fe9372b9f5ff2d8061ab3553bf0fb313190849f86228b7dc4d84",
+   "lastSection": 8
+  },
+  {
+   "pdf": "laws/B9.pdf",
+   "file": "births-deaths-etc-compulsory-registration-act",
+   "title": "Births, Deaths, etc. (Compulsory Registration) Act",
+   "ref_prefix": "Births Deaths Compulsory Registration Act",
+   "sha256": "19d021104a620e0800adb4f942ea2b8c9bcd250acae8b84881373330603687d3",
+   "lastSection": 52,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "births-death-marriages-etc-regulations",
+     "title": "Births, Death, Marriages, etc., Regulations",
+     "ref_prefix": "Births Death Marriages Regulations",
+     "lastSection": 52
+    }
+   ]
+  },
+  {
+   "pdf": "laws/C13.pdf",
+   "file": "civil-aviation-act-2006",
+   "title": "Civil Aviation Act, 2006",
+   "ref_prefix": "Civil Aviation Act 2006",
+   "sha256": "785d678117fd7f583948d8471cf68c8b1b8f67b22f2940d8bacecc010a8bc0d2",
+   "lastSection": 79,
+   "notes": [
+    "s.47: heading \"Trespass on Licensed Aerodromes etc\" is \"Trespass on aerodromes, etc\" in the Arrangement"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "civil-aviation-air-transport-licensing-regulations",
+     "title": "Civil Aviation (Air Transport) (Licensing) Regulations",
+     "ref_prefix": "Civil Aviation Air Transport Licensing Regulations",
+     "lastSection": 27
+    },
+    {
+     "n": 2,
+     "file": "civil-aviation-fees-regulations",
+     "title": "Civil Aviation (Fees) Regulations",
+     "ref_prefix": "Civil Aviation Fees Regulations",
+     "lastSection": 14
+    },
+    {
+     "n": 3,
+     "file": "civil-aviation-aircraft-performance-regulations",
+     "title": "Civil Aviation (Aircraft Performance) Regulations",
+     "ref_prefix": "Civil Aviation Aircraft Performance Regulations",
+     "lastSection": 10,
+     "notes": [
+      "7 cross-headings between sections left out",
+      "s.4: subsection (2) follows (3)",
+      "s.4: subsection (2) follows (2)",
+      "s.4: subsection (2) follows (2)",
+      "s.6: subsection (2) follows (3)",
+      "s.10: subsection (2) follows (5)"
+     ]
+    },
+    {
+     "n": 4,
+     "file": "civil-aviation-births-deaths-and-missing-persons-regulations",
+     "title": "Civil Aviation (Births, Deaths and Missing Persons) Regulations",
+     "ref_prefix": "Civil Aviation Births Deaths and Missing Persons Regulations",
+     "lastSection": 8
+    },
+    {
+     "n": 5,
+     "file": "civil-aviation-rules-of-the-air-and-air-traffic-control",
+     "title": "Civil Aviation Rules of the Air and Air Traffic Control",
+     "ref_prefix": "Civil Aviation Rules of the Air and Air Traffic Control",
+     "lastSection": 58
+    },
+    {
+     "n": 6,
+     "file": "civil-aviation-investigation-of-accidents-regulations",
+     "title": "Civil Aviation (Investigation of Accidents) Regulations",
+     "ref_prefix": "Civil Aviation Investigation of Accidents Regulations",
+     "lastSection": 14,
+     "notes": [
+      "7 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 7,
+     "file": "civil-aviation-air-navigation-regulations",
+     "title": "Civil Aviation (Air Navigation) Regulations",
+     "ref_prefix": "Civil Aviation Air Navigation Regulations",
+     "lastSection": 87,
+     "notes": [
+      "s.44: heading \"Duties of operators to prevent fatigue to flight crew\" is \"Duties of operators to prevent excessive fatigue of flight crew\" in the Arrangement",
+      "s.48: heading \"Records of flight times duty period etc\" is \"Records of flight times, duty periods and rest periods\" in the Arrangement",
+      "s.60: heading \"Use of Government aerodromes\" is \"Use of Government airports\" in the Arrangement",
+      "s.61: heading \"Licensing of aerodromes\" is \"Licensing of airports\" in the Arrangement",
+      "s.67: heading \"Use of aerodromes by aircraft of Contracting States\" is \"Use of aerodromes by Contracting States\" in the Arrangement",
+      "3 cross-headings between sections left out"
+     ]
+    }
+   ]
+  },
+  {
+   "pdf": "laws/C15.pdf",
+   "file": "code-of-conduct-bureau-and-tribunal-act",
+   "title": "Code of Conduct Bureau and Tribunal Act",
+   "ref_prefix": "Code of Conduct Bureau and Tribunal Act",
+   "sha256": "bce6c8e51f8dd0105bee00f56c5943c6884725f35386c395c4b948bc3fe320a8",
+   "lastSection": 27,
+   "notes": [
+    "no title is printed: it is the name the citation section gives"
+   ]
+  },
+  {
+   "pdf": "laws/C33.pdf",
+   "file": "council-of-nigerian-mining-engineers-and-geoscientists-act",
+   "title": "Council of Nigerian Mining Engineers and Geoscientists Act",
+   "ref_prefix": "Council of Nigerian Mining Engineers and Geoscientists Act",
+   "sha256": "5ba43f0fecf3018c36778bcce9bcda9e4a16c027be16a39b0468e7d9cc8e1c71",
+   "lastSection": 30
+  },
+  {
+   "pdf": "laws/C37.pdf",
+   "file": "creation-of-states-and-boundary-adjustments-procedure-act",
+   "title": "Creation of States and Boundary Adjustments (Procedure) Act",
+   "ref_prefix": "Creation of States and Boundary Adjustments Procedure Act",
+   "sha256": "73335774c9767ad22595340761e3430d0cee1f81b923639de95203130929e941",
+   "lastSection": 11
+  },
+  {
+   "pdf": "laws/C38.pdf",
+   "file": "criminal-code-act",
+   "title": "Criminal Code Act",
+   "ref_prefix": "Criminal Code Act",
+   "sha256": "42be35360b26ac038176d2a71d1999d3257671ef3017470b0a9a420188d385ae",
+   "lastSection": 7,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "criminal-code",
+     "title": "Criminal Code",
+     "printed": "The Criminal Code",
+     "ref_prefix": "Criminal Code",
+     "lastSection": 521,
+     "citation": "Criminal Code, the Schedule to the Criminal Code Act",
+     "notes": [
+      "the Arrangement lists s.190A as 190",
+      "s.307 opens on the last line of the section before",
+      "s.367 opens on the last line of the section before",
+      "s.453 has an asterisk before its number",
+      "4 labels read by their place in the sequence",
+      "33 sections printed as repealed or deleted, with no text",
+      "32 cross-headings between sections left out",
+      "s.1: subsection (1) follows (1)",
+      "s.1: subsection (1) follows (5)",
+      "s.176: subsection (2) follows (0)",
+      "s.223: subsection (2) follows (0)",
+      "s.326: subsection (2) follows (0)",
+      "s.451: subsection (3) follows (1)",
+      "s.451: subsection (7) follows (5)",
+      "s.480: subsection (2) follows (0)",
+      "s.481: subsection (2) follows (0)",
+      "s.518: subsection (2) follows (0)"
+     ],
+     "fixes": [
+      {
+       "find": "\nFederal sections See Preface The following sections of the Criminal Code are, in the opinion of the Committee, purely Federal-12 49A 233A 13 49B 345 14 49C 449 20 58 454 38 78 459 44 79 459A 45 87 459B 46 146-189 460 46A 190A 482 47 194 483 48 195 491 49 196 492 493 CRIMINAL CODE ACT",
+       "replace": "",
+       "why": "an editorial list of sections printed after the Code, not part of section 521"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pdf": "laws/C45.pdf",
+   "file": "customs-and-excise-management-act",
+   "title": "Customs and Excise Management Act",
+   "ref_prefix": "Customs and Excise Management Act",
+   "sha256": "1a7797871bddb20833df8b1f77d0420e58dc8633b83cb84f9369224011730585",
+   "lastSection": 195,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "20 cross-headings between sections left out",
+    "s.165: subsection (2) follows (0)",
+    "s.175: subsection (2) follows (2)"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "customs-and-excise-ship-chandlers-licensing-regulations",
+     "title": "Customs and Excise (Ship Chandlers) (Licensing) Regulations",
+     "ref_prefix": "Customs and Excise Ship Chandlers Licensing Regulations",
+     "lastSection": 13,
+     "notes": [
+      "its title is printed above its text as \"CUSTOM AND EXCISE (SHIP CHANDLERS)(LICENSING) REGULATIONS\"",
+      "s.1: heading \"Short title\" is \"Short title, commencement and saving\" in the Arrangement"
+     ]
+    },
+    {
+     "n": 2,
+     "file": "customs-and-excise-agents-licensing-regulations",
+     "title": "Customs and Excise Agents (Licensing) Regulations",
+     "ref_prefix": "Customs and Excise Agents Licensing Regulations",
+     "lastSection": 12
+    }
+   ]
+  },
+  {
+   "pdf": "laws/C49.pdf",
+   "file": "customs-excise-tariff-etc-consolidation-act",
+   "title": "Customs, Excise Tariff, etc. (Consolidation) Act",
+   "ref_prefix": "Customs Excise Tariff Consolidation Act",
+   "sha256": "e0cc1ffa954305d73783b4029995c64e7cfe829d7df2bd73173c37dccfb2f44d",
+   "lastSection": 22,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "pdf": "laws/D1.pdf",
+   "file": "dangerous-drugs-act",
+   "title": "Dangerous Drugs Act",
+   "ref_prefix": "Dangerous Drugs Act",
+   "sha256": "fa03cea5987dee320b4d2b70ee7d8dd976a5355b0ddf1de62d23e1bb47594dc9",
+   "lastSection": 21,
+   "notes": [
+    "1 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "dangerous-drugs-modified-form-regulations",
+     "title": "Dangerous Drugs (Modified Form) Regulations",
+     "ref_prefix": "Dangerous Drugs Modified Form Regulations",
+     "lastSection": 9
+    }
+   ]
+  },
+  {
+   "pdf": "laws/D9.pdf",
+   "file": "diplomatic-immunities-and-privileges-act",
+   "title": "Diplomatic Immunities and Privileges Act",
+   "ref_prefix": "Diplomatic Immunities and Privileges Act",
+   "sha256": "eedb694d975f89e3176a9a3225711d3130247dbf3d1162960314508ebe57ba2c",
+   "lastSection": 23,
+   "notes": [
+    "s.21: heading \"Orders, etc. to be laid before the National Assembly\" is \"Orders, etc., to be laid\" in the Arrangement",
+    "1 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "diplomatic-privileges-world-meteorological-organisation-order",
+     "title": "Diplomatic Privileges (World Meteorological Organisation) Order",
+     "ref_prefix": "Diplomatic Privileges Meteorological Organisation Order",
+     "lastSection": 12,
+     "notes": [
+      "6 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 2,
+     "file": "diplomatic-privileges-universal-postal-union-order",
+     "title": "Diplomatic Privileges (Universal Postal Union) Order",
+     "ref_prefix": "Diplomatic Privileges Universal Postal Union Order",
+     "lastSection": 12,
+     "notes": [
+      "6 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 3,
+     "file": "diplomatic-privileges-international-telecommunication-order",
+     "title": "Diplomatic Privileges (International Telecommunication) Order",
+     "ref_prefix": "Diplomatic Privileges International Telecommunication Order",
+     "lastSection": 12,
+     "notes": [
+      "6 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 4,
+     "file": "diplomatic-immunities-and-privileges-african-development-bank-order",
+     "title": "Diplomatic Immunities and Privileges (African Development Bank) Order",
+     "ref_prefix": "Diplomatic Immunities African Development Bank Order",
+     "lastSection": 10,
+     "notes": [
+      "3 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 5,
+     "file": "diplomatic-immunities-and-privileges-african-groundnut-council-order",
+     "title": "Diplomatic Immunities and Privileges (African Groundnut Council) Order",
+     "ref_prefix": "Diplomatic Immunities African Groundnut Council Order",
+     "lastSection": 13,
+     "notes": [
+      "4 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 6,
+     "file": "diplomatic-immunities-and-privileges-cocoa-producers-alliance-order",
+     "title": "Diplomatic Immunities and Privileges (Cocoa Producers' Alliance) Order",
+     "ref_prefix": "Diplomatic Immunities Cocoa Producers' Alliance Order",
+     "lastSection": 13,
+     "notes": [
+      "5 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 7,
+     "file": "diplomatic-immunities-west-african-health-community-order",
+     "title": "Diplomatic Immunities and Privileges (West African Health Community) Order",
+     "ref_prefix": "Diplomatic Immunities West African Health Community Order",
+     "lastSection": 7,
+     "notes": [
+      "1 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 8,
+     "file": "diplomatic-immunities-aerial-surveys-training-centre-order",
+     "title": "Diplomatic Immunities and Privileges (Regional Centre for Training in Aerial Surveys) Order",
+     "ref_prefix": "Diplomatic Immunities Aerial Surveys Training Centre Order",
+     "lastSection": 7,
+     "notes": [
+      "1 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 9,
+     "file": "diplomatic-immunities-crops-research-institute-order",
+     "title": "Diplomatic Immunities and Privileges (International Crops Research Institute for the Semi-Arid Tropics) Order",
+     "ref_prefix": "Diplomatic Immunities Crops Research Institute Order",
+     "lastSection": 7
+    },
+    {
+     "n": 10,
+     "file": "diplomatic-immunities-red-cross-committee-order",
+     "title": "Diplomatic Immunities and Privileges (International Committee of the Red Cross) Order",
+     "ref_prefix": "Diplomatic Immunities Red Cross Committee Order",
+     "lastSection": 7
+    },
+    {
+     "n": 11,
+     "file": "diplomatic-immunities-commercial-arbitration-centre-order",
+     "title": "Diplomatic Immunities and Privileges (Regional Centre for International Commercial Arbitration) Order",
+     "ref_prefix": "Diplomatic Immunities Commercial Arbitration Centre Order",
+     "lastSection": 7
+    }
+   ]
+  },
+  {
+   "pdf": "laws/E1.pdf",
+   "file": "economic-and-financial-crimes-commission-establishment-etc-act",
+   "title": "Economic and Financial Crimes Commission (Establishment, etc.) Act",
+   "ref_prefix": "Economic and Financial Crimes Commission Establishment Act",
+   "sha256": "ef5fe2d95b881d57b7a2a456d681b1ded0534cff1b0eb640d3343de829b7721a",
+   "lastSection": 47
+  },
+  {
+   "pdf": "laws/E12.pdf",
+   "file": "environmental-impact-assessment-act",
+   "title": "Environmental Impact Assessment Act",
+   "ref_prefix": "Environmental Impact Assessment Act",
+   "sha256": "1c86fca3412175cb6dd24d2d17460bd81352e6210851e332a456204831cf5ff3",
+   "lastSection": 62,
+   "notes": [
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/E14.pdf",
+   "file": "evidence-act",
+   "title": "Evidence Act",
+   "ref_prefix": "Evidence Act",
+   "sha256": "aa8f90655a73254e026d0cead6c2e4ffe3e9addcd87379219a3b46c0a2298cad",
+   "lastSection": 230,
+   "notes": [
+    "25 cross-headings between sections left out",
+    "s.2: subsection (2) follows (0)",
+    "s.91: subsection (2) follows (0)",
+    "s.179: subsection (3) follows (1)"
+   ]
+  },
+  {
+   "pdf": "laws/E16.pdf",
+   "file": "excise-control-of-distillation-act",
+   "title": "Excise (Control of Distillation) Act",
+   "ref_prefix": "Excise Control of Distillation Act",
+   "sha256": "c58dbcf562e6e9a704ec5c141a316f0f490f0d3365d46aa84dcee938ba7b66f4",
+   "lastSection": 29,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "excise-distillation-of-spirits-regulations",
+     "title": "Excise (Distillation of Spirits) Regulations",
+     "ref_prefix": "Excise Distillation of Spirits Regulations",
+     "lastSection": 4,
+     "notes": [
+      "s.3: heading \"Restriction on licences to manufacture spirits, etc\" is \"Restriction on licences\" in the Arrangement"
+     ]
+    },
+    {
+     "n": 2,
+     "file": "still-regulations",
+     "title": "Still Regulations",
+     "ref_prefix": "Still Regulations",
+     "lastSection": 8
+    },
+    {
+     "n": 3,
+     "file": "manufacture-of-spirits-regulations",
+     "title": "Manufacture of Spirits Regulations",
+     "ref_prefix": "Manufacture of Spirits Regulations",
+     "lastSection": 41,
+     "notes": [
+      "5 cross-headings between sections left out"
+     ]
+    }
+   ]
+  },
+  {
+   "pdf": "laws/E5.pdf",
+   "file": "elections-registration-etc-of-voters-act",
+   "title": "Elections (Registration, etc. of Voters) Act",
+   "ref_prefix": "Elections Registration of Voters Act",
+   "sha256": "23836c96b8710cc536c14c0bc70feadbcb348e47598fdae98c865919966a43a1",
+   "lastSection": 22
+  },
+  {
+   "pdf": "laws/E7.pdf",
+   "file": "electric-power-sector-reform-act-2005",
+   "title": "Electric Power Sector Reform Act, 2005",
+   "ref_prefix": "Electric Power Sector Reform Act 2005",
+   "sha256": "e8493cbffa3ea00af0af4bba00a7a8b5ab3e8dcb4685c35ebb00b7235daaf108",
+   "lastSection": 101,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "s.68: subsection (3) follows (1)"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "electricity-private-licences-regulations",
+     "title": "Electricity (Private Licences) Regulations",
+     "ref_prefix": "Electricity Private Licences Regulations",
+     "lastSection": 18
+    },
+    {
+     "n": 2,
+     "file": "electricity-annual-returns-regulations",
+     "title": "Electricity (Annual Returns) Regulations",
+     "ref_prefix": "Electricity Annual Returns Regulations",
+     "lastSection": 3
+    }
+   ]
+  },
+  {
+   "pdf": "laws/E9.pdf",
+   "file": "endangered-species-control-of-international-trade-and-traffic-act",
+   "title": "Endangered Species (Control of International Trade and Traffic) Act",
+   "ref_prefix": "Endangered Species Act",
+   "sha256": "30d15e458cc6a00facc89ad1c0b708d064b7c4ba0feeb932ca096ea0f334b508",
+   "lastSection": 9
+  },
+  {
+   "pdf": "laws/F1.pdf",
+   "file": "factories-act",
+   "title": "Factories Act",
+   "ref_prefix": "Factories Act",
+   "sha256": "fc5e44350c7ca1349c10af59ec3092af433f5b7dc376da32ae8914fb52b97b59",
+   "lastSection": 89,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "docks-safety-of-labour-regulations",
+     "title": "Docks (Safety of Labour) Regulations",
+     "ref_prefix": "Docks Safety of Labour Regulations",
+     "lastSection": 49
+    }
+   ]
+  },
+  {
+   "pdf": "laws/F10.pdf",
+   "file": "federal-environmental-protection-agency-act",
+   "title": "Federal Environmental Protection Agency Act",
+   "ref_prefix": "Federal Environmental Protection Agency Act",
+   "sha256": "7d62fd0746552974c8d14f199cfadcde87e3bf6ade549c57688e8c9ccc1832ef",
+   "lastSection": 42,
+   "notes": [
+    "s.33: heading \"Indemnity of members of the Agency and employees of the Agency\" is \"Indemnity of members and employees of the Agency\" in the Arrangement",
+    "7 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/F13.pdf",
+   "file": "federal-highways-act",
+   "title": "Federal Highways Act",
+   "ref_prefix": "Federal Highways Act",
+   "sha256": "268a74dfd0990a32952a3dd844f44409ec2ca53ad6a345b58d0c2d33c9c81bd1",
+   "lastSection": 29,
+   "notes": [
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/F28.pdf",
+   "file": "firearms-act",
+   "title": "Firearms Act",
+   "ref_prefix": "Firearms Act",
+   "sha256": "5c87a5158d82adcaed279162a7902e679bf3c0373094f32f7158e7429ad0ee9b",
+   "lastSection": 38,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "firearms-regulations",
+     "title": "Firearms Regulations",
+     "ref_prefix": "Firearms Regulations",
+     "lastSection": 52
+    }
+   ]
+  },
+  {
+   "pdf": "laws/F32.pdf",
+   "file": "food-and-drugs-act",
+   "title": "Food and Drugs Act",
+   "ref_prefix": "Food and Drugs Act",
+   "sha256": "dbee8484af30c0146260b305887ebd54b1e828bbadf966e56bbac3ddbd891b4b",
+   "lastSection": 22,
+   "notes": [
+    "s.22 is numbered 21 over its heading",
+    "2 labels read by their place in the sequence",
+    "5 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/F36.pdf",
+   "file": "federal-inland-revenue-service-establishment-act-2007",
+   "title": "Federal Inland Revenue Service (Establishment) Act, 2007",
+   "ref_prefix": "Federal Inland Revenue Service Establishment Act 2007",
+   "sha256": "1ef7c2fdef3bd96c229392101377b54de1b5b87fb0531bad7bec711be4448c5f",
+   "lastSection": 70,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "pdf": "laws/F6.pdf",
+   "file": "federal-capital-territory-act",
+   "title": "Federal Capital Territory Act",
+   "ref_prefix": "Federal Capital Territory Act",
+   "sha256": "a7f4d955cd9bbe245dc5577df0d2e1f5ef6b95ed91c18204141e55fc02163266",
+   "lastSection": 21
+  },
+  {
+   "pdf": "laws/F7.pdf",
+   "file": "federal-character-commission-establishment-etc-act",
+   "title": "Federal Character Commission (Establishment, etc.) Act",
+   "ref_prefix": "Federal Character Commission Establishment Act",
+   "sha256": "b3551ce8ba7b4ba4b7ec97dea9a37afd97bbaac79ca0f1befc8a44db322144f0",
+   "lastSection": 20,
+   "notes": [
+    "s.10: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "pdf": "laws/H1.pdf",
+   "file": "harmful-waste-special-criminal-provisions-etc-act",
+   "title": "Harmful Waste (Special Criminal Provisions, etc.) Act",
+   "ref_prefix": "Harmful Waste Special Criminal Provisions Act",
+   "sha256": "497ee72273e13b3bbfd92f9a73d60d83a57196030b8d5faed277421462a0a9e4",
+   "lastSection": 16,
+   "notes": [
+    "1 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/H3.pdf",
+   "file": "hides-and-skins-act",
+   "title": "Hides and Skins Act",
+   "ref_prefix": "Hides and Skins Act",
+   "sha256": "9e0b1fa8e3a08aa842bf75650cdf19d78904f7cc4a56a407bd39dc19341ff941",
+   "lastSection": 3
+  },
+  {
+   "pdf": "laws/H4.pdf",
+   "file": "hire-purchase-act",
+   "title": "Hire-Purchase Act",
+   "ref_prefix": "Hire-Purchase Act",
+   "sha256": "b155f1178405b48e61215107c40629c074f32302aa6ae99dbb0fe351a61ffc99",
+   "lastSection": 21,
+   "notes": [
+    "4 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "hire-purchase-regulations",
+     "title": "Hire-Purchase Regulations",
+     "ref_prefix": "Hire-Purchase Regulations",
+     "lastSection": 15
+    }
+   ]
+  },
+  {
+   "pdf": "laws/H5.pdf",
+   "file": "hydrocarbon-oil-refineries-act",
+   "title": "Hydrocarbon Oil Refineries Act",
+   "ref_prefix": "Hydrocarbon Oil Refineries Act",
+   "sha256": "7e77fe992056868dde156074af977f7076f866b7fafdd74fdb78b4e5d09adfb7",
+   "lastSection": 30,
+   "notes": [
+    "s.25 is numbered 75 over its heading"
+   ]
+  },
+  {
+   "pdf": "laws/I1.pdf",
+   "file": "immigration-act",
+   "title": "Immigration Act",
+   "ref_prefix": "Immigration Act",
+   "sha256": "419dfefa25dc40c29d5a1b15583dabb5229b3fe7cf9dc2fd205e932f7371d49b",
+   "lastSection": 53,
+   "notes": [
+    "the Arrangement numbers its line 22 as 21",
+    "the Arrangement numbers its line 23 as 22",
+    "the Arrangement numbers its line 24 as 23",
+    "the Arrangement numbers its line 25 as 24"
+   ]
+  },
+  {
+   "pdf": "laws/I12.pdf",
+   "file": "institute-of-chartered-chemists-of-nigeria-act",
+   "title": "Institute of Chartered Chemists of Nigeria Act",
+   "ref_prefix": "Institute of Chartered Chemists of Nigeria Act",
+   "sha256": "b4edb52da5603072f88a328c8536163fdb1bbe4b37556db6e66831d40cf4176d",
+   "lastSection": 21,
+   "notes": [
+    "s.4: subsection (4) follows (2)",
+    "s.4: subsection (3) follows (4)"
+   ]
+  },
+  {
+   "pdf": "laws/I24.pdf",
+   "file": "investments-and-securities-act",
+   "title": "Investments and Securities Act",
+   "ref_prefix": "Investments and Securities Act",
+   "sha256": "5611f023dcfcb0491753ac2fe409f13bc51c0b26f541d57f21be2a115863b4e7",
+   "lastSection": 265,
+   "notes": [
+    "1 running heads left out",
+    "1 cross-headings between sections left out",
+    "s.75: subsection (3) follows (0)",
+    "s.93: subsection (2) follows (0)",
+    "s.95: subsection (2) follows (0)",
+    "s.98: subsection (2) follows (0)",
+    "s.99: subsection (3) follows (3)",
+    "s.118: subsection (2) follows (0)",
+    "s.145: subsection (5) follows (2)",
+    "s.189: subsection (2) follows (0)",
+    "s.243: subsection (2) follows (2)"
+   ]
+  },
+  {
+   "pdf": "laws/I26.pdf",
+   "file": "convention-for-the-safety-of-life-at-sea-act-2004",
+   "title": "International Convention for the Safety of Life at Sea (Ratification and Enforcement) Act, 2004",
+   "printed": "INTERNATIONAL CONVENTION FOR THE SAFETY OF LIFE AT SEA (RATlFICATION AND ENFORCEMENT) ACT",
+   "ref_prefix": "Convention for the Safety of Life at Sea Act 2004",
+   "sha256": "d3e5c8bb1e5401ba239c63ad1068e508f25cbf28818be6a5b5f3a4f391b136c7",
+   "lastSection": 2
+  },
+  {
+   "pdf": "laws/I28.pdf",
+   "file": "prevention-of-pollution-from-ships-convention-act-2007",
+   "title": "International Convention for the Prevention of Pollution from Ships, 1973 and 1978 Protocol (Ratification and Enforcement) Act, 2007",
+   "ref_prefix": "Prevention of Pollution from Ships Convention Act 2007",
+   "sha256": "b06be623c9721699c4f4e0b0aed85b9e28adf725fc90bdffbb9f87cf161cd8da",
+   "lastSection": 2
+  },
+  {
+   "pdf": "laws/I8.pdf",
+   "file": "industrial-inspectorate-act",
+   "title": "Industrial Inspectorate Act",
+   "ref_prefix": "Industrial Inspectorate Act",
+   "sha256": "33ccbe5446620c0b85a7a52e6a3b895f01c56966c0648452d3bf583651f48e8f",
+   "lastSection": 12
+  },
+  {
+   "pdf": "laws/L11.pdf",
+   "file": "legal-practitioners-act",
+   "title": "Legal Practitioners Act",
+   "ref_prefix": "Legal Practitioners Act",
+   "sha256": "fc9dc3badbf4282457cf1faf27026744c42006d6b581710f06ef8cecade64cb6",
+   "lastSection": 25,
+   "notes": [
+    "the Arrangement numbers its line 2 as 1",
+    "the Arrangement numbers its line 3 as 2",
+    "the Arrangement numbers its line 4 as 3",
+    "the Arrangement numbers its line 5 as 4",
+    "the Arrangement numbers its line 6 as 5",
+    "the Arrangement numbers its line 7 as 6",
+    "the Arrangement numbers its line 8 as 7",
+    "the Arrangement numbers its line 9 as 8",
+    "the Arrangement numbers its line 10 as 9",
+    "the Arrangement numbers its line 11 as 10",
+    "the Arrangement numbers its line 12 as 11",
+    "the Arrangement numbers its line 13 as 12",
+    "the Arrangement numbers its line 14 as 13",
+    "s.6 is numbered 1 over its heading",
+    "s.7 is numbered 2 over its heading",
+    "s.8 is numbered 3 over its heading",
+    "s.9 is numbered 4 over its heading",
+    "4 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "legal-practitioners-disciplinary-committee-rules",
+     "title": "Legal Practitioners (Disciplinary Committee) Rules",
+     "ref_prefix": "Legal Practitioners Disciplinary Committee Rules",
+     "lastSection": 23,
+     "notes": [
+      "s.5 is numbered 1 over its heading"
+     ]
+    },
+    {
+     "n": 2,
+     "file": "legal-practitioners-remuneration-order",
+     "title": "Legal Practitioners (Remuneration for Legal Documentation and Other Land Matters) Order",
+     "ref_prefix": "Legal Practitioners Remuneration Order",
+     "lastSection": 10
+    }
+   ]
+  },
+  {
+   "pdf": "laws/M22.pdf",
+   "file": "motor-vehicles-third-party-insurance-act",
+   "title": "Motor Vehicles (Third Party Insurance) Act",
+   "ref_prefix": "Motor Vehicles Third Party Insurance Act",
+   "sha256": "c03764a44999dd3b368c186051a537b3329179837b90500e1e3c64e1d4c16f15",
+   "lastSection": 23
+  },
+  {
+   "pdf": "laws/M6.pdf",
+   "file": "marriage-act",
+   "title": "Marriage Act",
+   "ref_prefix": "Marriage Act",
+   "sha256": "fec5db238b505dddd0e14f5352af3cc08befe7b0881a1dad3a703b0fae45cee9",
+   "lastSection": 55,
+   "notes": [
+    "s.21: heading \"Marriage in licensed place of worship\" is \"Marriage in licensed place of worship. Proviso as to times\" in the Arrangement",
+    "s.27: heading \"Marriage in a registrar's office\" is \"Maniage in a registrar's office. Form to be observed\" in the Arrangement",
+    "s.35: heading \"Customary marriages\" is \"Native marriages\" in the Arrangement",
+    "10 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/N1.pdf",
+   "file": "national-agency-for-food-and-drug-administration-and-control-act",
+   "title": "National Agency for Food and Drug Administration and Control Act",
+   "ref_prefix": "National Agency for Food and Drug Administration Act",
+   "sha256": "cbf99376bd3e36bcad22758b150f33d273b3f8cc0ea45758595a4c7c2889383f",
+   "lastSection": 32,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "drug-products-advertisement-regulations",
+     "title": "Drug Products Advertisement Regulations",
+     "ref_prefix": "Drug Products Advertisement Regulations",
+     "lastSection": 29,
+     "notes": [
+      "1 labels read by their place in the sequence",
+      "2 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 2,
+     "file": "pre-packaged-food-labelling-regulations",
+     "title": "Pre-Packaged Food (Labelling) Regulations",
+     "ref_prefix": "Pre-Packaged Food Labelling Regulations",
+     "lastSection": 23
+    },
+    {
+     "n": 3,
+     "file": "bottled-water-advertisement-regulations",
+     "title": "Bottled Water (Advertisement) Regulations",
+     "ref_prefix": "Bottled Water Advertisement Regulations",
+     "lastSection": 16
+    },
+    {
+     "n": 4,
+     "file": "cosmetic-product-prohibition-of-bleaching-agents-etc-regulations",
+     "title": "Cosmetic Product (Prohibition of Bleaching Agents, etc.) Regulations",
+     "ref_prefix": "Cosmetic Product Prohibition of Bleaching Agents Regulations",
+     "lastSection": 3
+    },
+    {
+     "n": 5,
+     "file": "food-products-registration-regulations",
+     "title": "Food Products Registration Regulations",
+     "ref_prefix": "Food Products Registration Regulations",
+     "lastSection": 10
+    },
+    {
+     "n": 6,
+     "file": "bottled-water-labelling-regulations",
+     "title": "Bottled Water (Labelling) Regulations",
+     "ref_prefix": "Bottled Water Labelling Regulations",
+     "lastSection": 18
+    },
+    {
+     "n": 7,
+     "file": "pesticide-registration-regulations",
+     "title": "Pesticide Registration Regulations",
+     "ref_prefix": "Pesticide Registration Regulations",
+     "lastSection": 10
+    },
+    {
+     "n": 8,
+     "file": "non-nutritive-sweeteners-in-food-products-regulations",
+     "title": "Non-Nutritive Sweeteners in Food Products Regulations",
+     "ref_prefix": "Non-Nutritive Sweeteners in Food Products Regulations",
+     "lastSection": 6
+    },
+    {
+     "n": 9,
+     "file": "non-nutritive-sweeteners-in-drug-products-prohibition-regulations",
+     "title": "Non-Nutritive Sweeteners in Drug Products (Prohibition) Regulations",
+     "ref_prefix": "Non-Nutritive Sweeteners in Drug Products Regulations",
+     "lastSection": 6
+    },
+    {
+     "n": 10,
+     "file": "food-products-advertisement-regulations",
+     "title": "Food Products (Advertisement) Regulations",
+     "ref_prefix": "Food Products Advertisement Regulations",
+     "lastSection": 21,
+     "notes": [
+      "s.15: subsection (2) follows (0)",
+      "s.16: subsection (2) follows (0)"
+     ]
+    },
+    {
+     "n": 11,
+     "file": "food-grade-table-or-cooking-salt-regulations",
+     "title": "Food Grade (Table or Cooking) Salt Regulations",
+     "ref_prefix": "Food Grade Table or Cooking Salt Regulations",
+     "lastSection": 7
+    },
+    {
+     "n": 12,
+     "file": "cosmetics-and-medical-devices-advertisement-regulations",
+     "title": "Cosmetics and Medical Devices (Advertisement) Regulations",
+     "ref_prefix": "Cosmetics and Medical Devices Advertisement Regulations",
+     "lastSection": 24
+    },
+    {
+     "n": 13,
+     "file": "bottled-water-registration-regulations",
+     "title": "Bottled Water Registration Regulations",
+     "ref_prefix": "Bottled Water Registration Regulations",
+     "lastSection": 11
+    }
+   ]
+  },
+  {
+   "pdf": "laws/N107.pdf",
+   "file": "nigeria-export-processing-zones-act",
+   "title": "Nigeria Export Processing Zones Act",
+   "ref_prefix": "Nigeria Export Processing Zones Act",
+   "sha256": "4675fc7dca14a06e0592669f0d3f20fb9edf75daa3e3fbb3b900395ed053a6dc",
+   "lastSection": 29,
+   "notes": [
+    "3 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "pdf": "laws/N126.pdf",
+   "file": "nigerian-ports-authority-act",
+   "title": "Nigerian Ports Authority Act",
+   "ref_prefix": "Nigerian Ports Authority Act",
+   "sha256": "303c2981f6112609e62db8118df56a63962425204f137b791f84ae6d04422f96",
+   "lastSection": 128,
+   "notes": [
+    "3 labels read by their place in the sequence",
+    "1 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "ports-piers-regulations",
+     "title": "Ports (Piers) Regulations",
+     "ref_prefix": "Ports Piers Regulations",
+     "lastSection": 25,
+     "notes": [
+      "2 labels read by their place in the sequence",
+      "5 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 2,
+     "file": "nigerian-ports-authority-dues-and-rates-regulations",
+     "title": "Nigerian Ports Authority (Dues and Rates) Regulations",
+     "ref_prefix": "Nigerian Ports Authority Dues and Rates Regulations",
+     "lastSection": 27,
+     "notes": [
+      "1 labels read by their place in the sequence"
+     ]
+    }
+   ]
+  },
+  {
+   "pdf": "laws/N129.pdf",
+   "file": "nigerian-railway-corporation-act",
+   "title": "Nigerian Railway Corporation Act",
+   "ref_prefix": "Nigerian Railway Corporation Act",
+   "sha256": "ca84ff263e7727925ac1d46e087d3761dfb1509beb8bafe1f43599d8e19e839f",
+   "lastSection": 99
+  },
+  {
+   "pdf": "laws/N135.pdf",
+   "file": "nigerian-technical-aid-corps-act",
+   "title": "Nigerian Technical Aid Corps Act",
+   "ref_prefix": "Nigerian Technical Aid Corps Act",
+   "sha256": "1dce0c811a2030f6d291f1aca3cba4798f1b314b6c9180fb8e6b2b802acd4d44",
+   "lastSection": 17,
+   "notes": [
+    "3 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "pdf": "laws/N137.pdf",
+   "file": "nigerian-tourism-development-corporation-act",
+   "title": "Nigerian Tourism Development Corporation Act",
+   "ref_prefix": "Nigerian Tourism Development Corporation Act",
+   "sha256": "c70dff270bde5bec699c1bd907021d6d569ec10f765b711b6a361b4b744c4f24",
+   "lastSection": 23,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/N143.pdf",
+   "file": "nursing-and-midwifery-registration-etc-act",
+   "title": "Nursing and Midwifery (Registration, etc.) Act",
+   "ref_prefix": "Nursing and Midwifery Registration Act",
+   "sha256": "e837bec399603dad1f4ba3003039bdc0c9b053e0260451c547d63ae1edfcec3c",
+   "lastSection": 27,
+   "notes": [
+    "3 cross-headings between sections left out",
+    "s.6: subsection (5) follows (3)"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "nurses-regulations",
+     "title": "Nurses Regulations",
+     "ref_prefix": "Nurses Regulations",
+     "lastSection": 25,
+     "notes": [
+      "4 cross-headings between sections left out"
+     ]
+    },
+    {
+     "n": 2,
+     "file": "nurses-disciplinary-tribunal-and-assessors-rules",
+     "title": "Nurses (Disciplinary Tribunal and Assessors) Rules",
+     "ref_prefix": "Nurses Disciplinary Tribunal and Assessors Rules",
+     "lastSection": 17,
+     "notes": [
+      "1 labels read by their place in the sequence"
+     ]
+    },
+    {
+     "n": 3,
+     "file": "midwives-regulations",
+     "title": "Midwives Regulations",
+     "ref_prefix": "Midwives Regulations",
+     "lastSection": 47,
+     "notes": [
+      "1 labels read by their place in the sequence",
+      "12 cross-headings between sections left out"
+     ]
+    }
+   ]
+  },
+  {
+   "pdf": "laws/N19.pdf",
+   "file": "national-commission-for-museums-and-monuments-act",
+   "title": "National Commission for Museums and Monuments Act",
+   "ref_prefix": "National Commission for Museums and Monuments Act",
+   "sha256": "0c397c244cb109249c1e53fc059bc03724d66bfc6b1f04db7f30e81a9a11d5c4",
+   "lastSection": 33,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/N29.pdf",
+   "file": "national-drug-formulary-and-essential-drugs-list-act",
+   "title": "National Drug Formulary and Essential Drugs List Act",
+   "ref_prefix": "National Drug Formulary and Essential Drugs List Act",
+   "sha256": "5fd5d63bd00e2fe993bb3ad8b18314971397659498b1e7f181a9c353f19a251d",
+   "lastSection": 13
+  },
+  {
+   "pdf": "laws/N40.pdf",
+   "file": "national-film-and-video-censors-board-act",
+   "title": "National Film and Video Censors Board Act",
+   "ref_prefix": "National Film and Video Censors Board Act",
+   "sha256": "6e3afc89a231b98a470389bcc0b34f1f017af11cc1339fc6078baf922a149916",
+   "lastSection": 67,
+   "notes": [
+    "4 labels read by their place in the sequence",
+    "s.21: subsection (2) follows (0)",
+    "s.34: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "pdf": "laws/N43.pdf",
+   "file": "national-honours-act",
+   "title": "National Honours Act",
+   "ref_prefix": "National Honours Act",
+   "sha256": "1dd3b5b8925beeca406d2f900b28b8de19fc45970aca8d8d792ddede701351cb",
+   "lastSection": 3,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "honours-warrant",
+     "title": "Honours Warrant",
+     "ref_prefix": "Honours Warrant",
+     "lastSection": 8,
+     "notes": [
+      "4 labels read by their place in the sequence"
+     ]
+    },
+    {
+     "n": 2,
+     "file": "honours-armed-forces-warrant",
+     "title": "Honours (Armed Forces) Warrant",
+     "ref_prefix": "Honours Armed Forces Warrant",
+     "lastSection": 12,
+     "notes": [
+      "2 labels read by their place in the sequence"
+     ]
+    },
+    {
+     "n": 3,
+     "file": "honours-police-warrant",
+     "title": "Honours (Police) Warrant",
+     "ref_prefix": "Honours Police Warrant",
+     "lastSection": 10,
+     "notes": [
+      "5 labels read by their place in the sequence"
+     ]
+    },
+    {
+     "n": 4,
+     "file": "honours-prison-services-warrant",
+     "title": "Honours (Prison Services) Warrant",
+     "ref_prefix": "Honours Prison Services Warrant",
+     "lastSection": 11,
+     "notes": [
+      "4 labels read by their place in the sequence"
+     ]
+    },
+    {
+     "n": 5,
+     "file": "honours-fire-services-warrant",
+     "title": "Honours (Fire Services) Warrant",
+     "ref_prefix": "Honours Fire Services Warrant",
+     "lastSection": 11,
+     "notes": [
+      "3 labels read by their place in the sequence"
+     ]
+    }
+   ]
+  },
+  {
+   "pdf": "laws/N44.pdf",
+   "file": "national-hospital-for-women-and-children-abuja-establishment-etc-act",
+   "title": "National Hospital for Women and Children, Abuja (Establishment, etc.) Act",
+   "ref_prefix": "National Hospital for Women and Children Abuja Act",
+   "sha256": "988558b79bd1a12ede74654c6e2df12bc69a38f6b1d6b96a484608495fbef862",
+   "lastSection": 27,
+   "notes": [
+    "9 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/N45.pdf",
+   "file": "national-housing-fund-act",
+   "title": "National Housing Fund Act",
+   "ref_prefix": "National Housing Fund Act",
+   "sha256": "64f4e08f71c5b112b9a1d863d1db7f1df85fa1ba0ed87bf7eebdd8e91191958e",
+   "lastSection": 27,
+   "notes": [
+    "4 labels read by their place in the sequence"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "national-housing-fund-loans-regulations",
+     "title": "Terms and Conditions for Obtaining Loans from the National Housing Fund by Mortgage Institutions and Individual Contributors Regulations",
+     "ref_prefix": "National Housing Fund Loans Regulations",
+     "lastSection": 10,
+     "notes": [
+      "4 labels read by their place in the sequence",
+      "1 cross-headings between sections left out"
+     ]
+    }
+   ]
+  },
+  {
+   "pdf": "laws/N65.pdf",
+   "file": "national-park-service-act",
+   "title": "National Park Service Act",
+   "ref_prefix": "National Park Service Act",
+   "sha256": "6f451a51aedbe8a8ed1066fea0af0fc7d51029a1330eebb0128cbac330ba67de",
+   "lastSection": 53,
+   "notes": [
+    "28 labels read by their place in the sequence",
+    "2 cross-headings between sections left out",
+    "s.10: subsection (4) follows (4)",
+    "s.44: subsection (4) follows (2)",
+    "s.44: subsection (2) follows (4)",
+    "s.44: subsection (2) follows (3)",
+    "s.44: subsection (2) follows (2)",
+    "s.50: subsection (12) follows (10)"
+   ]
+  },
+  {
+   "pdf": "laws/O1.pdf",
+   "file": "oaths-act",
+   "title": "Oaths Act",
+   "ref_prefix": "Oaths Act",
+   "sha256": "c256ad7ef985e642f41e59b46d15d5e895d09bc402b8e8ad77b820d51f33fddc",
+   "lastSection": 16,
+   "notes": [
+    "4 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "pdf": "laws/O6.pdf",
+   "file": "oil-in-navigable-waters-act",
+   "title": "Oil in Navigable Waters Act",
+   "ref_prefix": "Oil in Navigable Waters Act",
+   "sha256": "5c6e8e5c0462be90d23f49738d756b7fd19616f8fe8d8b899d1fcbc8f8f1c73e",
+   "lastSection": 21,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "1 running heads left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "OIL IN NAVIGABLE WATERS REGULATIONS",
+     "reason": "the Arrangement lists a schedule and the text shows none: the last section may run into it"
+    }
+   ]
+  },
+  {
+   "pdf": "laws/O8.pdf",
+   "file": "oil-terminal-dues-act",
+   "title": "Oil Terminal Dues Act",
+   "ref_prefix": "Oil Terminal Dues Act",
+   "sha256": "6e4bde1b92f7d71995a56b24f2547e6f55217404da1e8835ee8d24b7a0feb7f4",
+   "lastSection": 12,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "pdf": "laws/P14.pdf",
+   "file": "petroleum-special-trust-fund-act",
+   "title": "Petroleum (Special) Trust Fund Act",
+   "ref_prefix": "Petroleum Special Trust Fund Act",
+   "sha256": "89d7d36976f5d9c94f21e58b8a7f338dffe502db303e0c454c9d8055a8bc1562",
+   "lastSection": 25,
+   "notes": [
+    "s.12: heading \"Pensions\" is \"Pensions. Cap. P4\" in the Arrangement",
+    "2 labels read by their place in the sequence",
+    "s.3: subsection (2) follows (2)"
+   ]
+  },
+  {
+   "pdf": "laws/P2.pdf",
+   "file": "patents-and-designs-act",
+   "title": "Patents and Designs Act",
+   "ref_prefix": "Patents and Designs Act",
+   "sha256": "ce3847bc24dcf0269d41c0bc3d8854bf5a39061d9f1e4245af2d3c263f95032a",
+   "lastSection": 33,
+   "notes": [
+    "s.5 has no number over its heading",
+    "3 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/P27.pdf",
+   "file": "prevention-of-crimes-act",
+   "title": "Prevention of Crimes Act",
+   "ref_prefix": "Prevention of Crimes Act",
+   "sha256": "dcc1fbfd8642210ccd5c5c77f4aa14fae332e0bde440377b02d21f117fe8c7a4",
+   "lastSection": 6
+  },
+  {
+   "pdf": "laws/P29.pdf",
+   "file": "prisons-act",
+   "title": "Prisons Act",
+   "ref_prefix": "Prisons Act",
+   "sha256": "6c799c4cd9ba419470876754c850d2d237cc4a45557f30aea4fd40b8c1782593",
+   "lastSection": 20,
+   "notes": [
+    "the Arrangement numbers its line 12 as 11",
+    "the Arrangement numbers its line 13 as 12",
+    "the Arrangement numbers its line 14 as 13",
+    "the Arrangement numbers its line 15 as 14",
+    "the Arrangement numbers its line 16 as 15",
+    "the Arrangement numbers its line 17 as 16",
+    "the Arrangement numbers its line 18 as 17",
+    "the Arrangement numbers its line 19 as 18",
+    "the Arrangement numbers its line 20 as 19",
+    "3 labels read by their place in the sequence"
+   ],
+   "instrumentsLeftOut": [
+    {
+     "n": 1,
+     "title": "HONOURS (PRISON SERVICES) WARRANT",
+     "reason": "the same Warrant as instrument 4 of laws/N43.pdf, printed with the National Honours Act, which is held"
+    }
+   ]
+  },
+  {
+   "pdf": "laws/P38.pdf",
+   "file": "public-enterprises-privatisation-and-commercialisation-act",
+   "title": "Public Enterprises (Privatisation and Commercialisation) Act",
+   "ref_prefix": "Public Enterprises Privatisation and Commercialisation Act",
+   "sha256": "771e57b393a1f3c678025c686b7d881e7d5ddc635c46b6b55a9a0109aa7da45b",
+   "lastSection": 34,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "5 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "public-enterprises-privatisation-and-commercialisation-order-2004",
+     "title": "Public Enterprises (Privatisation and Commercialisation) Order, 2004",
+     "printed": "PUBLIC ENTERPRISES (PRIVATISATION AND COMMERCIALISATION) ORDER, 2004",
+     "ref_prefix": "Privatisation and Commercialisation Order 2004",
+     "lastSection": 3
+    }
+   ]
+  },
+  {
+   "pdf": "laws/P39.pdf",
+   "file": "public-enterprises-regulatory-commission-act",
+   "title": "Public Enterprises Regulatory Commission Act",
+   "ref_prefix": "Public Enterprises Regulatory Commission Act",
+   "sha256": "12d02d52125f7350921886c3601a00dbf08e13aa9aae88f23678c8282b2fa60d",
+   "lastSection": 79,
+   "notes": [
+    "3 labels read by their place in the sequence",
+    "6 cross-headings between sections left out",
+    "s.43: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "pdf": "laws/P42.pdf",
+   "file": "public-order-act",
+   "title": "Public Order Act",
+   "ref_prefix": "Public Order Act",
+   "sha256": "a14047003e90eb5a657f19c7919a1aa560ba9b48842914809d0402b59986631e",
+   "lastSection": 13
+  },
+  {
+   "pdf": "laws/Q2.pdf",
+   "file": "quarantine-act",
+   "title": "Quarantine Act",
+   "ref_prefix": "Quarantine Act",
+   "sha256": "5f19aec488b0e837d2e10e27f23b5755f908eacd6b89c901f1b9602a9cf46df4",
+   "lastSection": 8,
+   "instruments": [
+    {
+     "n": 1,
+     "file": "quarantine-ships-regulations",
+     "title": "Quarantine (Ships) Regulations",
+     "ref_prefix": "Quarantine Ships Regulations",
+     "lastSection": 28,
+     "notes": [
+      "the Arrangement numbers its line 12 as 11",
+      "the Arrangement numbers its line 13 as 12",
+      "the Arrangement numbers its line 14 as 13",
+      "the Arrangement numbers its line 15 as 14",
+      "the Arrangement numbers its line 16 as 15",
+      "the Arrangement numbers its line 17 as 16",
+      "the Arrangement numbers its line 18 as 17",
+      "the Arrangement numbers its line 19 as 18",
+      "the Arrangement numbers its line 20 as 19",
+      "1 labels read by their place in the sequence"
+     ]
+    }
+   ]
+  },
+  {
+   "pdf": "laws/R12.pdf",
+   "file": "rotterdam-convention-ratification-and-enforcement-act",
+   "title": "Rotterdam Convention on the Prior Informed Consent Procedure for Certain Hazardous Chemicals and Pesticides in International Trade (Ratification and Enforcement) Act",
+   "ref_prefix": "Rotterdam Convention Ratification and Enforcement Act",
+   "sha256": "6789550373d9ea0cc5a4507a44807e9bc087993e8f74e4ef9011b7ef33c1c7d7",
+   "lastSection": 2
+  },
+  {
+   "pdf": "laws/S18.pdf",
+   "file": "surveyors-registration-council-of-nigeria-act",
+   "title": "Surveyors Registration Council of Nigeria Act",
+   "ref_prefix": "Surveyors Registration Council of Nigeria Act",
+   "sha256": "b3a84ad351158827dade678f0761531a8bdb634f1a77193f181e097ebeb14fea",
+   "lastSection": 24,
+   "notes": [
+    "the Arrangement numbers its line 12 as 11",
+    "the Arrangement numbers its line 13 as 12",
+    "the Arrangement numbers its line 14 as 13",
+    "the Arrangement numbers its line 15 as 14",
+    "4 cross-headings between sections left out",
+    "s.13: subsection (6) follows (4)"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "survey-examination-and-licensing-of-surveyors-regulations",
+     "title": "Survey (Examination and Licensing of Surveyors) Regulations",
+     "ref_prefix": "Survey Examination and Licensing of Surveyors Regulations",
+     "lastSection": 11
+    }
+   ]
+  },
+  {
+   "pdf": "laws/S19.pdf",
+   "file": "small-and-medium-enterprises-development-agency-act-2003",
+   "title": "Small and Medium Scale Enterprises Development Agency of Nigeria Act, 2003",
+   "ref_prefix": "Small and Medium Enterprises Development Agency Act 2003",
+   "sha256": "7f628be16ec6efe8d196f736a7a41eac66e4230e9948c70be7df97432d21b045",
+   "lastSection": 29,
+   "notes": [
+    "s.9 has no number over its heading",
+    "s.18 has no number over its heading",
+    "2 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "pdf": "laws/S4.pdf",
+   "file": "sea-fisheries-act",
+   "title": "Sea Fisheries Act",
+   "ref_prefix": "Sea Fisheries Act",
+   "sha256": "f941f9134fdd824fe0be6960fcd57ce76e5c268a89c5154c1a69f12bed1fe15d",
+   "lastSection": 17,
+   "notes": [
+    "1 labels read by their place in the sequence"
+   ]
+  },
+  {
+   "pdf": "laws/S6.pdf",
+   "file": "sheriffs-and-civil-process-act",
+   "title": "Sheriffs and Civil Process Act",
+   "ref_prefix": "Sheriffs and Civil Process Act",
+   "sha256": "30415d4bea68dc5e0c717f4991277258456058caf590ef91d12c18aa0939fc77",
+   "lastSection": 112,
+   "notes": [
+    "1 labels read by their place in the sequence",
+    "29 cross-headings between sections left out",
+    "s.35: subsection (1) follows (3)",
+    "s.35: subsection (4) follows (1)",
+    "s.101: subsection (2) follows (0)",
+    "s.110: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "pdf": "laws/S9.pdf",
+   "file": "standards-organisation-of-nigeria-act",
+   "title": "Standards Organisation of Nigeria Act",
+   "ref_prefix": "Standards Organisation of Nigeria Act",
+   "sha256": "c85c3b63bbe59f4a2e2367bf2c231d2c87c81364289acdca7efb1c615dd68139",
+   "lastSection": 25,
+   "notes": [
+    "s.8 has no number over its heading",
+    "2 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ]
+  },
+  {
+   "pdf": "laws/T1.pdf",
+   "file": "tafawa-balewa-square-management-act",
+   "title": "Tafawa Balewa Square Management Act",
+   "ref_prefix": "Tafawa Balewa Square Management Act",
+   "sha256": "81fc6a81d2002d94aa9e56edc825a8ca57e2e548f9f6bc349bccf8809536d646",
+   "lastSection": 18
+  },
+  {
+   "pdf": "laws/T11.pdf",
+   "file": "trade-generalised-system-of-preferences-act",
+   "title": "Trade (Generalised System of Preferences) Act",
+   "ref_prefix": "Trade Generalised System of Preferences Act",
+   "sha256": "3cde5452dbc2750ad9d52c3469bec9f6afc03702479381a4695fd926cb479c0f",
+   "lastSection": 7
+  },
+  {
+   "pdf": "laws/T23.pdf",
+   "file": "trafficking-in-persons-prohibition-act-2003",
+   "title": "Trafficking in Persons (Prohibition) Law Enforcement and Administration Act, 2003",
+   "ref_prefix": "Trafficking in Persons Prohibition Act 2003",
+   "sha256": "0e3520d3ac2edee7639b6951fda3c3707743438846a19ea5d6cbc05a52cd4995",
+   "lastSection": 65,
+   "notes": [
+    "the Arrangement numbers its line 62 as 61",
+    "the Arrangement numbers its line 63 as 62",
+    "the Arrangement numbers its line 64 as 63",
+    "the Arrangement numbers its line 65 as 64",
+    "s.3: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "pdf": "laws/T24.pdf",
+   "file": "mutual-legal-assistance-treaty-with-south-africa-act",
+   "title": "Treaty on Mutual Legal Assistance in Criminal Matters between the Government of the Federal Republic of Nigeria and the Government of the Republic of South Africa (Ratification and Enforcement) Act",
+   "ref_prefix": "Mutual Legal Assistance Treaty with South Africa Act",
+   "sha256": "66455e20123d85c0919d0cef0b0d5a51b91a47a754893b81b10085b38e5359f4",
+   "lastSection": 2
+  },
+  {
+   "pdf": "laws/T25.pdf",
+   "file": "pan-african-parliament-treaty-act-2004",
+   "title": "Treaty to Establish African Economic Community Relating to the Pan-African Parliament (Accession and Jurisdiction) Act, 2004",
+   "ref_prefix": "Pan-African Parliament Treaty Act 2004",
+   "sha256": "33ad48d760dc036fd786b176c048fd3f08be5b480e28f11f58a39cd5516445da",
+   "lastSection": 2
+  },
+  {
+   "pdf": "laws/T26.pdf",
+   "file": "treaty-to-establish-the-african-union-act-2003",
+   "title": "Treaty to Establish the African Union (Ratification and Enforcement) Act, 2003",
+   "printed": "TREATY TO ESTABLISH THE AFRICAN UNION (RATIFICATlON AND ENFORCEMENT) ACT",
+   "ref_prefix": "Treaty to Establish the African Union Act 2003",
+   "sha256": "be1fd96ff1953c8037f5c46ab15f16a9c358b7b5b9fe0b55fa37f08316f9225d",
+   "lastSection": 2
+  },
+  {
+   "pdf": "laws/T8.pdf",
+   "file": "trade-disputes-act",
+   "title": "Trade Disputes Act",
+   "ref_prefix": "Trade Disputes Act",
+   "sha256": "c698c293a30de531703bc415e321b4be2edbb40890871c67db600cd9b74c1dd4",
+   "lastSection": 52,
+   "notes": [
+    "the Arrangement goes from section 19 to section 33",
+    "1 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "national-industrial-court-rules",
+     "title": "National Industrial Court Rules",
+     "ref_prefix": "National Industrial Court Rules",
+     "lastSection": 31,
+     "notes": [
+      "the Arrangement numbers its line 12 as 11",
+      "the Arrangement numbers its line 13 as 12",
+      "the Arrangement numbers its line 14 as 13",
+      "the Arrangement numbers its line 15 as 14",
+      "the Arrangement numbers its line 16 as 15",
+      "the Arrangement numbers its line 17 as 16",
+      "the Arrangement numbers its line 18 as 17",
+      "the Arrangement numbers its line 19 as 18",
+      "the Arrangement numbers its line 20 as 19",
+      "the Arrangement numbers its line 21 as 20",
+      "the Arrangement numbers its line 22 as 21",
+      "the Arrangement numbers its line 23 as 22",
+      "the Arrangement numbers its line 24 as 23",
+      "the Arrangement numbers its line 25 as 24"
+     ]
+    }
+   ]
+  },
+  {
+   "pdf": "laws/U1.pdf",
+   "file": "university-college-hospital-act",
+   "title": "University College Hospital Act",
+   "ref_prefix": "University College Hospital Act",
+   "sha256": "3bb04da17df2912afc895ccd1b26f2b13fce39917835480e35591f69e59b4d47",
+   "lastSection": 4
+  },
+  {
+   "pdf": "laws/U15.pdf",
+   "file": "university-teaching-hospitals-reconstitution-of-boards-etc-act",
+   "title": "University Teaching Hospitals (Reconstitution of Boards, etc.) Act",
+   "ref_prefix": "University Teaching Hospitals Reconstitution of Boards Act",
+   "sha256": "a342ea45b4edaccd7b9e238d668e50b1f522de721b36b8ff76abbee62e5f6821",
+   "lastSection": 20,
+   "notes": [
+    "the Arrangement numbers its line 16 as 15",
+    "the Arrangement numbers its line 17 as 16",
+    "the Arrangement numbers its line 18 as 17",
+    "the Arrangement numbers its line 19 as 18",
+    "the Arrangement numbers its line 20 as 19",
+    "1 labels read by their place in the sequence",
+    "3 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "lagos-university-teaching-hospital-hospital-fees-regulations",
+     "title": "Lagos University Teaching Hospital (Hospital Fees) Regulations",
+     "ref_prefix": "Lagos University Teaching Hospital Fees Regulations",
+     "lastSection": 2
+    }
+   ]
+  },
+  {
+   "pdf": "laws/U9.pdf",
+   "file": "university-of-lagos-act",
+   "title": "University of Lagos Act",
+   "ref_prefix": "University of Lagos Act",
+   "sha256": "22d4c6d9a5c1fe40fd827dd96e88a0119e889636abe99078ebd54bafb1e87703",
+   "lastSection": 30,
+   "notes": [
+    "3 labels read by their place in the sequence",
+    "4 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
+   ]
+  },
+  {
+   "pdf": "laws/V3.pdf",
+   "file": "veterinary-surgeons-act",
+   "title": "Veterinary Surgeons Act",
+   "ref_prefix": "Veterinary Surgeons Act",
+   "sha256": "7709ceb23557338b1b337e5dfd1b9cdfe35318e3ac9b1bcd4c8ba2a1e8c9156b",
+   "lastSection": 21,
+   "notes": [
+    "2 labels read by their place in the sequence",
+    "2 cross-headings between sections left out"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "veterinary-surgeons-disciplinary-tribunal-and-assessors-rules",
+     "title": "Veterinary Surgeons (Disciplinary Tribunal and Assessors) Rules",
+     "ref_prefix": "Veterinary Surgeons Disciplinary Tribunal Rules",
+     "lastSection": 18
+    }
+   ]
+  },
+  {
+   "pdf": "laws/V4.pdf",
+   "file": "visiting-forces-act",
+   "title": "Visiting Forces Act",
+   "ref_prefix": "Visiting Forces Act",
+   "sha256": "d6aab9bc52936d9fcdf38e7887bd4e782f91834e3de82926b752db582b215599",
+   "lastSection": 15,
+   "notes": [
+    "the Arrangement numbers its line 12 as 11",
+    "the Arrangement numbers its line 13 as 12",
+    "the Arrangement numbers its line 14 as 13",
+    "the Arrangement numbers its line 15 as 14",
+    "1 labels read by their place in the sequence",
+    "s.13: subsection (2) follows (0)"
+   ]
+  },
+  {
+   "pdf": "laws/W1.pdf",
+   "file": "wages-boards-and-industrial-councils-act",
+   "title": "Wages Boards and Industrial Councils Act",
+   "printed": "WAGES BOARDS AND INDUSTRIAL COUNCIL ACT",
+   "ref_prefix": "Wages Boards and Industrial Councils Act",
+   "sha256": "95897adb7168bab87572d7dd90d19f18fd3722906fa54d697b4c9e8ba0daa9b2",
+   "lastSection": 28,
+   "notes": [
+    "3 cross-headings between sections left out"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "(none)",
+     "reason": "no title above its Arrangement"
+    }
+   ]
+  },
+  {
+   "pdf": "laws/W3.pdf",
+   "file": "weights-and-measures-act",
+   "title": "Weights and Measures Act",
+   "ref_prefix": "Weights and Measures Act",
+   "sha256": "f5518a6201b40028a57f6a9981b9398bcb653f2365ad6c60e78b2d5a2a12b1de",
+   "lastSection": 53,
+   "notes": [
+    "2 labels read by their place in the sequence"
+   ],
+   "instrumentsNotExtracted": [
+    {
+     "n": 1,
+     "title": "WEIGHTS AND MEASURES REGULATIONS",
+     "reason": "57 bold numbered headings do not follow the Arrangement, the first before section 46 \"Stamping of simple counter machines\" was found: \"49. Verification of self-indicating and semi-self-indicating\""
+    }
+   ]
+  },
+  {
+   "pdf": "laws/W5.pdf",
+   "file": "wireless-telegraphy-act",
+   "title": "Wireless Telegraphy Act",
+   "ref_prefix": "Wireless Telegraphy Act",
+   "sha256": "c866a67b590f38b7017bed4005aca5d699711544638bf69fdd23e86094931131",
+   "lastSection": 30,
+   "notes": [
+    "s.14: heading \"Enforcement of regulations as to\" is \"Enforcement of regulations as to the use of apparatus\" in the Arrangement"
+   ],
+   "instruments": [
+    {
+     "n": 1,
+     "file": "wireless-telegraphy-regulations",
+     "title": "Wireless Telegraphy Regulations",
+     "ref_prefix": "Wireless Telegraphy Regulations",
+     "lastSection": 62,
+     "notes": [
+      "1 labels read by their place in the sequence",
+      "2 cross-headings between sections left out"
+     ]
+    }
+   ]
+  }
+ ],
+ "notExtracted": [
+  {
+   "pdf": "laws/A1.pdf",
+   "title": "ABUBAKAR TAFAWA BALEWA UNIVERSITY, BAUCHI ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/C30.pdf",
+   "title": "CORPORATE BODIES (MEMBERS' EMOLUMENTS) ACT",
+   "reason": "no Arrangement of Sections"
+  },
+  {
+   "pdf": "laws/CERTAIN POLITICAL, PUBLIC AND JUDICIAL OFFICE HOLDERS _SALARIES AND ALLOWANCES, ETC.pdf",
+   "title": "CERTAIN POLITICAL, PUBLIC AND JUDICIAL OFFICE HOLDERS _SALARIES AND ALLOWANCES, ETC",
+   "reason": "no section 1 after the Arrangement"
+  },
+  {
+   "pdf": "laws/ELECTRIC POWER SECTOR REFORM ACT, 2004.pdf",
+   "title": "ELECTRIC POWER SECTOR REFORM ACT, 2004",
+   "reason": "no section 1 after the Arrangement"
+  },
+  {
+   "pdf": "laws/EXTRADITION TREATY BETWEEN NIGERIA AND SOUTH AFRICA _RATIFICATION AND ENFORCEMENT_ ACT.pdf",
+   "title": "EXTRADITION TREATY BETWEEN NIGERIA AND SOUTH AFRICA _RATIFICATION AND ENFORCEMENT ACT",
+   "reason": "no section 1 after the Arrangement"
+  },
+  {
+   "pdf": "laws/F2.pdf",
+   "title": "FAILED BANKS (RECOVERY OF DEBTS) AND FINANCIAL MALPRACTICES IN BANKS ACT",
+   "reason": "26 bold numbered headings do not follow the Arrangement, the first before its last section: \"1. Interpretation\""
+  },
+  {
+   "pdf": "laws/FEDERAL CAPITAL TERRITORY CUSTOMARY COURT.pdf",
+   "title": "FEDERAL CAPITAL TERRITORY CUSTOMARY COURT",
+   "reason": "no section 1 after the Arrangement"
+  },
+  {
+   "pdf": "laws/I17.pdf",
+   "title": "INSURANCE ACT",
+   "reason": "5 bold numbered headings do not follow the Arrangement, the first before section 97 \"Fees\" was found: \"99. Repeal of section 4 of the National Insurance Corporatio\""
+  },
+  {
+   "pdf": "laws/INFRASTRUCTURE CONCESSION REGULATORY COMMISSION _ESTABLISHMENT, ETC.pdf",
+   "title": "INFRASTRUCTURE CONCESSION REGULATORY COMMISSION ESTABLISHMENT, ETC",
+   "reason": "no section 1 after the Arrangement"
+  },
+  {
+   "pdf": "laws/INSTITUTE OF PUBLIC ANALYSTS OF NIGERIA ACT.pdf",
+   "title": "INSTITUTE OF PUBLIC ANALYSTS OF NIGERIA ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/INTERNATIONAL CONVENTION ON CIVIL LIABILITY FOR OIL POLLUTION DAMAGE (RATIFICATION AND ENFORCEMENT) ACT.pdf",
+   "title": "INTERNATIONAL CONVENTION ON CIVIL LIABILITY FOR OIL POLLUTION DAMAGE (RATIFICATION AND ENFORCEMENT) ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/INTERNATIONAL CONVENTION.pdf",
+   "title": "INTERNATIONAL CONVENTION ON THE ESTABLISHMENT OF AN INTERNATIONAL FUND FOR COMPENSATION FOR OIL POLLUTION DAMAGE 1971 AS AMENDED (RATIFICATION AND ENFORCEMENT) ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/LAGOS INTERNATIONAL TRADE FAIR COMPLEX MANAGEMENT BOARD ACT.pdf",
+   "title": "LAGOS INTERNATIONAL TRADE FAIR COMPLEX MANAGEMENT BOARD ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/M11.pdf",
+   "title": "MERCHANT SHIPPING ACT",
+   "reason": "no Arrangement of Sections"
+  },
+  {
+   "pdf": "laws/N102.pdf",
+   "title": "NATIONAL DEPOSIT INSURANCE CORPORATION ACT",
+   "reason": "29 bold numbered headings do not follow the Arrangement, the first before section 30 \"Special examination\" was found: \"30. Special examination\""
+  },
+  {
+   "pdf": "laws/N67.pdf",
+   "title": "NATIONAL POPULATION COMMISSION ACT",
+   "reason": "3 bold numbered headings do not follow the Arrangement, the first before its last section: \"20. Unlawful disclosure and failure to furnish information l\""
+  },
+  {
+   "pdf": "laws/NATIONAL BOUNDARY COMMISSION _ESTABLISHMENT_ ACT.pdf",
+   "title": "NATIONAL BOUNDARY COMMISSION ESTABLISHMENT ACT",
+   "reason": "no section 1 after the Arrangement"
+  },
+  {
+   "pdf": "laws/NATIONAL DRUG LAW ENFORCEMENT AGENCY ACT.pdf",
+   "title": "NATIONAL DRUG LAW ENFORCEMENT AGENCY ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/NATIONAL YOUTH SERVICE CORPS ACT.pdf",
+   "title": "NATIONAL YOUTH SERVICE CORPS ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/Nigerian Agricultural Insurance Corporation Act.pdf",
+   "title": "NIGERIAN AGRICULTURAL INSURANCE CORPORATION ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/P10.pdf",
+   "title": "PETROLEUM ACT",
+   "reason": "136 bold numbered headings do not follow the Arrangement, the first before its last section: \"16. Tanks\""
+  },
+  {
+   "pdf": "laws/P30.pdf",
+   "title": "PRIVATE GUARD COMPANIES ACT",
+   "reason": "the Arrangement lists 37 sections, the text gives 36: section 37 \"Short title\" not found"
+  },
+  {
+   "pdf": "laws/R4.pdf",
+   "title": "RECOVERY OF PUBLIC PROPERTY (SPECIAL PROVISIONS) ACT",
+   "reason": "no Arrangement of Sections"
+  },
+  {
+   "pdf": "laws/R9.pdf",
+   "title": "RIVER BASINS DEVELOPMENT AUTHORITIES ACT",
+   "reason": "the Arrangement lists 13 sections, the text gives 12: section 13 \"Short title\" not found"
+  },
+  {
+   "pdf": "laws/TRADE MARKS ACT.pdf",
+   "title": "TRADE MARKS ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/TRADE UNIONS ACT.pdf",
+   "title": "TRADE UNIONS ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/WORLD METEOROLOGICAL ORGANISATION (PROTECTION) ACT.pdf",
+   "title": "WORLD METEOROLOGICAL ORGANISATION (PROTECTION) ACT",
+   "reason": "no text layer: the pages are scans"
+  },
+  {
+   "pdf": "laws/copyright.pdf",
+   "title": "COPYRIGHT ACT",
+   "reason": "31 bold numbered headings do not follow the Arrangement, the first before section 26 \"Performer's right\" was found: \"27. Duration of performer's right\""
+  }
+ ],
+ "leftOut": [
+  {
+   "pdf": "laws/C20.pdf",
+   "title": "COMPANIES AND ALLIED MATTERS ACT",
+   "reason": "repealed by section 869 of the Companies and Allied Matters Act, 2020, which is held"
+  },
+  {
+   "pdf": "laws/C21.pdf",
+   "title": "COMPANIES INCOME TAX ACT",
+   "reason": "repealed by section 195 of the Nigeria Tax Act, 2025, which is held"
+  },
+  {
+   "pdf": "laws/C23.pdf",
+   "title": "CONSTITUTION OF THE FEDERAL REPUBLIC OF NIGERIA (PROMULGATION) ACT",
+   "reason": "held from its own source file as constitution-1999.md"
+  },
+  {
+   "pdf": "laws/C41.pdf",
+   "title": "CRIMINAL PROCEDURE ACT",
+   "reason": "repealed by section 493 of the Administration of Criminal Justice Act, 2015, which is held"
+  },
+  {
+   "pdf": "laws/C50.pdf",
+   "title": "CHILD'S RIGHT ACT",
+   "reason": "held from its own source file as childs-rights-act-2003.md"
+  },
+  {
+   "pdf": "laws/CRIMINAL PROCEDURE (NORTHERN STATES) ACT.pdf",
+   "title": "CRIMINAL PROCEDURE (NORTHERN STATES) ACT",
+   "reason": "repealed by section 493 of the Administration of Criminal Justice Act, 2015, which is held"
+  },
+  {
+   "pdf": "laws/E6.pdf",
+   "title": "ELECTORAL ACT",
+   "reason": "the file is headed \"A Bill for an Act to repeal the Electoral Act 2006\": a Bill, with no sign of assent"
+  },
+  {
+   "pdf": "laws/L1.pdf",
+   "title": "LABOUR ACT",
+   "reason": "held from its own source file as labour-act.md"
+  },
+  {
+   "pdf": "laws/M7.pdf",
+   "title": "MATRIMONIAL CAUSES ACT",
+   "reason": "held from its own source file as matrimonial-causes-act.md"
+  },
+  {
+   "pdf": "laws/N68.pdf",
+   "title": "NATIONAL PRIMARY EDUCATION COMMISSION, ETC., ACT",
+   "reason": "the file prints the National Population Commission Act, not the Act it is listed as"
+  },
+  {
+   "pdf": "laws/P13.pdf",
+   "title": "PETROLEUM PROFITS TAX ACT",
+   "reason": "repealed by section 195 of the Nigeria Tax Act, 2025, which is held"
+  },
+  {
+   "pdf": "laws/P19.pdf",
+   "title": "POLICE ACT",
+   "reason": "repealed by section 139 of the Police Act, 2020, which is held"
+  },
+  {
+   "pdf": "laws/P4.pdf",
+   "title": "PENSION REFORM ACT",
+   "reason": "repealed by section 117 of the Pension Reform Act, 2014, which is held"
+  },
+  {
+   "pdf": "laws/S8.pdf",
+   "title": "STAMP DUTIES ACT",
+   "reason": "repealed by section 195 of the Nigeria Tax Act, 2025, which is held"
+  },
+  {
+   "pdf": "laws/V1.pdf",
+   "title": "VALUE ADDED TAX ACT LAWS",
+   "reason": "repealed by section 195 of the Nigeria Tax Act, 2025, which is held"
+  },
+  {
+   "pdf": "laws/W6.pdf",
+   "title": "WORKMEN'S COMPENSATION ACT",
+   "reason": "repealed by section 72 of the Employees' Compensation Act, 2010, which is held"
+  }
+ ]
+}

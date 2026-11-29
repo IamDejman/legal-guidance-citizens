@@ -23,13 +23,41 @@ export interface ActText {
   labelsRead: number;
   /** Subsidiary legislation follows the Act on the page, after its sections or its schedules. */
   subsidiary: boolean;
+  /** What its Arrangement counts: "sections", or "regulations", "rules", "orders", "paragraphs", "articles". */
+  unit: string;
   warnings: string[];
+}
+
+/** An instrument printed after an Act with an Arrangement of its own: a code or treaty in a Schedule, or a regulation. */
+export interface Instrument {
+  /** Its title as printed (capitals). */
+  title: string;
+  /** Printed after the heading "Subsidiary Legislation"; otherwise it comes with the Act's Schedules. */
+  subsidiary: boolean;
+  text: ActText | null;
+  /** Why it is not extracted. */
+  reason: string | null;
 }
 
 const ORDINALS = 'FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH|THIRTEENTH|FOURTEENTH|FIFTEENTH';
 const SCHEDULE = new RegExp(`^(?:THE )?(?:(?:${ORDINALS}) )?SCHEDULES?(?: [0-9IVX]+)?\\.?$`);
 const SCHEDULE_LINE = /^(?:THE )?(?:[A-Z]+ )?SCHEDULES?\b/;
 const END = /^SUBSIDIARY LEGISLATION\.?$/i;
+const OWN = /^ARRANGEMENTS? OF SECTIONS?\.?$/i;
+/** The note of an instrument's number under its title: "[L.N. 96 of 1957.]", "[S.I. 5 of 1990.]". */
+const NUMBERED_AS = /^\[(?:L\.?\s?N\.?|S\.?\s?I\.?|G\.?\s?N\.?|E\.?\s?N\.?)\s*\d+[A-Za-z]? of \d{4}\.?\]$/i;
+
+/** What an Arrangement line counts, in the plural and lower case, or null where the line is no Arrangement. */
+export function arrangementOf(text: string): string | null {
+  const m = /^ARRANGEMENTS?OF(SECTIONS?|REGULATIONS?|REGULANONS|REGULATONS|RULES?|ORDERS?|PARAGRAPHS?|ARTICLES?)\.?$/i.exec(text.replace(/\s+/g, ''));
+  if (!m) return null;
+  const word = (m[1] ?? '').toLowerCase();
+  if (word.startsWith('regula')) return 'regulations';
+  return word.endsWith('s') ? word : `${word}s`;
+}
+
+/** A line printed in capitals: a title. */
+const capitals = (b: Block | undefined): b is Block => Boolean(b) && !b?.table && /[A-Z]{3}/.test(b?.text ?? '') && b?.text === b?.text.toUpperCase() && (b?.text.length ?? 0) < 200;
 const DIVISION = /^(PART|CHAPTER)\s+([IVXLC]+|\d+)\b\.?\s*[-–—:.]?\s*(.*)$/;
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 const LABEL = /^\((?:\d+[A-Z]?|[a-z]{1,2}|[ivxlc]+|[A-Z]{1,2})\)/;
@@ -106,7 +134,8 @@ export function unwrap(lines: { text: string; table: boolean }[], dehyphenate: B
     }
     let continues: boolean;
     if (fresh) continues = false;
-    else if (LABEL.test(text)) continues = open && (RUN_ON.test(text) || REF_TAIL.test(prev));
+    // A hyphen before a label is the dash that opens a list, not a broken word.
+    else if (LABEL.test(text)) continues = open && !/-$/.test(prev) && (RUN_ON.test(text) || REF_TAIL.test(prev));
     else if (/^["“‘]/.test(text) && /-$/.test(prev)) continues = false; // a dash before a definition, not a broken word
     else continues = open || !/^["“‘'A-Z]/.test(text);
     if (continues) out[out.length - 1] = join(prev, text, dehyphenate);
@@ -193,12 +222,17 @@ export function readLabels(lines: string[]): number {
   return read;
 }
 
+/** A number with a letter at the start of a line, "12A. " or "l2 A. ": a section added between two others. */
+const LETTERED = /^([0-9lI]{1,3})\s?([A-Z])\s?\.\s*(?=\S)/;
+const misread = (digits: string): number => Number(digits.replace(/[lI]/g, '1'));
+
 /** The number a block opens with: its list number, or "12." at its start. */
 function numberOf(b: Block): Numbered | null {
   if (b.item !== null) return { n: b.item, rest: b.text, lead: b.boldLead, loose: false };
-  const m = /^(\d+)\s*\.(?!\d)\s*/.exec(b.text);
+  // An asterisk before the number points to a footnote.
+  const m = /^\*?(\d+)\s*\.(?!\d)\s*/.exec(b.text);
   if (!m) return null;
-  const lead = b.boldLead.startsWith(m[1] ?? '') ? b.boldLead.replace(/^\d+\s*\.?\s*/, '') : '';
+  const lead = b.boldLead.replace(/^\*/, '').startsWith(m[1] ?? '') ? b.boldLead.replace(/^\*?\d+\s*\.?\s*/, '') : '';
   return { n: Number(m[1]), rest: b.text.slice(m[0].length), lead, loose: false };
 }
 
@@ -214,25 +248,182 @@ function looseNumber(b: Block): Numbered | null {
 
 export class NotExtracted extends Error {
   warnings: string[] = [];
+  /** The Arrangement's own numbers run upwards and skip some. */
+  gaps = false;
+}
+
+/** The printed lines of a page. A page with an entity this reader does not know is refused. */
+export function pageBlocks(html: string): Block[] {
+  const unknown = new Set<string>();
+  const all = blocks(html, (name) => unknown.add(name));
+  if (unknown.size) throw new NotExtracted(`unknown entities: ${[...unknown].join(', ')}`);
+  return all;
 }
 
 export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate']): ActText {
+  return extractBlocks(pageBlocks(html), dehyphenate);
+}
+
+/**
+ * The Act in `all`, the blocks of its page or the printed lines of its PDF. Sections are numbered by their place in
+ * the Arrangement. Where that fails and the Arrangement's own numbers run upwards with gaps (sections repealed
+ * and left out), the Act is read again with the numbers the Arrangement prints.
+ */
+export function extractBlocks(all: Block[], dehyphenate?: BuildOptions['dehyphenate']): ActText {
+  return readEither(all, dehyphenate, false);
+}
+
+function readEither(all: Block[], dehyphenate: BuildOptions['dehyphenate'], inner: boolean): ActText {
+  try {
+    return read(all, dehyphenate, false, inner);
+  } catch (first) {
+    if (!(first instanceof NotExtracted) || !first.gaps) throw first;
+    try {
+      return read(all, dehyphenate, true, inner);
+    } catch {
+      throw first;
+    }
+  }
+}
+
+/** The number an Arrangement line opens with, read through its misprints: "I I.", "1 9.", "4l.", "S." for 5. */
+function listedNumber(text: string, due: number): { n: number; rest: string } | null {
+  const m = /^([0-9SlIOoZ|](?:\s?[0-9SlIOoZ|]){0,2})\s*[.,]\s*(\S.*)$/.exec(text) ?? /^(\d{1,3})\s+([A-Z].*)$/.exec(text);
+  if (!m) {
+    // "149Clipping.": the number due, run into its heading.
+    const run = /^(\d{1,3})([A-Z][a-z].*)$/.exec(text);
+    return run && Number(run[1]) === due ? { n: due, rest: run[2] ?? '' } : null;
+  }
+  const token = m[1] ?? '';
+  const n = Number(token.replace(/\s/g, '').replace(/S/g, '5').replace(/[lI|]/g, '1').replace(/[Oo]/g, '0').replace(/Z/g, '2'));
+  // A number printed with a gap inside it, or with a comma for its stop, is read only where it is the number due.
+  if ((/[\s|]/.test(token) || /^\S+\s*,/.test(text)) && n !== due) return null;
+  return { n, rest: m[2] ?? '' };
+}
+
+/**
+ * The instruments printed after the Act that carry an Arrangement of their own, each read as the Act is and checked
+ * against its own Arrangement. One with no Arrangement has nothing to be checked against and is not listed.
+ */
+export function extractInstruments(all: Block[], dehyphenate?: BuildOptions['dehyphenate']): Instrument[] {
+  const own = all.findIndex((b) => OWN.test(b.text));
+  if (own < 0) return [];
+  const glue = (parts: string[]): string => parts.reduce((a, b) => join(a, b, dehyphenate));
+  const found: { at: number; start: number; title: string; again: { at: number; lines: number } | null; misprint: string }[] = [];
+  for (let at = own + 1; at < all.length; at += 1) {
+    if (arrangementOf(all[at]?.text ?? '') === null) continue;
+    // Its title is the lines in capitals above the Arrangement, as many of them as are printed again above its text.
+    // The note of its number can stand between the two.
+    let foot = at;
+    while (at - foot < 2 && /^\[.*\]$/.test(all[foot - 1]?.text ?? '')) foot -= 1;
+    let above = 0;
+    while (above < 4) {
+      const b = all[foot - above - 1];
+      if (!capitals(b) || b.text.startsWith('[') || END.test(b.text) || SCHEDULE_LINE.test(b.text) || arrangementOf(b.text) !== null) break;
+      above += 1;
+    }
+    let title = above ? glue(all.slice(foot - above, foot).map((b) => b.text)) : '';
+    let start = foot - above;
+    let again: { at: number; lines: number } | null = null;
+    let misprint = '';
+    for (let k = above; k >= 1 && !again; k -= 1) {
+      const tried = glue(all.slice(foot - k, foot).map((b) => b.text));
+      for (let j = at + 1; j < Math.min(all.length, at + 600) && !again; j += 1) {
+        if (arrangementOf(all[j]?.text ?? '') !== null) break;
+        for (let lines = 1; lines <= 4 && !again; lines += 1) {
+          if (plain(glue(all.slice(j, j + lines).map((b) => b.text))) === plain(tried)) again = { at: j, lines };
+        }
+      }
+      if (again) [title, start] = [tried, foot - k];
+      // Fewer lines matched than stand above the Arrangement. Where as many lines in capitals stand above the match
+      // too, and the whole of the one is the whole of the other but for a misprint, the title is all of them.
+      if (again && k < above) {
+        const from: number = again.at - (above - k);
+        const whole = all.slice(from, again.at + again.lines);
+        const full = glue(all.slice(foot - above, foot).map((x) => x.text));
+        if (whole.every(capitals) && alike(glue(whole.map((x) => x.text)), full) >= 0.9) {
+          misprint = glue(whole.map((x) => x.text));
+          [title, start, again] = [full, foot - above, { at: from, lines: whole.length }];
+        }
+      }
+    }
+    found.push({ at, start, title, again, misprint });
+  }
+  const read1 = (title: string, subsidiary: boolean, slice: Block[]): Instrument => {
+    try {
+      return { title, subsidiary, text: readEither(slice, dehyphenate, true), reason: null };
+    } catch (err) {
+      if (!(err instanceof NotExtracted)) throw err;
+      return { title, subsidiary, text: null, reason: err.message };
+    }
+  };
+  // A code set out in the Schedule can have its sections listed in the Act's own Arrangement instead, under the
+  // Schedule's heading and the code's title, numbered from 1 again. It is read against that part of the Arrangement.
+  const code: Instrument[] = [];
+  const actBegins = all.findIndex((b, i) => i > own && (plain(b.text) === plain(all[0]?.text ?? '') || /^An? (?:Act|Decree|Ordinance)\b/.test(b.text)));
+  const listed = all.findIndex((b, i) => i > own && i < actBegins && !b.table && SCHEDULE_LINE.test(b.text));
+  const name = listed > 0 ? all[listed + 1] : undefined;
+  if (name && !name.table && !/^[[(\d]/.test(name.text) && all.slice(listed + 2, actBegins).filter((b) => /^\d+\.\s/.test(b.text)).length >= 5) {
+    const inText = all.findIndex((b, i) => i > actBegins && SCHEDULE_LINE.test(b.text) && all.slice(i + 1, i + 4).some((x) => plain(x.text) === plain(name.text)));
+    if (inText > 0) {
+      const titled = all.findIndex((b, i) => i > inText && plain(b.text) === plain(name.text));
+      const ends = [all.findIndex((b, i) => i > titled && END.test(b.text)), found[0]?.start ?? -1].filter((i) => i > titled);
+      const head = (b: Block | undefined): Block => ({ ...(b as Block), text: name.text, italic: false });
+      const arrangement: Block = { ...(all[own] as Block), text: 'ARRANGEMENT OF SECTIONS' };
+      code.push(read1(name.text, false, [head(name), arrangement, ...all.slice(listed + 2, actBegins), head(name), ...all.slice(titled + 1, ends.length ? Math.min(...ends) : all.length)]));
+    }
+  }
+  return code.concat(found.map((f, n) => {
+    const subsidiary = all.slice(own, f.start).some((b) => END.test(b.text));
+    const stop = (reason: string): Instrument => ({ title: f.title, subsidiary, text: null, reason });
+    if (!f.title) return stop('no title above its Arrangement');
+    // Where the title is not printed again above the text, nothing shows where a title of several lines begins.
+    const open = (f.title.match(/\(/g) ?? []).length !== (f.title.match(/\)/g) ?? []).length;
+    if (!f.again && open) return stop('its title is not printed whole');
+    const next = found[n + 1]?.start ?? all.length;
+    const ends = all.findIndex((b, i) => i > f.at && END.test(b.text));
+    const to = ends > f.at && ends < next ? ends : next;
+    const head = (b: Block | undefined): Block => ({ ...(b as Block), text: f.title });
+    const slice = f.again
+      ? [head(all[f.start]), ...all.slice(f.at, f.again.at), head(all[f.again.at]), ...all.slice(f.again.at + f.again.lines, to)]
+      : [head(all[f.start]), ...all.slice(f.at, to)];
+    const one = read1(f.title, subsidiary, slice);
+    if (f.misprint) one.text?.warnings.unshift(`its title is printed above its text as "${f.misprint}"`);
+    return one;
+  }));
+}
+
+function read(given: Block[], dehyphenate: BuildOptions['dehyphenate'], printed: boolean, inner = false): ActText {
+  const all = given.slice();
   const warnings: string[] = [];
   const warn = (msg: string) => warnings.push(msg);
+  let gaps = false;
   const fail = (msg: string): never => {
     const err = new NotExtracted(msg);
     err.warnings = warnings;
+    err.gaps = gaps;
     throw err;
   };
-  const unknown = new Set<string>();
-  const all = blocks(html, (name) => unknown.add(name));
-  if (unknown.size) fail(`unknown entities: ${[...unknown].join(', ')}`);
-  const title = all[0]?.text ?? '';
+  // A file that opens on its Arrangement prints its title above the long title; where it prints none, the Act is
+  // known by the name its own citation section gives it.
+  let title = all[0]?.text ?? '';
+  if (!inner && OWN.test(title)) {
+    const long = all.findIndex((b) => /^An? (?:Act|Decree|Ordinance)\b/.test(b.text));
+    const above = all[long - 1];
+    const cited = all.map((b) => /may be cited as (?:the )?(.+? Act)\b/.exec(b.text)?.[1]).find(Boolean);
+    if (capitals(above) && !OWN.test(above.text)) title = above.text;
+    else if (cited) {
+      title = cited.toUpperCase();
+      warn('no title is printed: it is the name the citation section gives');
+    } else title = '';
+  }
   if (!title) fail('no title');
   const glue = (parts: string[]): string => parts.reduce((a, b) => join(a, b, dehyphenate));
 
-  const tocAt = all.findIndex((b) => /^ARRANGEMENTS? OF SECTIONS?\.?$/i.test(b.text));
+  const tocAt = all.findIndex((b) => (inner ? arrangementOf(b.text) !== null : OWN.test(b.text)));
   if (tocAt < 0) fail('no Arrangement of Sections');
+  const unit = arrangementOf(all[tocAt]?.text ?? '') ?? 'sections';
+  const column = inner ? /^(?:SECTIONS?|REGULATIONS?|RULES?|ORDERS?|PARAGRAPHS?|ARTICLES?)\.?:?$/i : /^SECTIONS?\.?:?$/i;
   // The Arrangement ends where the Act begins: its title again, or its long title.
   const runningHead = (b: Block): boolean => b.italic && !b.bold && plain(b.text) === plain(title);
   let tocEnd = all.findIndex((b, i) => i > tocAt && !runningHead(b) && (plain(b.text) === plain(title) || /^An? (?:Act|Decree|Ordinance)\b/.test(b.text)));
@@ -245,6 +436,10 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
 
   // One line per section, in order. A line that runs over continues on the next; which lines do is settled against the text.
   const toc: string[][] = [];
+  /** The number the Arrangement prints on each line; a list's own counter is no evidence of it. */
+  const numbers: (number | null)[] = [];
+  /** The letter after the number, for a section added between two others: "12A." */
+  const letters: string[] = [];
   const crossHeads = new Set<string>();
   let tocSchedules = false;
   for (const b of all.slice(tocAt + 1, tocEnd)) {
@@ -254,13 +449,25 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
       tocSchedules = true;
       break;
     }
-    if (/^SECTIONS?\.?:?$/i.test(b.text)) continue;
+    if (column.test(b.text)) continue;
     // A section's line opens with its number. A misprinted number ("S." for "5.", "l0.") still marks a line.
-    const m = b.item !== null ? ['', b.text] : /^(?:\d{1,3}|[SlIOoZ0-9]{1,3})\s*\.\s*(\S.*)$/.exec(b.text) ?? /^\d{1,3}\s+([A-Z].*)$/.exec(b.text);
+    const due = (numbers[numbers.length - 1] ?? toc.length) + 1;
+    // "12A." is listed after 12, or after a 12 with an earlier letter.
+    const added = b.item === null ? LETTERED.exec(b.text) : null;
+    if (added && misread(added[1] ?? '') === numbers[numbers.length - 1] && (added[2] ?? '') > (letters[letters.length - 1] ?? '')) {
+      toc.push([b.text.slice(added[0].length)]);
+      numbers.push(due - 1);
+      letters.push(added[2] ?? '');
+      continue;
+    }
+    const m = b.item !== null ? { n: null, rest: b.text } : listedNumber(b.text, due);
     if (m) {
       const num = numberOf(b);
-      if (num && num.n !== toc.length + 1) warn(`the Arrangement numbers its line ${toc.length + 1} as ${num.n}`);
-      toc.push([m[1] ?? '']);
+      if (!printed && num && num.n !== toc.length + 1) warn(`the Arrangement numbers its line ${toc.length + 1} as ${num.n}`);
+      toc.push([m.rest]);
+      numbers.push(m.n);
+      // The same number a second time is a lettered section listed without its letter: the text gives the letter.
+      letters.push(m.n !== null && m.n === numbers[numbers.length - 2] ? '?' : '');
       continue;
     }
     const last = toc[toc.length - 1];
@@ -269,6 +476,21 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
     else if (last && last.length < 3) last.push(b.text);
   }
   if (!toc.length) fail('the Arrangement lists no sections');
+  // Lettered sections have no place in a count: the Act is read by the numbers its Arrangement prints.
+  if (!printed && letters.some((l) => l && l !== '?')) return read(all, dehyphenate, true, inner);
+  gaps = numbers[0] === 1 && numbers.every((n, i) => n !== null && n > (numbers[i - 1] ?? 0)) && numbers[numbers.length - 1] !== toc.length;
+  if (printed) {
+    const back = numbers.findIndex((n, i) => i > 0 && (n ?? 0) <= (numbers[i - 1] ?? 0) && !((n ?? 0) === numbers[i - 1] && letters[i]));
+    if (back > 0) fail(`the Arrangement's numbers do not run upwards: ${numbers[back]} follows ${numbers[back - 1]}`);
+    numbers.forEach((n, i) => {
+      const before = numbers[i - 1] ?? 0;
+      if (n !== null && n > before + 1) warn(`the Arrangement goes from section ${before} to section ${n}`);
+    });
+  }
+  /** The number of the section at this place in the Arrangement. */
+  const numberAt = (place: number): number => (printed ? numbers[place - 1] ?? place : place);
+  const letterAt = (place: number): string => (printed ? letters[place - 1] ?? '' : '');
+  const nameOf = (s: Section): string => `${s.number}${s.letter ?? ''}`;
 
   /** How well a heading (which may run over the next lines) matches what the Arrangement lists at this number. */
   const match = (n: number, parts: string[]): { score: number; used: number } => {
@@ -286,14 +508,39 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
   const plainLine = (b: Block | undefined): b is Block =>
     Boolean(b) && !b?.table && b?.item === null && !LABEL.test(b?.text ?? '') && !(b?.text ?? '').startsWith('[') && (b?.text ?? '').length < 120;
 
-  interface Start { heading: string; rest: string; used: number; score: number }
+  interface Start { heading: string; rest: string; used: number; score: number; printedAs?: number; letter?: string }
   const isStart = (i: number, expected: number): Start | null => {
     const b = all[i];
     if (!b || b.table || expected > toc.length) return null;
-    const num = numberOf(b) ?? looseNumber(b);
+    let num = numberOf(b) ?? looseNumber(b);
+    const want = letterAt(expected);
+    let letter = '';
+    if (want) {
+      const m = b.item === null ? LETTERED.exec(b.text) : null;
+      if (!m || misread(m[1] ?? '') !== numberAt(expected) || (want !== '?' && m[2] !== want)) return null;
+      letter = m[2] ?? '';
+      const lead = LETTERED.test(b.boldLead) ? b.boldLead.replace(LETTERED, '') : '';
+      num = { n: numberAt(expected), rest: b.text.slice(m[0].length), lead, loose: false };
+    }
+    if (!num && b.bold && plainLine(b) && plain(listedAs(expected)).length >= 8) {
+      // A bold heading printed without its number is the section's where its words are the Arrangement's,
+      // unless the numbered heading follows: then it is a cross-heading in the same words.
+      const parts = [b.text];
+      for (let j = i + 1; parts.length < 3 && all[j]?.bold && plainLine(all[j]) && !numberOf(all[j] as Block) && !DIVISION.test(all[j]?.text ?? ''); j += 1) {
+        parts.push(all[j]?.text ?? '');
+      }
+      const m = match(expected, parts);
+      if (m.score < 0.95) return null;
+      for (let j = i + m.used; j < i + m.used + 4; j += 1) {
+        const next = all[j];
+        if (next && (numberOf(next) ?? looseNumber(next)) && isStart(j, expected)) return null;
+      }
+      return { heading: glue(parts.slice(0, m.used)), rest: '', used: m.used, score: m.score, printedAs: 0 };
+    }
     // A list's own counter restarts with its markup, so a list number that differs is no evidence either way.
-    const off = num?.n !== expected;
-    if (!num || (off && b.item === null)) return null;
+    const off = num?.n !== numberAt(expected);
+    // A heading in bold under the wrong number is still the section's where its words are the Arrangement's.
+    if (!num || (off && b.item === null && !b.bold)) return null;
     let found: Start | null = null;
     if (b.bold) {
       // A bold heading that runs over continues in bold.
@@ -324,6 +571,14 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
     }
     // A number that is misprinted, or a list number that differs, is a section's only over the heading the Arrangement lists.
     if (found && (num.loose || off) && (found.score < SAME || !(b.bold || plain(num.lead) || !off))) return null;
+    if (found && off && b.item === null) {
+      if (found.score < 0.95) return null;
+      found.printedAs = num.n;
+    }
+    if (found && letter) {
+      if (want === '?' && found.score < 0.95) return null;
+      found.letter = letter;
+    }
     return found;
   };
 
@@ -343,6 +598,9 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
 
   const items: Item[] = [];
   const raw = new Map<Section, { text: string; table: boolean }[]>();
+  /** Each section's place in the Arrangement. */
+  const place = new Map<Section, number>();
+  const listedFor = (s: Section): string => listedAs(place.get(s) ?? s.number);
   let current: Section | null = null;
   let expected = 1;
   let schedules = tocSchedules;
@@ -364,6 +622,10 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
     const head = all.findIndex((x, j) => j >= from && END.test(x.text));
     return head >= 0 && all.slice(head + 1).some((x) => !/^_+$/.test(x.text) && alike(x.text, title) < SAME && !/^N[o0O] Subsidiary Legislation\.?$/i.test(x.text));
   };
+  /** Another instrument's title, known by what is printed under it: its Arrangement, its number, or the section it is made under. */
+  const nextInstrument = (i: number): boolean =>
+    capitals(all[i]) && Boolean(all[i]?.bold || all[i]?.center) &&
+    all.slice(i + 1, i + 5).some((x) => arrangementOf(x.text) !== null || NUMBERED_AS.test(x.text) || /^under (?:sections?|the)\b/i.test(x.text));
   for (let i = at; i < all.length; i += 1) {
     const b = all[i];
     if (!b) break;
@@ -380,14 +642,41 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
       subsidiary = subsidiaryFrom(i);
       break;
     }
+    if (expected > toc.length && nextInstrument(i)) {
+      ended = subsidiary = true;
+      break;
+    }
     if (runningHead(b)) {
       heads += 1;
       continue;
     }
-    const start = isStart(i, expected);
+    let start = isStart(i, expected);
+    if (!start && !b.table && b.item === null && expected <= toc.length) {
+      // The next section's number and heading can be printed on the end of the line before it: "... by law. 307. When".
+      const label = `${numberAt(expected)}${letterAt(expected) === '?' ? '' : letterAt(expected)}`;
+      const cut = b.text.lastIndexOf(` ${label}. `);
+      if (cut > 0 && /[.;:]$/.test(b.text.slice(0, cut))) {
+        const tail: Block = { ...b, text: b.text.slice(cut + 1), bold: false, boldLead: '', center: false };
+        all.splice(i, 1, { ...b, text: b.text.slice(0, cut) }, tail);
+        start = isStart(i + 1, expected);
+        if (start && start.score >= 0.95 && !start.rest) {
+          raw.get(current as Section)?.push({ text: b.text.slice(0, cut), table: false });
+          warn(`s.${label} opens on the last line of the section before`);
+          i += 1;
+        } else {
+          all.splice(i, 2, b);
+          start = null;
+        }
+      }
+    }
     if (start) {
       const heading = start.heading.replace(/\s+/g, ' ').replace(/\.$/, '').trim();
-      current = { number: expected, heading, lines: [] };
+      current = { number: numberAt(expected), ...(start.letter ? { letter: start.letter } : {}), heading, lines: [] };
+      place.set(current, expected);
+      if (letterAt(expected) === '?') warn(`the Arrangement lists s.${nameOf(current)} as ${current.number}`);
+      if (b.text.startsWith('*')) warn(`s.${nameOf(current)} has an asterisk before its number`);
+      if (start.printedAs === 0) warn(`s.${nameOf(current)} has no number over its heading`);
+      else if (start.printedAs !== undefined) warn(`s.${nameOf(current)} is numbered ${start.printedAs} over its heading`);
       if (start.score < SAME) differs.add(current);
       else if (start.score < 1) near.add(current);
       raw.set(current, start.rest ? [{ text: start.rest, table: false }] : []);
@@ -423,31 +712,31 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
       if (items.length) warn(`text outside any section: "${b.text.slice(0, 60)}"`);
       continue;
     }
-    if (b.bold && numberOf(b) && b.text.length < 150) unlisted.push(b.text);
+    if (b.bold && (numberOf(b) || LETTERED.test(b.text)) && b.text.length < 150) unlisted.push(b.text);
     // A rule printed under the text ("_________") is no part of it.
     const text = b.table ? b.text : b.text.replace(/\s*_{4,}\s*$/, '');
     if (text) raw.get(current)?.push({ text, table: b.table });
   }
   if (unlisted.length) {
-    const next = expected > toc.length ? 'its last section' : `section ${expected} "${listedAs(expected)}" was found`;
+    const next = expected > toc.length ? 'its last section' : `section ${numberAt(expected)}${letterAt(expected)} "${listedAs(expected)}" was found`;
     fail(`${unlisted.length} bold numbered headings do not follow the Arrangement, the first before ${next}: "${(unlisted[0] ?? '').slice(0, 60)}"`);
   }
 
   const sections = items.flatMap((x) => (x.kind === 'section' ? [x.section] : []));
   if (sections.length !== toc.length) {
-    fail(`the Arrangement lists ${toc.length} sections, the text gives ${sections.length}: section ${sections.length + 1} "${listedAs(sections.length + 1)}" not found`);
+    fail(`the Arrangement lists ${toc.length} sections, the text gives ${sections.length}: section ${numberAt(sections.length + 1)}${letterAt(sections.length + 1)} "${listedAs(sections.length + 1)}" not found`);
   }
   // A heading broken over two lines leaves its end as the section's first line, and one run into the text carries
   // the section's opening words: the Arrangement shows where such a heading ends.
   for (const s of [...differs, ...near]) {
     const lines = raw.get(s) ?? [];
-    const listed = plain(listedAs(s.number));
+    const listed = plain(listedFor(s));
     // The end of the heading is the next line or two, or opens the next line.
     const whole = [1, 2].find((n) => {
       const taken = lines.slice(0, n);
       if (taken.length < n || !plain(s.heading) || taken.some((x) => x.table || x.text.length >= 120 || LABEL.test(x.text))) return false;
-      const joined = alike(glue([s.heading, ...taken.map((x) => x.text)]), listedAs(s.number));
-      return joined >= 0.95 && joined > alike(s.heading, listedAs(s.number));
+      const joined = alike(glue([s.heading, ...taken.map((x) => x.text)]), listedFor(s));
+      return joined >= 0.95 && joined > alike(s.heading, listedFor(s));
     });
     if (whole) {
       s.heading = glue([s.heading, ...lines.splice(0, whole).map((x) => x.text)]).replace(/\.$/, '');
@@ -476,7 +765,7 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
       differs.delete(s);
     }
   }
-  for (const s of differs) warn(`s.${s.number}: heading "${s.heading}" is "${listedAs(s.number)}" in the Arrangement`);
+  for (const s of differs) warn(`s.${nameOf(s)}: heading "${s.heading}" is "${listedFor(s)}" in the Arrangement`);
   if (differs.size > Math.max(1, toc.length * 0.1)) fail(`${differs.size} of ${toc.length} headings differ from the Arrangement`);
   let labelsRead = 0;
   for (const s of sections) {
@@ -485,8 +774,12 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
     s.lines = splitRunOns(s.lines);
   }
   if (labelsRead) warn(`${labelsRead} labels read by their place in the sequence`);
-  const empty = sections.filter((s) => !s.lines.length).map((s) => s.number);
+  // A section taken out of the Act is printed as its number and a note, "16. (Repealed by No. 43 of 1945)", with no text.
+  const gone = (s: Section): boolean => /^\(.*\)$/.test(s.heading) && /\b(?:repealed|deleted|omitted|revoked)\b/i.test(s.heading);
+  const empty = sections.filter((s) => !s.lines.length && !gone(s)).map(nameOf);
   if (empty.length) fail(`sections with no text: ${empty.join(', ')}`);
+  const noted = sections.filter((s) => !s.lines.length).length;
+  if (noted) warn(`${noted} sections printed as repealed or deleted, with no text`);
   if (!ended && tocSchedules) fail('the Arrangement lists a schedule and the text shows none: the last section may run into it');
   if (heads) warn(`${heads} running heads left out`);
   if (dropped) warn(`${dropped} cross-headings between sections left out`);
@@ -499,5 +792,5 @@ export function extractAct(html: string, dehyphenate?: BuildOptions['dehyphenate
       if (m?.[1] && plain(m[1]) === plain(title)) shortTitle = m[1].trim();
     }
   }
-  return { title, shortTitle, commencement, items, lastSection: toc.length, schedules, labelsRead, subsidiary, warnings };
+  return { title, shortTitle, commencement, items, lastSection: numberAt(toc.length), schedules, labelsRead, subsidiary, unit, warnings };
 }

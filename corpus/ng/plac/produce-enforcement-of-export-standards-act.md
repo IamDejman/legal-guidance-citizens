@@ -8,7 +8,7 @@ norm_tier: 2
 citation: Produce (Enforcement of Export Standards) Act
 effective_date: 1959-12-01
 collection: plac-laws-of-nigeria
-coverage: sections 1 to 27, schedules omitted, subsidiary legislation omitted
+coverage: sections 1 to 27, schedules omitted, subsidiary legislation omitted but for 2 held on their own
 source_url: https://placng.org/lawsofnigeria/print.php?sn=459
 source_sha256: 1d4257e32e65d1c42bd21c51cd2b10bb016b94c9f91cfd37c45348f3a7b6a1d4
 retrieved: 2026-11-29

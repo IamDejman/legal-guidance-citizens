@@ -97,7 +97,8 @@ export function lawSearch(db: Db, about = ''): LawSearch {
         // is not about.
         const seen = new Map<string, boolean>();
         let own = 0;
-        for (const [i, hit] of (await search(db, q, { limit: DEPTH, about })).entries()) {
+        const hits = await search(db, q, { limit: DEPTH, about });
+        for (const [i, hit] of hits.entries()) {
           const s = sectionOf(hit.ref);
           if (!seen.has(s)) {
             const best = always.has(s) && own++ < ACT_BEST ? 1 / (RRF + own - 1) : 0;
@@ -106,6 +107,16 @@ export function lawSearch(db: Db, about = ''): LawSearch {
             if (add) score.set(s, (score.get(s) ?? 0) + add);
           }
           if (i < PER_QUERY || seen.get(s)) matched.add(hit.ref);
+        }
+        // Where none is among them, the rights are looked for in the checked law alone, ranked against itself:
+        // a collection nobody has checked, however many Acts it holds, neither crowds them out nor shifts their place.
+        if (!own) {
+          const checked = await search(db, q, { limit: DEPTH, about, checked: true });
+          const right = checked.map((h) => sectionOf(h.ref)).find((s) => always.has(s));
+          if (right) {
+            score.set(right, (score.get(right) ?? 0) + 1 / RRF);
+            for (const h of checked) if (sectionOf(h.ref) === right) matched.add(h.ref);
+          }
         }
       }
       const ranked = [...score].sort((a, b) => b[1] - a[1]).map(([s]) => s);

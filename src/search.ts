@@ -20,6 +20,8 @@ export interface SearchOptions {
   scope?: 'live' | 'draft';
   /** What the person wrote, when the question is a search made for them. A state named here counts as named. */
   about?: string;
+  /** Searches the checked law alone, leaving out the texts nobody has checked for later amendment or repeal. */
+  checked?: boolean;
 }
 
 type Row = {
@@ -68,7 +70,9 @@ export function queryTerms(question: string): string[] {
  * how rare it is in the corpus and is normalised for provision length (BM25 with binary term
  * frequency, k1 1.2, b 0.75), with a bonus when the word is in the section heading. A state's own law
  * counts for less unless the question names the state, so that it does not push out law that applies
- * everywhere. This is the baseline the embedding retriever has to beat, and what the site serves.
+ * everywhere. Rarity and length are measured over the texts searched, so a search of the checked law alone ranks
+ * the same however many unchecked Acts are held. This is the baseline the embedding retriever has to beat, and
+ * what the site serves.
  */
 export async function search(db: Db, question: string, opts: SearchOptions = {}): Promise<Hit[]> {
   const asked = queryTerms(question);
@@ -80,10 +84,12 @@ export async function search(db: Db, question: string, opts: SearchOptions = {})
   const rows = await db.query<Row>(
     `with term as materialized (
        select distinct plainto_tsquery('english', t) as q from unnest($1::text[]) as t
+     ), pool as materialized (
+       select count(*) as n, avg(length(tsv)) as len from ${view} where not ($6::boolean and unchecked)
      ), hit as materialized (
        select d.id, d.tsv, d.version_id, term.q
        from term join chunks d on d.tsv @@ term.q
-       where numnode(term.q) > 0 and d.id in (select id from ${view})
+       where numnode(term.q) > 0 and d.id in (select id from ${view} where not ($6::boolean and unchecked))
      ), df as (
        select q, count(*) as n from hit group by q
      ), elsewhere as materialized (
@@ -100,11 +106,11 @@ export async function search(db: Db, question: string, opts: SearchOptions = {})
        where i.status = 'unverified'
      ), scored as (
        select hit.id,
-              sum(ln(1 + ((select count(*) from ${view}) - df.n + 0.5) / (df.n + 0.5)) * 2.2 / (1 + 1.2 * (0.25 + 0.75 * length(hit.tsv) / (select avg(length(tsv)) from ${view})))
+              sum(ln(1 + (pool.n - df.n + 0.5) / (df.n + 0.5)) * 2.2 / (1 + 1.2 * (0.25 + 0.75 * length(hit.tsv) / pool.len))
                   * (1 + ts_rank('{0, 0, 0, 1}', hit.tsv, hit.q, 32)))
                 * (case when bool_or(elsewhere.id is not null) then $4::float8 else 1 end)
                 * (case when bool_or(aside.id is not null) then $5::float8 else 1 end) as rank
-       from hit join df on df.q = hit.q left join elsewhere on elsewhere.id = hit.version_id
+       from hit join df on df.q = hit.q cross join pool left join elsewhere on elsewhere.id = hit.version_id
        left join aside on aside.id = hit.version_id
        group by hit.id
        order by rank desc, hit.id
@@ -113,7 +119,7 @@ export async function search(db: Db, question: string, opts: SearchOptions = {})
      select c.section_ref, c.heading_path, c.content, c.instrument_title, c.source_url, c.reviewed, c.unchecked, scored.rank
      from scored join ${view} c on c.id = scored.id
      order by scored.rank desc, c.id`,
-    [terms, limit, named, OTHER_STATE, UNCHECKED],
+    [terms, limit, named, OTHER_STATE, UNCHECKED, opts.checked ?? false],
   );
   return rows.map(toHit);
 }

@@ -109,8 +109,9 @@ test('a state law counts for less unless the person names the state', async () =
   assert.ok(Math.abs((await rank(question, 'I live in Lagos.')) - plain) < 1e-6);
 });
 
-test('an Act held as a collection printed it is stored as unverified, marked unchecked and counts for less', async () => {
-  const act = (slug: string, title: string, prefix: string, extra = ''): string => `---
+// An invented Act on a subject no law in the corpus touches, checked or as a collection printed it.
+const PRINTED = 'status: unverified\ncollection: Sample Laws of Nigeria\n';
+const act = (slug: string, title: string, prefix: string, extra = ''): string => `---
 slug: ${slug}
 title: ${title}
 ref_prefix: ${prefix}
@@ -129,8 +130,10 @@ A person shall not quarry marble on a wharf without a quarrying permit.
 
 This Act may be cited as the ${title}, on the quarrying of marble on a wharf.
 `;
+
+test('an Act held as a collection printed it is stored as unverified, marked unchecked and counts for less', async () => {
   await ingestFile(db, parseCorpus(act('ng-checked-quarry-act', 'Checked Quarry Act', 'CQA 2001'), 'checked.md'));
-  await ingestFile(db, parseCorpus(act('ng-printed-quarry-act', 'Printed Quarry Act', 'PQA 2001', 'status: unverified\ncollection: Sample Laws of Nigeria\n'), 'printed.md'));
+  await ingestFile(db, parseCorpus(act('ng-printed-quarry-act', 'Printed Quarry Act', 'PQA 2001', PRINTED), 'printed.md'));
 
   const stored = await db.query<{ slug: string; status: string; collection: string | null }>(
     "select slug, status, collection from instruments where slug like 'ng-%-quarry-act' order by slug",
@@ -160,6 +163,24 @@ This Act may be cited as the ${title}, on the quarrying of marble on a wharf.
   );
   assert.ok(collected.length > 300);
   assert.deepEqual(unverified.map((r) => r.slug), collected);
+});
+
+test('a search of the checked law alone leaves the unchecked texts out and ranks the same whatever they hold', async () => {
+  const question = 'Do I need a permit to quarry marble on a wharf?';
+  const ranks = async (checked: boolean): Promise<[string, number][]> => (await search(db, question, { limit: 50, checked })).map((h) => [h.ref, h.rank]);
+  const all = await search(db, question, { limit: 50 });
+  const alone = await search(db, question, { limit: 50, checked: true });
+  assert.ok(all.some((h) => h.ref === 'PQA 2001 s.1'));
+  assert.equal(alone[0]?.ref, 'CQA 2001 s.1');
+  assert.ok(alone.length > 0 && alone.every((h) => !h.unchecked), alone.filter((h) => h.unchecked).map((h) => h.ref).join(', '));
+
+  // Another printing of the same words changes how rare they are among everything held, and nothing in the checked law.
+  const [before, apart] = [await ranks(false), await ranks(true)];
+  await ingestFile(db, parseCorpus(act('ng-reprinted-quarry-act', 'Reprinted Quarry Act', 'RQA 2001', PRINTED), 'reprinted.md'));
+  assert.deepEqual(await ranks(true), apart);
+  const after = new Map(await ranks(false));
+  assert.ok(after.has('RQA 2001 s.1'));
+  assert.notEqual(after.get('CQA 2001 s.1'), new Map(before).get('CQA 2001 s.1'));
 });
 
 test('every evaluation item is well formed and cites provisions that exist', async () => {

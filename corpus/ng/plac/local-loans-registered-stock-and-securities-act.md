@@ -8,7 +8,7 @@ norm_tier: 2
 citation: Local Loans (Registered Stock and Securities) Act
 effective_date: 1946-07-04
 collection: plac-laws-of-nigeria
-coverage: sections 1 to 43, subsidiary legislation omitted
+coverage: sections 1 to 43, subsidiary legislation omitted but for 2 held on their own
 source_url: https://placng.org/lawsofnigeria/print.php?sn=240
 source_sha256: 9e770696f848fbea8c41eb1c76ea24c3b639097b5e5944ae0851fa9c1ae062f3
 retrieved: 2026-11-29
