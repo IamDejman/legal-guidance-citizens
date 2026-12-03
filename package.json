@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.10.0",
+    "@anthropic-ai/sdk": "^1.14.0",
     "@aws-sdk/client-rds-data": "^3.1172.0",
     "@electric-sql/pglite": "^0.5.17",
     "@electric-sql/pglite-pgvector": "^0.0.18",
