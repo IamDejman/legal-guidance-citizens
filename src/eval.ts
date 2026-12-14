@@ -1,11 +1,12 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSystem, citationFilter, contactRef, scrub } from './chat.ts';
 import { readContacts } from './contacts.ts';
 import { migrate, openDb, openPglite, type Db } from './db.ts';
 import { indexGuides, readGuides, type GuideIndex } from './guides.ts';
 import { ingestCorpus } from './ingest.ts';
-import { RefusalError, anthropicLlm, isEffort, resolveModels, type Llm, type Tool, type Usage } from './models.ts';
+import { NEEDS, RefusalError, isEffort, llmFor, resolveModels, type Llm, type Tool, type Usage } from './models.ts';
 import { LANGS, type Lang } from './record.ts';
 import { lawSearch } from './retrieve.ts';
 import { instruments, search } from './search.ts';
@@ -306,22 +307,35 @@ async function readRecorded(): Promise<Recorded[]> {
   }
 }
 
+/** Where a live run of `model` is saved when it is not the configured model. */
+export const otherModelFile = (model: string): string =>
+  fileURLToPath(new URL(`../evals/live-results/${model.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^-+|-+$/g, '')}.json`, import.meta.url));
+
 /**
- * `--live` runs every item through the model (needs ANTHROPIC_API_KEY, costs a few cents) and records its searches for
- * the offline replay. The corpus is always the in-process copy, whatever DATABASE_URL says.
+ * `--live` runs every item through the model (costs a few cents on the configured model). A run of the configured model
+ * records its searches for the offline replay and replaces evals/live-results.json; a run of any other model, chosen with
+ * MODEL_GENERATE, is saved on its own and leaves both alone. The corpus is always the in-process copy, whatever
+ * DATABASE_URL says.
  */
 async function live(): Promise<void> {
-  if (!process.env.ANTHROPIC_API_KEY) throw new Error('the live eval needs ANTHROPIC_API_KEY');
+  // `--effort low` tries another effort than config/models.json sets, to compare speed and recall.
+  const models = resolveModels();
+  const effort = process.argv[process.argv.indexOf('--effort') + 1];
+  if (process.argv.includes('--effort') && isEffort(effort)) models.generate.effort = effort;
+  const llm = llmFor(models);
+  if (!llm) throw new Error(`the live eval needs ${NEEDS[models.generate.provider]}`);
+  const { provider, model } = models.generate;
+  const configured = resolveModels({}).generate;
+  const isConfigured = provider === configured.provider && model === configured.model;
+  // `--workers 1` for a model on this machine, which answers one question at a time.
+  const workers = process.argv.includes('--workers') ? Number(process.argv[process.argv.indexOf('--workers') + 1]) : 4;
+  if (!Number.isInteger(workers) || workers < 1) throw new Error('--workers takes a whole number from 1');
   const db = await openPglite();
   try {
     await migrate(db);
     await ingestCorpus(db);
     const items = [...(await readItems()), ...(await readItems(MULTILINGUAL_FILE)), ...(await readItems(AREAS_FILE))];
-    // `--effort low` tries another effort than config/models.json sets, to compare speed and recall.
-    const models = resolveModels();
-    const effort = process.argv[process.argv.indexOf('--effort') + 1];
-    if (process.argv.includes('--effort') && isEffort(effort)) models.generate.effort = effort;
-    const results = await runLive(db, anthropicLlm(models), items);
+    const results = await runLive(db, llm, items, workers);
     for (const r of results) {
       const lost = r.required.filter((c) => !r.cited.includes(c));
       const notes = [
@@ -335,10 +349,18 @@ async function live(): Promise<void> {
     }
     const summary = summarizeLive(results);
     console.table(summary);
+    const run = { provider, model, ...(provider === 'anthropic' && { effort: models.generate.effort }), summary, results };
+    if (!isConfigured) {
+      const out = otherModelFile(model);
+      await mkdir(dirname(out), { recursive: true });
+      await writeFile(out, JSON.stringify(run, null, 2) + '\n');
+      console.log(`saved every reply to ${out}; the recorded searches and evals/live-results.json are left alone`);
+      return;
+    }
     const recorded: Recorded[] = results.map((r) => ({ id: r.id, language: r.language, calls: r.calls }));
     await writeFile(SEARCHES_FILE, recorded.map((r) => JSON.stringify(r)).join('\n') + '\n');
     const out = fileURLToPath(new URL('../evals/live-results.json', import.meta.url));
-    await writeFile(out, JSON.stringify({ model: models.generate.model, effort: models.generate.effort, summary, results }, null, 2) + '\n');
+    await writeFile(out, JSON.stringify(run, null, 2) + '\n');
     console.log(`saved the searches to ${SEARCHES_FILE} and every reply to ${out}`);
   } finally {
     await db.close();

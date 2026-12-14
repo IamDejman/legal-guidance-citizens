@@ -56,7 +56,7 @@ Other environment variables:
 - `AI=off` forces it off.
 - `CHAT_DAILY_LIMIT` sets the replies the service writes per UTC day, default 500.
 - `CHAT_ADDRESS_DAILY_LIMIT` sets the replies one address may have in 24 hours, default 60. One address may also send 10 messages a minute.
-- `MODEL_GENERATE` is `provider:model` and replaces the default from `config/models.json`.
+- `MODEL_GENERATE` is `provider:model` and replaces the default from `config/models.json`. The provider is `anthropic`, or `openai` for any OpenAI-compatible endpoint, such as llama.cpp's `llama-server`, vLLM or a hosted open-weight model, at `OPENAI_BASE_URL` (for example `http://localhost:8080/v1`) with `OPENAI_API_KEY` if it takes one. With `openai` the AI chat needs `OPENAI_BASE_URL` instead of `ANTHROPIC_API_KEY`. The privacy page names Anthropic, so change it before the site uses another provider.
 - `CHATS_CLUSTER_ARN` and `CHATS_SECRET_ARN` save chats to Aurora through the RDS Data API, with `CHATS_DATABASE` (default `chats`), `AWS_REGION`, `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.
 - `CHATS_DATABASE_URL` saves chats to any Postgres server instead.
 - `ADMIN_PASSWORD` turns on the analytics page at `/admin`. It needs a chats database.
@@ -70,6 +70,14 @@ npm run eval -- --live
 ```
 
 `--live` runs every question through the model with the same prompt, search tool and citation filter as the site, needs `ANTHROPIC_API_KEY`, and costs about 10 cents. It records the searches for the gate and every reply in [evals/live-results.json](evals/live-results.json). `--effort low` tries another effort than `config/models.json` sets.
+
+An open-weight model runs the same questions through an OpenAI-compatible endpoint:
+
+```bash
+MODEL_GENERATE=openai:qwen3-8b OPENAI_BASE_URL=http://localhost:8080/v1 npm run eval -- --live --workers 1
+```
+
+A model other than the configured one is saved to `evals/live-results/<model>.json` and leaves the recorded searches and `evals/live-results.json` alone. `--workers` sets how many questions run at once, default 4.
 
 ## Saved chats and analytics
 

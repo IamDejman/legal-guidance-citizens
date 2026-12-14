@@ -10,7 +10,7 @@ import { MAX_TURNS, UNCHECKED, buildSystem, citationFilter, detailGuard, parseTu
 import { readContacts, type Contact } from '../src/contacts.ts';
 import { migrate, openPglite, type Db } from '../src/db.ts';
 import { ingestCorpus } from '../src/ingest.ts';
-import { RefusalError, TOOL_ROUNDS, anthropicLlm, resolveModels, type Llm, type Turn, type Usage } from '../src/models.ts';
+import { RefusalError, TOOL_ROUNDS, anthropicLlm, llmFor, openaiLlm, resolveModels, type Llm, type Turn, type Usage } from '../src/models.ts';
 import type { Hit } from '../src/search.ts';
 import { createApp, loadGuides, type AppOptions } from '../src/server.ts';
 import type { Guide } from '../src/guides.ts';
@@ -244,7 +244,10 @@ test('resolveModels reads the config and takes an override', () => {
   const over = resolveModels({ MODEL_GENERATE: 'anthropic:claude-sonnet-5-5' });
   assert.equal(over.generate.model, 'claude-sonnet-5-5');
   assert.equal(over.generate.effort, 'low');
-  assert.throws(() => resolveModels({ MODEL_GENERATE: 'openai:gpt-x' }));
+  const open = resolveModels({ MODEL_GENERATE: 'openai:qwen/qwen3-32b' });
+  assert.deepEqual(open.generate, { provider: 'openai', model: 'qwen/qwen3-32b', effort: 'low' }, 'no prices: they belong to the configured model');
+  assert.equal(resolveModels({ MODEL_GENERATE: 'openai:qwen3:8b' }).generate.model, 'qwen3:8b', 'a model name may hold a colon');
+  assert.throws(() => resolveModels({ MODEL_GENERATE: 'mistral:x' }));
   assert.throws(() => resolveModels({ MODEL_GENERATE: 'anthropic' }));
   assert.throws(() => resolveModels({ MODEL_GENERATE: 'anthropic:' }));
 });
@@ -539,6 +542,97 @@ test('a failing tool gets an error result, and a reply cut off at the length lim
   const sent = (calls[1]?.messages as { content: unknown }[])[2];
   assert.deepEqual(sent?.content, [{ type: 'tool_result', tool_use_id: 'x', content: 'The tool failed. Try again, or answer without it.', is_error: true }]);
   assert.equal((used as Usage | null)?.input, 200, 'both rounds counted');
+});
+
+/** An OpenAI-compatible endpoint that answers each call with the next round of streamed chunks, and keeps each request. */
+const endpoint = (rounds: unknown[][]): { fetch: typeof fetch; calls: { url: string; headers: Record<string, string>; body: Record<string, unknown> }[] } => {
+  const calls: { url: string; headers: Record<string, string>; body: Record<string, unknown> }[] = [];
+  const fakeFetch = async (url: string | URL | Request, init?: RequestInit): Promise<Response> => {
+    calls.push({ url: String(url), headers: init?.headers as Record<string, string>, body: JSON.parse(String(init?.body)) as Record<string, unknown> });
+    const round = rounds[calls.length - 1];
+    if (!round) return new Response('no more rounds', { status: 500 });
+    // Split mid-line, as a network would.
+    const sse = round.map((c) => `data: ${JSON.stringify(c)}\n\n`).join('') + 'data: [DONE]\n\n';
+    const cut = Math.floor(sse.length / 2);
+    const bytes = new TextEncoder();
+    const body = new ReadableStream<Uint8Array>({
+      start(c) {
+        c.enqueue(bytes.encode(sse.slice(0, cut)));
+        c.enqueue(bytes.encode(sse.slice(cut)));
+        c.close();
+      },
+    });
+    return new Response(body, { status: 200 });
+  };
+  return { fetch: fakeFetch as typeof fetch, calls };
+};
+const delta = (d: Record<string, unknown>, finish: string | null = null): unknown => ({ choices: [{ index: 0, delta: d, finish_reason: finish }] });
+const usage = { choices: [], usage: { prompt_tokens: 1100, completion_tokens: 10, prompt_tokens_details: { cached_tokens: 1000 } } };
+
+test('llmFor picks the provider and needs its setting', () => {
+  const open = resolveModels({ MODEL_GENERATE: 'openai:qwen3-8b' });
+  assert.equal(llmFor(open, {}), undefined);
+  assert.equal(llmFor(open, { OPENAI_BASE_URL: 'http://localhost:8080/v1' })?.model, 'qwen3-8b');
+  assert.equal(llmFor(resolveModels({}), {}), undefined);
+});
+
+test('an OpenAI-compatible model searches with arguments in pieces, gets the results back, then must answer', async () => {
+  const search = (id: string): unknown[] => [
+    delta({ role: 'assistant', content: id === 'a' ? 'Let me check.' : null }),
+    delta({ tool_calls: [{ index: 0, id, type: 'function', function: { name: 'search_law', arguments: '{"queries":' } }] }),
+    delta({ tool_calls: [{ index: 0, function: { arguments: `["${id}"]}` } }] }, 'tool_calls'),
+    usage,
+  ];
+  const { fetch: f, calls } = endpoint([search('a'), search('b'), [delta({ content: 'Police must ' }), delta({ content: 'tell you why.' }, 'stop'), usage]]);
+  const ran: unknown[] = [];
+  const tool = {
+    name: 'search_law',
+    description: 'Searches.',
+    schema: { type: 'object' },
+    run: async (input: unknown) => {
+      ran.push(input);
+      return { text: `law for ${JSON.stringify(input)}` };
+    },
+  };
+  let used: Usage | null = null;
+  const llm = openaiLlm(resolveModels({ MODEL_GENERATE: 'openai:qwen3-8b' }), { baseUrl: 'http://localhost:8080/v1/', apiKey: 'k', fetch: f });
+  let out = '';
+  for await (const text of llm.stream('SYSTEM', [{ role: 'user', content: 'hello' }], new AbortController().signal, { tools: [tool], usage: (u) => (used = u) })) out += text;
+  assert.equal(out, 'Let me check.\n\nPolice must tell you why.');
+  assert.deepEqual(ran, [{ queries: ['a'] }, { queries: ['b'] }]);
+  assert.equal(calls[0]?.url, 'http://localhost:8080/v1/chat/completions');
+  assert.equal(calls[0]?.headers.authorization, 'Bearer k');
+  assert.deepEqual(calls.map((c) => c.body.tool_choice), ['auto', 'auto', 'none']);
+  assert.deepEqual((calls[0]?.body.tools as unknown[])[0], { type: 'function', function: { name: 'search_law', description: 'Searches.', parameters: { type: 'object' } } });
+  const last = calls[2]?.body.messages as unknown[];
+  assert.deepEqual(last.slice(0, 4), [
+    { role: 'system', content: 'SYSTEM' },
+    { role: 'user', content: 'hello' },
+    { role: 'assistant', content: 'Let me check.', tool_calls: [{ id: 'a', type: 'function', function: { name: 'search_law', arguments: '{"queries":["a"]}' } }] },
+    { role: 'tool', tool_call_id: 'a', content: 'law for {"queries":["a"]}' },
+  ]);
+  assert.deepEqual(used, { input: 300, output: 30, cacheRead: 3000, cacheWrite: 0, cost: null }, 'cached prompt tokens count as cache reads, unpriced');
+});
+
+test('an OpenAI-compatible call with bad arguments gets an error result, a cut-off reply fails, and a failed endpoint says why', async () => {
+  const { fetch: f, calls } = endpoint([
+    [delta({ tool_calls: [{ index: 0, id: 'x', function: { name: 'search_law', arguments: '{"queries":' } }] }, 'tool_calls')],
+    [delta({ content: 'Police must' }, 'length')],
+  ]);
+  const tool = { name: 'search_law', description: 'Searches.', schema: { type: 'object' }, run: async () => ({ text: 'law' }) };
+  const llm = openaiLlm(resolveModels({ MODEL_GENERATE: 'openai:m' }), { baseUrl: 'http://x/v1', fetch: f });
+  let out = '';
+  await assert.rejects(async () => {
+    for await (const text of llm.stream('S', [{ role: 'user', content: 'hi' }], new AbortController().signal, { tools: [tool] })) out += text;
+  }, /cut off: length/);
+  assert.equal(out, 'Police must');
+  assert.equal(calls[0]?.headers.authorization, undefined);
+  assert.deepEqual((calls[1]?.body.messages as unknown[])[3], { role: 'tool', tool_call_id: 'x', content: 'The arguments were not valid JSON. Try again.' });
+
+  const down = openaiLlm(resolveModels({ MODEL_GENERATE: 'openai:m' }), { baseUrl: 'http://x/v1', fetch: endpoint([]).fetch });
+  await assert.rejects(async () => {
+    for await (const _ of down.stream('S', [{ role: 'user', content: 'hi' }], new AbortController().signal)) void _;
+  }, /answered 500: no more rounds/);
 });
 
 test('every page language has the same words, keeps {number} and {privacy}, and has no em dash', async () => {
