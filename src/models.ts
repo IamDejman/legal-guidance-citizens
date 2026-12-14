@@ -5,7 +5,10 @@ export type Effort = 'low' | 'medium' | 'high' | 'xhigh' | 'max';
 /** US dollars per million tokens. Long rates apply when the whole prompt is over `longFrom` tokens. */
 export interface Price { input: number; output: number; cacheRead: number; cacheWrite: number }
 export interface Prices { short: Price; long: Price; longFrom: number }
-export interface StageModel { provider: 'anthropic'; model: string; effort: Effort; prices?: Prices }
+/** `openai` is any OpenAI-compatible chat completions endpoint, such as llama.cpp, vLLM or a hosted open-weight model. */
+export type Provider = 'anthropic' | 'openai';
+/** `effort` reaches Anthropic models only. */
+export interface StageModel { provider: Provider; model: string; effort: Effort; prices?: Prices }
 export interface Models { generate: StageModel }
 export interface Turn { role: 'user' | 'assistant'; content: string }
 
@@ -90,11 +93,36 @@ export function resolveModels(env: NodeJS.ProcessEnv = process.env, file: URL = 
     const at = override.indexOf(':');
     chosen = { provider: at < 0 ? override : override.slice(0, at), model: at < 0 ? '' : override.slice(at + 1) };
   }
-  if (chosen.provider !== 'anthropic') throw new Error(`unsupported model provider "${chosen.provider}" for generate`);
+  const chosenProvider = chosen.provider;
+  if (!isProvider(chosenProvider)) throw new Error(`unsupported model provider "${chosenProvider}" for generate`);
   if (!chosen.model) throw new Error('no model named for generate: MODEL_GENERATE takes provider:model');
   // Prices belong to the configured model, so an override to another model records no cost.
-  const prices = chosen.model === model && 'prices' in stage ? readPrices(stage.prices) : undefined;
-  return { generate: { provider: 'anthropic', model: chosen.model, effort, ...(prices && { prices }) } };
+  const prices = chosenProvider === provider && chosen.model === model && 'prices' in stage ? readPrices(stage.prices) : undefined;
+  return { generate: { provider: chosenProvider, model: chosen.model, effort, ...(prices && { prices }) } };
+}
+
+const isProvider = (value: string): value is Provider => value in NEEDS;
+
+/** The environment variable each provider cannot answer without. */
+export const NEEDS: Record<Provider, string> = { anthropic: 'ANTHROPIC_API_KEY', openai: 'OPENAI_BASE_URL' };
+
+/** The client for the generate stage's model, or undefined when its provider is not set up in `env`. */
+export function llmFor(models: Models, env: NodeJS.ProcessEnv = process.env): Llm | undefined {
+  if (models.generate.provider === 'anthropic') return env.ANTHROPIC_API_KEY ? anthropicLlm(models) : undefined;
+  const baseUrl = env.OPENAI_BASE_URL;
+  return baseUrl ? openaiLlm(models, { baseUrl, apiKey: env.OPENAI_API_KEY }) : undefined;
+}
+
+/** Runs one tool call. A missing or failing tool is an error result the model can correct, not a failed reply. */
+async function runTool(tools: Tool[], name: string, input: unknown): Promise<{ text: string; error?: boolean }> {
+  const tool = tools.find((t) => t.name === name);
+  if (!tool) return { text: `There is no tool named ${name}.`, error: true };
+  try {
+    return await tool.run(input);
+  } catch (err) {
+    console.error(`tool ${name} failed: ${err instanceof Error ? err.name : 'unknown'}`);
+    return { text: 'The tool failed. Try again, or answer without it.', error: true };
+  }
 }
 
 export function anthropicLlm(models: Models, client: Anthropic = new Anthropic({ maxRetries: 1, timeout: 60_000 })): Llm {
@@ -155,17 +183,141 @@ export function anthropicLlm(models: Models, client: Anthropic = new Anthropic({
           messages.push({ role: 'assistant', content: final.content });
           const results: Anthropic.ToolResultBlockParam[] = [];
           for (const call of calls) {
-            const tool = tools.find((t) => t.name === call.name);
-            let out: Awaited<ReturnType<Tool['run']>>;
-            try {
-              out = tool ? await tool.run(call.input) : { text: `There is no tool named ${call.name}.`, error: true };
-            } catch (err) {
-              console.error(`tool ${call.name} failed: ${err instanceof Error ? err.name : 'unknown'}`);
-              out = { text: 'The tool failed. Try again, or answer without it.', error: true };
-            }
+            const out = await runTool(tools, call.name, call.input);
             results.push({ type: 'tool_result', tool_use_id: call.id, content: out.text, ...(out.error && { is_error: true }) });
           }
           messages.push({ role: 'user', content: results });
+        }
+      } finally {
+        if (used) opts.usage?.(used);
+      }
+    },
+  };
+}
+
+/** Where an OpenAI-compatible endpoint is, such as `http://localhost:8080/v1`, and its key, if it takes one. */
+export interface Endpoint { baseUrl: string; apiKey?: string; fetch?: typeof fetch }
+
+interface ToolCallPart { index?: number; id?: string; function?: { name?: string; arguments?: string } }
+interface ChatChunk {
+  choices?: { delta?: { content?: string | null; tool_calls?: ToolCallPart[] }; finish_reason?: string | null }[];
+  usage?: { prompt_tokens?: number; completion_tokens?: number; prompt_tokens_details?: { cached_tokens?: number } | null } | null;
+  error?: { message?: string };
+}
+type ChatMessage =
+  | { role: 'system' | 'user'; content: string }
+  | { role: 'assistant'; content: string | null; tool_calls?: { id: string; type: 'function'; function: { name: string; arguments: string } }[] }
+  | { role: 'tool'; tool_call_id: string; content: string };
+
+/** The data of each server-sent event, as it arrives. */
+async function* events(body: ReadableStream<Uint8Array>): AsyncIterable<string> {
+  const decoder = new TextDecoder();
+  let buffer = '';
+  for await (const bytes of body) {
+    buffer += decoder.decode(bytes, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop() ?? '';
+    for (const line of lines) if (line.startsWith('data:')) yield line.slice(5).trim();
+  }
+  if (buffer.startsWith('data:')) yield buffer.slice(5).trim();
+}
+
+/** A model behind an OpenAI-compatible chat completions endpoint, with the same tool rounds as anthropicLlm. */
+export function openaiLlm(models: Models, endpoint: Endpoint): Llm {
+  const { model, prices } = models.generate;
+  const url = `${endpoint.baseUrl.replace(/\/+$/, '')}/chat/completions`;
+  const send = endpoint.fetch ?? fetch;
+  const headers = { 'content-type': 'application/json', ...(endpoint.apiKey && { authorization: `Bearer ${endpoint.apiKey}` }) };
+  return {
+    model,
+    async *stream(system, turns, signal, opts = {}) {
+      const tools = opts.tools ?? [];
+      const messages: ChatMessage[] = [{ role: 'system', content: system }, ...turns.map((t) => ({ role: t.role, content: t.content }))];
+      let used: Usage | null = null;
+      let wrote = false;
+      try {
+        for (let round = 0; ; round += 1) {
+          const body = {
+            model,
+            max_tokens: 8000,
+            stream: true,
+            stream_options: { include_usage: true },
+            messages,
+            ...(tools.length && {
+              tools: tools.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.schema } })),
+              tool_choice: round < TOOL_ROUNDS ? 'auto' : 'none',
+            }),
+          };
+          // The endpoint has a minute to start answering; after that the caller's signal decides.
+          const late = new AbortController();
+          const timer = setTimeout(() => late.abort(new Error('the model endpoint did not answer within 60 seconds')), 60_000);
+          let res: Response;
+          try {
+            res = await send(url, { method: 'POST', headers, body: JSON.stringify(body), signal: AbortSignal.any([signal, late.signal]) });
+          } finally {
+            clearTimeout(timer);
+          }
+          if (!res.ok || !res.body) throw new Error(`the model endpoint answered ${res.status}: ${(await res.text()).slice(0, 200)}`);
+
+          let text = '';
+          let finish: string | null = null;
+          let tokens: Omit<Usage, 'cost'> | null = null;
+          const calls: { id: string; name: string; args: string }[] = [];
+          // Text from a later round starts a new paragraph.
+          let gap = wrote;
+          for await (const data of events(res.body)) {
+            if (data === '[DONE]') break;
+            const chunk = JSON.parse(data) as ChatChunk;
+            if (chunk.error) throw new Error(`the model endpoint failed: ${chunk.error.message ?? 'unknown error'}`);
+            if (chunk.usage) {
+              const cached = chunk.usage.prompt_tokens_details?.cached_tokens ?? 0;
+              tokens = { input: (chunk.usage.prompt_tokens ?? 0) - cached, output: chunk.usage.completion_tokens ?? 0, cacheRead: cached, cacheWrite: 0 };
+            }
+            const choice = chunk.choices?.[0];
+            if (!choice) continue;
+            // A call's arguments arrive in pieces; its id and name come once.
+            for (const part of choice.delta?.tool_calls ?? []) {
+              const call = (calls[part.index ?? calls.length] ??= { id: '', name: '', args: '' });
+              if (part.id) call.id = part.id;
+              if (part.function?.name) call.name = part.function.name;
+              call.args += part.function?.arguments ?? '';
+            }
+            const piece = choice.delta?.content;
+            if (piece) {
+              if (gap) {
+                yield '\n\n';
+                gap = false;
+              }
+              wrote = true;
+              text += piece;
+              yield piece;
+            }
+            if (choice.finish_reason) finish = choice.finish_reason;
+          }
+          if (tokens) {
+            const step = priced(tokens, prices);
+            used = used ? addUsage(used, step) : step;
+          }
+          if (finish === 'content_filter') throw new RefusalError('refused');
+          if (finish === 'length') throw new Error('reply cut off: length');
+          // Some servers end a round of tool calls with `stop`, so the calls decide. On the last round they are ignored.
+          const made = calls.filter((c) => c.name).map((c, i) => ({ ...c, id: c.id || `call_${round}_${i}` }));
+          if (!made.length || round >= TOOL_ROUNDS || signal.aborted) return;
+          messages.push({
+            role: 'assistant',
+            content: text || null,
+            tool_calls: made.map((c) => ({ id: c.id, type: 'function', function: { name: c.name, arguments: c.args || '{}' } })),
+          });
+          for (const call of made) {
+            let input: unknown;
+            try {
+              input = JSON.parse(call.args || '{}');
+            } catch {
+              messages.push({ role: 'tool', tool_call_id: call.id, content: 'The arguments were not valid JSON. Try again.' });
+              continue;
+            }
+            messages.push({ role: 'tool', tool_call_id: call.id, content: (await runTool(tools, call.name, input)).text });
+          }
         }
       } finally {
         if (used) opts.usage?.(used);

@@ -10,7 +10,7 @@ import { brokenCitations, indexGuides, readGuides, type Guide } from './guides.t
 import { ingestCorpus } from './ingest.ts';
 import { byRefs, instruments, search } from './search.ts';
 import { lawSearch } from './retrieve.ts';
-import { RefusalError, anthropicLlm, resolveModels, type Llm, type Turn, type Usage } from './models.ts';
+import { RefusalError, llmFor, resolveModels, type Llm, type Turn, type Usage } from './models.ts';
 import { buildSystem, citationFilter, contactRef, detailGuard, parseTurns, scrub } from './chat.ts';
 import { card, readContacts, type Contact } from './contacts.ts';
 import { SAY, conversations, forWhatsApp, incoming, signed, whatsAppFromEnv, type WhatsApp } from './whatsapp.ts';
@@ -710,7 +710,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await migrate(db);
   await ingestCorpus(db);
   const port = Number(process.env.PORT ?? 3000);
-  const llm = process.env.ANTHROPIC_API_KEY && process.env.AI !== 'off' ? anthropicLlm(resolveModels()) : undefined;
+  const llm = process.env.AI !== 'off' ? llmFor(resolveModels()) : undefined;
   const chatsDb = await openChats();
   const { GOOGLE_CLIENT_ID: googleId, GOOGLE_CLIENT_SECRET: googleSecret } = process.env;
   const whatsapp = whatsAppFromEnv();
