@@ -1,6 +1,6 @@
 # Legal guidance for Nigerian citizens
 
-Open infrastructure for answering everyday legal questions from Nigerian law, in English, Nigerian Pidgin, Hausa, Yoruba and Igbo, with a citation for every statement. This repository is the public slice: the corpus schema, a corpus of sixteen instruments on arrest and police custody, work, renting and land, family, business, loan apps, tax and, for Kaduna State, criminal offences, 452 further Acts and 78 regulations and other instruments held as a published collection of the Laws of Nigeria prints them, a first evaluation set, and a read-only site. The full plan is in [PLAN.md](PLAN.md).
+Open infrastructure for answering everyday legal questions from Nigerian law, in English, Nigerian Pidgin, Hausa, Yoruba and Igbo, with a citation for every statement. This repository is the public slice: the corpus schema, a corpus of sixteen instruments on arrest and police custody, work, renting and land, family, business, loan apps, tax and, for Kaduna State, criminal offences, 452 further Acts and 78 regulations and other instruments held as a published collection of the Laws of Nigeria prints them, a first evaluation set, and a read-only site.
 
 ## Status
 
